@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "chemistry",
+    "title": "2026年第60届中学生门捷列夫国际化学奥林匹克（IMChO）中国队个人成绩",
+    "url": "https://news.nankai.edu.cn/ywsd/system/2026/04/27/030071652.shtml",
+    "catalog_url": "https://news.nankai.edu.cn/ywsd/system/2026/04/27/030071652.shtml",
+    "year": 2026,
+    "published_at": "2026-04-27",
+    "region": null,
+    "publisher": "南开大学",
+    "stage": "international",
+    "series": "imcho",
+    "edition": 60,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://news.nankai.edu.cn/ywsd/system/2026/04/27/030071652.shtml",
+      "label": "2026年第60届中学生门捷列夫国际化学奥林匹克（IMChO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "note": "从中国队领队单位报道提取全部 5 名选手的奖牌及明确公布的总排名。",
+      "rows": 5
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "王子涵", "region": "吉林", "school": "东北师范大学附属中学", "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "谭博文", "region": "四川", "school": "成都外国语学校", "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": 3, "province_award": null, "source_index": 0},
+    {"name": "穆珂祺", "region": "天津", "school": "天津市第一中学", "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "赵雅霏", "region": "北京", "school": "北京市十一学校", "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "闫凌霄", "region": "天津", "school": "天津市第一中学", "grade": null, "result": "银牌", "award_level": 2, "score": null, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

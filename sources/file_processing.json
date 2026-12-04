@@ -1,0 +1,204 @@
+[
+  {
+    "url": "http://www.botany.org.cn/swxjs/swxls/202009/P020250623506643553208.pdf",
+    "file_name": "2020年全国中学生生物学联赛获奖名单（宁夏）.pdf",
+    "method": "pdf_text",
+    "processing_note": "按表格提取文字，以原件的证书编号核对 541 行。末页序号 542 的姓名单元格缺少完整边框，按同页文字层补取该行。"
+  },
+  {
+    "url": "https://zjps.zju.edu.cn/_upload/article/files/16/f7/6027ec144d809c27b3900d7bce85/d420dca7-3f77-4e8d-bfe9-76b395ae53b9.pdf",
+    "file_name": "2026年浙江物理复赛个人获奖名单.pdf",
+    "method": "ocr",
+    "processing_note": "扫描 PDF。第 1 页用于核对奖级人数，第 2–15 页按先左栏后右栏识别；合并跨行校名，复核第 3、9 页的奖级切换，按序号、编号末三位及奖级人数交叉核对。已于 ocr-handoff/output/cpho-2026-zhejiang.tsv 通过直接视觉识读独立复核（未使用 OCR 模型），1139 行实质性字形零差错。"
+  },
+  {
+    "url": "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kryXO3mqBn8jMvmO27dbFoo0%2FPQQVzoeoZK3u9BL62CuiwzVg2RZWLMpDMYcOqFRrQpZgwKCJvlOeuSWkWlh5xjPrGLszPULSosY3Xny8pFMW45jzM0PNQROxz%2BwE4qwI%3D&fileName=%E7%AC%AC%E4%B8%89%E5%8D%81%E5%B1%8A%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf",
+    "method": "ocr",
+    "processing_note": "中国动物学会竞赛栏目版本。将横置的 13 页扫描转正后按表格单元格识别，奖项取该行单元格；与同名单的通知栏目版本按序号逐字段核对，共 397 行。已于 ocr-handoff/output/cnbo-2021-competition.tsv 通过直接视觉识读独立复核（未使用 OCR 模型），397 行实质性字形零差错。"
+  },
+  {
+    "url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/3089A74D78C018C64CD3D04643C3C319.pdf",
+    "file_name": "2021年全国中学生生物学竞赛获奖名单（通知栏目）.pdf",
+    "method": "ocr",
+    "processing_note": "中国动物学会通知栏目版本。将横置的 13 页扫描转正后按表格单元格识别，与竞赛栏目版本按序号逐字段核对，共 397 行。已于 ocr-handoff/output/cnbo-2021-notice.tsv 通过直接视觉识读独立复核（未使用 OCR 模型），与竞赛栏目版本 397 行完全一致，实质性字形零差错。"
+  },
+  {
+    "url": "https://inews.gtimg.com/newsapp_bt/0/13184313587/641",
+    "file_name": "2021年国际化学奥林匹克国家集训队名单（上半部分）.png",
+    "file_type": "png",
+    "method": "image_transcription",
+    "processing_note": "转载名单的上半部分，共 25 行。按表格线切分单元格，原经 PP-OCRv6 small 识别，回看原图校正，并用上一年度官方决赛一等奖名单核对姓名与地区；后于 ocr-handoff/output/icho-2021.tsv 通过直接视觉识读独立复核（未使用 OCR 模型），25 行零差错。"
+  },
+  {
+    "url": "https://inews.gtimg.com/newsapp_bt/0/13184313585/641",
+    "file_name": "2021年国际化学奥林匹克国家集训队名单（下半部分）.png",
+    "file_type": "png",
+    "method": "image_transcription",
+    "processing_note": "转载名单的下半部分，共 25 行。按表格线切分单元格，原经 PP-OCRv6 small 识别，回看原图校正，并用上一年度官方决赛一等奖名单核对姓名与地区；后于 ocr-handoff/output/icho-2021.tsv 通过直接视觉识读独立复核（未使用 OCR 模型），并修正原 PP-OCRv6 第 38 行（part-02 第 13 行）误识：王赞越 -> 王赟越。"
+  },
+  {
+    "url": "https://q3.itc.cn/images01/20240125/19c4a7b0d02a4994bbb1999f95df8761.png",
+    "file_name": "2024年国际化学奥林匹克国家集训队名单（入库图片）.png",
+    "method": "image_transcription",
+    "processing_note": "按表格线切分单元格，原经 PP-OCRv6 small 识别；对照另一张转载图校正姓名与校名，再用上一年度官方决赛一等奖名单核对姓名与地区。已于 ocr-handoff/output/icho-2024-platform-copy.tsv 通过直接视觉识读独立复核（未使用 OCR 模型），50 行实质性字形零差错。"
+  },
+  {
+    "url": "https://q9.itc.cn/q_70/images03/20240117/2a217b7728704530a0794c36654badcb.jpeg",
+    "file_name": "2024年国际化学奥林匹克国家集训队名单（复核图片）.jpeg",
+    "method": "image_transcription",
+    "reprint_page": "https://www.sohu.com/a/754140642_120707793",
+    "processing_note": "对转载图片按单元格识别，供逐行核对入库所用的名单图片。已于 ocr-handoff/output/icho-2024-reprint-version.tsv 通过直接视觉识读独立复核（未使用 OCR 模型），50 行姓名、地区与校名均已核验。"
+  },
+  {
+    "url": "https://www.gaokzx.com/c/202203/59663.html",
+    "method": "html_table",
+    "processing_note": "从北京高考在线转载网页直接提取名单表格，共 50 行。官方公示入口保存在对应公告。"
+  },
+  {
+    "url": "https://www.gaokzx.com/c/202302/68252.html",
+    "method": "html_table",
+    "processing_note": "从北京高考在线转载网页直接提取名单表格，共 50 行。官方公示入口保存在对应公告。"
+  },
+  {
+    "url": "https://wlxy.imu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1263062449&wbfileid=4CF90ED262CE6B4B6190307F1E3A24AA",
+    "file_name": "第43届中学生物理竞赛复赛（内蒙古赛区）获奖信息公示.pdf",
+    "file_type": "pdf",
+    "method": "pdf_text",
+    "processing_note": "使用用户提供的官方附件副本。公告下载入口返回 PDF，直接提取文字层，共 388 行。"
+  },
+  {
+    "url": "https://www.xinshinet.com/lz/lzyl/5903.html",
+    "file_name": "NOI2025冬令营获奖名单（新时高考网转载）",
+    "method": "html_table",
+    "reprint_page": "https://www.xinshinet.com/lz/lzyl/5903.html",
+    "related_notice": "https://www.noi.cn/xw/2025-01-25/837744.shtml",
+    "processing_note": "官方名单公告的附件入口失效，从公开转载网页提取完整表格，与 CCF 公布的奖牌人数核对。金牌 60 人、银牌 119 人、铜牌 178 人。"
+  },
+  {
+    "url": "https://www.noi.cn/upload/resources/file/2024/08/05/30e234fb0f89cd53967310fc0d47f811.htm",
+    "file_name": "CCF NOI2024正式选手获奖名单",
+    "method": "html_table",
+    "processing_note": "提取 CCF 8 月 5 日发布的正式选手名单表格。总分取原表“总分”列，按金、银、铜三个奖级共 273 人核对。"
+  },
+  {
+    "url": "https://www.noi.cn/upload/resources/file/2024/07/23/b087a86a93db0e6a4e68ac44c40051de.htm",
+    "file_name": "CCF NOI2024夏令营选手获奖名单",
+    "method": "html_table",
+    "processing_note": "直接读取 CCF 夏令营名单表格，保留“金牌分数线上选手”等原有分类，共 160 人。"
+  },
+  {
+    "url": "https://www.noi.cn/hjmd/mdgs/2012/2012-05-10/710344.shtml",
+    "method": "html_text",
+    "processing_note": "从 CCF 公告正文的合并文本还原 83 行，以分数和奖牌标记对照行边界；公告有 1 条未提供年级。"
+  },
+  {
+    "url": "https://img.chemsoc.org.cn/web/2022/11/01-%E9%87%8D%E5%BA%86%202022%E5%B9%B4%E7%AC%AC36%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95.pdf",
+    "method": "pdf_text",
+    "processing_note": "按原 PDF 文字层修正网页提取中出现的姓名和学校字形。"
+  },
+  {
+    "url": "https://img.chemsoc.org.cn/web/2022/11/06-%E5%B9%BF%E4%B8%9C%202022%E5%B9%B4%E7%AC%AC36%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95%20%20%20.pdf",
+    "method": "pdf_text",
+    "processing_note": "按原 PDF 文字层核对；二等奖末尾重复的 38 行及其他同名同校行按公告行数保留。"
+  },
+  {
+    "url": "https://img.chemsoc.org.cn/web/2022/11/05-%E5%90%89%E6%9E%97%E7%9C%81%20%202022%E5%B9%B4%E7%AC%AC36%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95.pdf",
+    "method": "pdf_text",
+    "processing_note": "原 PDF 文字层与既有名单的 137 行相符。"
+  },
+  {
+    "url": "https://img.chemsoc.org.cn/web/2022/11/06-%E8%BE%BD%E5%AE%81%E7%9C%81%202022%E5%B9%B4%E7%AC%AC36%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95.pdf",
+    "method": "pdf_text",
+    "processing_note": "按原 PDF 文字层修正姓名与奖级；此前网页提取版本的 5 条一等奖在原件文字层均为二等奖。"
+  },
+  {
+    "url": "https://img.chemsoc.org.cn/web/2022/11/07-%E9%99%95%E8%A5%BF%202022%E5%B9%B4%E7%AC%AC36%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95.pdf",
+    "method": "pdf_text",
+    "processing_note": "以原 PDF 文字层为准提取 113 条二等奖、91 条三等奖；校对了网页转写中出现的姓名异字。"
+  },
+  {
+    "url": "https://www.xnw.com/m/weibo.php?id=1072347",
+    "method": "html_text",
+    "processing_note": "从转载的可读正文提取金银铜牌和名次；校验并列名次与行序，并用安徽省公告逐人核对当地 7 名选手及奖级。"
+  },
+  {
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1994.pdf",
+    "file_name": "IBO1994.pdf",
+    "file_type": "pdf",
+    "method": "image_transcription",
+    "processing_note": "纯扫描 PDF（pdftotext 无文字层）。用 pdftoppm 渲染第 1 页后直接视觉识读全部 4 名中国选手的总分与选手编号，未运行本地 PP-OCRv6；中文姓名与学校经历史记录交叉核对，并经独立视觉复核（ocr-handoff/output/review.json）确认 4 行全对。"
+  },
+  {
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1995.pdf",
+    "file_name": "IBO1995.pdf",
+    "file_type": "pdf",
+    "method": "image_transcription",
+    "processing_note": "纯扫描 PDF（pdftotext 无文字层）。用 pdftoppm 渲染全部 2 页（87 行）后直接视觉识读，确认中国队实参赛 3 人并核对总分、显式名次与编号，未运行本地 PP-OCRv6；并经独立视觉复核（ocr-handoff/output/review.json）确认 3 行全对。"
+  },
+  {
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1996.pdf",
+    "file_name": "IBO1996.pdf",
+    "file_type": "pdf",
+    "method": "image_transcription",
+    "processing_note": "纯扫描 PDF（pdftotext 无文字层）。用 pdftoppm 渲染第 1–2 页后直接视觉识读第 1 页全部 4 名中国选手的编号、总分与显式名次，未运行本地 PP-OCRv6；并经独立视觉复核（ocr-handoff/output/review.json）确认 4 行全对。"
+  },
+  {
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1999.pdf",
+    "file_name": "IBO1999.pdf",
+    "file_type": "pdf",
+    "method": "image_transcription",
+    "processing_note": "纯扫描 PDF（pdftotext 无文字层）。用 pdftoppm 渲染第 1 页后直接视觉识读全部 4 名中国选手的官方总分与奖牌，未运行本地 PP-OCRv6；并经独立视觉复核（ocr-handoff/output/review.json）确认 4 行全对。"
+  },
+  {
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2009.pdf",
+    "file_name": "IBO2009.pdf",
+    "file_type": "pdf",
+    "method": "image_transcription",
+    "processing_note": "纯扫描 PDF（pdftotext 无文字层）。用 pdftoppm 渲染第 1 页后直接视觉识读前 15 名中全部 4 名中国选手的编号、Final T-score 与显式名次，未运行本地 PP-OCRv6；并经独立视觉复核（ocr-handoff/output/review.json）确认 4 行全对。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/pzMgAxw4",
+    "file_name": "第35届中国数学奥林匹克获奖名单转载图（15张）.html",
+    "file_type": "html",
+    "method": "image_transcription",
+    "reprint_page": "https://app.gaokaozhitongche.com/news/h/pzMgAxw4",
+    "processing_note": "下载页面内嵌的全部 15 张名单表格图后逐张直接视觉识读（未运行本地 PP-OCRv6），核对 403 人总数，补录 24 名港澳及海外选手并提取前 60 名内地选手用于 2020 IMO 集训队；并经独立视觉复核（ocr-handoff/output/review.json）确认全部 84 行零差错。"
+  },
+  {
+    "url": "https://img.gaokaozhitongche.com/uploads/img/2022/1107/1667815407997410.png",
+    "file_name": "2022年第36届化学初赛海南赛区二等奖公示截图.png",
+    "file_type": "png",
+    "method": "image_transcription",
+    "reprint_page": "https://app.gaokaozhitongche.com/news/h/QOgE1RD2",
+    "processing_note": "带中国化学会水印的公示名单截图，直接视觉逐行识读录入 3 名二等奖选手（未运行本地 PP-OCRv6）；并经独立视觉复核（ocr-handoff/output/review.json）确认零差错。"
+  },
+  {
+    "url": "https://imgs.app.gaokaozhitongche.com/uploads/img/2022/1107/1667815446245081.jpg",
+    "file_name": "2022年第36届化学初赛海南赛区二三等奖公示截图.jpg",
+    "file_type": "jpg",
+    "method": "image_transcription",
+    "reprint_page": "https://app.gaokaozhitongche.com/news/h/vwWN1l7O",
+    "processing_note": "带中国化学会水印的公示名单截图（第1页，共1页），直接视觉逐行识读录入其余 3 名二等奖及全部 11 名三等奖选手（未运行本地 PP-OCRv6）；并经独立视觉复核（ocr-handoff/output/review.json）确认全部 14 行零差错。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/180006/633697705852968750.pdf",
+    "file_name": "2008年全国中学生生物学联赛一等奖名单.pdf",
+    "file_type": "pdf",
+    "method": "pdf_text",
+    "processing_note": "主体 639 行直接提取 PDF 文字层（并修正新疆 20 行归属）；安徽 B081213 姓氏为内嵌位图、文字层缺失，渲染第 4 页并放大局部图像后视觉核对补录为“𧨿越”（U+27A3F），并经独立视觉复核（ocr-handoff/output/review.json）确认。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/180006/633386835917656250.pdf",
+    "file_name": "2007年全国中学生物理竞赛决赛及省级赛区一等奖名单.pdf",
+    "file_type": "pdf",
+    "method": "pdf_text",
+    "processing_note": "主体直接提取 PDF 文字层；渲染第 3 页视觉复核安徽 P07皖018 原件印作“Zha 越”，结合次年科协生物学公示内嵌字形图（B081213）与校史核实为“𧨿越”（U+27A3F），并经独立视觉复核（ocr-handoff/output/review.json）确认。"
+  },
+  {
+    "url": "http://download.noi.cn/2012/CCF%20NOI2011.html",
+    "file_name": "CCF NOI2011.html",
+    "file_type": "html",
+    "method": "html_table",
+    "processing_note": "CCF NOI2011 原始 HTML 成绩表附件地址，实际数据由对应的 Wayback 快照按网页表格（html_table）提取 221 行，不涉及 OCR 或图片。"
+  }
+]

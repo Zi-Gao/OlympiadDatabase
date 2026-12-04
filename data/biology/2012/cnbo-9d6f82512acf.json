@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "2012年第21届全国中学生生物学竞赛获奖情况",
+    "url": "http://www.botany.org.cn/swxjs/swxjs_56644/201512/t20151208_584957.html",
+    "catalog_url": "http://www.botany.org.cn/swxjs/swxjs_56644/",
+    "year": 2012,
+    "published_at": "2015-12-08",
+    "region": null,
+    "publisher": "中国植物学会",
+    "stage": "national",
+    "series": "cnbo",
+    "edition": 21,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "http://www.botany.org.cn/swxjs/swxjs_56644/201512/t20151208_584957.html",
+      "label": "2012年第21届全国中学生生物学竞赛获奖情况",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 3,
+      "note": "从联合主办方赛事报道正文提取列名的全国决赛前三名。"
+    }
+  ],
+  "issues": [
+    {
+      "url": "http://www.botany.org.cn/swxjs/swxjs_56644/201512/t20151208_584957.html",
+      "reason": "报道仅列一等奖前三名，未取得 124 名选手的完整名单。",
+      "category": "review"
+    }
+  ],
+  "records": [
+    {
+      "name": "汤济之",
+      "region": "湖南",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄琪",
+      "region": "浙江",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": 2,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "周子青",
+      "region": "湖南",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": 3,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

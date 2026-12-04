@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "2019年第30届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2019-IBO-Ranking_web.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 2019,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Biology Olympiad e.V.",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 30,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2019-IBO-Ranking_web.pdf",
+      "member": null,
+      "file_type": "pdf",
+      "method": "pdf_text",
+      "label": "2019年第30届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "rows": 4,
+      "sha256": "78fe438e9a60de7c060b8b390931e4f103f23f301ef2753bc40318b852c22677",
+      "note": "从原件提取 China／CHN 代表队，核对姓名、奖项及公开的最终成绩。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "LINGFENG PENG",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "G",
+      "award_level": 1,
+      "score": 152.84,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "HAOXUAN TANG",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "G",
+      "award_level": 1,
+      "score": 143.9,
+      "rank": 2,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "YU MENG",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "G",
+      "award_level": 1,
+      "score": 138.73,
+      "rank": 6,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "YIYUAN HUANG",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "G",
+      "award_level": 1,
+      "score": 136.81,
+      "rank": 7,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

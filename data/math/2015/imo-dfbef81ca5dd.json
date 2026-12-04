@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "2015年国际数学奥林匹克（IMO）中国队个人成绩",
+    "url": "https://www.imo-official.org/results/team/year/2015/country/CHN/",
+    "catalog_url": "https://www.imo-official.org/results/individual/country/CHN/",
+    "year": 2015,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Mathematical Olympiad",
+    "stage": "international",
+    "series": "imo",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.imo-official.org/results/individual/country/CHN/",
+      "label": "2015年国际数学奥林匹克（IMO）中国队个人成绩",
+      "member": null,
+      "rows": 6
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Chenjie Yu", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 41, "rank": 2, "province_award": null, "source_index": 0},
+    {"name": "Jiafan He", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 31, "rank": 10, "province_award": null, "source_index": 0},
+    {"name": "Nuozhou Wang", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 31, "rank": 10, "province_award": null, "source_index": 0},
+    {"name": "Jiyang Gao", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 30, "rank": 17, "province_award": null, "source_index": 0},
+    {"name": "Changzhi Xie", "region": "中国", "school": null, "grade": null, "result": "S", "award_level": 2, "score": 25, "rank": 40, "province_award": null, "source_index": 0},
+    {"name": "Zheng Wang", "region": "中国", "school": null, "grade": null, "result": "S", "award_level": 2, "score": 23, "rank": 58, "province_award": null, "source_index": 0}
+  ]
+}

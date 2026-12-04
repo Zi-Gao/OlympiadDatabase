@@ -1,0 +1,127 @@
+{
+  "event": {
+    "subject": "physics",
+    "title": "2024年第24届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "http://www.bj.xinhuanet.com/20240615/02b4e0480c48458d9a2dec23cb286b23/c.html",
+    "catalog_url": "http://www.bj.xinhuanet.com/20240615/02b4e0480c48458d9a2dec23cb286b23/c.html",
+    "year": 2024,
+    "published_at": "2024-06-15",
+    "region": null,
+    "publisher": "新华网",
+    "stage": "international",
+    "series": "apho",
+    "edition": 24,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "http://www.bj.xinhuanet.com/20240615/02b4e0480c48458d9a2dec23cb286b23/c.html",
+      "label": "2024年第24届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 8,
+      "note": "从新华网赛后报道提取全部8名中国队金牌选手，省份与学校全称经第40届全国中学生物理竞赛决赛官方名单交叉核对。"
+    }
+  ],
+  "records": [
+    {
+      "name": "钱坤笑",
+      "region": "上海",
+      "school": "华东师范大学第二附属中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "潘昊扬",
+      "region": "浙江",
+      "school": "天元公学·杭州二中教育集团未来科技城学校",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "李锴瑞",
+      "region": "湖北",
+      "school": "华中师范大学第一附属中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 3,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐前",
+      "region": "浙江",
+      "school": "浙江省杭州第二中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "洪烽杰",
+      "region": "四川",
+      "school": "四川省成都市第七中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘可翰",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "魏佳亮",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "许一诺",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": []
+}

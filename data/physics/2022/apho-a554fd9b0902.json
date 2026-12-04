@@ -1,0 +1,127 @@
+{
+  "event": {
+    "subject": "physics",
+    "title": "2022年第22届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "https://physics.nankai.edu.cn/2022/0601/c571a455576/page.htm",
+    "catalog_url": "https://physics.nankai.edu.cn/2022/0601/c571a455576/page.htm",
+    "year": 2022,
+    "published_at": "2022-06-01",
+    "region": null,
+    "publisher": "南开大学物理科学学院",
+    "stage": "international",
+    "series": "apho",
+    "edition": 22,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://physics.nankai.edu.cn/2022/0601/c571a455576/page.htm",
+      "label": "2022年第22届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 8,
+      "note": "从中国队领队单位南开大学物理科学学院报道提取全部8名选手（7金1银），逐人奖牌经赛事成绩表核实（苏嘉稀银牌，其余7人金牌），学校与省份经第38届物理决赛官方名单核对。"
+    }
+  ],
+  "records": [
+    {
+      "name": "王梓人",
+      "region": "浙江",
+      "school": "浙江省温州中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 2,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈浩楠",
+      "region": "四川",
+      "school": "四川省成都市第七中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡宸源",
+      "region": "浙江",
+      "school": "宁波市镇海中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "李忆唐",
+      "region": "浙江",
+      "school": "余杭区杭州二中树兰实验学校",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "姬周",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋弘杰",
+      "region": "浙江",
+      "school": "余杭区杭州二中树兰实验学校",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "熊晓宇",
+      "region": "上海",
+      "school": "华东师范大学第二附属中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "苏嘉稀",
+      "region": "湖北",
+      "school": "华中师范大学第一附属中学",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": []
+}

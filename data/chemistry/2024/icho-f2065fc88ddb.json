@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "chemistry",
+    "title": "第56届国际化学奥林匹克中国代表队选手名单公示",
+    "url": "https://www.chemsoc.org.cn/notice/a5750.html",
+    "catalog_url": "https://www.chemsoc.org.cn/notice/?page=5",
+    "year": 2024,
+    "published_at": "2024-03-22",
+    "region": null,
+    "publisher": "中国化学会",
+    "stage": "international",
+    "series": "icho",
+    "edition": 56,
+    "publication_status": "provisional",
+    "record_type": "selection"
+  },
+  "sources": [
+    {
+      "url": "https://www.chemsoc.org.cn/notice/a5750.html",
+      "label": "第56届国际化学奥林匹克中国代表队选手名单公示",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "马麟瑞", "region": "北京", "school": "中国人民大学附属中学", "grade": null, "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "任正谦", "region": "广东", "school": "华南师范大学附属中学", "grade": null, "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王俊杰", "region": "重庆", "school": "重庆市巴蜀中学校", "grade": null, "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "钟正", "region": "海南", "school": "海口中学", "grade": null, "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

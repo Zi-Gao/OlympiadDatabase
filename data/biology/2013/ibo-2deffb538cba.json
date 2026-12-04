@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "2013年第24届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2013_final_ranking.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 2013,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Biology Olympiad e.V.",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 24,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2013_final_ranking.pdf",
+      "member": null,
+      "file_type": "pdf",
+      "method": "pdf_text",
+      "label": "2013年第24届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "rows": 4,
+      "sha256": "60a54438000b3aac1fea58e7366bba2747eb9b62f5c06eccae5c11142b0b2fdb",
+      "note": "从原件提取 China／CHN 代表队，核对姓名、奖项及公开的最终成绩。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "Qi Huang",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "gold",
+      "award_level": 1,
+      "score": 2.558,
+      "rank": 15,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "Shihong Gao",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "silver",
+      "award_level": 2,
+      "score": 2.158,
+      "rank": 29,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "Ziqing Zhou",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "silver",
+      "award_level": 2,
+      "score": 2.063,
+      "rank": 33,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "Guangming Li",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "silver",
+      "award_level": 2,
+      "score": 1.615,
+      "rank": 48,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "2025年第14届欧洲女子数学奥林匹克（EGMO）中国队个人成绩",
+    "url": "https://www.egmo.org/egmos/egmo14/countries/country84/",
+    "catalog_url": "https://www.egmo.org/countries/country84/",
+    "year": 2025,
+    "published_at": null,
+    "region": null,
+    "publisher": "European Girls’ Mathematical Olympiad",
+    "stage": "international",
+    "series": "egmo",
+    "edition": 14,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.egmo.org/egmos/egmo14/countries/country84/",
+      "label": "2025年第14届欧洲女子数学奥林匹克（EGMO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "international_archive",
+      "note": "使用 EGMO 官网中国队成绩表，保留公开的姓名拼写、选手代码与总排名。",
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Mingyi Jiang", "region": null, "school": null, "grade": null, "result": "银牌", "award_level": 2, "score": 21, "rank": 59, "province_award": null, "participant_code": "CHN1", "source_index": 0},
+    {"name": "Yuqi Lan", "region": null, "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 33, "rank": 8, "province_award": null, "participant_code": "CHN2", "source_index": 0},
+    {"name": "Yankuan Liu", "region": null, "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 42, "rank": 1, "province_award": null, "participant_code": "CHN3", "source_index": 0},
+    {"name": "Yuxuan Meng", "region": null, "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 38, "rank": 2, "province_award": null, "participant_code": "CHN4", "source_index": 0}
+  ]
+}

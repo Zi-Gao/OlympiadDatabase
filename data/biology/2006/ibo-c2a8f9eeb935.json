@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "2006年第17届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2006.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 2006,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Biology Olympiad",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 17,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2006.pdf",
+      "label": "2006年第17届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "member": null,
+      "file_type": "pdf",
+      "method": "pdf_text",
+      "rows": 4,
+      "note": "保留官方成绩册中的姓名拼写、奖牌和可确认的总分及名次。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "LIU Xiao", "region": "中国", "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 82.75050349, "rank": 2, "province_award": null, "participant_code": "201", "source_index": 0},
+    {"name": "PENG Yi", "region": "中国", "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 80.90820149, "rank": 3, "province_award": null, "participant_code": "202", "source_index": 0},
+    {"name": "OU Yang", "region": "中国", "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 76.56835442, "rank": 15, "province_award": null, "participant_code": "204", "source_index": 0},
+    {"name": "HU Zicheng", "region": "中国", "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 74.89847477, "rank": 16, "province_award": null, "participant_code": "203", "source_index": 0}
+  ]
+}

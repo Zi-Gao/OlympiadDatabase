@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "2022NOI女生竞赛获奖名单",
+    "url": "https://www.noi.cn/hjmd/mdgs/2022/2022-05-07/761676.shtml",
+    "catalog_url": "https://noi.ccf.org.cn/hjmd/mdgs/index_4.shtml",
+    "year": 2022,
+    "published_at": "2022-05-07",
+    "region": null,
+    "publisher": "中国计算机学会",
+    "stage": "special",
+    "series": "noi-girls",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://www.noi.cn/upload/resources/file/2022/05/07/202205070930.htm",
+      "member": null,
+      "file_type": "html",
+      "method": "html_table",
+      "label": "查看获奖名单",
+      "rows": 22
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "孙悠然", "region": "江苏", "school": "南京外国语学校", "grade": "高二", "result": "一等奖", "award_level": 1, "score": 272, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "秦非冉", "region": "广东", "school": "华南师范大学附属中学", "grade": "高二", "result": "一等奖", "award_level": 1, "score": 252, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "张王美誉", "region": "河北", "school": "衡水滏阳中学", "grade": "高二", "result": "一等奖", "award_level": 1, "score": 247, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "高畅", "region": "湖南", "school": "长沙市长郡中学", "grade": "高一", "result": "一等奖", "award_level": 1, "score": 247, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "张钰晨", "region": "北京", "school": "北京亦庄实验中学", "grade": "高一", "result": "二等奖", "award_level": 2, "score": 245, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "谭怡萱", "region": "湖南", "school": "湖南省长沙市第一中学", "grade": "高二", "result": "二等奖", "award_level": 2, "score": 218, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "秦一苇", "region": "江苏", "school": "南京外国语学校", "grade": "高一", "result": "二等奖", "award_level": 2, "score": 197, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "张霁珅", "region": "北京", "school": "中国人民大学附属中学", "grade": "高二", "result": "二等奖", "award_level": 2, "score": 194, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "刘雨萱", "region": "重庆", "school": "重庆市第八中学校", "grade": "高二", "result": "二等奖", "award_level": 2, "score": 178, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "曹歆茜", "region": "湖南", "school": "湖南省长沙市第一中学", "grade": "高二", "result": "二等奖", "award_level": 2, "score": 177, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "涂宵箫", "region": "四川", "school": "四川省成都市石室中学", "grade": "高一", "result": "二等奖", "award_level": 2, "score": 173, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "黄欣岚", "region": "湖北", "school": "华中师范大学第一附属中学", "grade": "高一", "result": "三等奖", "award_level": 3, "score": 173, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "杨筱涵", "region": "江苏", "school": "南京外国语学校", "grade": "高一", "result": "三等奖", "award_level": 3, "score": 173, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "刘亚宁", "region": "河南", "school": "焦作市第一中学", "grade": "高二", "result": "三等奖", "award_level": 3, "score": 170, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "张安潼", "region": "四川", "school": "四川省成都市树德中学", "grade": "高二", "result": "三等奖", "award_level": 3, "score": 167, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "陈韵霖", "region": "湖北", "school": "华中师范大学第一附属中学美联实验学校", "grade": "初二", "result": "三等奖", "award_level": 3, "score": 157, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "徐浩恬", "region": "广东", "school": "中山市中山纪念中学", "grade": "高二", "result": "三等奖", "award_level": 3, "score": 154, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "荣恒嬉", "region": "江苏", "school": "江苏省天一中学", "grade": "高一", "result": "三等奖", "award_level": 3, "score": 153, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "汪锦怡", "region": "湖北", "school": "华中师范大学第一附属中学", "grade": "高二", "result": "三等奖", "award_level": 3, "score": 151, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "吴晶承", "region": "广东", "school": "深圳实验学校", "grade": "高一", "result": "三等奖", "award_level": 3, "score": 150, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王紫漩", "region": "四川", "school": "四川省成都市树德中学", "grade": "高二", "result": "三等奖", "award_level": 3, "score": 147, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "陈欣玥", "region": "河南", "school": "焦作市第一中学", "grade": "高一", "result": "三等奖", "award_level": 3, "score": 145, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

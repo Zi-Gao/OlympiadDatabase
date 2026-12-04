@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2022年国际物理奥林匹克（IPhO）中国队个人成绩",
+    "url": "https://ipho-unofficial.org/timeline/2022/",
+    "catalog_url": "https://ipho-unofficial.org/countries/CHN/individual",
+    "year": 2022,
+    "published_at": null,
+    "region": null,
+    "publisher": "IPhO Unofficial",
+    "stage": "international",
+    "series": "ipho",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://ipho-unofficial.org/countries/CHN/individual",
+      "label": "2022年国际物理奥林匹克（IPhO）中国队个人成绩",
+      "member": null,
+      "rows": 5,
+      "file_type": "html",
+      "method": "international_archive"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Guowei Xu", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Mingxuan Yang", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 2, "province_award": null, "source_index": 0},
+    {"name": "Zirui Liu", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 3, "province_award": null, "source_index": 0},
+    {"name": "Qiancheng Li", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 4, "province_award": null, "source_index": 0},
+    {"name": "Yuqi Ren", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 5, "province_award": null, "source_index": 0}
+  ]
+}

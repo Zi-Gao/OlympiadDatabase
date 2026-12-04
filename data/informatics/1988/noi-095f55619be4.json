@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "1988年全国青少年计算机程序设计浪潮杯竞赛一等奖名单",
+    "url": "https://cn.govopendata.com/renminribao/1988/08/19/3/",
+    "catalog_url": null,
+    "year": 1988,
+    "published_at": "1988-08-19",
+    "region": null,
+    "publisher": "人民日报（现场报道）",
+    "stage": "national",
+    "series": "noi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://cn.govopendata.com/renminribao/1988/08/19/3/",
+      "label": "历史报道与原始报纸日期",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 7,
+      "note": "报纸现场报道列出 BASIC 和 LOGO 两组合计 7 名一等奖获得者，未给出逐人组别。"
+    }
+  ],
+  "records": [
+    {
+      "name": "柴海新",
+      "region": "河南",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "庄骏",
+      "region": "北京",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈杲",
+      "region": "湖北",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "余智华",
+      "region": "湖北",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "薛晓岗",
+      "region": "广东",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "王强",
+      "region": "上海",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "马琳",
+      "region": "北京",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": [
+    {
+      "url": "https://cn.govopendata.com/renminribao/1988/08/19/3/",
+      "category": "review",
+      "reason": "两组 7 名一等奖均已收录，其余奖级待查。"
+    }
+  ]
+}

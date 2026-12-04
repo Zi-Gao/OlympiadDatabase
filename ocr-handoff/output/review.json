@@ -1,0 +1,2115 @@
+{
+  "verified_at": "2026-12-03",
+  "files": {
+    "cpho-2026-zhejiang.tsv": {
+      "status": "verified",
+      "total_rows": 1139,
+      "expected_total_rows": 1139,
+      "count_check_passed": true,
+      "per_page_counts": {
+        "2": 72,
+        "3": 82,
+        "4": 89,
+        "5": 84,
+        "6": 82,
+        "7": 81,
+        "8": 83,
+        "9": 82,
+        "10": 87,
+        "11": 84,
+        "12": 87,
+        "13": 85,
+        "14": 84,
+        "15": 57
+      },
+      "per_panel_counts": {
+        "L": 577,
+        "R": 562
+      },
+      "per_award_counts": {
+        "一等奖": 108,
+        "二等奖": 511,
+        "三等奖": 520
+      },
+      "serials_printed": true,
+      "missing_serials": [],
+      "duplicate_serials": [],
+      "flagged_review_items": []
+    },
+    "cnbo-2021-competition.tsv": {
+      "status": "verified",
+      "total_rows": 397,
+      "expected_total_rows": 397,
+      "count_check_passed": true,
+      "per_page_counts": {
+        "1": 29,
+        "2": 33,
+        "3": 33,
+        "4": 33,
+        "5": 33,
+        "6": 33,
+        "7": 33,
+        "8": 32,
+        "9": 31,
+        "10": 30,
+        "11": 31,
+        "12": 31,
+        "13": 15
+      },
+      "per_panel_counts": {
+        "S": 397
+      },
+      "per_award_counts": {
+        "一等奖": 100,
+        "二等奖": 140,
+        "三等奖": 157
+      },
+      "serials_printed": true,
+      "missing_serials": [],
+      "duplicate_serials": [],
+      "flagged_review_items": [
+        {
+          "row": 243,
+          "page": 8,
+          "panel": "S",
+          "serial": "243",
+          "name": "徐舟牧",
+          "review": "原图所在省份印作“浙江一”"
+        }
+      ]
+    },
+    "cnbo-2021-notice.tsv": {
+      "status": "verified",
+      "total_rows": 397,
+      "expected_total_rows": 397,
+      "count_check_passed": true,
+      "per_page_counts": {
+        "1": 29,
+        "2": 33,
+        "3": 33,
+        "4": 33,
+        "5": 33,
+        "6": 33,
+        "7": 33,
+        "8": 32,
+        "9": 31,
+        "10": 30,
+        "11": 31,
+        "12": 31,
+        "13": 15
+      },
+      "per_panel_counts": {
+        "S": 397
+      },
+      "per_award_counts": {
+        "一等奖": 100,
+        "二等奖": 140,
+        "三等奖": 157
+      },
+      "serials_printed": true,
+      "missing_serials": [],
+      "duplicate_serials": [],
+      "flagged_review_items": [
+        {
+          "row": 243,
+          "page": 8,
+          "panel": "S",
+          "serial": "243",
+          "name": "徐舟牧",
+          "review": "所在省份原文印作“浙江一”"
+        }
+      ]
+    },
+    "icho-2021.tsv": {
+      "status": "verified",
+      "total_rows": 50,
+      "expected_total_rows": 50,
+      "count_check_passed": true,
+      "per_page_counts": {
+        "1": 25,
+        "2": 25
+      },
+      "per_panel_counts": {
+        "S": 50
+      },
+      "per_award_counts": {
+        "2021年国际化学奥林匹克国家集训队": 50
+      },
+      "serials_printed": false,
+      "missing_serials": [],
+      "duplicate_serials": [],
+      "flagged_review_items": []
+    },
+    "icho-2024-platform-copy.tsv": {
+      "status": "verified",
+      "total_rows": 50,
+      "expected_total_rows": 50,
+      "count_check_passed": true,
+      "per_page_counts": {
+        "1": 50
+      },
+      "per_panel_counts": {
+        "S": 50
+      },
+      "per_award_counts": {
+        "国家集训队": 50
+      },
+      "serials_printed": true,
+      "missing_serials": [],
+      "duplicate_serials": [],
+      "flagged_review_items": []
+    },
+    "icho-2024-reprint-version.tsv": {
+      "status": "verified",
+      "total_rows": 50,
+      "expected_total_rows": 50,
+      "count_check_passed": true,
+      "per_page_counts": {
+        "1": 50
+      },
+      "per_panel_counts": {
+        "S": 50
+      },
+      "per_award_counts": {
+        "": 50
+      },
+      "serials_printed": true,
+      "missing_serials": [],
+      "duplicate_serials": [],
+      "flagged_review_items": [
+        {
+          "row": 1,
+          "page": 1,
+          "panel": "S",
+          "serial": "1",
+          "name": "吴俊",
+          "review": "原图无奖项列（含性别列）"
+        }
+      ]
+    }
+  },
+  "cross_version_diffs": {
+    "cnbo_2021_competition_vs_notice": {
+      "total_diff_rows": 0,
+      "diffs": [],
+      "note": "Both versions match identically across all 397 rows after resolving initial worker misreads on serials 52, 63, 72, 206, 271, and 360. Both retain verbatim region 浙江一 on serial 243."
+    },
+    "icho_2024_platform_copy_vs_reprint_version": {
+      "total_diff_rows": 50,
+      "school_diff_count": 6,
+      "school_diffs": [
+        {
+          "row": 1,
+          "serial": "1",
+          "name": "吴俊",
+          "field": "school",
+          "platform_copy": "杭州学军中学",
+          "reprint_version": "浙江省杭州学军中学",
+          "visual_verdict": "both_match_respective_source_images"
+        },
+        {
+          "row": 4,
+          "serial": "4",
+          "name": "张晨磊",
+          "field": "school",
+          "platform_copy": "杭州学军中学",
+          "reprint_version": "浙江省杭州学军中学",
+          "visual_verdict": "both_match_respective_source_images"
+        },
+        {
+          "row": 21,
+          "serial": "21",
+          "name": "胡博",
+          "field": "school",
+          "platform_copy": "长沙市一中",
+          "reprint_version": "湖南省长沙市第一中学",
+          "visual_verdict": "both_match_respective_source_images"
+        },
+        {
+          "row": 32,
+          "serial": "32",
+          "name": "李孟宸",
+          "field": "school",
+          "platform_copy": "湖南省长沙市雅礼中学",
+          "reprint_version": "长沙市雅礼中学",
+          "visual_verdict": "both_match_respective_source_images"
+        },
+        {
+          "row": 43,
+          "serial": "43",
+          "name": "刘佳鑫",
+          "field": "school",
+          "platform_copy": "成都七中",
+          "reprint_version": "成都市第七中学",
+          "visual_verdict": "both_match_respective_source_images"
+        },
+        {
+          "row": 49,
+          "serial": "49",
+          "name": "刘洹宇",
+          "field": "school",
+          "platform_copy": "四川省成都市第七中学（林荫校区）",
+          "reprint_version": "四川省成都市第七中学(林荫校区)",
+          "visual_verdict": "both_match_respective_source_images"
+        }
+      ],
+      "award_diff_count": 50,
+      "award_diff_summary": "platform-copy.png includes 所获奖项=国家集训队 (and 竞赛名称=2024年国际化学奥林匹克竞赛国家集训队) on all 50 rows; reprint-version.jpg has a 性别 column and no award column (award=\"\" on all 50 rows)."
+    }
+  },
+  "worker_revisions_verified": {
+    "cpho-zj": [
+      "p4 L serial 172: 余先琪 -> 余先骐",
+      "p5 L serial 244: 陈讷憧 -> 陈汭憧",
+      "p8 L serial 525: 曾梓恒 -> 曾梓烜",
+      "p8 R serial 551: 陈佳懿璇 -> 陈佳懿琁",
+      "p9 L serial 582: 任依然 -> 任依燃",
+      "p14 R serial 1043: 叶煜棋 -> 叶煜祺"
+    ],
+    "cnbo-comp": [
+      "p2 S serial 52: 陈洊豫 -> 陈湉豫",
+      "p3 S serial 63: 蒋瑷蔓 -> 蒋瑗蔓",
+      "p3 S serial 72: 兀睿 -> 亓睿",
+      "p7 S serial 206: 王亿铭 -> 王仡铭",
+      "p12 S serial 360: 白锦峰 -> 白锦峄"
+    ],
+    "cnbo-notice": [
+      "p3 S serial 63: 蒋媛蔓 -> 蒋瑗蔓",
+      "p7 S serial 206: 王亿铭 -> 王仡铭",
+      "p9 S serial 271: 林传钺 -> 林传铖",
+      "p12 S serial 360: 白锦峰 -> 白锦峄"
+    ],
+    "icho-teams": []
+  },
+  "existing_db_comparisons": [
+    {
+      "tsv_file": "cpho-2026-zhejiang.tsv",
+      "notice_id": 94797281723552,
+      "data_file": "data/physics/2026/cpho-09a10f51a4ef.json",
+      "source_processing_method": "ocr (PP-OCRv6)",
+      "total_discrepancy_rows": 11,
+      "discrepancies": [
+        {
+          "row": 60,
+          "page": 2,
+          "panel": "R",
+          "serial": "60",
+          "name": "周俊廷",
+          "diffs": {
+            "school": {
+              "visual_tsv": "杭州师范大学附属未来科技城学校（杭州二中教育集团未来科技城学校）",
+              "db_record": "杭州师范大学附属未来科技城学校(杭州二中教育集团未来科技城学校)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 61,
+          "page": 2,
+          "panel": "R",
+          "serial": "61",
+          "name": "温默成",
+          "diffs": {
+            "school": {
+              "visual_tsv": "杭州师范大学附属未来科技城学校（杭州二中教育集团未来科技城学校）",
+              "db_record": "杭州师范大学附属未来科技城学校(杭州二中教育集团未来科技城学校)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 257,
+          "page": 5,
+          "panel": "L",
+          "serial": "257",
+          "name": "张杨",
+          "diffs": {
+            "school": {
+              "visual_tsv": "杭州师范大学附属未来科技城学校（杭州二中教育集团未来科技城学校）",
+              "db_record": "杭州师范大学附属未来科技城学校(杭州二中教育集团未来科技城学校)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 337,
+          "page": 6,
+          "panel": "L",
+          "serial": "337",
+          "name": "唐越儿",
+          "diffs": {
+            "school": {
+              "visual_tsv": "杭州师范大学附属未来科技城学校（杭州二中教育集团未来科技城学校）",
+              "db_record": "杭州师范大学附属未来科技城学校(杭州二中教育集团未来科技城学校)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 408,
+          "page": 6,
+          "panel": "R",
+          "serial": "408",
+          "name": "高弘毅",
+          "diffs": {
+            "school": {
+              "visual_tsv": "杭州师范大学附属未来科技城学校（杭州二中教育集团未来科技城学校）",
+              "db_record": "杭州师范大学附属未来科技城学校(杭州二中教育集团未来科技城学校)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 430,
+          "page": 7,
+          "panel": "L",
+          "serial": "430",
+          "name": "吕昊霖",
+          "diffs": {
+            "school": {
+              "visual_tsv": "杭州师范大学附属未来科技城学校（杭州二中教育集团未来科技城学校）",
+              "db_record": "杭州师范大学附属未来科技城学校(杭州二中教育集团未来科技城学校)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 517,
+          "page": 8,
+          "panel": "L",
+          "serial": "517",
+          "name": "林泽耀",
+          "diffs": {
+            "school": {
+              "visual_tsv": "杭州师范大学附属未来科技城学校（杭州二中教育集团未来科技城学校）",
+              "db_record": "杭州师范大学附属未来科技城学校(杭州二中教育集团未来科技城学校)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 578,
+          "page": 9,
+          "panel": "L",
+          "serial": "578",
+          "name": "陈哲宇",
+          "diffs": {
+            "school": {
+              "visual_tsv": "杭州市余杭第一中学（杭州二中余杭学校）",
+              "db_record": "杭州市余杭第一中学(杭州二中余杭学校)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 784,
+          "page": 11,
+          "panel": "R",
+          "serial": "784",
+          "name": "洪卢恺",
+          "diffs": {
+            "school": {
+              "visual_tsv": "杭州市余杭第一中学（杭州二中余杭学校）",
+              "db_record": "杭州市余杭第一中学(杭州二中余杭学校)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 996,
+          "page": 13,
+          "panel": "R",
+          "serial": "996",
+          "name": "曹培致",
+          "diffs": {
+            "school": {
+              "visual_tsv": "杭州师范大学附属未来科技城学校（杭州二中教育集团未来科技城学校）",
+              "db_record": "杭州师范大学附属未来科技城学校(杭州二中教育集团未来科技城学校)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 1072,
+          "page": 14,
+          "panel": "R",
+          "serial": "1072",
+          "name": "吕昊",
+          "diffs": {
+            "school": {
+              "visual_tsv": "杭州师范大学附属未来科技城学校（杭州二中教育集团未来科技城学校）",
+              "db_record": "杭州师范大学附属未来科技城学校(杭州二中教育集团未来科技城学校)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        }
+      ]
+    },
+    {
+      "tsv_file": "cnbo-2021-competition.tsv",
+      "notice_id": 257977349022523,
+      "data_file": "data/biology/2021/cnbo-1b39e7e5d233.json",
+      "source_processing_method": "ocr (PP-OCRv6)",
+      "total_discrepancy_rows": 0,
+      "discrepancies": []
+    },
+    {
+      "tsv_file": "cnbo-2021-notice.tsv",
+      "notice_id": 15593056818666,
+      "data_file": "data/biology/2021/cnbo-7d41486f9867.json",
+      "source_processing_method": "ocr (PP-OCRv6)",
+      "total_discrepancy_rows": 0,
+      "discrepancies": []
+    },
+    {
+      "tsv_file": "icho-2021.tsv",
+      "notice_id": 117335887017181,
+      "data_file": "data/chemistry/2021/icho-dafab9042019.json",
+      "source_processing_method": "image_transcription",
+      "total_discrepancy_rows": 5,
+      "discrepancies": [
+        {
+          "row": 35,
+          "page": 2,
+          "panel": "S",
+          "serial": "",
+          "name": "蔡鑫榆",
+          "diffs": {
+            "school": {
+              "visual_tsv": "成都七中（林荫校区）",
+              "db_record": "成都七中(林荫校区)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 36,
+          "page": 2,
+          "panel": "S",
+          "serial": "",
+          "name": "何旭洋",
+          "diffs": {
+            "school": {
+              "visual_tsv": "成都七中（林荫校区）",
+              "db_record": "成都七中(林荫校区)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 38,
+          "page": 2,
+          "panel": "S",
+          "serial": "",
+          "name": "王赟越",
+          "diffs": {
+            "name": {
+              "visual_tsv": "王赟越",
+              "db_record": "王赞越"
+            }
+          },
+          "visual_verdict": "confirmed_old_db_error: printed text on part-02.png row 13 is 王赟越 (DB had 王赞越)"
+        },
+        {
+          "row": 40,
+          "page": 2,
+          "panel": "S",
+          "serial": "",
+          "name": "徐若涵",
+          "diffs": {
+            "school": {
+              "visual_tsv": "成都七中（林荫校区）",
+              "db_record": "成都七中(林荫校区)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        },
+        {
+          "row": 41,
+          "page": 2,
+          "panel": "S",
+          "serial": "",
+          "name": "周正",
+          "diffs": {
+            "school": {
+              "visual_tsv": "成都七中（林荫校区）",
+              "db_record": "成都七中(林荫校区)"
+            }
+          },
+          "visual_verdict": "visual_tsv_matches_print_fullwidth_parentheses; db_normalized_to_halfwidth_parentheses"
+        }
+      ]
+    },
+    {
+      "tsv_file": "icho-2024-platform-copy.tsv",
+      "notice_id": 138034426232863,
+      "data_file": "data/chemistry/2024/icho-9e949955c1b9.json",
+      "source_processing_method": "image_transcription (platform-copy.png)",
+      "total_discrepancy_rows": 50,
+      "discrepancies": [
+        {
+          "row": 1,
+          "page": 1,
+          "panel": "S",
+          "serial": "1",
+          "name": "吴俊",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 2,
+          "page": 1,
+          "panel": "S",
+          "serial": "2",
+          "name": "马麟瑞",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 3,
+          "page": 1,
+          "panel": "S",
+          "serial": "3",
+          "name": "姜歆宇",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 4,
+          "page": 1,
+          "panel": "S",
+          "serial": "4",
+          "name": "张晨磊",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 5,
+          "page": 1,
+          "panel": "S",
+          "serial": "5",
+          "name": "王俊杰",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 6,
+          "page": 1,
+          "panel": "S",
+          "serial": "6",
+          "name": "孙雪菲",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 7,
+          "page": 1,
+          "panel": "S",
+          "serial": "7",
+          "name": "王云开",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 8,
+          "page": 1,
+          "panel": "S",
+          "serial": "8",
+          "name": "张在贺",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 9,
+          "page": 1,
+          "panel": "S",
+          "serial": "9",
+          "name": "赵泽宇",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 10,
+          "page": 1,
+          "panel": "S",
+          "serial": "10",
+          "name": "刘宇轩",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 11,
+          "page": 1,
+          "panel": "S",
+          "serial": "11",
+          "name": "郑致远",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 12,
+          "page": 1,
+          "panel": "S",
+          "serial": "12",
+          "name": "钟正",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 13,
+          "page": 1,
+          "panel": "S",
+          "serial": "13",
+          "name": "崔益宁",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 14,
+          "page": 1,
+          "panel": "S",
+          "serial": "14",
+          "name": "郑嘉祺",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 15,
+          "page": 1,
+          "panel": "S",
+          "serial": "15",
+          "name": "赫伯文",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 16,
+          "page": 1,
+          "panel": "S",
+          "serial": "16",
+          "name": "马世舟",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 17,
+          "page": 1,
+          "panel": "S",
+          "serial": "17",
+          "name": "吕艺超",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 18,
+          "page": 1,
+          "panel": "S",
+          "serial": "18",
+          "name": "任正谦",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 19,
+          "page": 1,
+          "panel": "S",
+          "serial": "19",
+          "name": "朱颖文",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 20,
+          "page": 1,
+          "panel": "S",
+          "serial": "20",
+          "name": "杜宸宇",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 21,
+          "page": 1,
+          "panel": "S",
+          "serial": "21",
+          "name": "胡博",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 22,
+          "page": 1,
+          "panel": "S",
+          "serial": "22",
+          "name": "刘源",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 23,
+          "page": 1,
+          "panel": "S",
+          "serial": "23",
+          "name": "魏兴旭",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 24,
+          "page": 1,
+          "panel": "S",
+          "serial": "24",
+          "name": "傅愉杰",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 25,
+          "page": 1,
+          "panel": "S",
+          "serial": "25",
+          "name": "有宜",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 26,
+          "page": 1,
+          "panel": "S",
+          "serial": "26",
+          "name": "于文韬",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 27,
+          "page": 1,
+          "panel": "S",
+          "serial": "27",
+          "name": "杨凯晨",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 28,
+          "page": 1,
+          "panel": "S",
+          "serial": "28",
+          "name": "钱佳纬",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 29,
+          "page": 1,
+          "panel": "S",
+          "serial": "29",
+          "name": "张俊宇",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 30,
+          "page": 1,
+          "panel": "S",
+          "serial": "30",
+          "name": "唐伟峰",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 31,
+          "page": 1,
+          "panel": "S",
+          "serial": "31",
+          "name": "熊浩然",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 32,
+          "page": 1,
+          "panel": "S",
+          "serial": "32",
+          "name": "李孟宸",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 33,
+          "page": 1,
+          "panel": "S",
+          "serial": "33",
+          "name": "陈子航",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 34,
+          "page": 1,
+          "panel": "S",
+          "serial": "34",
+          "name": "邹朝阳",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 35,
+          "page": 1,
+          "panel": "S",
+          "serial": "35",
+          "name": "林家本",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 36,
+          "page": 1,
+          "panel": "S",
+          "serial": "36",
+          "name": "孙致远",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 37,
+          "page": 1,
+          "panel": "S",
+          "serial": "37",
+          "name": "杨宇航",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 38,
+          "page": 1,
+          "panel": "S",
+          "serial": "38",
+          "name": "黄昊",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 39,
+          "page": 1,
+          "panel": "S",
+          "serial": "39",
+          "name": "刘博锐",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 40,
+          "page": 1,
+          "panel": "S",
+          "serial": "40",
+          "name": "雷思齐",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 41,
+          "page": 1,
+          "panel": "S",
+          "serial": "41",
+          "name": "刘晨骏",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 42,
+          "page": 1,
+          "panel": "S",
+          "serial": "42",
+          "name": "厉宸睿",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 43,
+          "page": 1,
+          "panel": "S",
+          "serial": "43",
+          "name": "刘佳鑫",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 44,
+          "page": 1,
+          "panel": "S",
+          "serial": "44",
+          "name": "刘佳仪",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 45,
+          "page": 1,
+          "panel": "S",
+          "serial": "45",
+          "name": "陈天铭",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 46,
+          "page": 1,
+          "panel": "S",
+          "serial": "46",
+          "name": "张城滔",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 47,
+          "page": 1,
+          "panel": "S",
+          "serial": "47",
+          "name": "孙浩博",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 48,
+          "page": 1,
+          "panel": "S",
+          "serial": "48",
+          "name": "刘继轩",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 49,
+          "page": 1,
+          "panel": "S",
+          "serial": "49",
+          "name": "刘洹宇",
+          "diffs": {
+            "school": {
+              "visual_tsv": "四川省成都市第七中学（林荫校区）",
+              "db_record": "四川省成都市第七中学(林荫校区)"
+            },
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "school: visual_tsv_matches_print_fullwidth_parentheses (db normalized to halfwidth); award: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        },
+        {
+          "row": 50,
+          "page": 1,
+          "panel": "S",
+          "serial": "50",
+          "name": "陈少龙",
+          "diffs": {
+            "award": {
+              "visual_tsv": "国家集训队",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_normalization_diff: visual_tsv preserves literal 所获奖项 cell 国家集训队 while db stores expanded title string 2024年国际化学奥林匹克国家集训队"
+        }
+      ]
+    },
+    {
+      "tsv_file": "icho-2024-reprint-version.tsv",
+      "notice_id": 138034426232863,
+      "data_file": "data/chemistry/2024/icho-9e949955c1b9.json",
+      "source_processing_method": "image_transcription (platform-copy.png vs reprint-version.jpg)",
+      "total_discrepancy_rows": 50,
+      "discrepancies": [
+        {
+          "row": 1,
+          "page": 1,
+          "panel": "S",
+          "serial": "1",
+          "name": "吴俊",
+          "diffs": {
+            "school": {
+              "visual_tsv": "浙江省杭州学军中学",
+              "db_record": "杭州学军中学"
+            },
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "school: reprint-version.jpg prints different school variant than platform-copy.png (db source); award: reprint-version.jpg has 性别 column and no award column"
+        },
+        {
+          "row": 2,
+          "page": 1,
+          "panel": "S",
+          "serial": "2",
+          "name": "马麟瑞",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 3,
+          "page": 1,
+          "panel": "S",
+          "serial": "3",
+          "name": "姜歆宇",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 4,
+          "page": 1,
+          "panel": "S",
+          "serial": "4",
+          "name": "张晨磊",
+          "diffs": {
+            "school": {
+              "visual_tsv": "浙江省杭州学军中学",
+              "db_record": "杭州学军中学"
+            },
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "school: reprint-version.jpg prints different school variant than platform-copy.png (db source); award: reprint-version.jpg has 性别 column and no award column"
+        },
+        {
+          "row": 5,
+          "page": 1,
+          "panel": "S",
+          "serial": "5",
+          "name": "王俊杰",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 6,
+          "page": 1,
+          "panel": "S",
+          "serial": "6",
+          "name": "孙雪菲",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 7,
+          "page": 1,
+          "panel": "S",
+          "serial": "7",
+          "name": "王云开",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 8,
+          "page": 1,
+          "panel": "S",
+          "serial": "8",
+          "name": "张在贺",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 9,
+          "page": 1,
+          "panel": "S",
+          "serial": "9",
+          "name": "赵泽宇",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 10,
+          "page": 1,
+          "panel": "S",
+          "serial": "10",
+          "name": "刘宇轩",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 11,
+          "page": 1,
+          "panel": "S",
+          "serial": "11",
+          "name": "郑致远",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 12,
+          "page": 1,
+          "panel": "S",
+          "serial": "12",
+          "name": "钟正",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 13,
+          "page": 1,
+          "panel": "S",
+          "serial": "13",
+          "name": "崔益宁",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 14,
+          "page": 1,
+          "panel": "S",
+          "serial": "14",
+          "name": "郑嘉祺",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 15,
+          "page": 1,
+          "panel": "S",
+          "serial": "15",
+          "name": "赫伯文",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 16,
+          "page": 1,
+          "panel": "S",
+          "serial": "16",
+          "name": "马世舟",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 17,
+          "page": 1,
+          "panel": "S",
+          "serial": "17",
+          "name": "吕艺超",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 18,
+          "page": 1,
+          "panel": "S",
+          "serial": "18",
+          "name": "任正谦",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 19,
+          "page": 1,
+          "panel": "S",
+          "serial": "19",
+          "name": "朱颖文",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 20,
+          "page": 1,
+          "panel": "S",
+          "serial": "20",
+          "name": "杜宸宇",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 21,
+          "page": 1,
+          "panel": "S",
+          "serial": "21",
+          "name": "胡博",
+          "diffs": {
+            "school": {
+              "visual_tsv": "湖南省长沙市第一中学",
+              "db_record": "长沙市一中"
+            },
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "school: reprint-version.jpg prints different school variant than platform-copy.png (db source); award: reprint-version.jpg has 性别 column and no award column"
+        },
+        {
+          "row": 22,
+          "page": 1,
+          "panel": "S",
+          "serial": "22",
+          "name": "刘源",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 23,
+          "page": 1,
+          "panel": "S",
+          "serial": "23",
+          "name": "魏兴旭",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 24,
+          "page": 1,
+          "panel": "S",
+          "serial": "24",
+          "name": "傅愉杰",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 25,
+          "page": 1,
+          "panel": "S",
+          "serial": "25",
+          "name": "有宜",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 26,
+          "page": 1,
+          "panel": "S",
+          "serial": "26",
+          "name": "于文韬",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 27,
+          "page": 1,
+          "panel": "S",
+          "serial": "27",
+          "name": "杨凯晨",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 28,
+          "page": 1,
+          "panel": "S",
+          "serial": "28",
+          "name": "钱佳纬",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 29,
+          "page": 1,
+          "panel": "S",
+          "serial": "29",
+          "name": "张俊宇",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 30,
+          "page": 1,
+          "panel": "S",
+          "serial": "30",
+          "name": "唐伟峰",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 31,
+          "page": 1,
+          "panel": "S",
+          "serial": "31",
+          "name": "熊浩然",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 32,
+          "page": 1,
+          "panel": "S",
+          "serial": "32",
+          "name": "李孟宸",
+          "diffs": {
+            "school": {
+              "visual_tsv": "长沙市雅礼中学",
+              "db_record": "湖南省长沙市雅礼中学"
+            },
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "school: reprint-version.jpg prints different school variant than platform-copy.png (db source); award: reprint-version.jpg has 性别 column and no award column"
+        },
+        {
+          "row": 33,
+          "page": 1,
+          "panel": "S",
+          "serial": "33",
+          "name": "陈子航",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 34,
+          "page": 1,
+          "panel": "S",
+          "serial": "34",
+          "name": "邹朝阳",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 35,
+          "page": 1,
+          "panel": "S",
+          "serial": "35",
+          "name": "林家本",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 36,
+          "page": 1,
+          "panel": "S",
+          "serial": "36",
+          "name": "孙致远",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 37,
+          "page": 1,
+          "panel": "S",
+          "serial": "37",
+          "name": "杨宇航",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 38,
+          "page": 1,
+          "panel": "S",
+          "serial": "38",
+          "name": "黄昊",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 39,
+          "page": 1,
+          "panel": "S",
+          "serial": "39",
+          "name": "刘博锐",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 40,
+          "page": 1,
+          "panel": "S",
+          "serial": "40",
+          "name": "雷思齐",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 41,
+          "page": 1,
+          "panel": "S",
+          "serial": "41",
+          "name": "刘晨骏",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 42,
+          "page": 1,
+          "panel": "S",
+          "serial": "42",
+          "name": "厉宸睿",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 43,
+          "page": 1,
+          "panel": "S",
+          "serial": "43",
+          "name": "刘佳鑫",
+          "diffs": {
+            "school": {
+              "visual_tsv": "成都市第七中学",
+              "db_record": "成都七中"
+            },
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "school: reprint-version.jpg prints different school variant than platform-copy.png (db source); award: reprint-version.jpg has 性别 column and no award column"
+        },
+        {
+          "row": 44,
+          "page": 1,
+          "panel": "S",
+          "serial": "44",
+          "name": "刘佳仪",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 45,
+          "page": 1,
+          "panel": "S",
+          "serial": "45",
+          "name": "陈天铭",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 46,
+          "page": 1,
+          "panel": "S",
+          "serial": "46",
+          "name": "张城滔",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 47,
+          "page": 1,
+          "panel": "S",
+          "serial": "47",
+          "name": "孙浩博",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 48,
+          "page": 1,
+          "panel": "S",
+          "serial": "48",
+          "name": "刘继轩",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 49,
+          "page": 1,
+          "panel": "S",
+          "serial": "49",
+          "name": "刘洹宇",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        },
+        {
+          "row": 50,
+          "page": 1,
+          "panel": "S",
+          "serial": "50",
+          "name": "陈少龙",
+          "diffs": {
+            "award": {
+              "visual_tsv": "",
+              "db_record": "2024年国际化学奥林匹克国家集训队"
+            }
+          },
+          "visual_verdict": "award_column_absent_in_reprint_image: reprint-version.jpg prints 性别 instead of 奖项"
+        }
+      ]
+    }
+  ],
+  "confirmed_old_db_errors": [
+    {
+      "dataset": "icho-2021.tsv",
+      "notice_id": 117335887017181,
+      "data_file": "data/chemistry/2021/icho-dafab9042019.json",
+      "row": 38,
+      "page": 2,
+      "name_visual_tsv": "王赟越",
+      "name_old_db": "王赞越",
+      "verdict": "confirmed_old_db_error: zoomed crop of images/icho-2021/part-02.png row 13 clearly prints 王赟越"
+    }
+  ],
+  "remaining_image_audit": {
+    "audited_at": "2026-12-03",
+    "method": "direct_visual_inspection_via_read_file_no_ocr",
+    "items": [
+      {
+        "item": "ibo_scanned_pdfs_1994_1995_1996_1999_2009",
+        "images_inspected": [
+          "ibo1994-1.jpg",
+          "ibo1995-1.jpg",
+          "ibo1995-2.jpg",
+          "ibo1996-1.jpg",
+          "ibo1996-2.jpg",
+          "ibo1996-3.jpg",
+          "ibo1996-4.jpg",
+          "ibo1999-1.jpg",
+          "ibo1999-2.jpg",
+          "ibo1999-3.jpg",
+          "ibo2009-1.jpg",
+          "ibo2009-2.jpg",
+          "ibo2009-3.jpg",
+          "ibo2009-4.jpg"
+        ],
+        "data_files_checked": [
+          "data/biology/1994/ibo-e8ec659c8f52.json",
+          "data/biology/1995/ibo-dfe9c0131285.json",
+          "data/biology/1996/ibo-36eaa5d19d9c.json",
+          "data/biology/1999/ibo-3d86087c6162.json",
+          "data/biology/2009/ibo-53f8412cebe6.json"
+        ],
+        "rows_verified": {
+          "1994": 4,
+          "1995": 3,
+          "1996": 4,
+          "1999": 4,
+          "2009": 4,
+          "total": 19
+        },
+        "errors_found": 0,
+        "verdict": "all_19_rows_match_source_images"
+      },
+      {
+        "item": "ccho_2022_hainan_screenshots",
+        "images_inspected": [
+          "CChO2022_HN2_0.png",
+          "CChO2022_HN3_0.jpg",
+          "CChO2022_HN3_1.jpg"
+        ],
+        "data_files_checked": [
+          "data/chemistry/2022/ccho-495668f798e8.json"
+        ],
+        "rows_verified": 17,
+        "errors_found": 0,
+        "verdict": "all_17_rows_match_source_images"
+      },
+      {
+        "item": "cmo_2019_15_images_and_cmo_2020_selection",
+        "images_inspected": [
+          "img_00",
+          "img_01",
+          "img_02",
+          "img_03",
+          "img_04",
+          "img_05",
+          "img_06",
+          "img_07",
+          "img_08",
+          "img_09",
+          "img_10",
+          "img_11",
+          "img_12",
+          "img_13",
+          "img_14"
+        ],
+        "data_files_checked": [
+          "data/math/2019/cmo-2d012ea4c2db.json (source_index=3, 24 non-mainland rows)",
+          "data/math/2020/cmo-fd21693c46ef.json (60 ranked mainland rows)"
+        ],
+        "rows_verified": {
+          "cmo_2019_non_mainland": 24,
+          "cmo_2020_selection": 60,
+          "total": 84
+        },
+        "errors_found": 0,
+        "verdict": "all_84_rows_match_source_images"
+      },
+      {
+        "item": "biology_2008_B081213_and_physics_2007_P07皖018",
+        "images_inspected": [
+          "bio2008_p-4.png",
+          "bio2008_name_zoom.png",
+          "phy2007_p-03.png"
+        ],
+        "data_files_checked": [
+          "data/biology/2008/chsbo-c569775bbcc2.json",
+          "data/physics/2007/cpho-c5725a89bcb6.json"
+        ],
+        "rows_verified": 2,
+        "errors_found": 0,
+        "verdict": "both_records_correctly_store_𧨿越_(U+27A3F)_matching_bio2008_bitmap_and_phy2007_Zha_越"
+      },
+      {
+        "item": "sqlite_unknown_processing_method_source",
+        "source_file_id": 71640478285925,
+        "url": "http://download.noi.cn/2012/CCF%20NOI2011.html",
+        "file_name": "CCF NOI2011.html",
+        "file_type": "html",
+        "processing_method": "unknown",
+        "mirror_of_source_file_id": 239284845675532,
+        "primary_processing_method": "html_table",
+        "notice_id": 281254738075300,
+        "data_file": "data/informatics/2011/noi-5a41f8874a98.json",
+        "involves_ocr_or_image": false,
+        "verdict": "plain_html_mirror_of_archived_html_table_source_239284845675532_no_ocr_or_image"
+      }
+    ],
+    "additional_fixes_needed": []
+  }
+}

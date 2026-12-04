@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "1991年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/1991",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 1991,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "1991年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 3
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Yang Cheng", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 189, "rank": 2, "province_award": null, "source_index": 0},
+    {"name": "Yunhe Yang", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 172, "rank": 5, "province_award": null, "source_index": 0},
+    {"name": "Xia Xiyuan", "region": "中国", "school": null, "grade": null, "result": "Silver", "award_level": 2, "score": 138, "rank": 10, "province_award": null, "source_index": 0}
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "2025年第36届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2025%20Ranking.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 2025,
+    "published_at": "2025-07-26",
+    "region": null,
+    "publisher": "International Biology Olympiad e.V.",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 36,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2025%20Ranking.pdf",
+      "member": null,
+      "file_type": "pdf",
+      "method": "pdf_text",
+      "label": "2025年第36届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "rows": 4,
+      "sha256": "0c66a696b4f07262ba48b2ea458653b35e3c07fc1878b976a2c6b6ddf3b54611",
+      "note": "从原件提取 China／CHN 代表队，核对姓名、奖项及公开的最终成绩。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "Tianran Ma",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 98.48,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "Keyu Su",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 96.09,
+      "rank": 2,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "Zhiyuan Wu",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 94.9,
+      "rank": 3,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "Yukun Lin",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 89.72,
+      "rank": 6,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

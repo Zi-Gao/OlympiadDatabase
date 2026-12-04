@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2024年第41届全国中学生物理竞赛决赛单项奖获奖名单",
+    "url": "https://cpho.pku.edu.cn/info/1115/1332.htm",
+    "catalog_url": "https://cpho.pku.edu.cn/hjmd/a2024n.htm",
+    "year": 2024,
+    "published_at": "2024-11-04",
+    "region": null,
+    "publisher": "中国物理学会",
+    "stage": "special",
+    "series": "cpho",
+    "edition": 41,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://cpho.pku.edu.cn/info/1115/1332.htm",
+      "label": "2024年第41届全国中学生物理竞赛决赛单项奖获奖名单",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "边扬博", "region": null, "school": null, "grade": null, "result": "总成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "田浩宇", "region": null, "school": null, "grade": null, "result": "理论成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "张景淞", "region": null, "school": null, "grade": null, "result": "实验成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "吴珂昕", "region": null, "school": null, "grade": null, "result": "女生成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "2010年第21届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2010_Final_Results.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 2010,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Biology Olympiad",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 21,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2010_Final_Results.pdf",
+      "label": "2010年第21届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "member": null,
+      "file_type": "pdf",
+      "method": "pdf_text",
+      "rows": 4,
+      "note": "保留官方成绩册中的姓名拼写、奖牌和可确认的总分及名次。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Tong MU", "region": "中国", "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 71.496, "rank": 1, "province_award": null, "participant_code": "CHN-1001", "source_index": 0},
+    {"name": "Junfeng ZHAO", "region": "中国", "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 64.815, "rank": 12, "province_award": null, "participant_code": "CHN-1002", "source_index": 0},
+    {"name": "Suocheng TAN", "region": "中国", "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 63.042, "rank": 23, "province_award": null, "participant_code": "CHN-1003", "source_index": 0},
+    {"name": "Fan FAN", "region": "中国", "school": null, "grade": null, "result": "银牌", "award_level": 2, "score": 61.759, "rank": 32, "province_award": null, "participant_code": "CHN-1004", "source_index": 0}
+  ]
+}

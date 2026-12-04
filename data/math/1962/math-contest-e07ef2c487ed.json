@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "1962年北京市高中数学竞赛部分获奖记录",
+    "url": "https://www.aisixiang.com/data/127450.html",
+    "catalog_url": "https://www.aisixiang.com/data/127450.html",
+    "year": 1962,
+    "published_at": null,
+    "region": "北京",
+    "publisher": "卞毓方（人物报道）",
+    "stage": "regional",
+    "series": "math-contest",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://www.aisixiang.com/data/127450.html",
+      "label": "人物报道《万物皆数》",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 1,
+      "note": "报道列举北京市第六十五中学高三学生唐守文的成绩。与北京市竞赛史回忆的高三组冠军说法一致。"
+    }
+  ],
+  "records": [
+    {
+      "name": "唐守文",
+      "region": "北京",
+      "school": "北京市第六十五中学",
+      "grade": "高三",
+      "result": "高三组第一名",
+      "award_level": null,
+      "score": 86,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": [
+    {
+      "url": "https://www.aisixiang.com/data/127450.html",
+      "category": "review",
+      "reason": "已核实高三组第一名。人民日报报道共有 82 名优胜者，其他名单待查。"
+    }
+  ]
+}

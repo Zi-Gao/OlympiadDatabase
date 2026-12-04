@@ -1,0 +1,94 @@
+{
+  "presets": {
+    "cpho-2026-zhejiang": {
+      "roster": "cpho-2026-zhejiang",
+      "layout": "physics-zhejiang",
+      "notice": "https://zjps.zju.edu.cn/2026/1012/c88834a3213354/page.htm",
+      "attachment": "https://zjps.zju.edu.cn/_upload/article/files/16/f7/6027ec144d809c27b3900d7bce85/d420dca7-3f77-4e8d-bfe9-76b395ae53b9.pdf",
+      "sha256": "7a3966a1bb4d46134201e4ac33a55c6291af52bec459969b432ac5a0b075e9c6",
+      "expected_rows": 1139,
+      "skip_pages": [
+        1
+      ],
+      "award_ranges": [
+        ["一等奖", 1, 108],
+        ["二等奖", 109, 619],
+        ["三等奖", 620, 1139]
+      ]
+    },
+    "cnbo-2021": {
+      "roster": "cnbo-2021",
+      "layout": "biology-national",
+      "notice": "https://www.czs.org.cn/swjs/swjs/art/2021/art_8443936ded6f46d8924c0652c0119677.html",
+      "attachment": "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kryXO3mqBn8jMvmO27dbFoo0%2FPQQVzoeoZK3u9BL62CuiwzVg2RZWLMpDMYcOqFRrQpZgwKCJvlOeuSWkWlh5xjPrGLszPULSosY3Xny8pFMW45jzM0PNQROxz%2BwE4qwI%3D&fileName=%E7%AC%AC%E4%B8%89%E5%8D%81%E5%B1%8A%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf",
+      "sha256": "6a8ec1068a5abe93c195267d7050cb760d66e51f7ae7da125be9b60d6c329f57",
+      "expected_rows": 397
+    },
+    "cnbo-2021-notice": {
+      "roster": "cnbo-2021",
+      "layout": "biology-national",
+      "notice": "https://www.czs.org.cn/swjs/tz/art/2021/art_f770e8f03a29404998a59e779df061c6.html",
+      "attachment": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/3089A74D78C018C64CD3D04643C3C319.pdf",
+      "sha256": "735db7e4a83dd21a7a955c2d9af135f29db2cb65b64e357ea721c2dd91b7a0c1",
+      "expected_rows": 397
+    }
+  },
+  "layouts": {
+    "physics-zhejiang": {
+      "rotation": 0,
+      "fields": {
+        "serial": 0,
+        "name": 1,
+        "school": 2,
+        "number_check": 3
+      },
+      "panels": [
+        {
+          "guides": [
+            [0.058, 0.017],
+            [0.113, 0.017],
+            [0.19, 0.017],
+            [0.397, 0.017],
+            [0.493, 0.013]
+          ]
+        },
+        {
+          "guides": [
+            [0.513, 0.013],
+            [0.567, 0.017],
+            [0.644, 0.017],
+            [0.851, 0.017],
+            [0.949, 0.017]
+          ]
+        }
+      ]
+    },
+    "biology-national": {
+      "rotation": 90,
+      "fields": {
+        "serial": 0,
+        "name": 1,
+        "school": 4,
+        "region": 6,
+        "award": 8
+      },
+      "panels": [
+        {
+          "guides": [
+            [0.061, 0.023],
+            [0.106, 0.023],
+            [0.23, 0.023],
+            [0.273, 0.023],
+            [0.344, 0.023],
+            [0.546, 0.023],
+            [0.591, 0.023],
+            [0.651, 0.023],
+            [0.701, 0.023],
+            [0.764, 0.023],
+            [0.936, 0.023]
+          ]
+        }
+      ]
+    }
+  }
+}

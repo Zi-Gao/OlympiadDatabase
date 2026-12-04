@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "1993年第4届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1993.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 1993,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Biology Olympiad",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 4,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1993.pdf",
+      "label": "1993年第4届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "member": null,
+      "file_type": "pdf",
+      "method": "pdf_text",
+      "rows": 4,
+      "note": "原表奖项分段和中文姓名由中国代表团回顾交叉确认。https://news.pku.edu.cn/xwzh/129-100256.htm"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "刘岳毅", "region": "北京", "school": "北京二中", "grade": null, "result": "金牌", "award_level": 1, "score": 277, "rank": 3, "province_award": null, "source_index": 0},
+    {"name": "徐兴", "region": "北京", "school": "北京大学附中", "grade": null, "result": "银牌", "award_level": 2, "score": 267, "rank": 7, "province_award": null, "source_index": 0},
+    {"name": "欧阳晓光", "region": "福建", "school": "福建师大附中", "grade": null, "result": "银牌", "award_level": 2, "score": 258, "rank": 14, "province_award": null, "source_index": 0},
+    {"name": "高璐", "region": "河北", "school": "河北唐山一中", "grade": null, "result": "银牌", "award_level": 2, "score": 256, "rank": 15, "province_award": null, "source_index": 0}
+  ]
+}

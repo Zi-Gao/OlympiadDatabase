@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "chemistry",
+    "title": "第58届国际化学奥林匹克中国代表队选手名单",
+    "url": "https://www.chemsoc.org.cn/notice/a6984.html",
+    "catalog_url": "https://www.chemsoc.org.cn/notice/?page=2",
+    "year": 2026,
+    "published_at": "2026-01-12",
+    "region": null,
+    "publisher": "中国化学会",
+    "stage": "international",
+    "series": "icho",
+    "edition": 58,
+    "publication_status": "published",
+    "record_type": "selection"
+  },
+  "sources": [
+    {
+      "url": "https://www.chemsoc.org.cn/notice/a6984.html",
+      "label": "第58届国际化学奥林匹克中国代表队选手名单",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "陈郑睿哲", "region": "浙江", "school": "浙江省杭州第二中学", "grade": null, "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "韩钦润", "region": "山东", "school": "山东省广饶县第一中学", "grade": null, "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王罗峥皓", "region": "重庆", "school": "重庆市南开中学校", "grade": null, "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "吴泊成", "region": "湖南", "school": "长沙市长郡中学", "grade": null, "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "chemistry",
+    "title": "2007年国际化学奥林匹克（IChO）中国队个人成绩",
+    "url": "https://www.icho-official.org/results/results.php?id=39&year=2007",
+    "catalog_url": "https://www.icho-official.org/results/country_info.php?country=China%2C%20People%27s%20Republic%20of",
+    "year": 2007,
+    "published_at": null,
+    "region": null,
+    "publisher": "IChO Results",
+    "stage": "international",
+    "series": "icho",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.icho-official.org/results/country_info.php?country=China%2C%20People%27s%20Republic%20of",
+      "label": "2007年国际化学奥林匹克（IChO）中国队个人成绩",
+      "member": null,
+      "rows": 4,
+      "file_type": "html",
+      "method": "international_archive"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "徐磊", "region": "中国", "school": null, "grade": null, "result": "Gold medal", "award_level": 1, "score": null, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "方源", "region": "中国", "school": null, "grade": null, "result": "Gold medal", "award_level": 1, "score": null, "rank": 2, "province_award": null, "source_index": 0},
+    {"name": "张子旸", "region": "中国", "school": null, "grade": null, "result": "Gold medal", "award_level": 1, "score": null, "rank": 5, "province_award": null, "source_index": 0},
+    {"name": "杨乐", "region": "中国", "school": null, "grade": null, "result": "Gold medal", "award_level": 1, "score": null, "rank": 14, "province_award": null, "source_index": 0}
+  ]
+}

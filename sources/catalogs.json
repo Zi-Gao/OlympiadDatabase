@@ -1,0 +1,35 @@
+[
+  {
+    "subject": "biology",
+    "publisher": "中国植物学会",
+    "url": "http://www.botany.org.cn/swxjs/swxls/",
+    "notice_selector": ".uygvz a[href$='.html']",
+    "title_pattern": "全国中学生生物学联赛",
+    "body_selector": "#ltContent"
+  },
+  {
+    "subject": "biology",
+    "publisher": "中国植物学会",
+    "url": "http://www.botany.org.cn/swxjs/swxjs_56644/",
+    "notice_selector": ".uygvz a[href$='.html']",
+    "title_pattern": "全国中学生生物学竞赛",
+    "body_selector": "#ltContent"
+  },
+  {
+    "subject": "physics",
+    "publisher": "江苏省物理学会",
+    "region": "江苏",
+    "url": "https://www.jsphys.org.cn/list_5/",
+    "year_selector": "a[href*='/list_']",
+    "notice_selector": "a[href$='.html']",
+    "title_pattern": "全国中学生物理竞赛|中学生物理学科竞赛"
+  },
+  {
+    "subject": "physics",
+    "publisher": "浙江省物理学会",
+    "region": "浙江",
+    "url": "https://zjps.zju.edu.cn/88834/list.htm",
+    "notice_selector": "a[href$='/page.htm']",
+    "title_pattern": "全国中学生物理竞赛"
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "1994年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/1994",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 1994,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "1994年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Tianming Huang", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 160, "rank": 8, "province_award": null, "source_index": 0},
+    {"name": "Wanjun Li", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 155, "rank": 12, "province_award": null, "source_index": 0},
+    {"name": "Guangping Gao", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 148, "rank": 16, "province_award": null, "source_index": 0},
+    {"name": "Xinghua An", "region": "中国", "school": null, "grade": null, "result": "Bronze", "award_level": 3, "score": 95, "rank": 52, "province_award": null, "source_index": 0}
+  ]
+}

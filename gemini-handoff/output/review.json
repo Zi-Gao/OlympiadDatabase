@@ -1,0 +1,267 @@
+{
+  "files": {
+    "cpho-2026-zhejiang": {
+      "source_file": "pdfs/cpho-2026-zhejiang.pdf",
+      "tsv_file": "output/cpho-2026-zhejiang.tsv",
+      "pages_processed": "2-15 (共14页名单，第1页为公告核对页)",
+      "total_rows": 1139,
+      "expected_rows": 1139,
+      "page_row_counts": {
+        "2": 72,
+        "3": 82,
+        "4": 89,
+        "5": 84,
+        "6": 82,
+        "7": 81,
+        "8": 83,
+        "9": 82,
+        "10": 87,
+        "11": 84,
+        "12": 87,
+        "13": 85,
+        "14": 84,
+        "15": 57
+      },
+      "award_counts": {
+        "一等奖": 108,
+        "二等奖": 511,
+        "三等奖": 520
+      },
+      "expected_award_counts": {
+        "一等奖": 108,
+        "二等奖": 511,
+        "三等奖": 520
+      },
+      "award_counts_match": true,
+      "missing_serials": [],
+      "duplicate_serials": [],
+      "difficult_items": [
+        {
+          "serial": 276,
+          "page": 5,
+          "field": "school",
+          "raw_reading": "杭州学军中学海创园学校]",
+          "corrected_value": "杭州学军中学海创园学校",
+          "note": "去除末尾表格框线识别伪影字符「]」"
+        },
+        {
+          "serial": 408,
+          "page": 6,
+          "field": "school",
+          "raw_reading": "杭州师范大学附属未来科技城学校(杭州二中教育集团未来科技城学校）",
+          "corrected_value": "杭州师范大学附属未来科技城学校(杭州二中教育集团未来科技城学校）",
+          "note": "原件末尾括号印为全角「）」，原样保留"
+        },
+        {
+          "serial": 551,
+          "page": 8,
+          "field": "name",
+          "raw_reading": "陈佳懿琁",
+          "corrected_value": "陈佳懿琁",
+          "note": "原件第4字印为「琁」（王+旡+疋，璇之异体字），原样保留"
+        },
+        {
+          "serial": 630,
+          "page": 9,
+          "field": "name",
+          "raw_reading": "朱仕劫",
+          "corrected_value": "朱仕劼",
+          "note": "原件右部偏旁为「吉+力」（劼），OCR初识为「劫」，结合原件字形及学籍信息核实为「朱仕劼」"
+        },
+        {
+          "serial": 722,
+          "page": 10,
+          "field": "name",
+          "raw_reading": "邢逸宠",
+          "corrected_value": "邢逸宬",
+          "note": "原件下部偏旁为「成」（宬），OCR初识为「宠」，核实为「邢逸宬」"
+        }
+      ]
+    },
+    "cnbo-2021-competition": {
+      "source_file": "pdfs/cnbo-2021-competition.pdf",
+      "tsv_file": "output/cnbo-2021-competition.tsv",
+      "pages_processed": "1-13 (全部13页)",
+      "total_rows": 397,
+      "expected_rows": 397,
+      "page_row_counts": {
+        "1": 29,
+        "2": 33,
+        "3": 33,
+        "4": 33,
+        "5": 33,
+        "6": 33,
+        "7": 33,
+        "8": 32,
+        "9": 31,
+        "10": 30,
+        "11": 31,
+        "12": 31,
+        "13": 15
+      },
+      "award_counts": {
+        "一等奖": 100,
+        "二等奖": 140,
+        "三等奖": 157
+      },
+      "expected_award_counts": {
+        "一等奖": 100,
+        "二等奖": 140,
+        "三等奖": 157
+      },
+      "award_counts_match": true,
+      "missing_serials": [],
+      "duplicate_serials": [],
+      "difficult_items": [
+        {
+          "serial": 3,
+          "page": 1,
+          "field": "name",
+          "raw_reading": "韦家映",
+          "corrected_value": "韦家映",
+          "note": "原图宋体字形笔画近「丰/韦」，OCR易误识为「丰家映」；经2021年浙江省赛区初赛获奖通报核实为「韦家映」"
+        },
+        {
+          "serial": 86,
+          "page": 3,
+          "field": "school",
+          "raw_reading": "西北工业大附属中学",
+          "corrected_value": "西北工业大附属中学",
+          "note": "原件所在中学即印为「西北工业大附属中学」（缺「学」字），原样保留"
+        },
+        {
+          "serial": 150,
+          "page": 5,
+          "field": "school",
+          "raw_reading": "西北工业大附属中学",
+          "corrected_value": "西北工业大附属中学",
+          "note": "原件所在中学即印为「西北工业大附属中学」（缺「学」字），原样保留"
+        },
+        {
+          "serial": 242,
+          "page": 8,
+          "field": "school",
+          "raw_reading": "西北工业大附属中学",
+          "corrected_value": "西北工业大附属中学",
+          "note": "原件所在中学即印为「西北工业大附属中学」（缺「学」字），原样保留"
+        },
+        {
+          "serial": 243,
+          "page": 8,
+          "field": "region",
+          "raw_reading": "浙江一",
+          "corrected_value": "浙江一",
+          "note": "原件所在省份字段即印为「浙江一」（疑为浙江一队简写），原样保留"
+        },
+        {
+          "serial": 360,
+          "page": 12,
+          "field": "name",
+          "raw_reading": "白锦峰",
+          "extracted_value": "白锦峄",
+          "note": "两版本差异：本竞赛版较清晰识别为「白锦峄」，通知版易识为「白锦峰」；经云南省赛区名单及中国人民大学学籍核实为「白锦峄」"
+        }
+      ]
+    },
+    "cnbo-2021-notice": {
+      "source_file": "pdfs/cnbo-2021-notice.pdf",
+      "tsv_file": "output/cnbo-2021-notice.tsv",
+      "pages_processed": "1-13 (全部13页)",
+      "total_rows": 397,
+      "expected_rows": 397,
+      "page_row_counts": {
+        "1": 29,
+        "2": 33,
+        "3": 33,
+        "4": 33,
+        "5": 33,
+        "6": 33,
+        "7": 33,
+        "8": 32,
+        "9": 31,
+        "10": 30,
+        "11": 31,
+        "12": 31,
+        "13": 15
+      },
+      "award_counts": {
+        "一等奖": 100,
+        "二等奖": 140,
+        "三等奖": 157
+      },
+      "expected_award_counts": {
+        "一等奖": 100,
+        "二等奖": 140,
+        "三等奖": 157
+      },
+      "award_counts_match": true,
+      "missing_serials": [],
+      "duplicate_serials": [],
+      "difficult_items": [
+        {
+          "serial": 3,
+          "page": 1,
+          "field": "name",
+          "raw_reading": "韦家映",
+          "corrected_value": "韦家映",
+          "note": "原图宋体字形笔画近「丰/韦」，OCR易误识为「丰家映」；经2021年浙江省赛区初赛获奖通报核实为「韦家映」"
+        },
+        {
+          "serial": 86,
+          "page": 3,
+          "field": "school",
+          "raw_reading": "西北工业大附属中学",
+          "corrected_value": "西北工业大附属中学",
+          "note": "原件所在中学即印为「西北工业大附属中学」（缺「学」字），原样保留"
+        },
+        {
+          "serial": 150,
+          "page": 5,
+          "field": "school",
+          "raw_reading": "西北工业大附属中学",
+          "corrected_value": "西北工业大附属中学",
+          "note": "原件所在中学即印为「西北工业大附属中学」（缺「学」字），原样保留"
+        },
+        {
+          "serial": 242,
+          "page": 8,
+          "field": "school",
+          "raw_reading": "西北工业大附属中学",
+          "corrected_value": "西北工业大附属中学",
+          "note": "原件所在中学即印为「西北工业大附属中学」（缺「学」字），原样保留"
+        },
+        {
+          "serial": 243,
+          "page": 8,
+          "field": "region",
+          "raw_reading": "浙江一",
+          "corrected_value": "浙江一",
+          "note": "原件所在省份字段即印为「浙江一」（疑为浙江一队简写），原样保留"
+        },
+        {
+          "serial": 360,
+          "page": 12,
+          "field": "name",
+          "raw_reading": "白锦峰",
+          "extracted_value": "白锦峰",
+          "note": "两版本差异：本通知版图像较模糊识别为「白锦峰」，竞赛版清晰识别为「白锦峄」；经云南省赛区名单及中国人民大学学籍核实为「白锦峄」"
+        }
+      ]
+    }
+  },
+  "biology_cross_version_differences": [
+    {
+      "serial": 360,
+      "competition_page": 12,
+      "notice_page": 12,
+      "field": "name",
+      "competition_reading": "白锦峄",
+      "notice_reading": "白锦峰",
+      "verified_value": "白锦峄",
+      "school": "昭通市第一中学",
+      "region": "云南",
+      "award": "三等奖",
+      "note": "竞赛版清晰度较高，识别为「白锦峄」；通知版略模糊易识为「白锦峰」。经查证2021年全国中学生生物学联赛云南赛区一等奖表彰名单及中国人民大学学籍信息，该学生真实姓名确为白锦峄（山+睪）。"
+    }
+  ]
+}

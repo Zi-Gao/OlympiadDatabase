@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "chemistry",
+    "title": "1995年国际化学奥林匹克（IChO）中国队个人成绩",
+    "url": "https://www.icho-official.org/results/results.php?id=27&year=1995",
+    "catalog_url": "https://www.icho-official.org/results/country_info.php?country=China%2C%20People%27s%20Republic%20of",
+    "year": 1995,
+    "published_at": null,
+    "region": null,
+    "publisher": "IChO Results",
+    "stage": "international",
+    "series": "icho",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.icho-official.org/results/country_info.php?country=China%2C%20People%27s%20Republic%20of",
+      "label": "1995年国际化学奥林匹克（IChO）中国队个人成绩",
+      "member": null,
+      "rows": 4,
+      "file_type": "html",
+      "method": "international_archive"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "张建辉", "region": "中国", "school": null, "grade": null, "result": "Gold medal", "award_level": 1, "score": null, "rank": 2, "province_award": null, "source_index": 0},
+    {"name": "骆宏鹏", "region": "中国", "school": null, "grade": null, "result": "Gold medal", "award_level": 1, "score": null, "rank": 4, "province_award": null, "source_index": 0},
+    {"name": "焦宇辰", "region": "中国", "school": null, "grade": null, "result": "Gold medal", "award_level": 1, "score": null, "rank": 6, "province_award": null, "source_index": 0},
+    {"name": "陈景阳", "region": "中国", "school": null, "grade": null, "result": "Gold medal", "award_level": 1, "score": null, "rank": 8, "province_award": null, "source_index": 0}
+  ]
+}

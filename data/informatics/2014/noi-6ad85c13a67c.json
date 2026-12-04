@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "NOI2014网上同步赛成绩公布",
+    "url": "https://www.noi.cn/hjmd/mdgs/2014/2014-08-07/710358.shtml",
+    "catalog_url": "https://www.noi.cn/ccf/catalog/23257/pc/index_11.shtml",
+    "year": 2014,
+    "published_at": "2014-08-07",
+    "region": null,
+    "publisher": "中国计算机学会",
+    "stage": "national",
+    "series": "noi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.noi.cn/ccf/file/do?fid=7r544abN&attach=n",
+      "member": null,
+      "file_type": "html",
+      "method": "html_table",
+      "label": "点击查看",
+      "rows": 33,
+      "mirrors": [
+        {
+          "url": "https://www.noi.cn/ccf/file/do?fid=7r544abN",
+          "member": null,
+          "file_type": "html",
+          "method": "html_table"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "许烨闻", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 415, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "邓哲也", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 415, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "凌浩", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 410, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "郭雨", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 402, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "龙耀为", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 400, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "陈松扬", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 380, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "周星宇", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 370, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王诚科", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 364, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "林泽辉", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 363, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "周子鑫", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 360, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "孙耀峰", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 360, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "李佳蔚", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 358, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "金奚", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 353, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "邹岳松", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 350, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王宣润", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 340, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "杨嘉宏", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 337, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "李源隆", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 336, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "邵杰晶", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 335, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "董炜隽", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 334, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "李雪欣", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 330, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "潘宇冲", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 330, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "毛晗扬", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 330, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "施舟行", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 328, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "郑卓睿", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 325, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "冯哲", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 325, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "蔡静怡", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 324, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "张云帆", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 321, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "龚林源", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 320, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王逸凡", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 314, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "孙奕灿", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 311, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "段志健", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 310, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "谢诗琪", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 310, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "胡镇炜", "region": null, "school": null, "grade": null, "result": null, "award_level": null, "score": 307, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

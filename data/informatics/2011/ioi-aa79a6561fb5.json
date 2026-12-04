@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "2011年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/2011",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 2011,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "2011年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Haoqiang Fan", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 599, "rank": 2, "province_award": null, "source_index": 0},
+    {"name": "Erjin Zhou", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 552, "rank": 7, "province_award": null, "source_index": 0},
+    {"name": "Zhongtian Jiang", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 536, "rank": 10, "province_award": null, "source_index": 0},
+    {"name": "Yichao Zhou", "region": "中国", "school": null, "grade": null, "result": "Silver", "award_level": 2, "score": 396, "rank": 63, "province_award": null, "source_index": 0}
+  ]
+}

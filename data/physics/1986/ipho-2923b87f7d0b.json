@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "1986年国际物理奥林匹克（IPhO）中国队个人成绩",
+    "url": "https://ipho-unofficial.org/timeline/1986/",
+    "catalog_url": "https://ipho-unofficial.org/countries/CHN/individual",
+    "year": 1986,
+    "published_at": null,
+    "region": null,
+    "publisher": "IPhO Unofficial",
+    "stage": "international",
+    "series": "ipho",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://ipho-unofficial.org/countries/CHN/individual",
+      "label": "1986年国际物理奥林匹克（IPhO）中国队个人成绩",
+      "member": null,
+      "rows": 3,
+      "file_type": "html",
+      "method": "international_archive"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Lin Chen", "region": "中国", "school": null, "grade": null, "result": "Silver Medal", "award_level": 2, "score": null, "rank": 9, "province_award": null, "source_index": 0},
+    {"name": "Wei Xing", "region": "中国", "school": null, "grade": null, "result": "Bronze Medal", "award_level": 3, "score": null, "rank": 21, "province_award": null, "source_index": 0},
+    {"name": "Zang Ming", "region": "中国", "school": null, "grade": null, "result": "Honourable Mention", "award_level": null, "score": null, "rank": 33, "province_award": null, "source_index": 0}
+  ]
+}

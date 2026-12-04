@@ -1,0 +1,14 @@
+.olympiad-cache/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+~$*
+/olympiads.sqlite3
+/olympiads.sqlite3-*
+/.sqlite-build-*/
+/outputs/
+/gemini-handoff/images/
+/gemini-handoff/pdfs/
+/ocr-handoff/images/
+/ocr-handoff/pdfs/

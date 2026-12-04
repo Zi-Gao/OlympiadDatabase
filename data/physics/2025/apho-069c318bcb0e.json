@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2025年第25届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "https://cps-net.org.cn/Home/Content/show/id/5350.do",
+    "catalog_url": "https://cps-net.org.cn/Home/Content/show/id/5350.do",
+    "year": 2025,
+    "published_at": "2025-05-16",
+    "region": null,
+    "publisher": "中国物理学会",
+    "stage": "international",
+    "series": "apho",
+    "edition": 25,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://cps-net.org.cn/Home/Content/show/id/5350.do",
+      "label": "2025年第25届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "note": "从组队机构发布的赛后报道提取具名选手及奖牌。",
+      "rows": 8
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "陈泓桦", "region": null, "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "方正", "region": null, "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "韩铱操", "region": null, "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "黄文远", "region": null, "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "牛蔚然", "region": null, "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王辰昀", "region": null, "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "吴宇周", "region": null, "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "张景淞", "region": null, "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

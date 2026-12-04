@@ -1,0 +1,127 @@
+{
+  "event": {
+    "subject": "physics",
+    "title": "2016年第17届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "https://www.cps-net.org.cn/Science/Content/show/id/900.do",
+    "catalog_url": "https://www.cps-net.org.cn/Science/Content/show/id/900.do",
+    "year": 2016,
+    "published_at": "2016-06-08",
+    "region": null,
+    "publisher": "中国物理学会",
+    "stage": "international",
+    "series": "apho",
+    "edition": 17,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.cps-net.org.cn/Science/Content/show/id/900.do",
+      "label": "2016年第17届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 8,
+      "note": "从中国物理学会赛后报道提取全部8名金牌选手，李博瀚（报道作“李博翰”）及各校全称经第32届物理决赛官方名单核对。"
+    }
+  ],
+  "records": [
+    {
+      "name": "张添诚",
+      "region": "湖北",
+      "school": "华中师范大学第一附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈鹏",
+      "region": "浙江",
+      "school": "杭州第二中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "尹超",
+      "region": "河北",
+      "school": "石家庄市第二中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩子钊",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "李博瀚",
+      "region": "湖北",
+      "school": "华中师范大学第一附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "丁一开",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄轩宇",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "姚睿骁",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": []
+}

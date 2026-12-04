@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2020年国际分布式物理奥林匹克（IdPhO）中国队个人成绩",
+    "url": "https://www.phy.pku.edu.cn/info/1179/6113.htm",
+    "catalog_url": "https://i20.mipt.ru/",
+    "year": 2020,
+    "published_at": "2020-12-16",
+    "region": null,
+    "publisher": "北京大学物理学院",
+    "stage": "international",
+    "series": "idpho",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.phy.pku.edu.cn/info/1179/6113.htm",
+      "label": "2020年国际分布式物理奥林匹克（IdPhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 5,
+      "note": "从中国赛区承办方报道核对姓名和奖牌，个人名次与 IPhO Unofficial 的 IdPhO 年度结果表交叉核对。",
+      "mirrors": [
+        {
+          "url": "https://ipho-unofficial.org/timeline/2020/",
+          "file_type": "html",
+          "method": "international_archive"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "张意飞",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙睿",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 2,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "李世昌",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 3,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩永琰",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 4,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳霄宇",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 5,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

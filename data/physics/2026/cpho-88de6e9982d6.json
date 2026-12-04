@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2026年第43届全国中学生物理竞赛决赛单项奖获奖名单",
+    "url": "https://cpho.pku.edu.cn/info/1136/1452.htm",
+    "catalog_url": "https://cpho.pku.edu.cn/hjmd/a2026n.htm",
+    "year": 2026,
+    "published_at": "2026-11-28",
+    "region": null,
+    "publisher": "中国物理学会",
+    "stage": "special",
+    "series": "cpho",
+    "edition": 43,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://cpho.pku.edu.cn/info/1136/1452.htm",
+      "label": "2026年第43届全国中学生物理竞赛决赛单项奖获奖名单",
+      "member": null,
+      "rows": 5
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "韩睿稳", "region": null, "school": null, "grade": null, "result": "总成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "韩睿稳", "region": null, "school": null, "grade": null, "result": "理论成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "陈奕宁", "region": null, "school": null, "grade": null, "result": "实验成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "徐浩然", "region": null, "school": null, "grade": null, "result": "实验成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "刘子涵", "region": null, "school": null, "grade": null, "result": "女生成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

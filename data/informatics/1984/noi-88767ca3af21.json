@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "1984年首届全国青少年计算机程序设计竞赛一等奖名单",
+    "url": "https://cn.govopendata.com/renminribao/1984/08/11/2/",
+    "catalog_url": null,
+    "year": 1984,
+    "published_at": "1984-08-11",
+    "region": null,
+    "publisher": "人民日报（现场报道）",
+    "stage": "national",
+    "series": "noi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://www.sohu.com/a/733277193_120132276",
+      "label": "历史报道与原始报纸日期",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 6,
+      "note": "《人民日报》报道提供 53 名获奖者与 6 名一等奖的总数。个人姓名及学校来自历史回顾，科学出版社竞赛论文选编可交叉核对部分姓名和学校。"
+    }
+  ],
+  "records": [
+    {
+      "name": "易军",
+      "region": "北京",
+      "school": "北京师范大学附属实验中学",
+      "grade": "初中",
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "张征",
+      "region": "上海",
+      "school": "华东师范大学附属中学",
+      "grade": "初中",
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "阮卫东",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高中",
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "林斯健",
+      "region": "福建",
+      "school": "福州第一中学",
+      "grade": "高中",
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "屠一新",
+      "region": "上海",
+      "school": "上海市光明中学",
+      "grade": "高中",
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "周世斌",
+      "region": "湖北",
+      "school": "华中师范学院第一附属中学",
+      "grade": "高中",
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": [
+    {
+      "url": "https://cn.govopendata.com/renminribao/1984/08/11/2/",
+      "category": "review",
+      "reason": "已收录 6 名一等奖，另外 47 名选手的逐人奖级待查。"
+    }
+  ]
+}

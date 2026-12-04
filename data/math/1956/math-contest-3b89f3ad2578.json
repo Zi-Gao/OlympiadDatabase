@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "1956年上海市中学生数学竞赛部分获奖名次",
+    "url": "https://www.sohu.com/a/349968251_699308",
+    "catalog_url": "https://alumni.fudan.edu.cn/3e/53/c14609a147027/page.htm",
+    "year": 1956,
+    "published_at": null,
+    "region": "上海",
+    "publisher": "复旦大学校友会、上海市格致中学",
+    "stage": "regional",
+    "series": "math-contest",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://alumni.fudan.edu.cn/3e/53/c14609a147027/page.htm",
+      "label": "复旦大学校友回忆",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 1,
+      "note": "回忆明确记载汪嘉冈获上海市首届数学竞赛冠军。参赛学校未见于本文。"
+    },
+    {
+      "url": "https://www.sohu.com/a/349968251_699308",
+      "label": "上海市格致中学校史回顾",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 3,
+      "note": "校方回顾点名列出本校参加首届上海市竞赛的三名学生及其名次。"
+    }
+  ],
+  "records": [
+    {
+      "name": "汪嘉冈",
+      "region": "上海",
+      "school": null,
+      "grade": null,
+      "result": "第一名",
+      "award_level": null,
+      "score": null,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "盛沛栋",
+      "region": "上海",
+      "school": "上海市格致中学",
+      "grade": null,
+      "result": "第二名",
+      "award_level": null,
+      "score": null,
+      "rank": 2,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "孙曾彪",
+      "region": "上海",
+      "school": "上海市格致中学",
+      "grade": null,
+      "result": "第三名",
+      "award_level": null,
+      "score": null,
+      "rank": 3,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "郑家式",
+      "region": "上海",
+      "school": "上海市格致中学",
+      "grade": null,
+      "result": "第八名",
+      "award_level": null,
+      "score": null,
+      "rank": 8,
+      "province_award": null,
+      "source_index": 1
+    }
+  ],
+  "issues": [
+    {
+      "url": "https://www.sohu.com/a/349968251_699308",
+      "category": "review",
+      "reason": "已核实四名选手的名次。尚待核查原始成绩册及其余获奖者。"
+    }
+  ]
+}

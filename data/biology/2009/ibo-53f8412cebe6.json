@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "2009年第20届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2009.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 2009,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Biology Olympiad",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 20,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2009.pdf",
+      "label": "2009年第20届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "member": null,
+      "file_type": "pdf",
+      "method": "image_transcription",
+      "rows": 4,
+      "sha256": "8b133e97a19a159e6167b1f68a1c476da9388e6b35f5643de3fc5f48566140a1",
+      "note": "下载并逐页识读 IBO 2009 官方成绩册扫描件（IBO2009.pdf，日本筑波），补齐 Final T-score、显式名次与选手编号。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "郝思杨",
+      "region": "辽宁",
+      "school": "辽宁省实验中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": 129.45,
+      "rank": 5,
+      "province_award": null,
+      "participant_code": "1001",
+      "source_index": 0
+    },
+    {
+      "name": "李争达",
+      "region": "河南",
+      "school": "郑州市第一中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": 126.17,
+      "rank": 10,
+      "province_award": null,
+      "participant_code": "1003",
+      "source_index": 0
+    },
+    {
+      "name": "张宸瑀",
+      "region": "湖北",
+      "school": "武汉市第二中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": 125.28,
+      "rank": 12,
+      "province_award": null,
+      "participant_code": "1004",
+      "source_index": 0
+    },
+    {
+      "name": "黄榕",
+      "region": "山东",
+      "school": "青岛市第二中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": 123.92,
+      "rank": 15,
+      "province_award": null,
+      "participant_code": "1002",
+      "source_index": 0
+    }
+  ]
+}

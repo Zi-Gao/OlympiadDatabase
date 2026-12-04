@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2018年第19届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "https://www.cps-net.org.cn/Reward/Content/show/id/896.do",
+    "catalog_url": "https://www.cps-net.org.cn/Reward/Content/show/id/896.do",
+    "year": 2018,
+    "published_at": null,
+    "region": null,
+    "publisher": "中国物理学会",
+    "stage": "international",
+    "series": "apho",
+    "edition": 19,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.cps-net.org.cn/Reward/Content/show/id/896.do",
+      "label": "2018年第19届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "note": "从组队机构发布的赛后报道提取具名选手及奖牌。",
+      "rows": 8
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "陈天扬", "region": "北京", "school": "人大附中", "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "徐奕舟", "region": "湖北", "school": "华师大一附中", "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王丁立", "region": "浙江", "school": "镇海中学", "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "傅兆瑢", "region": "湖南", "school": "长郡中学", "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王晨冰", "region": "北京", "school": "人大附中", "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "刘金禹", "region": "江苏", "school": "苏州中学", "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "顾周洲", "region": "上海", "school": "华东师大二附中", "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王彦臻", "region": "四川", "school": "成都外国语学校", "grade": null, "result": "金牌", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

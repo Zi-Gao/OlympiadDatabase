@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "2021年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/2021",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 2021,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "2021年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Mingyang Deng", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 600, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Yi Qian", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 537, "rank": 2, "province_award": null, "source_index": 0},
+    {"name": "Chenxin Dai", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 505, "rank": 3, "province_award": null, "source_index": 0},
+    {"name": "Haoxiang Yu", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 497, "rank": 4, "province_award": null, "source_index": 0}
+  ]
+}

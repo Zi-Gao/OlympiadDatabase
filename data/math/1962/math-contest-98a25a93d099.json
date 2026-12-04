@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "1962年成都市中学生数学竞赛部分获奖记录",
+    "url": "https://tzb.ustc.edu.cn/2012/0405/c7303a91064/page.psp",
+    "catalog_url": "https://tzb.ustc.edu.cn/2012/0405/c7303a91064/page.psp",
+    "year": 1962,
+    "published_at": null,
+    "region": "四川",
+    "publisher": "中国科学技术大学党委统战部（人物报道）",
+    "stage": "regional",
+    "series": "math-contest",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://tzb.ustc.edu.cn/2012/0405/c7303a91064/page.psp",
+      "label": "朱清时人物报道",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 1,
+      "note": "学校发布的人物报道记载朱清时获成都市首届中学生数学竞赛一等奖。"
+    }
+  ],
+  "records": [
+    {
+      "name": "朱清时",
+      "region": "四川",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": [
+    {
+      "url": "https://tzb.ustc.edu.cn/2012/0405/c7303a91064/page.psp",
+      "category": "review",
+      "reason": "目前有一名一等奖获得者的逐人记录。完整名单待查。"
+    }
+  ]
+}

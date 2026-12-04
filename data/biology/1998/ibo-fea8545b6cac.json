@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "1998年第9届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1998.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 1998,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Biology Olympiad",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 9,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1998.pdf",
+      "label": "1998年第9届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "member": null,
+      "file_type": "pdf",
+      "method": "pdf_text",
+      "rows": 4,
+      "note": "官网成绩册仅显示单段姓名拼写，按原文保留。原表的两条并列名次为 11.5 和 17.5，整数名次字段留空。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "JING", "region": "中国", "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 200, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "CHEN", "region": "中国", "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 187.5, "rank": 8, "province_award": null, "source_index": 0},
+    {"name": "JIANSEN", "region": "中国", "school": null, "grade": null, "result": "金牌", "award_level": 1, "score": 183.5, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "DIMING", "region": "中国", "school": null, "grade": null, "result": "银牌", "award_level": 2, "score": 176, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

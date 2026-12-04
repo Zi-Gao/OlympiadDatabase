@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "1999年第10届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1999.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 1999,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Biology Olympiad",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 10,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1999.pdf",
+      "label": "1999年第10届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "member": null,
+      "file_type": "pdf",
+      "method": "image_transcription",
+      "rows": 4,
+      "sha256": "25e8e3315edcf49bb6a153517ba829a7ec119554aa160759db037f9b60304953",
+      "note": "下载并逐页识读 IBO 1999 官方成绩册扫描件（IBO1999.pdf），补齐官方总分与奖牌核对。原表无显式名次列，rank 字段留空。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "彭晓聿",
+      "region": "湖南",
+      "school": "湖南长郡中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": 237,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘沁颖",
+      "region": "福建",
+      "school": "福建师大附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": 212,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "张焱明",
+      "region": "黑龙江",
+      "school": "黑龙江哈尔滨三中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": 212,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "颜毅",
+      "region": "湖南",
+      "school": "湖南长沙一中",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": 207.5,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

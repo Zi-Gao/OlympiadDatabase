@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "1979年全国中学数学竞赛一等奖名单",
+    "url": "https://cn.govopendata.com/renminribao/1979/07/29/3/",
+    "catalog_url": "https://cn.govopendata.com/renminribao/1979/07/29/3/",
+    "year": 1979,
+    "published_at": "1979-07-29",
+    "region": null,
+    "publisher": "新华社（人民日报转载）",
+    "stage": "national",
+    "series": "math-contest",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://cn.govopendata.com/renminribao/1979/07/29/3/",
+      "label": "人民日报 1979-07-29 第三版",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 4,
+      "note": "新华社颁奖报道列出全部一等奖获得者；年级见同版照片说明。"
+    }
+  ],
+  "records": [
+    {
+      "name": "李伟固",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高一",
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳峰",
+      "region": "上海",
+      "school": "上海市鞍山中学",
+      "grade": "高二",
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "高为奇",
+      "region": "天津",
+      "school": "天津市南开中学",
+      "grade": "高一",
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "章柏海",
+      "region": "上海",
+      "school": "上海市建设中学",
+      "grade": "高一",
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": [
+    {
+      "url": "https://cn.govopendata.com/renminribao/1979/07/29/3/",
+      "category": "review",
+      "reason": "已收录全部 4 名一等奖。10 名二等奖和 52 名三等奖的名单待查。"
+    }
+  ]
+}

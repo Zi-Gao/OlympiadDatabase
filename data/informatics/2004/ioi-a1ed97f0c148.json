@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "2004年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/2004",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 2004,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "2004年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Weidong Hu", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 560, "rank": 2, "province_award": null, "source_index": 0},
+    {"name": "Tiancheng Lou", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 530, "rank": 3, "province_award": null, "source_index": 0},
+    {"name": "Shi Li", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 520, "rank": 4, "province_award": null, "source_index": 0},
+    {"name": "Rong Ge", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 475, "rank": 13, "province_award": null, "source_index": 0}
+  ]
+}

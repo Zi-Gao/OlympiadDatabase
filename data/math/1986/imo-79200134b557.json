@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "1986年国际数学奥林匹克（IMO）中国队个人成绩",
+    "url": "https://www.imo-official.org/results/team/year/1986/country/CHN/",
+    "catalog_url": "https://www.imo-official.org/results/individual/country/CHN/",
+    "year": 1986,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Mathematical Olympiad",
+    "stage": "international",
+    "series": "imo",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.imo-official.org/results/individual/country/CHN/",
+      "label": "1986年国际数学奥林匹克（IMO）中国队个人成绩",
+      "member": null,
+      "rows": 6
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Weimin Fang", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 41, "rank": 4, "province_award": null, "source_index": 0},
+    {"name": "Hao Zhang", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 39, "rank": 8, "province_award": null, "source_index": 0},
+    {"name": "Pingli Li", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 37, "rank": 10, "province_award": null, "source_index": 0},
+    {"name": "Qin Jing", "region": "中国", "school": null, "grade": null, "result": "S", "award_level": 2, "score": 26, "rank": 54, "province_award": null, "source_index": 0},
+    {"name": "Qiang Lin", "region": "中国", "school": null, "grade": null, "result": "B", "award_level": 3, "score": 19, "rank": 87, "province_award": null, "source_index": 0},
+    {"name": "Jian Shen", "region": "中国", "school": null, "grade": null, "result": null, "award_level": null, "score": 15, "rank": 110, "province_award": null, "source_index": 0}
+  ]
+}

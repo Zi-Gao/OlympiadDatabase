@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "1992年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/1992",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 1992,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "1992年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Xing Wu", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 200, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Yunhe Yang", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 200, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Gao Chen", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 200, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Yanfeng Sun", "region": "中国", "school": null, "grade": null, "result": "Silver", "award_level": 2, "score": 185, "rank": 30, "province_award": null, "source_index": 0}
+  ]
+}

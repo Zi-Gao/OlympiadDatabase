@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "2026年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/2026",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 2026,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "2026年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Qiwen Xu", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 498.27, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Shenghao Zhao", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 473.53, "rank": 3, "province_award": null, "source_index": 0},
+    {"name": "Jiawei Liu", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 409.56, "rank": 13, "province_award": null, "source_index": 0},
+    {"name": "Yuxiang He", "region": "中国", "school": null, "grade": null, "result": "Silver", "award_level": 2, "score": 355.47, "rank": 38, "province_award": null, "source_index": 0}
+  ]
+}

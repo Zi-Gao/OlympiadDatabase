@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "1998年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/1998",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 1998,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "1998年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Zhunping Zhang", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 700, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Shenjie Li", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 680, "rank": 5, "province_award": null, "source_index": 0},
+    {"name": "Wenjie Qian", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 670, "rank": 13, "province_award": null, "source_index": 0},
+    {"name": "Zhou Xu", "region": "中国", "school": null, "grade": null, "result": "Silver", "award_level": 2, "score": 600, "rank": 25, "province_award": null, "source_index": 0}
+  ]
+}

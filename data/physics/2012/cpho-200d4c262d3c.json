@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2012年第29届全国中学生物理竞赛决赛安徽代表队获奖名单",
+    "url": "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=220297",
+    "catalog_url": "https://www.xiaoxiaotong.org/",
+    "year": 2012,
+    "published_at": "2012-11-16",
+    "region": null,
+    "publisher": "安徽省青少年科技活动中心、安徽省物理学会",
+    "stage": "national",
+    "series": "cpho",
+    "edition": 29,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=220297",
+      "label": "2012年第29届全国中学生物理竞赛决赛安徽代表队获奖名单",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 7,
+      "note": "从安徽赛区公告正文提取安徽代表队七名全国决赛获奖者。"
+    }
+  ],
+  "issues": [
+    {
+      "url": "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=220297",
+      "reason": "安徽代表队 7 人已收录并与全国文字转载交叉核对，仍待找到全国决赛原始公告。",
+      "category": "review"
+    }
+  ],
+  "records": [
+    {
+      "name": "徐昊伟",
+      "region": "安徽",
+      "school": null,
+      "grade": null,
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "魏志远",
+      "region": "安徽",
+      "school": null,
+      "grade": null,
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘洋",
+      "region": "安徽",
+      "school": null,
+      "grade": null,
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "丁历杰",
+      "region": "安徽",
+      "school": null,
+      "grade": null,
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘昊坤",
+      "region": "安徽",
+      "school": null,
+      "grade": null,
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "董浩晖",
+      "region": "安徽",
+      "school": null,
+      "grade": null,
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "王彦琦",
+      "region": "安徽",
+      "school": null,
+      "grade": null,
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

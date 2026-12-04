@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "1993年第10届全国青少年信息学奥林匹克竞赛部分获奖名单",
+    "url": "https://cn.govopendata.com/renminribao/1993/08/09/3/",
+    "catalog_url": null,
+    "year": 1993,
+    "published_at": "1993-08-09",
+    "region": null,
+    "publisher": "新华社（人民日报转载）",
+    "stage": "national",
+    "series": "noi",
+    "edition": 10,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://cn.govopendata.com/renminribao/1993/08/09/3/",
+      "label": "历史报道与原始报纸日期",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 4,
+      "note": "新华社太原 8 月 8 日电列举两名一等奖和两名二等奖获得者。赛事总结称 5 人获一等奖、10 人获二等奖、46 人获优胜奖。"
+    }
+  ],
+  "records": [
+    {
+      "name": "高光平",
+      "region": "辽宁",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "李凌",
+      "region": "浙江",
+      "school": null,
+      "grade": null,
+      "result": "一等奖",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "金凌",
+      "region": "广东",
+      "school": null,
+      "grade": null,
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "李万钧",
+      "region": "上海",
+      "school": null,
+      "grade": null,
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": [
+    {
+      "url": "https://cn.govopendata.com/renminribao/1993/08/09/3/",
+      "category": "review",
+      "reason": "已收录报道点名的 4 人，其余 57 名获奖者待查。"
+    }
+  ]
+}

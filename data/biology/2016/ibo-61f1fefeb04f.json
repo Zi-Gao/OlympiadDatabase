@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "2016年第27届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2016.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 2016,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Biology Olympiad e.V.",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 27,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO2016.pdf",
+      "member": null,
+      "file_type": "pdf",
+      "method": "pdf_text",
+      "label": "2016年第27届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "rows": 4,
+      "sha256": "02d2ad3f853f6082b908a5ba18d8d1cd9b88c1fc6ed845f9bf5a01ae8d746ac1",
+      "note": "从原件提取 China／CHN 代表队，核对姓名、奖项及公开的最终成绩。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "Wang Yuanzhuo",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 96.02,
+      "rank": 2,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "Mao Aoyue",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 88.72,
+      "rank": 6,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "Zhou Huarui",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 81.32,
+      "rank": 18,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "Wei Zelin",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 80.57,
+      "rank": 19,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "chemistry",
+    "title": "第57届国际化学奥林匹克中国代表队选手名单公示",
+    "url": "https://www.chemsoc.org.cn/notice/a6339.html",
+    "catalog_url": "https://www.chemsoc.org.cn/notice/?page=4",
+    "year": 2025,
+    "published_at": "2025-01-22",
+    "region": null,
+    "publisher": "中国化学会",
+    "stage": "international",
+    "series": "icho",
+    "edition": 57,
+    "publication_status": "provisional",
+    "record_type": "selection"
+  },
+  "sources": [
+    {
+      "url": "https://www.chemsoc.org.cn/notice/a6339.html",
+      "label": "第57届国际化学奥林匹克中国代表队选手名单公示",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "杜宪", "region": "广东", "school": "广东实验中学", "grade": null, "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "刘墨涵", "region": "湖南", "school": "长沙市长郡中学", "grade": null, "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "宋子路", "region": "陕西", "school": "西安市铁一中学", "grade": null, "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "赵垚晰", "region": "四川", "school": "四川省成都市第七中学", "grade": null, "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

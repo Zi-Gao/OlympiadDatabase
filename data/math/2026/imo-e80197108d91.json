@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "2026年国际数学奥林匹克（IMO）中国队个人成绩",
+    "url": "https://www.imo-official.org/results/team/year/2026/country/CHN/",
+    "catalog_url": "https://www.imo-official.org/results/individual/country/CHN/",
+    "year": 2026,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Mathematical Olympiad",
+    "stage": "international",
+    "series": "imo",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.imo-official.org/results/individual/country/CHN/",
+      "label": "2026年国际数学奥林匹克（IMO）中国队个人成绩",
+      "member": null,
+      "rows": 6
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Leyan Deng", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 42, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Che Liu", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 42, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Bolun Zhang", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 42, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Zhenqian Peng", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 38, "rank": 12, "province_award": null, "source_index": 0},
+    {"name": "Yuxuan Peng", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 36, "rank": 14, "province_award": null, "source_index": 0},
+    {"name": "Chen Yang", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 32, "rank": 28, "province_award": null, "source_index": 0}
+  ]
+}

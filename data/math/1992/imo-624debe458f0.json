@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "1992年国际数学奥林匹克（IMO）中国队个人成绩",
+    "url": "https://www.imo-official.org/results/team/year/1992/country/CHN/",
+    "catalog_url": "https://www.imo-official.org/results/individual/country/CHN/",
+    "year": 1992,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Mathematical Olympiad",
+    "stage": "international",
+    "series": "imo",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.imo-official.org/results/individual/country/CHN/",
+      "label": "1992年国际数学奥林匹克（IMO）中国队个人成绩",
+      "member": null,
+      "rows": 6
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Wei Luo", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 42, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Kai Shen", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 42, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Baozhong Yang", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 42, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Yin Zhang", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 41, "rank": 5, "province_award": null, "source_index": 0},
+    {"name": "Simai He", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 40, "rank": 6, "province_award": null, "source_index": 0},
+    {"name": "Hong Zhou", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 33, "rank": 17, "province_award": null, "source_index": 0}
+  ]
+}

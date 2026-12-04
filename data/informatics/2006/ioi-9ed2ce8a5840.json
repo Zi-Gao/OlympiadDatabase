@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "2006年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/2006",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 2006,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "2006年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Fan Long", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 452, "rank": 3, "province_award": null, "source_index": 0},
+    {"name": "Zeyuan Zhu", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 427, "rank": 9, "province_award": null, "source_index": 0},
+    {"name": "Dong Wang", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 415, "rank": 14, "province_award": null, "source_index": 0},
+    {"name": "Tianyi Li", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 392, "rank": 19, "province_award": null, "source_index": 0}
+  ]
+}

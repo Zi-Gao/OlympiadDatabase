@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "2011年国际数学奥林匹克（IMO）中国队个人成绩",
+    "url": "https://www.imo-official.org/results/team/year/2011/country/CHN/",
+    "catalog_url": "https://www.imo-official.org/results/individual/country/CHN/",
+    "year": 2011,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Mathematical Olympiad",
+    "stage": "international",
+    "series": "imo",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.imo-official.org/results/individual/country/CHN/",
+      "label": "2011年国际数学奥林匹克（IMO）中国队个人成绩",
+      "member": null,
+      "rows": 6
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Lin Chen", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 38, "rank": 3, "province_award": null, "source_index": 0},
+    {"name": "Tianyou Zhou", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 34, "rank": 10, "province_award": null, "source_index": 0},
+    {"name": "Zichao Long", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 30, "rank": 14, "province_award": null, "source_index": 0},
+    {"name": "Bowen Yao", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 30, "rank": 14, "province_award": null, "source_index": 0},
+    {"name": "Zhaorong Jin", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 29, "rank": 25, "province_award": null, "source_index": 0},
+    {"name": "Mengxi Wu", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 28, "rank": 39, "province_award": null, "source_index": 0}
+  ]
+}

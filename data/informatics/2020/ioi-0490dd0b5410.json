@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "2020年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/2020",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 2020,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "2020年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Yuxiang Luo", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 592.62, "rank": 3, "province_award": null, "source_index": 0},
+    {"name": "Yuyang Zhou", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 592.62, "rank": 3, "province_award": null, "source_index": 0},
+    {"name": "Zhanpeng Wang", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 592.62, "rank": 3, "province_award": null, "source_index": 0},
+    {"name": "Mingrun Jiang", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 592.24, "rank": 7, "province_award": null, "source_index": 0}
+  ]
+}

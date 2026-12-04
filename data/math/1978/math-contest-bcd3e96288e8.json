@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "1978年全国部分省市中学数学竞赛决赛一等奖名单",
+    "url": "https://www.thepaper.cn/newsDetail_forward_2665812",
+    "catalog_url": "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=1754",
+    "year": 1978,
+    "published_at": null,
+    "region": null,
+    "publisher": "中国科协历史图文（澎湃号发稿）",
+    "stage": "national",
+    "series": "math-contest",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://www.thepaper.cn/newsDetail_forward_2665812",
+      "label": "中国科协历史图片及获奖者说明",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 5,
+      "note": "从颁奖合影的文字说明提取 5 名一等奖获得者。照片中的站位未录作成绩名次。"
+    }
+  ],
+  "issues": [
+    {
+      "url": "https://www.thepaper.cn/newsDetail_forward_2665812",
+      "category": "review",
+      "reason": "史料说明共有 57 名获奖者，已核实名单中 5 名一等奖。其余 52 人待查。"
+    }
+  ],
+  "records": [
+    {"name": "李骏", "region": "上海", "school": "上海鲁迅中学", "grade": null, "result": "一等奖", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "严勇", "region": "北京", "school": "北京四十二中", "grade": null, "result": "一等奖", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "胡波", "region": "北京", "school": "北大附中", "grade": null, "result": "一等奖", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王丰", "region": "广东", "school": "广州九十五中", "grade": null, "result": "一等奖", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "曹孟麟", "region": "广东", "school": "广州五十七中", "grade": null, "result": "一等奖", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

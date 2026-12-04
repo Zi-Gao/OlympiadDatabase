@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "1993年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/1993",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 1993,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "1993年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Yuanshan Guo", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 190, "rank": 8, "province_award": null, "source_index": 0},
+    {"name": "Tianming Huang", "region": "中国", "school": null, "grade": null, "result": "Silver", "award_level": 2, "score": 161, "rank": 39, "province_award": null, "source_index": 0},
+    {"name": "Chen Zhang", "region": "中国", "school": null, "grade": null, "result": "Bronze", "award_level": 3, "score": 157, "rank": 43, "province_award": null, "source_index": 0},
+    {"name": "Xiaolu Chai", "region": "中国", "school": null, "grade": null, "result": "Bronze", "award_level": 3, "score": 136, "rank": 63, "province_award": null, "source_index": 0}
+  ]
+}

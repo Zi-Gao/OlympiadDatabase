@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "1995年第6届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1995.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 1995,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Biology Olympiad",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 6,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1995.pdf",
+      "label": "1995年第6届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "member": null,
+      "file_type": "pdf",
+      "method": "image_transcription",
+      "rows": 3,
+      "sha256": "3e4ab74524f0272eed40ae893256876efc8c51fd61d41bcc8574bda926404415",
+      "note": "下载并逐页识读 IBO 1995 官方成绩册扫描件（IBO1995.pdf，共2页87名选手），确认中国队实参赛3人，补齐总分、显式名次与选手编号。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "王海波",
+      "region": "黑龙江",
+      "school": "黑龙江大庆实验中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": 253.191,
+      "rank": 3,
+      "province_award": null,
+      "participant_code": "23",
+      "source_index": 0
+    },
+    {
+      "name": "薛华丹",
+      "region": "北京",
+      "school": "北京师大二附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": 250.711,
+      "rank": 6,
+      "province_award": null,
+      "participant_code": "22",
+      "source_index": 0
+    },
+    {
+      "name": "林甦",
+      "region": "福建",
+      "school": "福建师大附中",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": 238.4,
+      "rank": 11,
+      "province_award": null,
+      "participant_code": "24",
+      "source_index": 0
+    }
+  ]
+}

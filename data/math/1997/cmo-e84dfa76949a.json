@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "1997年中国数学奥林匹克决赛部分获奖记录",
+    "url": "https://cn.govopendata.com/renminribao/1997/12/19/11/",
+    "catalog_url": null,
+    "year": 1997,
+    "published_at": "1997-12-19",
+    "region": null,
+    "publisher": "人民日报（选手自述）",
+    "stage": "national",
+    "series": "cmo",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://cn.govopendata.com/renminribao/1997/12/19/11/",
+      "label": "历史报道与原始报纸日期",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 1,
+      "note": "选手本人在人民日报文章中说明 1997 年 1 月全国数学奥赛以满分排名第一，报道未给出满分数值。"
+    }
+  ],
+  "records": [
+    {
+      "name": "安金鹏",
+      "region": "天津",
+      "school": "天津市第一中学",
+      "grade": null,
+      "result": "第一名",
+      "award_level": null,
+      "score": null,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": [
+    {
+      "url": "https://cn.govopendata.com/renminribao/1997/12/19/11/",
+      "category": "review",
+      "reason": "已收录第一名。完整原始决赛成绩册待查。"
+    }
+  ]
+}

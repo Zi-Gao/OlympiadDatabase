@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "chemistry",
+    "title": "1997年国际化学奥林匹克（IChO）中国队个人成绩",
+    "url": "https://www.icho-official.org/results/results.php?id=29&year=1997",
+    "catalog_url": "https://www.icho-official.org/results/country_info.php?country=China%2C%20People%27s%20Republic%20of",
+    "year": 1997,
+    "published_at": null,
+    "region": null,
+    "publisher": "IChO Results",
+    "stage": "international",
+    "series": "icho",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.icho-official.org/results/country_info.php?country=China%2C%20People%27s%20Republic%20of",
+      "label": "1997年国际化学奥林匹克（IChO）中国队个人成绩",
+      "member": null,
+      "rows": 4,
+      "file_type": "html",
+      "method": "international_archive"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "周璐", "region": "中国", "school": null, "grade": null, "result": "Silver medal", "award_level": 2, "score": null, "rank": 29, "province_award": null, "source_index": 0},
+    {"name": "周游", "region": "中国", "school": null, "grade": null, "result": "Silver medal", "award_level": 2, "score": null, "rank": 29, "province_award": null, "source_index": 0},
+    {"name": "潮兴娟", "region": "中国", "school": null, "grade": null, "result": "Silver medal", "award_level": 2, "score": null, "rank": 43, "province_award": null, "source_index": 0},
+    {"name": "刘登峰", "region": "中国", "school": null, "grade": null, "result": "Silver medal", "award_level": 2, "score": null, "rank": 54, "province_award": null, "source_index": 0}
+  ]
+}

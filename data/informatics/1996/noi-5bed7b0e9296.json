@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "1996年第13届全国青少年计算机竞赛部分获奖名单",
+    "url": "https://cn.govopendata.com/renminribao/1996/08/19/5/",
+    "catalog_url": null,
+    "year": 1996,
+    "published_at": "1996-08-19",
+    "region": null,
+    "publisher": "人民日报（现场报道）",
+    "stage": "national",
+    "series": "noi",
+    "edition": 13,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://cn.govopendata.com/renminribao/1996/08/19/5/",
+      "label": "历史报道与原始报纸日期",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 7,
+      "note": "人民日报报道列出金牌 5 人、最佳女选手奖及最佳最小年龄选手奖各 1 人。"
+    }
+  ],
+  "records": [
+    {
+      "name": "陈磊",
+      "region": "福建",
+      "school": null,
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "钱文杰",
+      "region": "上海",
+      "school": null,
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "易珂",
+      "region": "北京",
+      "school": null,
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐宙",
+      "region": "上海",
+      "school": null,
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "包塔",
+      "region": "四川",
+      "school": null,
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋丽萍",
+      "region": "河南",
+      "school": null,
+      "grade": null,
+      "result": "最佳女选手奖",
+      "award_level": null,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐静",
+      "region": "安徽",
+      "school": null,
+      "grade": null,
+      "result": "最佳最小年龄选手奖",
+      "award_level": null,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": [
+    {
+      "url": "https://cn.govopendata.com/renminribao/1996/08/19/5/",
+      "category": "review",
+      "reason": "已收录全部金牌及两项个人专项奖，其他个人奖项待查。"
+    }
+  ]
+}

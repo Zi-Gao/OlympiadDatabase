@@ -1,0 +1,103 @@
+{
+  "event": {
+    "subject": "chemistry",
+    "title": "2025年第59届中学生门捷列夫国际化学奥林匹克（IMChO）中国队个人成绩",
+    "url": "https://chem.nankai.edu.cn/2025/0514/c24592a570415/page.htm",
+    "catalog_url": "https://chem.nankai.edu.cn/2025/0514/c24592a570415/page.htm",
+    "year": 2025,
+    "published_at": "2025-05-14",
+    "region": null,
+    "publisher": "南开大学化学学院",
+    "stage": "international",
+    "series": "imcho",
+    "edition": 59,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://chem.nankai.edu.cn/2025/0514/c24592a570415/page.htm",
+      "label": "2025年第59届中学生门捷列夫国际化学奥林匹克（IMChO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_table",
+      "rows": 6,
+      "note": "从中国队领队单位南开大学化学学院官方报道提取全部6名选手的奖牌、学校及明确公布的总排名（赵垚晰总成绩第1、万玄同总成绩第3）。"
+    }
+  ],
+  "records": [
+    {
+      "name": "赵垚晰",
+      "region": "四川",
+      "school": "四川省成都市第七中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "万玄同",
+      "region": "广东",
+      "school": "华南师范大学附属中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 3,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "葛沐昊",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "张修远",
+      "region": "天津",
+      "school": "天津市实验中学",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "穆珂祺",
+      "region": "天津",
+      "school": "天津市第一中学",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "张振一",
+      "region": "吉林",
+      "school": "东北师范大学附属中学",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": []
+}

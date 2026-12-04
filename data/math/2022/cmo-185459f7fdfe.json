@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "2022年全国中学生数学奥林匹克竞赛（决赛）（第三十八届冬令营） 名单公示（六）",
+    "url": "http://www.cms.org.cn/Home/comp/comp_details/id/977.html",
+    "catalog_url": "https://www.cms.org.cn/competition/NationalMiddleSchoolMathematicsWinterCamp.html",
+    "year": 2022,
+    "published_at": "2022-12-22",
+    "region": null,
+    "publisher": "中国数学会",
+    "stage": "national",
+    "series": "cmo",
+    "edition": 38,
+    "publication_status": "provisional",
+    "record_type": "entries"
+  },
+  "sources": [
+    {
+      "url": "https://www.cms.org.cn/ueditor/php/upload/file/20221222/1671667916251669.pdf",
+      "label": "新疆冬令营名单.pdf",
+      "member": null,
+      "rows": 11
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "李宸", "region": "新疆", "school": "乌鲁木齐八一中学", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "赵思铭", "region": "新疆", "school": "克拉玛依市第一中学", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "曹义路", "region": "新疆", "school": "乌鲁木齐八一中学", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "朱冠宇", "region": "新疆", "school": "兵团二中", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "邓远飞", "region": "新疆", "school": "乌鲁木齐八一中学", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "付琮皓", "region": "新疆", "school": "兵团二中", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "严昭祺", "region": "新疆", "school": "乌鲁木齐市第一中学", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王铭健", "region": "新疆", "school": "乌鲁木齐市第一中学", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "李先宸", "region": "新疆", "school": "乌鲁木齐市第一中学", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "田正阳", "region": "新疆", "school": "乌鲁木齐市第一中学", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "李沂桉", "region": "新疆", "school": "兵团二中", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

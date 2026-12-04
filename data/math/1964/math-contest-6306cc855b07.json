@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "1964年北京市中学生数学竞赛部分获奖记录",
+    "url": "https://www.sohu.com/a/144612773_761761",
+    "catalog_url": "https://www.sohu.com/a/144612773_761761",
+    "year": 1964,
+    "published_at": null,
+    "region": "北京",
+    "publisher": "《半个世纪前的数学竞赛》作者回忆",
+    "stage": "regional",
+    "series": "math-contest",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://www.sohu.com/a/144612773_761761",
+      "label": "竞赛参加者回忆",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "rows": 1,
+      "note": "作者回顾北京市中学生数学竞赛，列出吴可的高三组名次与参赛学校。"
+    }
+  ],
+  "records": [
+    {
+      "name": "吴可",
+      "region": "北京",
+      "school": "北京市第五十六中学",
+      "grade": "高三",
+      "result": "高三组第一名",
+      "award_level": null,
+      "score": null,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    }
+  ],
+  "issues": [
+    {
+      "url": "https://www.sohu.com/a/144612773_761761",
+      "category": "review",
+      "reason": "目前有一名获奖者的逐人记录。原始成绩册及其余名单待查。"
+    }
+  ]
+}

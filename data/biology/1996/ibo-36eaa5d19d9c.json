@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "1996年第7届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1996.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 1996,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Biology Olympiad",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 7,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1996.pdf",
+      "label": "1996年第7届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "member": null,
+      "file_type": "pdf",
+      "method": "image_transcription",
+      "rows": 4,
+      "sha256": "b65703d41c7587bc5682b47d06f7f7cefeae2c29645b2684836e2993630e8c24",
+      "note": "下载并逐页识读 IBO 1996 官方成绩册扫描件（IBO1996.pdf），补齐总分、显式名次与 IBO 编号，并按名次排序。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "张弩",
+      "region": "北京",
+      "school": "北京清华附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": 294.19,
+      "rank": 7,
+      "province_award": null,
+      "participant_code": "961462",
+      "source_index": 0
+    },
+    {
+      "name": "任瑞漪",
+      "region": "湖南",
+      "school": "湖南长沙一中",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": 284.57,
+      "rank": 11,
+      "province_award": null,
+      "participant_code": "961414",
+      "source_index": 0
+    },
+    {
+      "name": "张翔",
+      "region": "山东",
+      "school": "山东省实验中学",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": 262.24,
+      "rank": 23,
+      "province_award": null,
+      "participant_code": "961486",
+      "source_index": 0
+    },
+    {
+      "name": "佘星宇",
+      "region": "湖南",
+      "school": "湖南长沙一中",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": 262.13,
+      "rank": 24,
+      "province_award": null,
+      "participant_code": "961438",
+      "source_index": 0
+    }
+  ]
+}

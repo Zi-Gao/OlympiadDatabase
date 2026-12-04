@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2025年第42届全国中学生物理竞赛决赛单项奖获奖名单",
+    "url": "https://cpho.pku.edu.cn/info/1126/1402.htm",
+    "catalog_url": "https://cpho.pku.edu.cn/hjmd/a2025n.htm",
+    "year": 2025,
+    "published_at": "2025-11-13",
+    "region": null,
+    "publisher": "中国物理学会",
+    "stage": "special",
+    "series": "cpho",
+    "edition": 42,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://cpho.pku.edu.cn/info/1126/1402.htm",
+      "label": "2025年第42届全国中学生物理竞赛决赛单项奖获奖名单",
+      "member": null,
+      "rows": 6
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "李元柯", "region": null, "school": null, "grade": null, "result": "总成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "李元柯", "region": null, "school": null, "grade": null, "result": "理论成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "李清康", "region": null, "school": null, "grade": null, "result": "实验成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "张彧恺", "region": null, "school": null, "grade": null, "result": "实验成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "黄浩铭", "region": null, "school": null, "grade": null, "result": "实验成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "金熙媛", "region": null, "school": null, "grade": null, "result": "女生成绩最佳奖", "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0}
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "biology",
+    "title": "1994年第5届国际生物学奥林匹克（IBO）中国队个人成绩",
+    "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1994.pdf",
+    "catalog_url": "https://www.ibo-info.org/en/info/results-reports.html",
+    "year": 1994,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Biology Olympiad",
+    "stage": "international",
+    "series": "ibo",
+    "edition": 5,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.ibo-info.org/files/downloads/results-reports/results/IBO1994.pdf",
+      "label": "1994年第5届国际生物学奥林匹克（IBO）中国队个人成绩",
+      "member": null,
+      "file_type": "pdf",
+      "method": "image_transcription",
+      "rows": 4,
+      "sha256": "bc48858015741a9526b410782a5202f231d20b8c6778e70bb5d6ab728b7253f0",
+      "note": "下载并逐页识读 IBO 1994 官方成绩册扫描件（IBO1994.pdf），补齐总分与选手编号；中文姓名与学校经历史记录交叉核对。原表无显式名次列，rank 字段留空。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "王晓婷",
+      "region": "北京",
+      "school": "北京一0一中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": 215.6,
+      "rank": null,
+      "province_award": null,
+      "participant_code": "6",
+      "source_index": 0
+    },
+    {
+      "name": "赵革新",
+      "region": "黑龙江",
+      "school": "黑龙江大庆四中",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": 208.5,
+      "rank": null,
+      "province_award": null,
+      "participant_code": "44",
+      "source_index": 0
+    },
+    {
+      "name": "郑春阳",
+      "region": "河北",
+      "school": "河北唐山一中",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": 207,
+      "rank": null,
+      "province_award": null,
+      "participant_code": "63",
+      "source_index": 0
+    },
+    {
+      "name": "周雁",
+      "region": "上海",
+      "school": "上海华东师大二附中",
+      "grade": null,
+      "result": "铜牌",
+      "award_level": 3,
+      "score": 198,
+      "rank": null,
+      "province_award": null,
+      "participant_code": "25",
+      "source_index": 0
+    }
+  ]
+}

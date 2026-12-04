@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "2022年全国中学生数学奥林匹克竞赛（决赛）（第三十八届冬令营） 名单公示（五）",
+    "url": "http://www.cms.org.cn/Home/comp/comp_details/id/972.html",
+    "catalog_url": "https://www.cms.org.cn/competition/NationalMiddleSchoolMathematicsWinterCamp.html",
+    "year": 2022,
+    "published_at": "2022-12-18",
+    "region": null,
+    "publisher": "中国数学会",
+    "stage": "national",
+    "series": "cmo",
+    "edition": 38,
+    "publication_status": "provisional",
+    "record_type": "entries"
+  },
+  "sources": [
+    {
+      "url": "https://www.cms.org.cn/ueditor/php/upload/file/20221218/1671323449885816.rar",
+      "label": "2022年全国中学生数学奥林匹克竞赛（决赛）名单公示五（部分省份）.rar",
+      "member": "2022年全国中学生数学奥林匹克竞赛（决赛）名单公示五（部分省份）/内蒙古冬令营名单.pdf",
+      "rows": 7
+    },
+    {
+      "url": "https://www.cms.org.cn/ueditor/php/upload/file/20221218/1671323449885816.rar",
+      "label": "2022年全国中学生数学奥林匹克竞赛（决赛）名单公示五（部分省份）.rar",
+      "member": "2022年全国中学生数学奥林匹克竞赛（决赛）名单公示五（部分省份）/青海冬令营名单.pdf",
+      "rows": 7
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "陈晓宇", "region": null, "school": "呼和浩特市二中", "grade": "高二", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "翟航", "region": null, "school": "通辽市五中", "grade": "高二", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "刘岳鑫", "region": null, "school": "鄂尔多斯市一中", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "井皓达", "region": null, "school": "鄂尔多斯市一中", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "陈缙开", "region": null, "school": "赤峰市二中", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "王泊", "region": null, "school": "鄂尔多斯市一中", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "杨林", "region": null, "school": "通辽市实验中学", "grade": "高三", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 0},
+    {"name": "刘驿超", "region": "青海", "school": "青海湟川中学", "grade": "高二", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 1},
+    {"name": "李生涛", "region": "青海", "school": "多巴中学", "grade": "高二", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 1},
+    {"name": "闫奕成", "region": "青海", "school": "青海湟川中学", "grade": "高二", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 1},
+    {"name": "石健坤", "region": "青海", "school": "青海油田第一中学", "grade": "高一", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 1},
+    {"name": "贾瑞轩", "region": "青海", "school": "青海湟川中学", "grade": "高二", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 1},
+    {"name": "宋俊泽", "region": "青海", "school": "青海湟川中学", "grade": "高二", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 1},
+    {"name": "王惠民", "region": "青海", "school": "青海油田第一中学", "grade": "高二", "result": null, "award_level": null, "score": null, "rank": null, "province_award": null, "source_index": 1}
+  ]
+}

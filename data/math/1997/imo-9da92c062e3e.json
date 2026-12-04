@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "1997年国际数学奥林匹克（IMO）中国队个人成绩",
+    "url": "https://www.imo-official.org/results/team/year/1997/country/CHN/",
+    "catalog_url": "https://www.imo-official.org/results/individual/country/CHN/",
+    "year": 1997,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Mathematical Olympiad",
+    "stage": "international",
+    "series": "imo",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.imo-official.org/results/individual/country/CHN/",
+      "label": "1997年国际数学奥林匹克（IMO）中国队个人成绩",
+      "member": null,
+      "rows": 6
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Jiarui Han", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 38, "rank": 15, "province_award": null, "source_index": 0},
+    {"name": "Yi Ni", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 38, "rank": 15, "province_award": null, "source_index": 0},
+    {"name": "Jin Zou", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 38, "rank": 15, "province_award": null, "source_index": 0},
+    {"name": "Jinpeng An", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 37, "rank": 22, "province_award": null, "source_index": 0},
+    {"name": "Xiaoming Sun", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 37, "rank": 22, "province_award": null, "source_index": 0},
+    {"name": "Changjin Zheng", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 35, "rank": 32, "province_award": null, "source_index": 0}
+  ]
+}

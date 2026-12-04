@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2026年第26届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "https://www.cps-net.org.cn/Home/Content/show/id/5690.do",
+    "catalog_url": "https://www.cps-net.org.cn/Home/Content/show/id/5690.do",
+    "year": 2026,
+    "published_at": "2026-05-27",
+    "region": null,
+    "publisher": "中国物理学会",
+    "stage": "international",
+    "series": "apho",
+    "edition": 26,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://apho2026.kr/en/APhO_2026_ranking.pdf",
+      "label": "2026年第26届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "pdf",
+      "method": "pdf_text",
+      "note": "从主办方 PDF 的在线文字层抽取 8 条 CHN 记录。用中国物理学会报道核对中文姓名、地区和学校。https://www.cps-net.org.cn/Home/Content/show/id/5690.do",
+      "rows": 8
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "张彧恺", "region": "江苏", "school": "南京师范大学附属中学", "grade": null, "result": "金牌", "award_level": 1, "score": 47.3, "rank": 3, "province_award": null, "participant_code": "CHN-S-01", "source_index": 0},
+    {"name": "谢孜恩", "region": "浙江", "school": "浙江省温州中学", "grade": null, "result": "金牌", "award_level": 1, "score": 44.05, "rank": 13, "province_award": null, "participant_code": "CHN-S-02", "source_index": 0},
+    {"name": "李元柯", "region": "上海", "school": "华东师范大学第二附属中学", "grade": null, "result": "金牌", "award_level": 1, "score": 48.9, "rank": 1, "province_award": null, "participant_code": "CHN-S-03", "source_index": 0},
+    {"name": "王天瑞", "region": "湖北", "school": "湖北省荆州中学", "grade": null, "result": "金牌", "award_level": 1, "score": 43.95, "rank": 14, "province_award": null, "participant_code": "CHN-S-04", "source_index": 0},
+    {"name": "朱正荣", "region": "北京", "school": "中国人民大学附属中学", "grade": null, "result": "金牌", "award_level": 1, "score": 42.25, "rank": 16, "province_award": null, "participant_code": "CHN-S-05", "source_index": 0},
+    {"name": "荣懿", "region": "重庆", "school": "重庆巴蜀中学校", "grade": null, "result": "银牌", "award_level": 2, "score": 37.35, "rank": 31, "province_award": null, "participant_code": "CHN-S-06", "source_index": 0},
+    {"name": "张智闻", "region": "上海", "school": "华东师范大学第二附属中学", "grade": null, "result": "金牌", "award_level": 1, "score": 44.35, "rank": 10, "province_award": null, "participant_code": "CHN-S-07", "source_index": 0},
+    {"name": "陈福霖", "region": "广东", "school": "广州大学附属中学", "grade": null, "result": "金牌", "award_level": 1, "score": 46.5, "rank": 5, "province_award": null, "participant_code": "CHN-S-08", "source_index": 0}
+  ]
+}

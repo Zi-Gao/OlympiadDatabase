@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "2016年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/2016",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 2016,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "2016年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Ce Jin", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 597, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Zuofan Wu", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 560, "rank": 2, "province_award": null, "source_index": 0},
+    {"name": "Zhizhou Ren", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 491, "rank": 5, "province_award": null, "source_index": 0},
+    {"name": "Kefan Dong", "region": "中国", "school": null, "grade": null, "result": "Silver", "award_level": 2, "score": 390, "rank": 38, "province_award": null, "source_index": 0}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "2014年国际信息学奥林匹克（IOI）中国队个人成绩",
+    "url": "https://stats.ioinformatics.org/delegations/CHN/2014",
+    "catalog_url": "https://stats.ioinformatics.org/results/CHN",
+    "year": 2014,
+    "published_at": null,
+    "region": null,
+    "publisher": "International Olympiad in Informatics",
+    "stage": "international",
+    "series": "ioi",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://stats.ioinformatics.org/results/CHN",
+      "label": "2014年国际信息学奥林匹克（IOI）中国队个人成绩",
+      "member": null,
+      "rows": 4
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Yinzhan Xu", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 600, "rank": 1, "province_award": null, "source_index": 0},
+    {"name": "Dingli Yu", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 516, "rank": 7, "province_award": null, "source_index": 0},
+    {"name": "Honghua Dong", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 516, "rank": 7, "province_award": null, "source_index": 0},
+    {"name": "Yang Shen", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 503, "rank": 9, "province_award": null, "source_index": 0}
+  ]
+}

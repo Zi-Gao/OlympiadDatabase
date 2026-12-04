@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2012年国际物理奥林匹克（IPhO）中国队个人成绩",
+    "url": "https://ipho-unofficial.org/timeline/2012/",
+    "catalog_url": "https://ipho-unofficial.org/countries/CHN/individual",
+    "year": 2012,
+    "published_at": null,
+    "region": null,
+    "publisher": "IPhO Unofficial",
+    "stage": "international",
+    "series": "ipho",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://ipho-unofficial.org/countries/CHN/individual",
+      "label": "2012年国际物理奥林匹克（IPhO）中国队个人成绩",
+      "member": null,
+      "rows": 5,
+      "file_type": "html",
+      "method": "international_archive"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {"name": "Hengyun Zhou", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 2, "province_award": null, "source_index": 0},
+    {"name": "Yijun Jiang", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 3, "province_award": null, "source_index": 0},
+    {"name": "Siyuan Wei", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 9, "province_award": null, "source_index": 0},
+    {"name": "Chi Shu", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 9, "province_award": null, "source_index": 0},
+    {"name": "Wenzhuo Huang", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 12, "province_award": null, "source_index": 0}
+  ]
+}
