@@ -200,5 +200,12 @@
     "file_type": "html",
     "method": "html_table",
     "processing_note": "CCF NOI2011 原始 HTML 成绩表附件地址，实际数据由对应的 Wayback 快照按网页表格（html_table）提取 221 行，不涉及 OCR 或图片。"
+  },
+  {
+    "url": "https://www.cms.org.cn/upload/file/2026/1205/1796472569_f9488c86796ac05d.xlsx",
+    "archive_member": null,
+    "processing_method": "xlsx_xml",
+    "method_basis": "recorded",
+    "processing_note": "直接解析中国数学会官网发布的2026年CMO决赛获奖名单xlsx（706条，含M26001-M26706编号、姓名、省市、学校、年级、获奖等第）。"
   }
 ]
