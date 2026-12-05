@@ -678,5 +678,29 @@
     "provenance": "primary",
     "reprint_url": null,
     "source_note": "依据CCF NOI2017官方获奖名单，按金牌前50名提取（第50名438分，第51名436分，无并列），归档至IOI 2018。"
+  },
+  "https://www.cms.org.cn/upload/editor/file/20170116/16132811077.pdf#selection": {
+    "provenance": "primary",
+    "source_note": "依据2015年中国数学奥林匹克官方获奖名单按名次（第1-60名）提取，赛事年份归入对应的IMO 2016。"
+  },
+  "https://www.czs.org.cn/swjs/swjs/art/2015/art_123379bc8dbf49bf9cbb284a4482423e.html#selection": {
+    "provenance": "primary",
+    "source_note": "依据2015年第24届全国中学生生物学竞赛官方获奖名单前50名提取，赛事年份归入对应的IBO 2016。"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2015/2015-07-23/710364.shtml#selection": {
+    "provenance": "primary",
+    "source_note": "依据NOI 2015官方获奖名单金牌前50名提取，赛事年份归入对应的IOI 2016。"
+  },
+  "http://www.botany.org.cn/swxjs/swxjs_56644/201609/t20160926_584962.html#selection": {
+    "provenance": "primary",
+    "source_note": "依据2016年第25届全国中学生生物学竞赛官方获奖名单（名次1-50）提取，赛事年份归入对应的IBO 2017。"
+  },
+  "https://www.chemsoc.org.cn/notice/a1010.html#selection": {
+    "provenance": "primary",
+    "source_note": "依据2016年第30届中国化学奥林匹克（决赛）官方获奖名单前50名提取，赛事年份归入对应的IChO 2017。"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2016/2016-08-01/710372.shtml#selection": {
+    "provenance": "primary",
+    "source_note": "依据NOI 2016官方获奖名单金牌前50名提取，赛事年份归入对应的IOI 2017。"
   }
 }

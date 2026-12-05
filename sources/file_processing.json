@@ -284,5 +284,41 @@
     "method": "html_table",
     "method_basis": "recorded",
     "note": "依据CCF NOI2017官方获奖名单，按金牌前50名提取（第50名438分，第51名436分，无并列），归档至IOI 2018。"
+  },
+  {
+    "url": "https://www.cms.org.cn/upload/editor/file/20170116/16132811077.pdf",
+    "processing_method": "pdf_text",
+    "method_basis": "recorded",
+    "processing_note": "依据2015年中国数学奥林匹克官方获奖名单按名次（第1-60名）提取，赛事年份归入对应的IMO 2016。"
+  },
+  {
+    "url": "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5mq8YvlpVY3RFLEuQlpABWAdwRuxv%2FvH3a4JKACNPXqqVqSDNb3gFlq7cMD4hZT6uXqKhkAcLfJLKDMKOv3hBbW8IphNvn4OEyeSdTDB6UoyfqTBdg78NOjoivVGnrYrEg%3D&fileName=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E5%B1%8A%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.pdf",
+    "processing_method": "html_table",
+    "method_basis": "recorded",
+    "processing_note": "依据2015年第24届全国中学生生物学竞赛官方获奖名单前50名提取，赛事年份归入对应的IBO 2016。"
+  },
+  {
+    "url": "https://www.noi.cn/ccf/file/do?fid=GDBMTjQT&attach=n",
+    "processing_method": "html_table",
+    "method_basis": "recorded",
+    "processing_note": "依据NOI 2015官方获奖名单金牌前50名提取，赛事年份归入对应的IOI 2016。"
+  },
+  {
+    "url": "http://www.botany.org.cn/swxjs/swxjs_56644/201609/t20160926_584962.html",
+    "processing_method": "html_table",
+    "method_basis": "recorded",
+    "processing_note": "依据2016年第25届全国中学生生物学竞赛官方获奖名单（名次1-50）提取，赛事年份归入对应的IBO 2017。"
+  },
+  {
+    "url": "https://img.chemsoc.org.cn/files/2016/12/30%D0%B9.pdf",
+    "processing_method": "html_table",
+    "method_basis": "recorded",
+    "processing_note": "依据2016年第30届中国化学奥林匹克（决赛）官方获奖名单前50名提取，赛事年份归入对应的IChO 2017。"
+  },
+  {
+    "url": "https://www.noi.cn/ccf/file/do?fid=2jRRLmjF&attach=n",
+    "processing_method": "html_table",
+    "method_basis": "recorded",
+    "processing_note": "依据NOI 2016官方获奖名单金牌前50名提取，赛事年份归入对应的IOI 2017。"
   }
 ]
