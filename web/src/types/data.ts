@@ -1,0 +1,180 @@
+export type SubjectId = "math" | "physics" | "chemistry" | "biology" | "informatics";
+
+export type NavTab = "search" | "notices" | "sql" | "stats";
+
+export type NameMatchMode = "exact" | "prefix" | "contains";
+
+export type SortKey =
+  | "year_desc"
+  | "year_asc"
+  | "rank_asc"
+  | "score_desc"
+  | "name_asc";
+
+export interface SubjectSummary {
+  id: SubjectId;
+  records: number;
+  notices: number;
+  minYear: number | null;
+  maxYear: number | null;
+  parquetFile: string;
+  bytes: number;
+}
+
+export interface YearSubjectStat {
+  year: number;
+  subject: SubjectId;
+  records: number;
+  notices: number;
+}
+
+export interface ProvinceStat {
+  region: string;
+  total: number;
+  award1: number;
+  award2: number;
+  award3: number;
+}
+
+export interface SchoolStat {
+  school: string;
+  region: string;
+  total: number;
+  award1: number;
+  subjects: number;
+}
+
+export interface NoticeIssueItem {
+  id: number;
+  noticeId: number;
+  noticeTitle: string;
+  subject: SubjectId;
+  year: number | null;
+  url: string;
+  category: string;
+  reason: string;
+}
+
+export interface ManifestData {
+  version: string;
+  generatedAt: string;
+  totals: {
+    records: number;
+    notices: number;
+    sourceFiles: number;
+    issues: number;
+    distinctNames: number;
+    distinctSchools: number;
+    minYear: number;
+    maxYear: number;
+    parquetBytes: number;
+  };
+  subjects: SubjectSummary[];
+  facets: {
+    regions: [string, number][];
+    series: [string, number][];
+    stages: [string, number][];
+    grades: [string, number][];
+    provenances: [string, number][];
+    publicationStatuses: [string, number][];
+  };
+  stats: {
+    byYearSubject: YearSubjectStat[];
+    topProvinces: ProvinceStat[];
+    topSchools: SchoolStat[];
+    issues: NoticeIssueItem[];
+  };
+}
+
+export interface NoticeItem {
+  id: number;
+  url: string;
+  title: string;
+  subject: SubjectId;
+  series: string | null;
+  year: number | null;
+  edition: number | null;
+  stage: string | null;
+  recordType: string | null;
+  publisher: string | null;
+  region: string | null;
+  publishedAt: string | null;
+  publicationStatus: string | null;
+  status: string;
+  rowCount: number;
+  provenances: string[];
+  sourceCount: number;
+  issueCount: number;
+}
+
+/** Compact tuple from schools.json: [schoolName, totalRecords, primaryRegion] */
+export type SchoolTuple = [string, number, string];
+
+export interface SearchFilters {
+  name: string;
+  nameMode: NameMatchMode;
+  school: string;
+  schoolExact: boolean;
+  schools: string[]; // Merged multi-school filter from Entity Relation Graph
+  participantCode: string;
+  subjects: SubjectId[];
+  yearMin: string;
+  yearMax: string;
+  regions: string[];
+  awardLevels: string[]; // "1", "2", "3", "none"
+  series: string[];
+  stages: string[];
+  resultKeyword: string;
+  grade: string;
+  scoreMin: string;
+  scoreMax: string;
+  rankMax: string;
+  publicationStatuses: string[];
+  provenances: string[];
+  sort: SortKey;
+  pageSize: number;
+  page: number;
+}
+
+export interface RecordRow {
+  notice_id: number;
+  row_number: number;
+  source_index: number;
+  source_file_id: number;
+  name: string | null;
+  region: string | null;
+  school: string | null;
+  grade: string | null;
+  result: string | null;
+  award_level: number | null;
+  score: number | null;
+  rank: number | null;
+  province_award: string | null;
+  participant_code: string | null;
+  subject: SubjectId;
+  series: string | null;
+  year: number | null;
+  stage: string | null;
+  notice_title: string;
+  notice_url: string;
+  publication_status: string | null;
+  provenance: string;
+  reprint_url: string | null;
+  related_notice_url: string | null;
+  source_note: string | null;
+  source_url: string;
+  archive_member: string;
+  processing_method: string;
+  processing_note: string;
+}
+
+export type EnginePhase = "idle" | "booting" | "loading_data" | "ready" | "error";
+
+export interface EngineStatus {
+  phase: EnginePhase;
+  message: string;
+  loadedFiles: number;
+  totalFiles: number;
+  fromCache: boolean;
+  error?: string;
+}

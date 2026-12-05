@@ -1,0 +1,12 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/data/meta/manifest.json
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+
+/data/meta/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/data/parquet/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

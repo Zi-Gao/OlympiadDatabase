@@ -1,0 +1,208 @@
+import { useCallback, useEffect, useState } from "react";
+import type {
+  EngineStatus,
+  ManifestData,
+  NavTab,
+  NoticeItem,
+  RecordRow,
+  SchoolTuple,
+  SearchFilters,
+} from "./types/data";
+import { duckEngine } from "./lib/duckdb";
+import {
+  DEFAULT_FILTERS,
+  filtersToSearchParams,
+  searchParamsToFilters,
+} from "./lib/queryBuilder";
+import { Layout } from "./components/Layout";
+import { ProvenanceDrawer } from "./components/ProvenanceDrawer";
+import { EntityGraphModal, type GraphTarget } from "./components/EntityGraphModal";
+import { SearchPage } from "./pages/SearchPage";
+import { NoticesPage } from "./pages/NoticesPage";
+import { SqlWorkbenchPage } from "./pages/SqlWorkbenchPage";
+import { StatsPage } from "./pages/StatsPage";
+
+function getInitialTab(): NavTab {
+  const t = new URLSearchParams(window.location.search).get("tab");
+  if (t === "notices" || t === "sql" || t === "stats") return t;
+  return "search";
+}
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<NavTab>(getInitialTab);
+  const [dark, setDark] = useState<boolean>(() => {
+    const saved = localStorage.getItem("olympiad-theme");
+    if (saved === "dark") return true;
+    if (saved === "light") return false;
+    return false;
+  });
+
+  const [manifest, setManifest] = useState<ManifestData | null>(null);
+  const [notices, setNotices] = useState<NoticeItem[]>([]);
+  const [schools, setSchools] = useState<SchoolTuple[]>([]);
+  const [engineStatus, setEngineStatus] = useState<EngineStatus>(duckEngine.getStatus());
+
+  const [filters, setFilters] = useState<SearchFilters>(() =>
+    searchParamsToFilters(new URLSearchParams(window.location.search))
+  );
+  const [sqlText, setSqlText] = useState<string>("");
+  const [selectedRecord, setSelectedRecord] = useState<RecordRow | null>(null);
+  const [graphTarget, setGraphTarget] = useState<GraphTarget | null>(null);
+
+  // Sync dark mode class
+  useEffect(() => {
+    const root = document.documentElement;
+    if (dark) {
+      root.classList.add("dark");
+      localStorage.setItem("olympiad-theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("olympiad-theme", "light");
+    }
+  }, [dark]);
+
+  // Subscribe to DuckDB engine status
+  useEffect(() => duckEngine.subscribe(setEngineStatus), []);
+
+  // Load static metadata first, then boot DuckDB-WASM
+  useEffect(() => {
+    let cancelled = false;
+    async function boot() {
+      const mResp = await fetch("/data/meta/manifest.json");
+      if (!mResp.ok) throw new Error(`manifest.json HTTP ${mResp.status}`);
+      const m: ManifestData = await mResp.json();
+      if (cancelled) return;
+      setManifest(m);
+
+      // Start DuckDB-WASM loading in parallel with notices & schools metadata
+      duckEngine.init(m).catch(() => {});
+
+      const [nResp, sResp] = await Promise.all([
+        fetch(`/data/meta/notices.json?v=${encodeURIComponent(m.version)}`),
+        fetch(`/data/meta/schools.json?v=${encodeURIComponent(m.version)}`),
+      ]);
+      if (!cancelled && nResp.ok) setNotices(await nResp.json());
+      if (!cancelled && sResp.ok) setSchools(await sResp.json());
+    }
+    boot().catch((err) => {
+      console.error("Failed to load metadata:", err);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Sync filters & tab to URL query string
+  useEffect(() => {
+    const params = activeTab === "search" ? filtersToSearchParams(filters) : new URLSearchParams();
+    if (activeTab !== "search") params.set("tab", activeTab);
+    const qs = params.toString();
+    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, "", nextUrl);
+  }, [activeTab, filters]);
+
+  const handleOpenSql = useCallback((generatedSql: string) => {
+    setSqlText(generatedSql);
+    setActiveTab("sql");
+  }, []);
+
+  const handleFilterByPerson = useCallback((name: string) => {
+    setFilters({ ...DEFAULT_FILTERS, name, nameMode: "exact" });
+    setActiveTab("search");
+  }, []);
+
+  const handleFilterBySchool = useCallback((school: string) => {
+    setFilters({ ...DEFAULT_FILTERS, school, schoolExact: true });
+    setActiveTab("search");
+  }, []);
+
+  const handleSearchSchools = useCallback((schoolNames: string[]) => {
+    if (schoolNames.length === 1) {
+      setFilters({ ...DEFAULT_FILTERS, school: schoolNames[0], schoolExact: true });
+    } else {
+      setFilters({ ...DEFAULT_FILTERS, schools: schoolNames });
+    }
+    setActiveTab("search");
+  }, []);
+
+  const handleSearchPersonFromGraph = useCallback((name: string, schoolNames?: string[]) => {
+    setFilters({
+      ...DEFAULT_FILTERS,
+      name,
+      nameMode: "exact",
+      schools: schoolNames && schoolNames.length > 0 ? schoolNames : [],
+    });
+    setActiveTab("search");
+  }, []);
+
+  const handleJumpRegion = useCallback((region: string) => {
+    setFilters({ ...DEFAULT_FILTERS, regions: [region] });
+    setActiveTab("search");
+  }, []);
+
+  return (
+    <Layout
+      activeTab={activeTab}
+      onTabChange={setActiveTab}
+      engineStatus={engineStatus}
+      manifest={manifest}
+      dark={dark}
+      onToggleDark={() => setDark((d) => !d)}
+    >
+      {activeTab === "search" && (
+        <SearchPage
+          manifest={manifest}
+          schools={schools}
+          engineStatus={engineStatus}
+          filters={filters}
+          onFiltersChange={setFilters}
+          onOpenSql={handleOpenSql}
+          onSelectRecord={setSelectedRecord}
+          onOpenGraph={setGraphTarget}
+        />
+      )}
+
+      {activeTab === "notices" && (
+        <NoticesPage
+          notices={notices}
+          engineStatus={engineStatus}
+          onSelectRecord={setSelectedRecord}
+        />
+      )}
+
+      {activeTab === "sql" && (
+        <SqlWorkbenchPage
+          engineStatus={engineStatus}
+          initialSql={sqlText}
+          onSqlChange={setSqlText}
+        />
+      )}
+
+      {activeTab === "stats" && (
+        <StatsPage
+          manifest={manifest}
+          onJumpRegion={handleJumpRegion}
+          onJumpSchool={handleFilterBySchool}
+        />
+      )}
+
+      <ProvenanceDrawer
+        record={selectedRecord}
+        onClose={() => setSelectedRecord(null)}
+        onFilterByPerson={handleFilterByPerson}
+        onFilterBySchool={handleFilterBySchool}
+        onOpenGraph={setGraphTarget}
+      />
+
+      <EntityGraphModal
+        target={graphTarget}
+        schools={schools}
+        engineStatus={engineStatus}
+        onClose={() => setGraphTarget(null)}
+        onChangeTarget={setGraphTarget}
+        onSearchSchools={handleSearchSchools}
+        onSearchPerson={handleSearchPersonFromGraph}
+      />
+    </Layout>
+  );
+}
