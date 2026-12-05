@@ -370,5 +370,35 @@
     "method": "html_table",
     "method_basis": "recorded",
     "note": "从中华学习辅导网转载页面提取2018年第50届IChO国家集训队完整50人名单，并与2018年湖南省教育考试院保送生名单及IChO中国国家队4人（陈庆雨、聂翊宸、秦俊龙、王晨瑜）交叉核对一致。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/180006/634001930259488750.doc",
+    "file_name": "2010年中国数学奥林匹克竞赛获奖名单.doc",
+    "method": "doc_text",
+    "processing_note": "从中国科协2009-2010年度公示附件 .doc 经 textutil 转 HTML 解析三张奖级表提取，共 188 条（一等奖 42、二等奖 67、三等奖 79）。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/180006/634001930574488750.doc",
+    "file_name": "2009年第26届全国中学生物理竞赛决赛获奖名单.doc",
+    "method": "doc_text",
+    "processing_note": "从中国科协2009-2010年度公示附件 .doc 经 textutil 转 HTML 解析三张奖级表提取，共 280 条（一等奖 50、二等奖 98、三等奖 132），与标题总人数 280 一致。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/180006/634001930763863750.doc",
+    "file_name": "2009年第23届全国高中学生化学竞赛获奖学生名单.doc",
+    "method": "doc_text",
+    "processing_note": "从中国科协2009-2010年度公示附件 .doc 经 textutil 转文本按奖级逐行提取，共 189 条（一等奖 60、二等奖 76、三等奖 53）。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/180006/634001931208863750.doc",
+    "file_name": "2009年第18届全国中学生生物学竞赛获奖学生名单.doc",
+    "method": "doc_text",
+    "processing_note": "从中国科协2009-2010年度公示附件 .doc 经 textutil 转文本按双栏提取，共 123 条（一等奖 25、二等奖 37、三等奖 61；原件三等奖标题写 62 名但正文实列 61 人）。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/180006/634006194509170000.doc",
+    "file_name": "2009年全国青少年信息学奥林匹克联赛获奖名单.doc",
+    "method": "doc_text",
+    "processing_note": "从中国科协2009-2010年度公示附件 .doc 经 textutil 转 HTML 解析 29 个省级赛区表格提取，共 1079 条（含证书编号）。"
   }
 ]
