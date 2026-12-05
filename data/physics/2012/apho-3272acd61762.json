@@ -22,12 +22,36 @@
       "member": null,
       "file_type": "html",
       "method": "html_text",
-      "note": "2012年第13届APhO中国队8人全金，当前已核实具名选手2人（章逸飞、王贺明），其余6人待补。",
-      "rows": 2
+      "note": "结合APhO 2012官方会议纪要PDF(olimpicos.net/files/apho/APhO_2012_Minutes.pdf)及中学/高校报道核实5名金牌选手（含总分第一姚文杰43.60分、最佳理论刘尚），其余3人待补。",
+      "rows": 5
     }
   ],
   "issues": [],
   "records": [
+    {
+      "name": "姚文杰",
+      "region": "湖南",
+      "school": "湖南师大附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": 43.6,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘尚",
+      "region": "河北",
+      "school": "石家庄市第二中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
     {
       "name": "章逸飞",
       "region": "江苏",
@@ -42,6 +66,18 @@
     },
     {
       "name": "王贺明",
+      "region": "辽宁",
+      "school": "大连育明高级中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈鑫",
       "region": "辽宁",
       "school": "大连育明高级中学",
       "grade": null,

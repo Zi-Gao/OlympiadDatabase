@@ -22,8 +22,8 @@
       "member": null,
       "file_type": "html",
       "method": "html_text",
-      "note": "中国科协公告确认2013年第14届APhO中国队8人全金，结合北大/中学喜报核实具名选手3人（宋雪洋、鲍依木、周朋），其余5人待补。",
-      "rows": 3
+      "note": "中国科协公告(AID=19735)与CPS报道(id/909.do)确认8人全金，结合中学喜报核实5人（宋雪洋、鲍依木、周朋、梁昊、陈博），其余3人待补。",
+      "rows": 5
     }
   ],
   "issues": [],
@@ -56,6 +56,30 @@
       "name": "周朋",
       "region": "浙江",
       "school": "杭州学军中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "梁昊",
+      "region": "湖南",
+      "school": "湖南师大附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈博",
+      "region": "湖南",
+      "school": "湖南师大附中",
       "grade": null,
       "result": "金牌",
       "award_level": 1,
