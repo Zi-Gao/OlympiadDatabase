@@ -18,18 +18,30 @@ const BRANCH_KEYWORDS = [
   "国际部", "国际学校", "朝阳", "通州", "翠微", "航天城", "三亚", "白马湖", "钱江", "树兰", "台州",
 ];
 
+const GENERIC_SCHOOL_RE =
+  /^(第?[一二三四五六七八九十百0-9]+(中|中学|中学校|高级中学|完全中学|初级中学|实验中学|外国语学校)|实验中学|实验高级中学|高级中学|外国语学校|外国语中学|示范性高中|中学|附属中学|附中|师范大学附属中学|师范大学附中|师范大学第一附属中学|师范大学第二附属中学|大学附属中学|大学附中|师大附中)$/;
+
 export function normalizeSchoolName(raw: string): string {
   let s = raw.trim().replace(/\s+/g, "");
   s = s.replace(/（/g, "(").replace(/）/g, ")");
   s = s.replace(/\([^)]*\)/g, "");
   for (const p of PROVINCE_PREFIXES) {
     if (s.startsWith(p) && s.length - p.length >= 3) {
-      s = s.slice(p.length);
+      const rem = s.slice(p.length);
+      if (!GENERIC_SCHOOL_RE.test(rem)) {
+        s = rem;
+      }
       break;
     }
   }
-  // Strip city/district prefix like 宁波市 / 杭州市 / 宁波 / 杭州 if remainder is still >= 4 chars
-  s = s.replace(/^[\u4e00-\u9fa5]{2,3}[市区县]/, (m) => (s.length - m.length >= 3 ? "" : m));
+  const m = s.match(/^[\u4e00-\u9fa5]{2,3}[市区县]/);
+  if (m && s.length - m[0].length >= 3) {
+    const rem = s.slice(m[0].length);
+    if (!GENERIC_SCHOOL_RE.test(rem)) {
+      s = rem;
+    }
+  }
+  s = s.replace(/^([\u4e00-\u9fa5]{2,3})市(第?[一二三四五六七八九十]|实验|外国语|高级)/, "$1$2");
   return s;
 }
 

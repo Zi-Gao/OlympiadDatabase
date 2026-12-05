@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BarChart3, Database, FileText, Moon, Search, Sun, Terminal } from "lucide-react";
+import { BarChart3, Database, FileText, Moon, Search, Sun, Terminal, Trophy } from "lucide-react";
 import type { EngineStatus, ManifestData, NavTab } from "../types/data";
 import { formatNumber } from "../lib/labels";
 
@@ -15,6 +15,7 @@ interface Props {
 
 const TABS: { id: NavTab; label: string; icon: typeof Search }[] = [
   { id: "search", label: "检索", icon: Search },
+  { id: "rankings", label: "排行榜", icon: Trophy },
   { id: "notices", label: "公告", icon: FileText },
   { id: "sql", label: "SQL 控制台", icon: Terminal },
   { id: "stats", label: "统计与覆盖", icon: BarChart3 },

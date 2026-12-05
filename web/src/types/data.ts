@@ -1,6 +1,6 @@
 export type SubjectId = "math" | "physics" | "chemistry" | "biology" | "informatics";
 
-export type NavTab = "search" | "notices" | "sql" | "stats";
+export type NavTab = "search" | "rankings" | "notices" | "sql" | "stats";
 
 export type NameMatchMode = "exact" | "prefix" | "contains";
 
@@ -166,6 +166,51 @@ export interface RecordRow {
   archive_member: string;
   processing_method: string;
   processing_note: string;
+}
+
+export interface SchoolRankingItem {
+  school: string;
+  aliases: string[];
+  region: string;
+  totalScore: number;
+  decayedScore: number;
+  byRetireYear: Record<string, number>;
+  bySubject: Record<string, number>;
+  bySubjectDecayed: Record<string, number>;
+  intlGold: number;
+  selectionCount: number;
+  nationalGold: number;
+  regionalFirst: number;
+  studentCount: number;
+  activeStudents: number;
+}
+
+export interface PersonRankingItem {
+  name: string;
+  region: string;
+  schools: string[];
+  subjects: SubjectId[];
+  minYear: number;
+  maxYear: number;
+  retireYear: number;
+  retiredYears: number;
+  isActive: boolean;
+  totalScore: number;
+  decayedScore: number;
+  bySubject: Record<string, number>;
+  intlGold: number;
+  selectionCount: number;
+  nationalGold: number;
+  regionalFirst: number;
+  topAward: string;
+  eventCount: number;
+}
+
+export interface RankingsData {
+  refYear: number;
+  defaultDecay: number;
+  schools: SchoolRankingItem[];
+  persons: PersonRankingItem[];
 }
 
 export type EnginePhase = "idle" | "booting" | "loading_data" | "ready" | "error";

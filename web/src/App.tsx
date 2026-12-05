@@ -4,6 +4,7 @@ import type {
   ManifestData,
   NavTab,
   NoticeItem,
+  RankingsData,
   RecordRow,
   SchoolTuple,
   SearchFilters,
@@ -18,13 +19,14 @@ import { Layout } from "./components/Layout";
 import { ProvenanceDrawer } from "./components/ProvenanceDrawer";
 import { EntityGraphModal, type GraphTarget } from "./components/EntityGraphModal";
 import { SearchPage } from "./pages/SearchPage";
+import { RankingsPage } from "./pages/RankingsPage";
 import { NoticesPage } from "./pages/NoticesPage";
 import { SqlWorkbenchPage } from "./pages/SqlWorkbenchPage";
 import { StatsPage } from "./pages/StatsPage";
 
 function getInitialTab(): NavTab {
   const t = new URLSearchParams(window.location.search).get("tab");
-  if (t === "notices" || t === "sql" || t === "stats") return t;
+  if (t === "rankings" || t === "notices" || t === "sql" || t === "stats") return t;
   return "search";
 }
 
@@ -40,6 +42,7 @@ export default function App() {
   const [manifest, setManifest] = useState<ManifestData | null>(null);
   const [notices, setNotices] = useState<NoticeItem[]>([]);
   const [schools, setSchools] = useState<SchoolTuple[]>([]);
+  const [rankings, setRankings] = useState<RankingsData | null>(null);
   const [engineStatus, setEngineStatus] = useState<EngineStatus>(duckEngine.getStatus());
 
   const [filters, setFilters] = useState<SearchFilters>(() =>
@@ -77,12 +80,14 @@ export default function App() {
       // Start DuckDB-WASM loading in parallel with notices & schools metadata
       duckEngine.init(m).catch(() => {});
 
-      const [nResp, sResp] = await Promise.all([
+      const [nResp, sResp, rResp] = await Promise.all([
         fetch(`/data/meta/notices.json?v=${encodeURIComponent(m.version)}`),
         fetch(`/data/meta/schools.json?v=${encodeURIComponent(m.version)}`),
+        fetch(`/data/meta/rankings.json?v=${encodeURIComponent(m.version)}`),
       ]);
       if (!cancelled && nResp.ok) setNotices(await nResp.json());
       if (!cancelled && sResp.ok) setSchools(await sResp.json());
+      if (!cancelled && rResp.ok) setRankings(await rResp.json());
     }
     boot().catch((err) => {
       console.error("Failed to load metadata:", err);
@@ -158,6 +163,15 @@ export default function App() {
           onFiltersChange={setFilters}
           onOpenSql={handleOpenSql}
           onSelectRecord={setSelectedRecord}
+          onOpenGraph={setGraphTarget}
+        />
+      )}
+
+      {activeTab === "rankings" && (
+        <RankingsPage
+          rankings={rankings}
+          onJumpSchool={handleFilterBySchool}
+          onJumpPerson={handleSearchPersonFromGraph}
           onOpenGraph={setGraphTarget}
         />
       )}

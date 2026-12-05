@@ -39,6 +39,7 @@ import {
   hasActiveFilters,
 } from "../lib/queryBuilder";
 import { clusterPersonRecords } from "../lib/entityGraph";
+import { scorePersonCluster } from "../lib/scoring";
 import type { GraphTarget } from "../components/EntityGraphModal";
 import { duckEngine } from "../lib/duckdb";
 import { AwardBadge, ProvenanceTag, PubStatusTag, SubjectTag } from "../components/AwardBadge";
@@ -652,7 +653,9 @@ export function SearchPage({
               未找到匹配记录，请尝试放宽筛选条件或切换姓名匹配模式。
             </div>
           ) : (
-            personGroups.map((group) => (
+            personGroups.map((group) => {
+              const score = scorePersonCluster(group);
+              return (
               <div
                 key={group.key}
                 className="rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] overflow-hidden"
@@ -679,12 +682,28 @@ export function SearchPage({
                       ))}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      title={
+                        score.isActive
+                          ? "现役选手（未退役，衰减系数 1.00）"
+                          : `退役约 ${score.retiredYears} 年（默认 λ=0.80 衰减后积分）`
+                      }
+                      className="inline-flex items-center gap-1.5 rounded bg-[#f4f4f5] dark:bg-[#18181b] px-2 py-0.5 font-mono text-[11px] tabular-nums"
+                    >
+                      <span className="font-semibold text-[#09090b] dark:text-[#fafafa]">
+                        衰减 {formatNumber(Math.round(score.decayedScore))}
+                      </span>
+                      <span className="text-[#a1a1aa]">/</span>
+                      <span className="text-[#71717a]">
+                        总 {formatNumber(Math.round(score.totalScore))}
+                      </span>
+                    </span>
                     <span className="font-mono text-[11px] text-[#71717a] tabular-nums">
                       {group.minYear === group.maxYear
                         ? group.minYear
                         : `${group.minYear}–${group.maxYear}`}{" "}
-                      · {group.records.length} 条记录
+                      · {group.records.length} 条
                     </span>
                     <button
                       type="button"
@@ -738,7 +757,8 @@ export function SearchPage({
                   ))}
                 </div>
               </div>
-            ))
+              );
+            })
           )}
         </div>
       ) : (
