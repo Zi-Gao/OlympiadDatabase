@@ -406,5 +406,125 @@
     "method": "html_text",
     "method_basis": "recorded",
     "processing_note": "从APhO 2015官方成绩册转载提取中国一队8人及东道主二队8人共16名金牌选手（含中英文姓名），并用中国物理学会赛后报道（id/904.do）核实总人数、全金及前三名（赵今超45.5分第一、林子阳第二、李佳宸第三），再用第31届全国决赛（cpho-b53ff6de8549.json）逐人校对省市与学校。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/L2l8jqy2",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛广东赛区一等奖名单（5张公示图，read_file多模态识读，88人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/r21kEDAO",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛北京赛区一等奖名单（2张公示图，read_file多模态识读，75人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/p2NMGKyw",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛四川赛区一等奖名单（1张公示图，read_file多模态识读，92人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/1zp5EPmO",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛重庆赛区一等奖名单（1张公示图，read_file多模态识读，75人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/jOv3nN5w",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛上海赛区一等奖名单（1张公示图，read_file多模态识读，84人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/xO3EYlN2",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛山西赛区一等奖名单（1张公示图，read_file多模态识读，69人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/A2BpQLMO",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛河北赛区一等奖名单（3张公示图，read_file多模态识读并对照汇总表核验78人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/E2JbyPl2",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛湖北赛区一等奖名单（1张公示图，read_file多模态识读，82人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/kzLkPqa2",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛福建赛区一等奖名单（2张公示图，read_file多模态识读，67人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/v2PPmNM2",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛新疆赛区一等奖名单（2张公示图，read_file多模态识读，36人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/A2Bp4QrO",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛黑龙江赛区一等奖名单（2张公示图，read_file多模态识读，78人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/bO9x7lMz",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛广西赛区一等奖名单（2张公示图，read_file多模态识读，55人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/L2l8jXp2",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛安徽赛区一等奖名单（5张公示图，read_file多模态识读，81人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/qO05mVMw",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛贵州赛区一等奖名单（1张公示图，read_file多模态识读，41人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/QObjgdGO",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛湖南赛区一等奖名单（1张公示图，read_file多模态识读，28人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/9OXJQ3Q2",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛山东赛区一等奖名单（read_file多模态识读并对照分布表核验83人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/AO5k0QZ2",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛天津赛区一等奖名单（1张公示图，read_file多模态识读，75人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/12dKVZAw",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛辽宁赛区一等奖名单（1张公示图，read_file多模态识读，78人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/ROEJbDKw",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛内蒙古赛区一等奖名单（1张公示图，read_file多模态识读，37人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/KOoK5jyO",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛吉林赛区一等奖名单（1张公示图，read_file多模态识读，76人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/Ewj386Y2",
+    "method": "image_transcription",
+    "processing_note": "2020年全国高中数学联赛云南赛区一等奖名单（1张公示图，read_file多模态识读，40人）"
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/d5d0cab0-8e17-4cd6-8b38-c5703dd13122.pdf",
+    "method": "pdf_text",
+    "processing_note": "2020年全国高中数学联赛江西赛区一等奖名单（自主选拔在线转载PDF文字层提取，72人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/eOGYGRE2",
+    "method": "html_table",
+    "processing_note": "2020年全国高中数学联赛宁夏赛区一等奖名单（HTML表格直接提取，36人）"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/XwyZ1xj2",
+    "method": "html_table",
+    "processing_note": "2020年全国高中数学联赛河南赛区一等奖名单（HTML表格直接提取，95人）"
   }
 ]

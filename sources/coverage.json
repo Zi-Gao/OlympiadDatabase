@@ -13600,6 +13600,25 @@
       "data_file": "data/physics/2015/apho-1ae210894fd3.json",
       "row_count": 16,
       "issues": []
+    },
+    {
+      "subject": "math",
+      "series": "math-league",
+      "year": 2020,
+      "stage": "regional",
+      "title": "2020年全国高中数学联赛一等奖名单（24省区汇总）",
+      "url": "https://app.gaokaozhitongche.com/news/h/0O75Pja2",
+      "catalog_url": "https://www.cms.org.cn/competition/NationalHighSchoolMathematicsLeague.html",
+      "publisher": "中国数学会",
+      "status": "partial",
+      "data_file": "data/math/2020/math-league-2020.json",
+      "row_count": 1621,
+      "edition": null,
+      "record_type": "awards",
+      "region": null,
+      "published_at": null,
+      "publication_status": "published",
+      "issues": []
     }
   ],
   "catalog_errors": []
