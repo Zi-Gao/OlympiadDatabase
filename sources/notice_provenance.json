@@ -217,12 +217,10 @@
     "https://www.cms.org.cn/upload/editor/file/20201129/29103613863.pdf": "primary"
   },
   "https://www.cms.org.cn/competition.html#imo-2027-selection": {
-    "provenance": "primary",
-    "source_note": "依据中国数学会官网发布的2026年CMO官方获奖名单前60名（M26001至M26060）提取，归入2027年IMO国家集训队。"
+    "https://www.cms.org.cn/upload/file/2026/1205/1796472569_f9488c86796ac05d.xlsx": "primary"
   },
   "https://www.cms.org.cn/upload/file/2026/1205/1796472569_f9488c86796ac05d.xlsx": {
-    "provenance": "primary",
-    "source_note": "中国数学会官网发布的第42届全国中学生数学奥林匹克竞赛（决赛）官方获奖名单xlsx。"
+    "https://www.cms.org.cn/upload/file/2026/1205/1796472569_f9488c86796ac05d.xlsx": "primary"
   },
   "https://www.cps-net.org.cn/Home/Content/show/id/5690.do": {
     "https://apho2026.kr/en/APhO_2026_ranking.pdf": "primary"
@@ -655,87 +653,61 @@
     "https://cpho.pku.edu.cn/info/1075/1222.htm": "primary"
   },
   "http://www.botany.org.cn/swxjs/swxjs_56644/201809/t20180906_584963.html#selection": {
-    "provenance": "primary",
-    "reprint_url": null,
-    "source_note": "依据2018年第27届全国中学生生物学竞赛决赛官方名单，按总分前50名提取（第50名57.0907分，第51名56.9238分，无并列），归档至IBO 2019。"
+    "http://www.botany.org.cn/swxjs/swxjs_56644/201809/P020250623506695208160.pdf": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2018/2018-07-23/710385.shtml#selection": {
-    "provenance": "primary",
-    "reprint_url": null,
-    "source_note": "依据CCF NOI2018官方获奖名单，按金牌前50名提取（第50名456分，第51名452分，无并列），归档至IOI 2019。"
+    "https://www.noi.cn/ccf/file/do?fid=gmhqLRqj&attach=n": "primary"
   },
   "https://www.cms.org.cn/upload/file/1711/218779.pdf#selection": {
-    "provenance": "primary",
-    "reprint_url": null,
-    "source_note": "依据2017年第33届中国数学奥林匹克（决赛）官方名单前60名提取，归档至2018年数学国家集训队。"
+    "https://www.cms.org.cn/upload/file/1711/218779.pdf": "primary"
   },
   "https://www.czs.org.cn/swjs/tz/art/2017/art_4263644f04a040cc95472cd01544136e.html#selection": {
-    "provenance": "primary",
-    "reprint_url": null,
-    "source_note": "依据2017年第26届全国中学生生物学竞赛决赛官方名单前50名提取，归档至IBO 2018。"
+    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/F47B9E6CACBF4552F3D07383B3970ADE.zip": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2017/2017-07-25/710379.shtml#selection": {
-    "provenance": "primary",
-    "reprint_url": null,
-    "source_note": "依据CCF NOI2017官方获奖名单，按金牌前50名提取（第50名438分，第51名436分，无并列），归档至IOI 2018。"
+    "https://www.noi.cn/ccf/file/do?fid=8Y7EFHHQ&attach=n": "primary"
   },
   "https://www.cms.org.cn/upload/editor/file/20170116/16132811077.pdf#selection": {
-    "provenance": "primary",
-    "source_note": "依据2015年中国数学奥林匹克官方获奖名单按名次（第1-60名）提取，赛事年份归入对应的IMO 2016。"
+    "https://www.cms.org.cn/upload/editor/file/20170116/16132811077.pdf": "primary"
   },
   "https://www.czs.org.cn/swjs/swjs/art/2015/art_123379bc8dbf49bf9cbb284a4482423e.html#selection": {
-    "provenance": "primary",
-    "source_note": "依据2015年第24届全国中学生生物学竞赛官方获奖名单前50名提取，赛事年份归入对应的IBO 2016。"
+    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5mq8YvlpVY3RFLEuQlpABWAdwRuxv%2FvH3a4JKACNPXqqVqSDNb3gFlq7cMD4hZT6uXqKhkAcLfJLKDMKOv3hBbW8IphNvn4OEyeSdTDB6UoyfqTBdg78NOjoivVGnrYrEg%3D&fileName=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E5%B1%8A%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.pdf": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2015/2015-07-23/710364.shtml#selection": {
-    "provenance": "primary",
-    "source_note": "依据NOI 2015官方获奖名单金牌前50名提取，赛事年份归入对应的IOI 2016。"
+    "https://www.noi.cn/ccf/file/do?fid=GDBMTjQT&attach=n": "primary"
   },
   "http://www.botany.org.cn/swxjs/swxjs_56644/201609/t20160926_584962.html#selection": {
-    "provenance": "primary",
-    "source_note": "依据2016年第25届全国中学生生物学竞赛官方获奖名单（名次1-50）提取，赛事年份归入对应的IBO 2017。"
+    "http://www.botany.org.cn/swxjs/swxjs_56644/201609/t20160926_584962.html": "primary"
   },
   "https://www.chemsoc.org.cn/notice/a1010.html#selection": {
-    "provenance": "primary",
-    "source_note": "依据2016年第30届中国化学奥林匹克（决赛）官方获奖名单前50名提取，赛事年份归入对应的IChO 2017。"
+    "https://img.chemsoc.org.cn/files/2016/12/30%D0%B9.pdf": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2016/2016-08-01/710372.shtml#selection": {
-    "provenance": "primary",
-    "source_note": "依据NOI 2016官方获奖名单金牌前50名提取，赛事年份归入对应的IOI 2017。"
+    "https://www.noi.cn/ccf/file/do?fid=2jRRLmjF&attach=n": "primary"
   },
   "https://www.cms.org.cn/upload/editor/file/20170116/16153419748.pdf#selection": {
-    "provenance": "primary",
-    "source_note": "按第30届中国数学奥林匹克官方获奖名单前60名提取，归档至IMO 2015。"
+    "https://www.cms.org.cn/upload/editor/file/20170116/16153419748.pdf": "primary"
   },
   "http://www.botany.org.cn/swxjs/swxjs_56644/201512/t20151211_584960.html#selection": {
-    "provenance": "primary",
-    "source_note": "按第23届全国中学生生物学竞赛一等奖（前50名）提取，归档至IBO 2015。"
+    "http://www.botany.org.cn/swxjs/swxjs_56644/201512/t20151211_584960.html": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2014/2014-08-01/710357.shtml#selection": {
-    "provenance": "primary",
-    "source_note": "按CCF NOI2014正式选手获奖名单总分前50名提取（第50名533分，第51名532分无并列），归档至IOI 2015。"
+    "https://www.noi.cn/ccf/file/do?fid=RfRYN8Dh&attach=n": "primary"
   },
   "https://www.cms.org.cn/upload/editor/file/20170116/16154936002.pdf#selection": {
-    "provenance": "primary",
-    "source_note": "按第29届中国数学奥林匹克官方获奖名单前60名提取（第61名陆一平rank=61），归档至IMO 2014。"
+    "https://www.cms.org.cn/upload/editor/file/20170116/16154936002.pdf": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2013/2013-07-23/710352.shtml#selection": {
-    "provenance": "primary",
-    "source_note": "按CCF NOI2013正式选手获奖名单金牌（52人，第50-52名同为373分并列金牌）提取，归档至IOI 2014。"
+    "https://www.noi.cn/ccf/contentcore/resource/download?ID=136431": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2012/2012-08-07/710346.shtml#selection": {
-    "provenance": "primary",
-    "source_note": "按CCF NOI2012正式选手获奖名单总分前50名提取（第50名438分，第51名437分无并列），归档至IOI 2013。"
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=309983": "primary"
   },
   "https://www.chemsoc.org.cn/notice/a2740.html#selection": {
-    "provenance": "reprint_verified",
-    "reprint_url": "https://zj.qinxue100.com/news/zzzs/119551.html",
-    "source_note": "依据公开转载（秦学教育）确认2019年第51届IChO国家集训队50人名单，并与中国化学会第32届决赛官方获奖名单逐人校对姓名与学校（50/50全部匹配），补齐截断省份，归档至IChO 2019。"
+    "https://img.chemsoc.org.cn/web/2018/12/%E7%AC%AC32%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%86%B3%E8%B5%9B%EF%BC%89%E6%9A%A8%E5%86%AC%E4%BB%A4%E8%90%A5%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf": "reprint_verified"
   },
   "https://www.xxfdw.com/cdetail/22.html": {
-    "provenance": "reprint",
-    "reprint_url": "https://www.xxfdw.com/cdetail/22.html",
-    "source_note": "从中华学习辅导网转载页面提取2018年第50届IChO国家集训队完整50人名单，并与2018年湖南省教育考试院保送生名单及IChO中国国家队4人（陈庆雨、聂翊宸、秦俊龙、王晨瑜）交叉核对一致。"
+    "https://www.xxfdw.com/cdetail/22.html": "reprint"
   },
   "https://www.xiaoxiaotong.org/AttachFile/180006/634001930259488750.doc": {
     "https://www.xiaoxiaotong.org/AttachFile/180006/634001930259488750.doc": "primary"
@@ -753,9 +725,7 @@
     "https://www.xiaoxiaotong.org/AttachFile/180006/634006194509170000.doc": "primary"
   },
   "https://www.cps-net.org.cn/Science/Content/show/id/904.do": {
-    "provenance": "reprint_verified",
-    "reprint_url": "https://www.scribd.com/document/423000355/01-1435285787-7577",
-    "source_note": "从APhO 2015官方成绩册转载提取中国一队8人及东道主二队8人共16名金牌选手（含中英文姓名），并用中国物理学会赛后报道（id/904.do）核实总人数、全金及前三名（赵今超45.5分第一、林子阳第二、李佳宸第三），再用第31届全国决赛（cpho-b53ff6de8549.json）逐人校对省市与学校。"
+    "https://www.scribd.com/document/423000355/01-1435285787-7577": "reprint_verified"
   },
   "https://app.gaokaozhitongche.com/news/h/0O75Pja2": {
     "https://app.gaokaozhitongche.com/news/h/L2l8jqy2": "reprint",
@@ -784,59 +754,40 @@
     "https://app.gaokaozhitongche.com/news/h/XwyZ1xj2": "reprint"
   },
   "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2000": {
-    "provenance": "reprint",
-    "source_note": "从高考网《中国参加历届亚洲物理奥林匹克竞赛APhO成绩》汇总报道提取2000年第1届中国队具名选手（4金1银）。",
-    "reprint_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml"
+    "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml": "reprint"
   },
   "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2002": {
-    "provenance": "reprint",
-    "source_note": "从高考网汇总报道提取2002年第3届中国队7名具名金牌选手（另有1名银牌选手报道未具名）。",
-    "reprint_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml"
+    "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml": "reprint"
   },
   "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2004": {
-    "provenance": "reprint",
-    "source_note": "从高考网汇总报道提取2004年第5届中国队全部8名具名选手（6金1银1表扬）。",
-    "reprint_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml"
+    "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml": "reprint"
   },
   "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2005": {
-    "provenance": "reprint",
-    "source_note": "从高考网汇总报道提取2005年第6届中国队6名具名选手（5金1银，另有上海2名金牌选手报道未具名）。",
-    "reprint_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml"
+    "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml": "reprint"
   },
   "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2006": {
-    "provenance": "reprint",
-    "source_note": "从高考网汇总报道提取2006年第7届中国队全部8名具名金牌选手。",
-    "reprint_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml"
+    "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml": "reprint"
   },
   "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2007": {
-    "provenance": "reprint_verified",
-    "source_note": "从高考网汇总报道提取2007年第8届上海主场中国一、二队12名具名选手，并结合中国科协公示(AID=2623)核对杨运43.30分总分第一。",
-    "reprint_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml"
+    "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml": "reprint_verified"
   },
   "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=3026": {
-    "provenance": "primary",
-    "source_note": "从中国科协青少年科技中心官方赛后公告提取全部8名金牌选手，生僻字“廉骉”经高考网汇总核实。"
+    "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=3026": "primary"
   },
   "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=4735": {
-    "provenance": "primary",
-    "source_note": "从中国科协青少年科技中心官方赛后公告提取全部8名金牌选手及名次。"
+    "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=4735": "primary"
   },
   "https://www.xiaoxiaotong.org/news/articleview.aspx?AID=14556": {
-    "provenance": "primary",
-    "source_note": "从中国科协平台发布的中国物理学会官方赛后报道提取全部8名金牌选手。"
+    "https://www.xiaoxiaotong.org/news/articleview.aspx?AID=14556": "primary"
   },
   "https://www.cps-net.org.cn/#apho2012": {
-    "provenance": "secondary_archive",
-    "source_note": "结合APhO 2012官方会议纪要PDF(olimpicos.net/files/apho/APhO_2012_Minutes.pdf)及中学/高校报道核实5名金牌选手（含总分第一姚文杰43.60分、最佳理论刘尚），其余3人待补。"
+    "https://www.cps-net.org.cn/#apho2012": "secondary_archive"
   },
   "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=19735": {
-    "provenance": "primary",
-    "source_note": "中国科协公告(AID=19735)与CPS报道(id/909.do)确认8人全金，结合中学喜报核实5人（宋雪洋、鲍依木、周朋、梁昊、陈博），其余3人待补。"
+    "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=19735": "primary"
   },
   "http://www.mathoe.com/dispbbs.asp?boardid=47&id=389": {
-    "provenance": "reprint",
-    "reprint_url": "http://www.mathoe.com/dispbbs.asp?boardid=47&id=389",
-    "source_note": "从中国数学奥林匹克教育网(mathoe.com)转载帖提取2006年第21届CMO一等奖（金牌/集训队）全部27人名单；二、三等奖名单待补。"
+    "http://www.mathoe.com/dispbbs.asp?boardid=47&id=389": "reprint"
   },
   "https://www.xiaoxiaotong.org/AttachFile/180006/634001931872613750.doc": {
     "https://www.xiaoxiaotong.org/AttachFile/180006/634001931872613750.doc": "primary"
@@ -866,31 +817,22 @@
     "http://www.renhuiedu.cn/renhuiedu/shownews.asp?id=411": "reprint"
   },
   "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=3824": {
-    "provenance": "primary",
-    "source_note": "从中国科协公示(xiaoxiaotong.org AID=3824)附件DOC提取3张内嵌JPG图像，经read_file多模态逐页识读并核验一等奖50名、二等奖65名、三等奖44名共159人。"
+    "https://www.xiaoxiaotong.org/AttachFile/180705/633639965156507500.doc": "primary"
   },
   "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=1749": {
-    "provenance": "primary",
-    "source_note": "从中国科协公示(xiaoxiaotong.org AID=1749)HTML正文双栏表提取全部90人名单（一等奖18名、二等奖27名、三等奖45名）。"
+    "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=1749": "primary"
   },
   "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=1742": {
-    "provenance": "primary",
-    "source_note": "从中国科协公示(xiaoxiaotong.org AID=1742)HTML正文提取全国各省区一等奖共566人（含证书编号B05xxxx）。"
+    "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=1742": "primary"
   },
   "http://www.mathoe.com/dispbbs.asp?boardid=47&id=388": {
-    "provenance": "reprint",
-    "reprint_url": "http://www.mathoe.com/dispbbs.asp?boardid=47&id=388",
-    "source_note": "从中国数学奥林匹克教育网(mathoe.com id=388)转载帖提取2005年第20届CMO一、二、三等奖共131条记录。"
+    "http://www.mathoe.com/dispbbs.asp?boardid=47&id=388": "reprint"
   },
   "http://www.mathoe.com/dispbbs.asp?boardid=47&id=393": {
-    "provenance": "reprint",
-    "reprint_url": "http://www.mathoe.com/dispbbs.asp?boardid=47&id=393",
-    "source_note": "从中国数学奥林匹克教育网(mathoe.com id=393)转载帖提取2004年第19届CMO一、二、三等奖共90条记录。"
+    "http://www.mathoe.com/dispbbs.asp?boardid=47&id=393": "reprint"
   },
   "http://www.mathoe.com/dispbbs.asp?boardid=47&id=390": {
-    "provenance": "reprint",
-    "reprint_url": "http://www.mathoe.com/dispbbs.asp?boardid=47&id=390",
-    "source_note": "从中国数学奥林匹克教育网(mathoe.com id=390)转载帖提取2003年第18届CMO一、二、三等奖共128条记录。"
+    "http://www.mathoe.com/dispbbs.asp?boardid=47&id=390": "reprint"
   },
   "https://blog.sina.com.cn/s/blog_4ee63ce90102dwts.html": {
     "https://blog.sina.com.cn/s/blog_4ee63ce90102dwts.html": "reprint"
