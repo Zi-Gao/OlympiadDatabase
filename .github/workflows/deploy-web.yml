@@ -1,0 +1,178 @@
+name: Deploy Web to GitHub Pages & Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/**"
+      - "sources/**"
+      - "scripts/build_database.py"
+      - "scripts/source_files.py"
+      - "scripts/export_web_data.py"
+      - "requirements-web.txt"
+      - "web/**"
+      - ".github/workflows/deploy-web.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: "deploy-web"
+  cancel-in-progress: true
+
+jobs:
+  prepare-data:
+    name: Build SQLite & Export Parquet/JSON
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements-web.txt
+
+      - name: Install export dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements-web.txt
+
+      - name: Rebuild SQLite database from data/ and sources/
+        run: python scripts/build_database.py
+
+      - name: Export Parquet partitions, metadata, and rankings
+        run: python scripts/export_web_data.py
+
+      - name: Upload web static data artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-data
+          path: web/public/data
+          retention-days: 1
+
+  deploy-github-pages:
+    name: Deploy to GitHub Pages
+    needs: prepare-data
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download web static data
+        uses: actions/download-artifact@v4
+        with:
+          name: web-data
+          path: web/public/data
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install frontend dependencies
+        working-directory: web
+        run: pnpm install --frozen-lockfile
+
+      - name: Build for GitHub Pages
+        working-directory: web
+        env:
+          # Override with repo variable GITHUB_PAGES_BASE=/ if using a custom domain
+          VITE_BASE: ${{ vars.GITHUB_PAGES_BASE || format('/{0}/', github.event.repository.name) }}
+        run: pnpm build
+
+      - name: Add SPA fallback and .nojekyll
+        run: |
+          cp web/dist/index.html web/dist/404.html
+          touch web/dist/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  deploy-cloudflare-pages:
+    name: Deploy to Cloudflare Pages
+    needs: prepare-data
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Cloudflare secrets
+        id: cf-check
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping Cloudflare Pages deployment because CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secret is not set."
+          fi
+
+      - name: Download web static data
+        if: steps.cf-check.outputs.enabled == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: web-data
+          path: web/public/data
+
+      - name: Set up pnpm
+        if: steps.cf-check.outputs.enabled == 'true'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        if: steps.cf-check.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install frontend dependencies
+        if: steps.cf-check.outputs.enabled == 'true'
+        working-directory: web
+        run: pnpm install --frozen-lockfile
+
+      - name: Build for Cloudflare Pages
+        if: steps.cf-check.outputs.enabled == 'true'
+        working-directory: web
+        env:
+          VITE_BASE: /
+        run: pnpm build
+
+      - name: Publish to Cloudflare Pages
+        if: steps.cf-check.outputs.enabled == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: web
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'olympiad-database' }}

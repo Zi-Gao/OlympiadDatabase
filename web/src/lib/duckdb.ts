@@ -119,10 +119,11 @@ class DuckDBEngine {
       loadedFiles: 0,
     });
 
-    // Fetch all 9 Parquet files in parallel (total ~9-11 MiB)
+    // Fetch all 9 Parquet files in parallel (total ~11.4 MiB)
+    const base = import.meta.env.BASE_URL;
     await Promise.all(
       PARQUET_FILES.map(async (fileName) => {
-        const url = `/data/parquet/${fileName}?v=${encodeURIComponent(manifest.version)}`;
+        const url = `${base}data/parquet/${fileName}?v=${encodeURIComponent(manifest.version)}`;
         let buf: ArrayBuffer;
 
         const cached = cache ? await cache.match(url) : undefined;

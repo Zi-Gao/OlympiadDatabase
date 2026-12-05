@@ -71,7 +71,8 @@ export default function App() {
   useEffect(() => {
     let cancelled = false;
     async function boot() {
-      const mResp = await fetch("/data/meta/manifest.json");
+      const base = import.meta.env.BASE_URL;
+      const mResp = await fetch(`${base}data/meta/manifest.json`);
       if (!mResp.ok) throw new Error(`manifest.json HTTP ${mResp.status}`);
       const m: ManifestData = await mResp.json();
       if (cancelled) return;
@@ -81,9 +82,9 @@ export default function App() {
       duckEngine.init(m).catch(() => {});
 
       const [nResp, sResp, rResp] = await Promise.all([
-        fetch(`/data/meta/notices.json?v=${encodeURIComponent(m.version)}`),
-        fetch(`/data/meta/schools.json?v=${encodeURIComponent(m.version)}`),
-        fetch(`/data/meta/rankings.json?v=${encodeURIComponent(m.version)}`),
+        fetch(`${base}data/meta/notices.json?v=${encodeURIComponent(m.version)}`),
+        fetch(`${base}data/meta/schools.json?v=${encodeURIComponent(m.version)}`),
+        fetch(`${base}data/meta/rankings.json?v=${encodeURIComponent(m.version)}`),
       ]);
       if (!cancelled && nResp.ok) setNotices(await nResp.json());
       if (!cancelled && sResp.ok) setSchools(await sResp.json());
