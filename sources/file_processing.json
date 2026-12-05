@@ -671,5 +671,23 @@
     "method": "html_text",
     "method_basis": "recorded",
     "processing_note": "从中国数学奥林匹克教育网(mathoe.com id=390)转载帖提取2003年第18届CMO一、二、三等奖共3条记录。"
+  },
+  {
+    "url": "https://blog.sina.com.cn/s/blog_4ee63ce90102dwts.html",
+    "file_name": "2011年第25届全国高中学生化学竞赛决赛（冬令营）获奖名单.html",
+    "method": "html_table",
+    "processing_note": "从新浪博客（教子砖家梦里江河）转载表格提取，共 263 条（一等奖/金牌 85、二等奖/银牌 112、三等奖/铜牌 66），与该届全部 263 名参赛选手人数完全一致。"
+  },
+  {
+    "url": "https://blog.sina.com.cn/s/blog_4ee63ce90102dyyq.html",
+    "file_name": "2012年第27届中国数学奥林匹克获奖名单.html",
+    "method": "html_table",
+    "processing_note": "从新浪博客（教子砖家梦里江河）转载表格提取，共 173 条（含姓名、学校、省市）。"
+  },
+  {
+    "url": "https://blog.sina.com.cn/s/blog_4ee63ce901017l4m.html",
+    "file_name": "2010年第19届全国中学生生物学竞赛获奖学生名单.html",
+    "method": "html_text",
+    "processing_note": "从新浪博客（教子砖家梦里江河）转载正文第二部分全国决赛名单提取，共 115 条（一/二/三等奖）。"
   }
 ]
