@@ -249,5 +249,40 @@
     "method": "derived_selection",
     "method_basis": "recorded",
     "processing_note": "依据官方全国决赛名单（2021年国际物理奥林匹克国家集训队（据第37届全国中学生物理竞赛决赛名单））按选拔规则提取前50名。"
+  },
+  {
+    "url": "http://www.botany.org.cn/swxjs/swxjs_56644/201809/t20180906_584963.html#selection",
+    "source_url": "http://www.botany.org.cn/swxjs/swxjs_56644/201809/P020250623506695208160.pdf",
+    "method": "pdf_text",
+    "method_basis": "recorded",
+    "note": "依据2018年第27届全国中学生生物学竞赛决赛官方名单，按总分前50名提取（第50名57.0907分，第51名56.9238分，无并列），归档至IBO 2019。"
+  },
+  {
+    "url": "https://www.noi.cn/hjmd/mdgs/2018/2018-07-23/710385.shtml#selection",
+    "source_url": "https://www.noi.cn/ccf/file/do?fid=gmhqLRqj&attach=n",
+    "method": "html_table",
+    "method_basis": "recorded",
+    "note": "依据CCF NOI2018官方获奖名单，按金牌前50名提取（第50名456分，第51名452分，无并列），归档至IOI 2019。"
+  },
+  {
+    "url": "https://www.cms.org.cn/upload/file/1711/218779.pdf#selection",
+    "source_url": "https://www.cms.org.cn/upload/file/1711/218779.pdf",
+    "method": "pdf_text",
+    "method_basis": "recorded",
+    "note": "依据2017年第33届中国数学奥林匹克（决赛）官方名单前60名提取，归档至2018年数学国家集训队。"
+  },
+  {
+    "url": "https://www.czs.org.cn/swjs/tz/art/2017/art_4263644f04a040cc95472cd01544136e.html#selection",
+    "source_url": "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/F47B9E6CACBF4552F3D07383B3970ADE.zip",
+    "method": "html_table",
+    "method_basis": "recorded",
+    "note": "依据2017年第26届全国中学生生物学竞赛决赛官方名单前50名提取，归档至IBO 2018。"
+  },
+  {
+    "url": "https://www.noi.cn/hjmd/mdgs/2017/2017-07-25/710379.shtml#selection",
+    "source_url": "https://www.noi.cn/ccf/file/do?fid=8Y7EFHHQ&attach=n",
+    "method": "html_table",
+    "method_basis": "recorded",
+    "note": "依据CCF NOI2017官方获奖名单，按金牌前50名提取（第50名438分，第51名436分，无并列），归档至IOI 2018。"
   }
 ]
