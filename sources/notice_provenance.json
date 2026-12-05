@@ -702,5 +702,29 @@
   "https://www.noi.cn/hjmd/mdgs/2016/2016-08-01/710372.shtml#selection": {
     "provenance": "primary",
     "source_note": "依据NOI 2016官方获奖名单金牌前50名提取，赛事年份归入对应的IOI 2017。"
+  },
+  "https://www.cms.org.cn/upload/editor/file/20170116/16153419748.pdf#selection": {
+    "provenance": "primary",
+    "source_note": "按第30届中国数学奥林匹克官方获奖名单前60名提取，归档至IMO 2015。"
+  },
+  "http://www.botany.org.cn/swxjs/swxjs_56644/201512/t20151211_584960.html#selection": {
+    "provenance": "primary",
+    "source_note": "按第23届全国中学生生物学竞赛一等奖（前50名）提取，归档至IBO 2015。"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2014/2014-08-01/710357.shtml#selection": {
+    "provenance": "primary",
+    "source_note": "按CCF NOI2014正式选手获奖名单总分前50名提取（第50名533分，第51名532分无并列），归档至IOI 2015。"
+  },
+  "https://www.cms.org.cn/upload/editor/file/20170116/16154936002.pdf#selection": {
+    "provenance": "primary",
+    "source_note": "按第29届中国数学奥林匹克官方获奖名单前60名提取（第61名陆一平rank=61），归档至IMO 2014。"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2013/2013-07-23/710352.shtml#selection": {
+    "provenance": "primary",
+    "source_note": "按CCF NOI2013正式选手获奖名单金牌（52人，第50-52名同为373分并列金牌）提取，归档至IOI 2014。"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2012/2012-08-07/710346.shtml#selection": {
+    "provenance": "primary",
+    "source_note": "按CCF NOI2012正式选手获奖名单总分前50名提取（第50名438分，第51名437分无并列），归档至IOI 2013。"
   }
 }
