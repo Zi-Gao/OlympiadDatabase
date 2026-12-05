@@ -356,5 +356,19 @@
     "method": "html_table",
     "method_basis": "recorded",
     "processing_note": "按CCF NOI2012正式选手获奖名单总分前50名提取（第50名438分，第51名437分无并列），归档至IOI 2013。"
+  },
+  {
+    "url": "https://www.chemsoc.org.cn/notice/a2740.html#selection",
+    "source_url": "https://img.chemsoc.org.cn/web/2018/12/%E7%AC%AC32%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%86%B3%E8%B5%9B%EF%BC%89%E6%9A%A8%E5%86%AC%E4%BB%A4%E8%90%A5%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf",
+    "method": "html_table",
+    "method_basis": "recorded",
+    "note": "依据公开转载（秦学教育）确认2019年第51届IChO国家集训队50人名单，并与中国化学会第32届决赛官方获奖名单逐人校对姓名与学校（50/50全部匹配），补齐截断省份，归档至IChO 2019。"
+  },
+  {
+    "url": "https://www.xxfdw.com/cdetail/22.html",
+    "source_url": "https://www.xxfdw.com/cdetail/22.html",
+    "method": "html_table",
+    "method_basis": "recorded",
+    "note": "从中华学习辅导网转载页面提取2018年第50届IChO国家集训队完整50人名单，并与2018年湖南省教育考试院保送生名单及IChO中国国家队4人（陈庆雨、聂翊宸、秦俊龙、王晨瑜）交叉核对一致。"
   }
 ]

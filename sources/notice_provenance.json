@@ -726,5 +726,15 @@
   "https://www.noi.cn/hjmd/mdgs/2012/2012-08-07/710346.shtml#selection": {
     "provenance": "primary",
     "source_note": "按CCF NOI2012正式选手获奖名单总分前50名提取（第50名438分，第51名437分无并列），归档至IOI 2013。"
+  },
+  "https://www.chemsoc.org.cn/notice/a2740.html#selection": {
+    "provenance": "reprint_verified",
+    "reprint_url": "https://zj.qinxue100.com/news/zzzs/119551.html",
+    "source_note": "依据公开转载（秦学教育）确认2019年第51届IChO国家集训队50人名单，并与中国化学会第32届决赛官方获奖名单逐人校对姓名与学校（50/50全部匹配），补齐截断省份，归档至IChO 2019。"
+  },
+  "https://www.xxfdw.com/cdetail/22.html": {
+    "provenance": "reprint",
+    "reprint_url": "https://www.xxfdw.com/cdetail/22.html",
+    "source_note": "从中华学习辅导网转载页面提取2018年第50届IChO国家集训队完整50人名单，并与2018年湖南省教育考试院保送生名单及IChO中国国家队4人（陈庆雨、聂翊宸、秦俊龙、王晨瑜）交叉核对一致。"
   }
 }
