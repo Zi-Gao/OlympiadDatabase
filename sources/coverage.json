@@ -13581,6 +13581,25 @@
       "row_count": 1079,
       "retained_previous": false,
       "issues": []
+    },
+    {
+      "subject": "physics",
+      "title": "2015年第16届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "url": "https://www.cps-net.org.cn/Science/Content/show/id/904.do",
+      "catalog_url": "https://www.cps-net.org.cn/Science/Content/show/id/904.do",
+      "year": 2015,
+      "published_at": "2015-07-01",
+      "region": null,
+      "publisher": "中国物理学会",
+      "stage": "international",
+      "series": "apho",
+      "edition": 16,
+      "publication_status": "published",
+      "record_type": "scores",
+      "status": "collected",
+      "data_file": "data/physics/2015/apho-1ae210894fd3.json",
+      "row_count": 16,
+      "issues": []
     }
   ],
   "catalog_errors": []

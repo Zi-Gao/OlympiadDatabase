@@ -400,5 +400,11 @@
     "file_name": "2009年全国青少年信息学奥林匹克联赛获奖名单.doc",
     "method": "doc_text",
     "processing_note": "从中国科协2009-2010年度公示附件 .doc 经 textutil 转 HTML 解析 29 个省级赛区表格提取，共 1079 条（含证书编号）。"
+  },
+  {
+    "url": "https://www.scribd.com/document/423000355/01-1435285787-7577",
+    "method": "html_text",
+    "method_basis": "recorded",
+    "processing_note": "从APhO 2015官方成绩册转载提取中国一队8人及东道主二队8人共16名金牌选手（含中英文姓名），并用中国物理学会赛后报道（id/904.do）核实总人数、全金及前三名（赵今超45.5分第一、林子阳第二、李佳宸第三），再用第31届全国决赛（cpho-b53ff6de8549.json）逐人校对省市与学校。"
   }
 ]
