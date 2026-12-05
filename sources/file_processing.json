@@ -207,5 +207,47 @@
     "processing_method": "xlsx_xml",
     "method_basis": "recorded",
     "processing_note": "直接解析中国数学会官网发布的2026年CMO决赛获奖名单xlsx（706条，含M26001-M26706编号、姓名、省市、学校、年级、获奖等第）。"
+  },
+  {
+    "url": "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5lBHkRNIehA4jVGtmwnvBARAXFtBuWCJnKVZCk3reeloItLxXBrraUpCnXbkNqw%2F92vKzakJONUrckAan1%2FTN53WzXf8NmztFLGkPwNy96ER9Er4qnq9c0o96hi3AHbhqY%3D&fileName=2019%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E5%B1%8A%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E4%B8%8D%E5%90%AB%E8%BA%AB%E4%BB%BD%E8%AF%81%E4%BF%A1%E6%81%AF.pdf",
+    "file_name": "2019第二十八届全国中学生生物学竞赛获奖学生名单.pdf",
+    "method": "derived_selection",
+    "method_basis": "recorded",
+    "processing_note": "依据官方全国决赛名单（2020年国际生物学奥林匹克国家集训队（据第28届全国竞赛名单））按选拔规则提取前50名。"
+  },
+  {
+    "url": "http://www.botany.org.cn/swxjs/swxjs_56644/202010/P020250623506715717596.pdf",
+    "file_name": "第二十九届全国中学生生物学竞赛获奖名单",
+    "method": "derived_selection",
+    "method_basis": "recorded",
+    "processing_note": "依据官方全国决赛名单（2021年国际生物学奥林匹克国家集训队（据第29届全国竞赛名单））按选拔规则提取前50名。"
+  },
+  {
+    "url": "https://www.noi.cn/ccf/file/do?fid=mq6t95Q7&attach=n",
+    "file_name": "点击查看",
+    "method": "derived_selection",
+    "method_basis": "recorded",
+    "processing_note": "依据官方全国决赛名单（2020年国际信息学奥林匹克中国国家集训队（据CCF NOI2019获奖名单））按选拔规则提取前50名。"
+  },
+  {
+    "url": "https://www.noi.cn/ccf/file/do?fid=r55Bye42&attach=n",
+    "file_name": "点击查看",
+    "method": "derived_selection",
+    "method_basis": "recorded",
+    "processing_note": "依据官方全国决赛名单（2021年国际信息学奥林匹克中国国家集训队（据CCF NOI2020获奖名单））按选拔规则提取前50名。"
+  },
+  {
+    "url": "https://img.chemsoc.org.cn/web/2020/12/%E7%AC%AC33%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%86%B3%E8%B5%9B%EF%BC%89%E6%9A%A8%E5%86%AC%E4%BB%A4%E8%90%A5%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf",
+    "file_name": "第33届中国化学奥林匹克（决赛）暨冬令营获奖学生名单",
+    "method": "derived_selection",
+    "method_basis": "recorded",
+    "processing_note": "依据官方全国决赛名单（2020年第52届国际化学奥林匹克国家集训队（据第33届中国化学奥林匹克决赛名单））按选拔规则提取前50名。"
+  },
+  {
+    "url": "https://cpho.pku.edu.cn/info/1075/1222.htm",
+    "file_name": "2020年全国竞赛获奖学生信息汇总表",
+    "method": "derived_selection",
+    "method_basis": "recorded",
+    "processing_note": "依据官方全国决赛名单（2021年国际物理奥林匹克国家集训队（据第37届全国中学生物理竞赛决赛名单））按选拔规则提取前50名。"
   }
 ]
