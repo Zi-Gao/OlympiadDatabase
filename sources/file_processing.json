@@ -575,5 +575,29 @@
     "method": "html_text",
     "method_basis": "recorded",
     "processing_note": "从中国数学奥林匹克教育网(mathoe.com)转载帖提取2006年第21届CMO一等奖（金牌/集训队）全部27人名单；二、三等奖名单待补。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/180006/634001931872613750.doc",
+    "file_name": "2009年全国高中数学联赛一等奖获奖学生名单.doc",
+    "method": "doc_text",
+    "processing_note": "从中国科协2009-2010年度公示附件 .doc 经 textutil 转 HTML 解析 31 个省级赛区表格提取，共 1193 条（含证书编号；其中山东省标题写 47 名但正文实列 49 条）。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/180006/634001932011363750.doc",
+    "file_name": "2009年第26届全国中学生物理竞赛（省级赛区）一等奖名单.doc",
+    "method": "doc_text",
+    "processing_note": "从中国科协2009-2010年度公示附件 .doc 经 textutil 转 HTML 解析 31 个省级赛区表格提取（山东省与青海省在原文档合并于同一表格，已按证书前缀 P09鲁/P09青 拆分归属），共 990 条，各省人数与标题标注一致。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/180006/634001932412301250.doc",
+    "file_name": "2009年第23届全国高中学生化学竞赛（省级赛区）一等奖学生名单.doc",
+    "method": "doc_text",
+    "processing_note": "从中国科协2009-2010年度公示附件 .doc 经 textutil 转文本逐行提取，共 894 条（含证书编号及部分年级；其中黑龙江省标题写 22 名但正文实列 23 条）。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/180006/634001933150113750.doc",
+    "file_name": "2009年全国中学生生物学联赛一等奖名单.doc",
+    "method": "doc_text",
+    "processing_note": "从中国科协2009-2010年度公示附件 .doc 经 textutil 转文本按双栏提取，共 666 条（含证书编号；原件上海市缺 B090220、新疆缺 B090615、青海缺 B090655，四川省多列 2 条转学备注行）。"
   }
 ]
