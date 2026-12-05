@@ -599,5 +599,35 @@
     "file_name": "2009年全国中学生生物学联赛一等奖名单.doc",
     "method": "doc_text",
     "processing_note": "从中国科协2009-2010年度公示附件 .doc 经 textutil 转文本按双栏提取，共 666 条（含证书编号；原件上海市缺 B090220、新疆缺 B090615、青海缺 B090655，四川省多列 2 条转学备注行）。"
+  },
+  {
+    "url": "http://www.renhuiedu.cn/renhuiedu/shownews.asp?id=406",
+    "file_name": "2011年中国数学奥林匹克获奖学生名单.html",
+    "method": "html_table",
+    "processing_note": "从仁慧书院转载页面解析三张奖级表提取，共 132 条（一等奖 30、二等奖 41、三等奖 61；与当年报道总人数 196 相比未收录全量，暂标 partial）。"
+  },
+  {
+    "url": "http://www.renhuiedu.cn/renhuiedu/shownews.asp?id=407",
+    "file_name": "2010年全国高中数学联赛一等奖获奖学生名单.html",
+    "method": "html_table",
+    "processing_note": "从仁慧书院转载页面解析 31 个省级赛区表格提取，共 978 条（含证书编号）。"
+  },
+  {
+    "url": "http://www.renhuiedu.cn/renhuiedu/shownews.asp?id=409",
+    "file_name": "2010年第27届全国中学生物理竞赛决赛获奖学生名单.html",
+    "method": "html_table",
+    "processing_note": "从仁慧书院转载页面解析三张奖级表提取，共 259 条（一等奖 47、二等奖 87、三等奖 125；报道当年参赛 280 人，待官方原件复核）。"
+  },
+  {
+    "url": "http://www.renhuiedu.cn/renhuiedu/shownews.asp?id=410",
+    "file_name": "2010年第27届全国中学生物理竞赛（省级赛区）一等奖名单.html",
+    "method": "html_table",
+    "processing_note": "从仁慧书院转载页面解析 32 张省级赛区表格并按证书前缀 P10<省> 核对归属，共 929 条。"
+  },
+  {
+    "url": "http://www.renhuiedu.cn/renhuiedu/shownews.asp?id=411",
+    "file_name": "2010年第24届全国高中学生化学竞赛获奖学生名单.html",
+    "method": "html_table",
+    "processing_note": "从仁慧书院转载页面按一/二等奖段落与三等奖表格提取，共 170 条。"
   }
 ]
