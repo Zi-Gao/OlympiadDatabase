@@ -526,5 +526,54 @@
     "url": "https://app.gaokaozhitongche.com/news/h/XwyZ1xj2",
     "method": "html_table",
     "processing_note": "2020年全国高中数学联赛河南赛区一等奖名单（HTML表格直接提取，95人）"
+  },
+  {
+    "url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml",
+    "file_name": "apho-2000.html",
+    "method": "html_text",
+    "method_basis": "recorded",
+    "processing_note": "从高考网《中国参加历届亚洲物理奥林匹克竞赛APhO成绩》汇总报道提取2000年第1届中国队具名选手（4金1银）。"
+  },
+  {
+    "url": "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=3026",
+    "file_name": "apho-2008.html",
+    "method": "html_text",
+    "method_basis": "recorded",
+    "processing_note": "从中国科协青少年科技中心官方赛后公告提取全部8名金牌选手，生僻字“廉骉”经高考网汇总核实。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=4735",
+    "file_name": "apho-2009.html",
+    "method": "html_text",
+    "method_basis": "recorded",
+    "processing_note": "从中国科协青少年科技中心官方赛后公告提取全部8名金牌选手及名次。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/news/articleview.aspx?AID=14556",
+    "file_name": "apho-2011.html",
+    "method": "html_text",
+    "method_basis": "recorded",
+    "processing_note": "从中国科协平台发布的中国物理学会官方赛后报道提取全部8名金牌选手。"
+  },
+  {
+    "url": "https://www.cps-net.org.cn/#apho2012",
+    "file_name": "apho-2012.html",
+    "method": "html_text",
+    "method_basis": "recorded",
+    "processing_note": "2012年第13届APhO中国队8人全金，当前已核实具名选手2人（章逸飞、王贺明），其余6人待补。"
+  },
+  {
+    "url": "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=19735",
+    "file_name": "apho-2013.html",
+    "method": "html_text",
+    "method_basis": "recorded",
+    "processing_note": "中国科协公告确认2013年第14届APhO中国队8人全金，结合北大/中学喜报核实具名选手3人（宋雪洋、鲍依木、周朋），其余5人待补。"
+  },
+  {
+    "url": "http://www.mathoe.com/dispbbs.asp?boardid=47&id=389",
+    "file_name": "cmo-2006.html",
+    "method": "html_text",
+    "method_basis": "recorded",
+    "processing_note": "从中国数学奥林匹克教育网(mathoe.com)转载帖提取2006年第21届CMO一等奖（金牌/集训队）全部27人名单；二、三等奖名单待补。"
   }
 ]

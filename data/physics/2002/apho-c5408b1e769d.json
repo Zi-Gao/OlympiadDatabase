@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2002年第3届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2002",
+    "catalog_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2002",
+    "year": 2002,
+    "published_at": "2009-10-27",
+    "region": null,
+    "publisher": "高考网（转载）",
+    "stage": "international",
+    "series": "apho",
+    "edition": 3,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml",
+      "label": "2002年第3届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "note": "从高考网汇总报道提取2002年第3届中国队7名具名金牌选手（另有1名银牌选手报道未具名）。",
+      "rows": 7
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "顾春晖",
+      "region": "上海",
+      "school": "华东师大二附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "高俊",
+      "region": "湖北",
+      "school": "黄冈中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈阳",
+      "region": "广东",
+      "school": "华南师大附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "张峰",
+      "region": "江苏",
+      "school": "启东中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘文韬",
+      "region": "湖南",
+      "school": "长沙一中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "樊向军",
+      "region": "江苏",
+      "school": "启东中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢剑巍",
+      "region": "上海",
+      "school": "华东师大二附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

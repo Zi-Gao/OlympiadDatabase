@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2011年第12届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "https://www.xiaoxiaotong.org/news/articleview.aspx?AID=14556",
+    "catalog_url": "https://www.xiaoxiaotong.org/news/articleview.aspx?AID=14556",
+    "year": 2011,
+    "published_at": "2011-05-10",
+    "region": null,
+    "publisher": "中国物理学会",
+    "stage": "international",
+    "series": "apho",
+    "edition": 12,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.xiaoxiaotong.org/news/articleview.aspx?AID=14556",
+      "label": "2011年第12届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "note": "从中国科协平台发布的中国物理学会官方赛后报道提取全部8名金牌选手。",
+      "rows": 8
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "吴宇恺",
+      "region": "浙江",
+      "school": "浙江省绍兴一中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "张帆",
+      "region": "山东",
+      "school": "山东省实验中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄伦洋",
+      "region": "湖南",
+      "school": "湖南师大附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "王雨晨",
+      "region": "浙江",
+      "school": "杭州二中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "周舒翔",
+      "region": "浙江",
+      "school": "杭州学军中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "马力克",
+      "region": "四川",
+      "school": "成都七中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "吕廷博",
+      "region": "辽宁",
+      "school": "辽宁鞍山一中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖虓",
+      "region": "河北",
+      "school": "石家庄二中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

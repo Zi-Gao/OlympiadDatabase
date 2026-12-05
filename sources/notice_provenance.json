@@ -782,5 +782,60 @@
     "https://cdn.zizzs.com/zixunzhan/202310/d5d0cab0-8e17-4cd6-8b38-c5703dd13122.pdf": "reprint",
     "https://app.gaokaozhitongche.com/news/h/eOGYGRE2": "reprint",
     "https://app.gaokaozhitongche.com/news/h/XwyZ1xj2": "reprint"
+  },
+  "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2000": {
+    "provenance": "reprint",
+    "source_note": "从高考网《中国参加历届亚洲物理奥林匹克竞赛APhO成绩》汇总报道提取2000年第1届中国队具名选手（4金1银）。",
+    "reprint_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml"
+  },
+  "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2002": {
+    "provenance": "reprint",
+    "source_note": "从高考网汇总报道提取2002年第3届中国队7名具名金牌选手（另有1名银牌选手报道未具名）。",
+    "reprint_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml"
+  },
+  "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2004": {
+    "provenance": "reprint",
+    "source_note": "从高考网汇总报道提取2004年第5届中国队全部8名具名选手（6金1银1表扬）。",
+    "reprint_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml"
+  },
+  "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2005": {
+    "provenance": "reprint",
+    "source_note": "从高考网汇总报道提取2005年第6届中国队6名具名选手（5金1银，另有上海2名金牌选手报道未具名）。",
+    "reprint_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml"
+  },
+  "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2006": {
+    "provenance": "reprint",
+    "source_note": "从高考网汇总报道提取2006年第7届中国队全部8名具名金牌选手。",
+    "reprint_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml"
+  },
+  "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2007": {
+    "provenance": "reprint_verified",
+    "source_note": "从高考网汇总报道提取2007年第8届上海主场中国一、二队12名具名选手，并结合中国科协公示(AID=2623)核对杨运43.30分总分第一。",
+    "reprint_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml"
+  },
+  "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=3026": {
+    "provenance": "primary",
+    "source_note": "从中国科协青少年科技中心官方赛后公告提取全部8名金牌选手，生僻字“廉骉”经高考网汇总核实。"
+  },
+  "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=4735": {
+    "provenance": "primary",
+    "source_note": "从中国科协青少年科技中心官方赛后公告提取全部8名金牌选手及名次。"
+  },
+  "https://www.xiaoxiaotong.org/news/articleview.aspx?AID=14556": {
+    "provenance": "primary",
+    "source_note": "从中国科协平台发布的中国物理学会官方赛后报道提取全部8名金牌选手。"
+  },
+  "https://www.cps-net.org.cn/#apho2012": {
+    "provenance": "secondary_archive",
+    "source_note": "2012年第13届APhO中国队8人全金，当前已核实具名选手2人（章逸飞、王贺明），其余6人待补。"
+  },
+  "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=19735": {
+    "provenance": "primary",
+    "source_note": "中国科协公告确认2013年第14届APhO中国队8人全金，结合北大/中学喜报核实具名选手3人（宋雪洋、鲍依木、周朋），其余5人待补。"
+  },
+  "http://www.mathoe.com/dispbbs.asp?boardid=47&id=389": {
+    "provenance": "reprint",
+    "reprint_url": "http://www.mathoe.com/dispbbs.asp?boardid=47&id=389",
+    "source_note": "从中国数学奥林匹克教育网(mathoe.com)转载帖提取2006年第21届CMO一等奖（金牌/集训队）全部27人名单；二、三等奖名单待补。"
   }
 }

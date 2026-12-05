@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2013年第14届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=19735",
+    "catalog_url": "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=19735",
+    "year": 2013,
+    "published_at": "2013-05-14",
+    "region": null,
+    "publisher": "中国科协青少年科技中心（部分收录）",
+    "stage": "international",
+    "series": "apho",
+    "edition": 14,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=19735",
+      "label": "2013年第14届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "note": "中国科协公告确认2013年第14届APhO中国队8人全金，结合北大/中学喜报核实具名选手3人（宋雪洋、鲍依木、周朋），其余5人待补。",
+      "rows": 3
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "宋雪洋",
+      "region": "河北",
+      "school": "石家庄市第二中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "鲍依木",
+      "region": "湖北",
+      "school": "华中师大一附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "周朋",
+      "region": "浙江",
+      "school": "杭州学军中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

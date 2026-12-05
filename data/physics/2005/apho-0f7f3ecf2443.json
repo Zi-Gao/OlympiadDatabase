@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2005年第6届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2005",
+    "catalog_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2005",
+    "year": 2005,
+    "published_at": "2009-10-27",
+    "region": null,
+    "publisher": "高考网（转载）",
+    "stage": "international",
+    "series": "apho",
+    "edition": 6,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml",
+      "label": "2005年第6届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "note": "从高考网汇总报道提取2005年第6届中国队6名具名选手（5金1银，另有上海2名金牌选手报道未具名）。",
+      "rows": 6
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "余江雷",
+      "region": "湖北",
+      "school": "华中师大一附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "辛宇",
+      "region": "江苏",
+      "school": "苏州中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "方力",
+      "region": "广东",
+      "school": "华南师大附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "蔡子星",
+      "region": "湖北",
+      "school": "华中师大一附中",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "王秋实",
+      "region": "四川",
+      "school": "成都外国语学校",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "李安",
+      "region": "天津",
+      "school": "南开中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

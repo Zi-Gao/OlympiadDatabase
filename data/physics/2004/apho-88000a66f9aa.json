@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2004年第5届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2004",
+    "catalog_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2004",
+    "year": 2004,
+    "published_at": "2009-10-27",
+    "region": null,
+    "publisher": "高考网（转载）",
+    "stage": "international",
+    "series": "apho",
+    "edition": 5,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml",
+      "label": "2004年第5届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "note": "从高考网汇总报道提取2004年第5届中国队全部8名具名选手（6金1银1表扬）。",
+      "rows": 8
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "郎瑞田",
+      "region": "北京",
+      "school": "人大附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "缪亚立",
+      "region": "江苏",
+      "school": "苏州中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "史圣卿",
+      "region": "湖南",
+      "school": "长沙一中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "李真",
+      "region": "江苏",
+      "school": "启东中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘莎",
+      "region": "湖南",
+      "school": "湖南师大附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "施烨明",
+      "region": "上海",
+      "school": "华东师大二附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "高亢",
+      "region": "吉林",
+      "school": "东北师大附中",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "王忆昶",
+      "region": "四川",
+      "school": "成都七中",
+      "grade": null,
+      "result": "表扬",
+      "award_level": null,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

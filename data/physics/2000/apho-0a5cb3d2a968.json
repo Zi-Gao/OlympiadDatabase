@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2000年第1届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2000",
+    "catalog_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2000",
+    "year": 2000,
+    "published_at": "2009-10-27",
+    "region": null,
+    "publisher": "高考网（转载）",
+    "stage": "international",
+    "series": "apho",
+    "edition": 1,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml",
+      "label": "2000年第1届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "note": "从高考网《中国参加历届亚洲物理奥林匹克竞赛APhO成绩》汇总报道提取2000年第1届中国队具名选手（4金1银）。",
+      "rows": 5
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "宋均亮",
+      "region": "湖北",
+      "school": "华师一附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "张弛",
+      "region": "辽宁",
+      "school": "东北育才学校",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈晓升",
+      "region": "江苏",
+      "school": "梁丰中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "王垡",
+      "region": "陕西",
+      "school": "宝鸡中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "董世英",
+      "region": "浙江",
+      "school": "鲁迅中学",
+      "grade": null,
+      "result": "银牌",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2006年第7届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2006",
+    "catalog_url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2006",
+    "year": 2006,
+    "published_at": "2009-10-27",
+    "region": null,
+    "publisher": "高考网（转载）",
+    "stage": "international",
+    "series": "apho",
+    "edition": 7,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml",
+      "label": "2006年第7届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "note": "从高考网汇总报道提取2006年第7届中国队全部8名具名金牌选手。",
+      "rows": 8
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "朱力",
+      "region": "江苏",
+      "school": "启东中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐黎蕾",
+      "region": "辽宁",
+      "school": "大连育明高中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "王星泽",
+      "region": "湖北",
+      "school": "黄冈中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨硕龙",
+      "region": "江苏",
+      "school": "苏州中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "张浩炜",
+      "region": "河南",
+      "school": "郑州一中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "秦领",
+      "region": "重庆",
+      "school": "重庆一中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "熊鑫",
+      "region": "广东",
+      "school": "深圳中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "倪孝彤",
+      "region": "上海",
+      "school": "华东师大二附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}

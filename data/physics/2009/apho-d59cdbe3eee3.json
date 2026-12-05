@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "physics",
+    "title": "2009年第10届亚洲物理奥林匹克（APhO）中国队个人成绩",
+    "url": "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=4735",
+    "catalog_url": "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=4735",
+    "year": 2009,
+    "published_at": "2009-05-04",
+    "region": null,
+    "publisher": "中国科协青少年科技中心",
+    "stage": "international",
+    "series": "apho",
+    "edition": 10,
+    "publication_status": "published",
+    "record_type": "scores"
+  },
+  "sources": [
+    {
+      "url": "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=4735",
+      "label": "2009年第10届亚洲物理奥林匹克（APhO）中国队个人成绩",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "note": "从中国科协青少年科技中心官方赛后公告提取全部8名金牌选手及名次。",
+      "rows": 8
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "雷进",
+      "region": "湖北",
+      "school": "荆州中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "史寒朵",
+      "region": "浙江",
+      "school": "镇海中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 2,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "管紫轩",
+      "region": "北京",
+      "school": "人大附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "程正谦",
+      "region": "湖北",
+      "school": "华师一附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡哲",
+      "region": "湖北",
+      "school": "华师一附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "熊照熙",
+      "region": "广东",
+      "school": "深圳中学",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "林倩",
+      "region": "广东",
+      "school": "华南师大附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": 9,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "张思卓",
+      "region": "北京",
+      "school": "人大附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
+  ]
+}
