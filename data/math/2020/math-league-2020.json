@@ -19885,5 +19885,11 @@
       "source_index": 23
     }
   ],
-  "issues": []
+  "issues": [
+    {
+      "url": "https://app.gaokaozhitongche.com/news/h/0O75Pja2",
+      "reason": "本汇总收录 24 省区 1,621 条；甘肃、青海已由官方公告补齐，尚缺江苏、浙江、海南、西藏、陕西 5 省区完整省一名单",
+      "category": "coverage"
+    }
+  ]
 }

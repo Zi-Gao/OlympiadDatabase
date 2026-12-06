@@ -689,5 +689,29 @@
     "file_name": "2010年第19届全国中学生生物学竞赛获奖学生名单.html",
     "method": "html_text",
     "processing_note": "从新浪博客（教子砖家梦里江河）转载正文第二部分全国决赛名单提取，共 115 条（一/二/三等奖）。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/v2PEbrzM",
+    "file_name": "v2PEbrzM.html",
+    "method": "html_table",
+    "processing_note": "从高考直通车转载页提取2006年第21届CMO二等奖47人与三等奖60人完整名单，并与mathoe.com二等奖51人（含4名港/俄选手）核验一致。"
+  },
+  {
+    "url": "https://www.hnsdfz.org/xxbm/kjcxc/jpyl/hjxs/content_10019",
+    "file_name": "content_10019.html",
+    "method": "html_text",
+    "processing_note": "从湖南师大附中官网金牌摇篮页面提取2012年第13届APhO金牌获得者罗恒记录。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/2020/10/57020021/637387143639127552.pdf",
+    "file_name": "637387143639127552.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 解析甘肃省 2020 年高中数学联赛官方获奖名单 PDF（23 页），逐号核验 1–565 无缺漏（一等 75、二等 204、三等 286，共 565 条）。"
+  },
+  {
+    "url": "https://math.qhnu.edu.cn/fj1.pdf",
+    "file_name": "fj1.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 解析青海省数学学会 2020 年全国高中数学联赛获奖名单 PDF（6 页），逐号核验 1–270 无缺漏（一等奖 33、二等奖 118、三等奖 119，共 270 条）。"
   }
 ]
