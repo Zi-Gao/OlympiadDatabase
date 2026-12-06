@@ -212,48 +212,6 @@ export function PersonEntityPage({
         )}
       </div>
 
-      {/* Homonym switcher if multiple clusters */}
-      {clusters.length > 1 && (
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-4 py-2.5 text-xs">
-          <span className="inline-flex items-center gap-1.5 font-medium text-[#52525b] dark:text-[#8b949e]">
-            <Users className="h-3.5 w-3.5" />
-            识别出 {clusters.length} 位同名独立实体：
-          </span>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {clusters.map((c) => {
-              const isAct = activePerson?.key === c.key;
-              const span =
-                c.minYear === c.maxYear ? `${c.minYear ?? "—"}` : `${c.minYear}–${c.maxYear}`;
-              return (
-                <button
-                  key={c.key}
-                  type="button"
-                  onClick={() => {
-                    setActiveClusterKey(c.key);
-                    if (c.personUid) {
-                      onOpenEntity({
-                        type: "person",
-                        personUid: c.personUid,
-                        name: c.name,
-                        focusSchool: c.school,
-                        focusRegion: c.region,
-                      });
-                    }
-                  }}
-                  className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                    isAct
-                      ? "border-[#18181b] bg-[#18181b] text-white dark:border-[#388bfd]/50 dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
-                      : "border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] text-[#3f3f46] dark:text-[#b1bac4] hover:border-[#a1a1aa] dark:hover:border-[#484f58]"
-                  }`}
-                >
-                  {c.region} · {c.school} ({span} · {c.records.length}条)
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
       {engineStatus.phase !== "ready" ? (
         <EngineLoadingPanel engineStatus={engineStatus} onRetry={onRetryBoot} />
       ) : !activePerson || !scoreSummary ? (
@@ -567,7 +525,18 @@ export function PersonEntityPage({
                     <div className="flex items-center justify-between pt-1">
                       <button
                         type="button"
-                        onClick={() => setActiveClusterKey(cmp.b.key)}
+                        onClick={() => {
+                          setActiveClusterKey(cmp.b.key);
+                          if (cmp.b.personUid) {
+                            onOpenEntity({
+                              type: "person",
+                              personUid: cmp.b.personUid,
+                              name: cmp.b.name,
+                              focusSchool: cmp.b.school,
+                              focusRegion: cmp.b.region,
+                            });
+                          }
+                        }}
                         className="text-[11px] font-medium text-[#09090b] dark:text-[#79c0ff] hover:underline"
                       >
                         切换到此实体
