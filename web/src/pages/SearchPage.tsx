@@ -43,6 +43,7 @@ import { scorePersonCluster } from "../lib/scoring";
 import type { GraphTarget } from "../components/EntityGraphModal";
 import { duckEngine } from "../lib/duckdb";
 import { AwardBadge, ProvenanceTag, PubStatusTag, SubjectTag } from "../components/AwardBadge";
+import { EngineLoadingPanel } from "../components/EngineLoadingPanel";
 import { SchoolCombobox } from "../components/SchoolCombobox";
 import { MultiSelectPopover } from "../components/MultiSelectPopover";
 
@@ -50,6 +51,7 @@ interface Props {
   manifest: ManifestData | null;
   schools: SchoolTuple[];
   engineStatus: EngineStatus;
+  onRetryBoot?: () => void;
   filters: SearchFilters;
   onFiltersChange: (next: SearchFilters) => void;
   onOpenSql: (sql: string) => void;
@@ -75,6 +77,7 @@ export function SearchPage({
   manifest,
   schools,
   engineStatus,
+  onRetryBoot,
   filters,
   onFiltersChange,
   onOpenSql,
@@ -635,17 +638,7 @@ export function SearchPage({
 
       {/* Results Area */}
       {engineStatus.phase !== "ready" ? (
-        <div className="rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] p-12 text-center space-y-3">
-          <div className="mx-auto h-1 w-48 overflow-hidden rounded-full bg-[#e4e4e7] dark:bg-[#27272a]">
-            <div
-              className="h-full bg-[#18181b] dark:bg-[#fafafa] transition-all duration-300"
-              style={{
-                width: `${Math.max(12, Math.round((engineStatus.loadedFiles / Math.max(1, engineStatus.totalFiles)) * 100))}%`,
-              }}
-            />
-          </div>
-          <p className="font-mono text-xs text-[#71717a]">{engineStatus.message}</p>
-        </div>
+        <EngineLoadingPanel engineStatus={engineStatus} onRetry={onRetryBoot} />
       ) : viewMode === "timeline" ? (
         <div className="space-y-3">
           {personGroups.length === 0 && !loading ? (

@@ -3,9 +3,11 @@ import { ChevronDown, ChevronRight, Download, Play, RotateCcw, Table2 } from "lu
 import type { EngineStatus } from "../types/data";
 import { duckEngine, type SqlQueryResult } from "../lib/duckdb";
 import { downloadCsv, downloadJson, formatNumber } from "../lib/labels";
+import { EngineLoadingPanel } from "../components/EngineLoadingPanel";
 
 interface Props {
   engineStatus: EngineStatus;
+  onRetryBoot?: () => void;
   initialSql: string;
   onSqlChange: (sql: string) => void;
 }
@@ -192,7 +194,12 @@ const SCHEMA_TABLES: { name: string; desc: string; cols: string[] }[] = [
   },
 ];
 
-export function SqlWorkbenchPage({ engineStatus, initialSql, onSqlChange }: Props) {
+export function SqlWorkbenchPage({
+  engineStatus,
+  onRetryBoot,
+  initialSql,
+  onSqlChange,
+}: Props) {
   const [sql, setSql] = useState(initialSql || PRESET_QUERIES[0].sql);
   const [result, setResult] = useState<SqlQueryResult | null>(null);
   const [running, setRunning] = useState(false);
@@ -387,6 +394,10 @@ export function SqlWorkbenchPage({ engineStatus, initialSql, onSqlChange }: Prop
             className="w-full resize-y bg-white dark:bg-[#111113] p-4 font-mono text-xs leading-relaxed text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:outline-none"
           />
         </div>
+
+        {engineStatus.phase !== "ready" && (
+          <EngineLoadingPanel engineStatus={engineStatus} onRetry={onRetryBoot} />
+        )}
 
         {error && (
           <div className="rounded-xl border border-[#d4d4d8] dark:border-[#3f3f46] bg-[#f4f4f5] dark:bg-[#18181b] p-4 font-mono text-xs text-[#09090b] dark:text-[#fafafa] whitespace-pre-wrap">

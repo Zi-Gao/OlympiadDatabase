@@ -44,6 +44,7 @@ export default function App() {
   const [schools, setSchools] = useState<SchoolTuple[]>([]);
   const [rankings, setRankings] = useState<RankingsData | null>(null);
   const [engineStatus, setEngineStatus] = useState<EngineStatus>(duckEngine.getStatus());
+  const [bootNonce, setBootNonce] = useState<number>(0);
 
   const [filters, setFilters] = useState<SearchFilters>(() =>
     searchParamsToFilters(new URLSearchParams(window.location.search))
@@ -72,11 +73,26 @@ export default function App() {
     let cancelled = false;
     async function boot() {
       const base = import.meta.env.BASE_URL;
-      const mResp = await fetch(`${base}data/meta/manifest.json`);
-      if (!mResp.ok) throw new Error(`manifest.json HTTP ${mResp.status}`);
-      const m: ManifestData = await mResp.json();
+      const manifestUrl = `${base}data/meta/manifest.json`;
+      duckEngine.beginManifestLoad(manifestUrl);
+      // Warm up DuckDB-WASM runtime immediately in parallel with manifest.json
+      duckEngine.warmupRuntime().catch(() => {});
+
+      let m: ManifestData;
+      try {
+        const mResp = await fetch(manifestUrl);
+        if (!mResp.ok) throw new Error(`manifest.json HTTP ${mResp.status}`);
+        m = await mResp.json();
+      } catch (err) {
+        if (!cancelled) {
+          duckEngine.markManifestError(err);
+        }
+        throw err;
+      }
+
       if (cancelled) return;
       setManifest(m);
+      duckEngine.markManifestLoaded(m);
 
       // Start DuckDB-WASM loading in parallel with notices & schools metadata
       duckEngine.init(m).catch(() => {});
@@ -96,6 +112,12 @@ export default function App() {
     return () => {
       cancelled = true;
     };
+  }, [bootNonce]);
+
+  const handleRetryBoot = useCallback(() => {
+    duckEngine.reset().finally(() => {
+      setBootNonce((n) => n + 1);
+    });
   }, []);
 
   // Sync filters & tab to URL query string
@@ -151,6 +173,7 @@ export default function App() {
       activeTab={activeTab}
       onTabChange={setActiveTab}
       engineStatus={engineStatus}
+      onRetryBoot={handleRetryBoot}
       manifest={manifest}
       dark={dark}
       onToggleDark={() => setDark((d) => !d)}
@@ -160,6 +183,7 @@ export default function App() {
           manifest={manifest}
           schools={schools}
           engineStatus={engineStatus}
+          onRetryBoot={handleRetryBoot}
           filters={filters}
           onFiltersChange={setFilters}
           onOpenSql={handleOpenSql}
@@ -188,6 +212,7 @@ export default function App() {
       {activeTab === "sql" && (
         <SqlWorkbenchPage
           engineStatus={engineStatus}
+          onRetryBoot={handleRetryBoot}
           initialSql={sqlText}
           onSqlChange={setSqlText}
         />

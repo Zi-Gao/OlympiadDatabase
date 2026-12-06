@@ -213,7 +213,65 @@ export interface RankingsData {
   persons: PersonRankingItem[];
 }
 
-export type EnginePhase = "idle" | "booting" | "loading_data" | "ready" | "error";
+export type EnginePhase =
+  | "idle"
+  | "loading_meta"
+  | "booting"
+  | "loading_data"
+  | "creating_views"
+  | "ready"
+  | "error";
+
+export type BootStepId =
+  | "manifest"
+  | "select_bundle"
+  | "worker"
+  | "wasm"
+  | "connect"
+  | "cache"
+  | "parquet"
+  | "views";
+
+export type BootStepStatus = "pending" | "active" | "done" | "error" | "skipped";
+
+export interface BootStep {
+  id: BootStepId;
+  label: string;
+  status: BootStepStatus;
+  detail?: string;
+  host?: string;
+  startedAt?: number;
+  endedAt?: number;
+  elapsedMs?: number;
+  bytesLoaded?: number;
+  bytesTotal?: number;
+  error?: string;
+}
+
+export type ParquetFileStatus =
+  | "pending"
+  | "downloading"
+  | "registering"
+  | "done"
+  | "error";
+
+export interface ParquetFileProgress {
+  fileName: string;
+  label: string;
+  status: ParquetFileStatus;
+  fromCache: boolean;
+  bytesLoaded: number;
+  bytesTotal: number;
+  startedAt?: number;
+  elapsedMs?: number;
+  error?: string;
+}
+
+export interface BootLogEntry {
+  atMs: number;
+  level: "info" | "warn" | "error";
+  text: string;
+}
 
 export interface EngineStatus {
   phase: EnginePhase;
@@ -222,4 +280,13 @@ export interface EngineStatus {
   totalFiles: number;
   fromCache: boolean;
   error?: string;
+  bootStartedAt: number | null;
+  bootElapsedMs: number | null;
+  activeStepId: BootStepId | null;
+  bundleName?: string;
+  bundleHost?: string;
+  steps: BootStep[];
+  files: ParquetFileProgress[];
+  logs: BootLogEntry[];
+  overallPercent: number;
 }

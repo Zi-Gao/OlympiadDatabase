@@ -178,8 +178,10 @@ export function NoticesPage({ notices, engineStatus, onSelectRecord }: Props) {
                   </tr>
                 ) : filteredRoster.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-12 text-center text-[#71717a]">
-                      {engineStatus.phase !== "ready" ? "等待 SQL 引擎就绪…" : "暂无名单记录"}
+                    <td colSpan={7} className="py-12 text-center font-mono text-[#71717a]">
+                      {engineStatus.phase !== "ready"
+                        ? `${engineStatus.message} (${engineStatus.overallPercent}%)`
+                        : "暂无名单记录"}
                     </td>
                   </tr>
                 ) : (
