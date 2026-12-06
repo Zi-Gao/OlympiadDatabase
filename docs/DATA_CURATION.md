@@ -80,5 +80,5 @@ sqlite3 -readonly olympiads.sqlite3 "
 
 1. **工作区隔离 + 单点串行合入**：多个补采 worker 必须各自在独立工作区（`share` worktree）提交改动，**切忌多个 worker 同时直接编辑主工作区**，因为 `sources/coverage.json`、`sources/notice_provenance.json`、`sources/file_processing.json` 极易产生合并冲突。应由单独的 `integrator` 按验收顺序逐个 cherry-pick、手工无损合并三份 JSON 并重建 SQLite。
 2. **独立只读 `verifier` 门禁**：每个补采 commit 合入前先经只读 `verifier` 审查人数、字段、多模态识图质量、三份 `sources/*.json` 同步情况以及 `build_database.py` 构建结果，不合格直接打回原 worker 修正。
-3. **模型分级调度**：常规提取（从已有决赛抽集训队、标准表格/PDF 解析、字段清洗）优先用轻量模型（如 `low`）；遇到失联原件深度检索、多源交叉核验或大批量多模态识图时，再升级到更强模型（如 `medium`）。
+3. **模型分级调度**：Swarm/Subagent 默认统一使用 **Gemini 4 Hydrogen (Low)**（`gemini-4-hydrogen-low`，勿批量开启 Neon）；仅当 Low 不够用（如失联原件深度检索、多源交叉核验、大批量多模态识图或复杂疑难排障）时，再按需升级至 **Gemini 4 Hydrogen (Medium)**（`gemini-4-hydrogen-medium`）。
 4. **按时间逆序分片**：按年份区间切片（如 2026–2027、2022–2025、2020–2021、2018–2019、2016–2017、2013–2015、2009–2012、2000–2008），互不重叠，完成后及时回收已合入的 worker 保持团队精简。
