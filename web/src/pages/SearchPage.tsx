@@ -71,10 +71,11 @@ const NAME_MODES: { value: NameMatchMode; label: string; hint: string }[] = [
 ];
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
+  { value: "points_desc", label: "积分从高到低" },
   { value: "year_desc", label: "年份从新到旧" },
   { value: "year_asc", label: "年份从旧到新" },
   { value: "rank_asc", label: "名次从前到后" },
-  { value: "score_desc", label: "分数从高到低" },
+  { value: "score_desc", label: "考分从高到低" },
   { value: "name_asc", label: "姓名排序" },
 ];
 
@@ -170,10 +171,20 @@ export function SearchPage({
     return () => clearTimeout(timer);
   }, [engineStatus.phase, filters]);
 
-  const personGroups = useMemo(
-    () => (viewMode === "timeline" ? clusterPersonRecords(rows) : []),
-    [viewMode, rows]
-  );
+  const personGroups = useMemo(() => {
+    if (viewMode !== "timeline") return [];
+    const groups = clusterPersonRecords(rows);
+    if (filters.sort === "points_desc") {
+      return [...groups].sort((a, b) => {
+        const sa = scorePersonCluster(a);
+        const sb = scorePersonCluster(b);
+        if (sb.totalScore !== sa.totalScore) return sb.totalScore - sa.totalScore;
+        if (sb.decayedScore !== sa.decayedScore) return sb.decayedScore - sa.decayedScore;
+        return (b.maxYear ?? 0) - (a.maxYear ?? 0);
+      });
+    }
+    return groups;
+  }, [viewMode, rows, filters.sort]);
 
   const regionOptions = useMemo(
     () =>
@@ -706,6 +717,7 @@ export function SearchPage({
                       onClick={() =>
                         onOpenEntity({
                           type: "person",
+                          personUid: group.personUid,
                           name: group.name,
                           focusSchool: group.school,
                           focusRegion: group.region,
@@ -782,6 +794,7 @@ export function SearchPage({
                       onClick={() =>
                         onOpenEntity({
                           type: "person",
+                          personUid: group.personUid,
                           name: group.name,
                           focusSchool: group.school,
                           focusRegion: group.region,

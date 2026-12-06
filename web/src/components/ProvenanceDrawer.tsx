@@ -90,6 +90,7 @@ export function ProvenanceDrawer({
                 onClick={() => {
                   onOpenEntity({
                     type: "person",
+                    personUid: record.person_uid || undefined,
                     name: record.name!,
                     focusSchool: record.school || undefined,
                     focusRegion: record.region || undefined,
@@ -108,6 +109,7 @@ export function ProvenanceDrawer({
                 onClick={() => {
                   onOpenEntity({
                     type: "school",
+                    schoolUid: record.school_uid || undefined,
                     school: record.school!,
                     region: record.region || undefined,
                   });

@@ -42,6 +42,7 @@ import { AwardBadge, ProvenanceTag, PubStatusTag, SubjectTag } from "../componen
 import { EngineLoadingPanel } from "../components/EngineLoadingPanel";
 
 interface Props {
+  schoolUid?: string;
   school: string;
   region?: string;
   schools: SchoolTuple[];
@@ -59,7 +60,8 @@ const DECAY_PRESETS = [0.7, 0.8, 0.85, 0.9];
 const WORLD_SERIES = new Set(["imo", "ipho", "icho", "ibo", "ioi"]);
 
 export function SchoolEntityPage({
-  school,
+  schoolUid,
+  school: initialSchool,
   region: initialRegion,
   schools,
   rankings,
@@ -80,23 +82,30 @@ export function SchoolEntityPage({
     { school: string; region: string; shared: number; total: number }[]
   >([]);
 
+  const rankingEntry = useMemo(() => {
+    if (!rankings) return null;
+    if (schoolUid) {
+      const byUid = rankings.schools.find((s) => s.schoolUid === schoolUid);
+      if (byUid) return byUid;
+    }
+    if (!initialSchool) return null;
+    const norm = normalizeSchoolName(initialSchool);
+    return (
+      rankings.schools.find(
+        (s) =>
+          s.school === initialSchool ||
+          s.aliases.includes(initialSchool) ||
+          normalizeSchoolName(s.school) === norm
+      ) || null
+    );
+  }, [rankings, schoolUid, initialSchool]);
+
+  const school = initialSchool || rankingEntry?.school || "";
+
   const schoolTuple = useMemo(
     () => schools.find((s) => s[0] === school),
     [schools, school]
   );
-
-  const rankingEntry = useMemo(() => {
-    if (!rankings) return null;
-    const norm = normalizeSchoolName(school);
-    return (
-      rankings.schools.find(
-        (s) =>
-          s.school === school ||
-          s.aliases.includes(school) ||
-          normalizeSchoolName(s.school) === norm
-      ) || null
-    );
-  }, [rankings, school]);
 
   const resolvedRegion =
     initialRegion || rankingEntry?.region || schoolTuple?.[2] || "";
@@ -136,11 +145,18 @@ export function SchoolEntityPage({
     };
   }, [school, resolvedRegion, engineStatus.phase]);
 
-  // Fetch records from columnar engine
+  // Fetch records from columnar engine (prefer exact schoolUid when includeAliases is on)
   const records = useMemo(() => {
     if (engineStatus.phase !== "ready") return [];
+    if (schoolUid && includeAliases) {
+      const byUid = columnarEngine.getSchoolRecordsByUid(schoolUid, 20000);
+      if (byUid.length > 0) return byUid;
+    }
     return columnarEngine.getSchoolRecords(activeSchoolNames, 20000);
-  }, [engineStatus.phase, activeSchoolNames]);
+  }, [engineStatus.phase, schoolUid, includeAliases, activeSchoolNames]);
+
+  const resolvedSchoolUid =
+    schoolUid || rankingEntry?.schoolUid || records.find((r) => r.school_uid)?.school_uid || undefined;
 
   // Compute full school profile live from records
   const profile = useMemo(() => {
@@ -361,8 +377,16 @@ export function SchoolEntityPage({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-lg font-semibold text-[#09090b] dark:text-[#e6edf3] break-all">
-                  {school}
+                  {school || records[0]?.school || resolvedSchoolUid || "学校实体"}
                 </h1>
+                {resolvedSchoolUid && (
+                  <span
+                    title="数据库全局唯一学校实体 ID"
+                    className="rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-1.5 py-0.5 font-mono text-[10px] text-[#71717a] dark:text-[#8b949e]"
+                  >
+                    {resolvedSchoolUid}
+                  </span>
+                )}
                 {resolvedRegion && (
                   <span className="rounded bg-[#f4f4f5] dark:bg-[#212833] px-2 py-0.5 text-xs font-medium text-[#52525b] dark:text-[#b1bac4]">
                     {resolvedRegion}
@@ -624,6 +648,7 @@ export function SchoolEntityPage({
                         onClick={() =>
                           onOpenEntity({
                             type: "person",
+                            personUid: st.cluster.personUid,
                             name: st.cluster.name,
                             focusSchool: st.cluster.school,
                             focusRegion: st.cluster.region,

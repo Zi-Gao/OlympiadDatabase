@@ -13,13 +13,15 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from entity_resolution import estimate_cohort, normalize_school
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "olympiads.sqlite3"
 DEFAULT_OUT = ROOT / "web" / "public" / "data"
 SUBJECTS = ("math", "physics", "chemistry", "biology", "informatics")
 MAX_PAGES_FILE_BYTES = 25 * 1024 * 1024  # Cloudflare Pages 25 MiB single-file limit
 ODB_MAGIC = b"ODB1"
-ODB_VERSION = 1
+ODB_VERSION = 2
 
 
 def sha256_files(paths: list[Path]) -> str:
@@ -211,8 +213,18 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
     schools, school_map = build_dict("school", True)
     names, name_map = build_dict("name", True)
 
+    # Load deterministic entity UID tables (1-based index matching schools.id / persons.id)
+    school_uid_ints = [
+        int(r[0]) for r in sq.execute("SELECT uid_int FROM schools ORDER BY id").fetchall()
+    ]
+    person_uid_ints = [
+        int(r[0]) for r in sq.execute("SELECT uid_int FROM persons ORDER BY id").fetchall()
+    ]
+
     school_width = 2 if len(schools) <= 0xFFFF else 3
     name_width = 2 if len(names) <= 0xFFFF else 3
+    school_entity_width = 2 if len(school_uid_ints) <= 0xFFFF else 3
+    person_entity_width = 2 if len(person_uid_ints) <= 0xFFFF else 3
 
     # 3. Write bin/dicts.odb.gz
     dims_json = json.dumps(
@@ -241,6 +253,14 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
     dict_payload.extend(_front_code_strings(schools))
     dict_payload.extend(_front_code_strings(names))
 
+    # ODB v2: entity UID tables (u32 count + packed little-endian u32 uid_ints)
+    dict_payload.extend(struct.pack("<I", len(school_uid_ints)))
+    if school_uid_ints:
+        dict_payload.extend(struct.pack(f"<{len(school_uid_ints)}I", *school_uid_ints))
+    dict_payload.extend(struct.pack("<I", len(person_uid_ints)))
+    if person_uid_ints:
+        dict_payload.extend(struct.pack(f"<{len(person_uid_ints)}I", *person_uid_ints))
+
     dicts_file = bin_dir / "dicts.odb.gz"
     dicts_bytes = _write_odb_gz(dicts_file, bytes(dict_payload))
     dicts_meta: dict[str, int | str] = {
@@ -268,7 +288,9 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
                 CASE WHEN r.score IS NULL OR TRIM(CAST(r.score AS TEXT)) = '' THEN NULL ELSE CAST(r.score AS REAL) END,
                 r.rank,
                 r.province_award,
-                r.participant_code
+                r.participant_code,
+                r.school_id,
+                r.person_id
             FROM records AS r
             JOIN notices AS n ON n.id = r.notice_id
             WHERE n.subject = ?
@@ -290,6 +312,8 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
         pa_ids = bytes(0 if r[11] is None else pa_map[r[11]] for r in rows)
         school_ids = [0 if r[5] is None else school_map[r[5]] for r in rows]
         name_ids = [0 if r[3] is None else name_map[r[3]] for r in rows]
+        school_entity_ids = [0 if r[13] is None else int(r[13]) for r in rows]
+        person_entity_ids = [0 if r[14] is None else int(r[14]) for r in rows]
 
         sc_idx: list[int] = []
         sc_val: list[float] = []
@@ -357,6 +381,10 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
         part.extend(struct.pack("<III", len(pc_idx), len(pc_idx_enc), len(pc_str_enc)))
         part.extend(pc_idx_enc)
         part.extend(pc_str_enc)
+
+        # ODB v2: entity foreign keys (school_entity_id, person_entity_id)
+        part.extend(_pack_byte_planes(school_entity_ids, school_entity_width))
+        part.extend(_pack_byte_planes(person_entity_ids, person_entity_width))
 
         out_file = bin_dir / f"records_{subject}.odb.gz"
         out_bytes = _write_odb_gz(out_file, bytes(part))
@@ -841,57 +869,63 @@ def award_priority_label(series: str | None, stage: str | None, award_level: int
 
 
 def export_rankings(db_path: Path, meta_dir: Path) -> None:
-    """Compute historical total & post-retirement decayed scores for individuals and schools."""
+    """Compute historical total & post-retirement decayed scores using resolved SQLite entities."""
     meta_dir.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True)
 
-    # Fetch all records with name + notice metadata
+    # Load resolved schools dimension table
+    schools_dim: dict[int, dict] = {}
+    for sid, uid, canonical, norm_name, reg, aliases_json in con.execute(
+        "SELECT id, uid, canonical_name, norm_name, region, aliases_json FROM schools"
+    ):
+        schools_dim[sid] = {
+            "id": sid,
+            "uid": uid,
+            "school": canonical,
+            "norm": norm_name,
+            "region": reg or "",
+            "aliases": json.loads(aliases_json),
+        }
+
+    # Load resolved persons dimension table
+    persons_dim: dict[int, tuple[str, str, str, int | None]] = {}
+    for pid, uid, name, reg, cohort in con.execute(
+        "SELECT id, uid, name, region, cohort FROM persons"
+    ):
+        persons_dim[pid] = (uid, name, reg or "", cohort)
+
+    # Fetch all records with resolved entity IDs
     cur = con.execute(
         """
         SELECT
-            r.name, r.region, r.school, r.grade, r.award_level,
+            r.person_id, r.school_id, r.name, r.region, r.school, r.grade, r.award_level,
             n.subject, n.year, n.series, n.stage
         FROM records AS r
         JOIN notices AS n ON n.id = r.notice_id
-        WHERE n.year IS NOT NULL
+        WHERE n.year IS NOT NULL AND r.person_id IS NOT NULL
         """
     )
 
-    # Group by (name, region, norm_school) -> split on >6 year gaps -> high-confidence merge within same name
-    # Store tuples: (year, subject, series, stage, award_level, grade, raw_school, region)
-    by_name: dict[str, list[tuple]] = defaultdict(list)
-    school_raw_counts: dict[str, Counter[str]] = defaultdict(Counter)
-    school_region_counts: dict[str, Counter[str]] = defaultdict(Counter)
-
-    for name, region, school, grade, award_level, subject, year, series, stage in cur:
-        raw_school = (school or "").strip()
-        norm_school = normalize_school(raw_school)
-        reg = (region or "").strip()
-        if norm_school:
-            school_raw_counts[norm_school][raw_school] += 1
-            if reg:
-                school_region_counts[norm_school][reg] += 1
-        nm = (name or "").strip()
-        if nm:
-            by_name[nm].append((year, subject, series, stage, award_level, grade, raw_school, norm_school, reg))
-
+    by_person: dict[int, list[tuple]] = defaultdict(list)
+    for pid, sid, name, region, school, grade, award_level, subject, year, series, stage in cur:
+        by_person[pid].append(
+            (year, subject, series, stage, award_level, grade, (school or "").strip(), sid, (region or "").strip())
+        )
     con.close()
 
-    # School aggregators (keyed by norm_school)
-    # Track per-school: total, by_retire_year, by_subject, counts, active/total students
-    school_stats: dict[str, dict] = {}
+    school_stats: dict[int, dict] = {}
     person_entries: list[dict] = []
 
-    def get_school_entry(ns: str) -> dict:
-        entry = school_stats.get(ns)
+    def get_school_entry(sid: int) -> dict:
+        entry = school_stats.get(sid)
         if entry is None:
-            display = school_raw_counts[ns].most_common(1)[0][0] if school_raw_counts[ns] else ns
-            primary_reg = school_region_counts[ns].most_common(1)[0][0] if school_region_counts[ns] else ""
+            meta = schools_dim[sid]
             entry = {
-                "norm": ns,
-                "school": display,
-                "aliases": [k for k, _ in school_raw_counts[ns].most_common(8)],
-                "region": primary_reg,
+                "id": sid,
+                "uid": meta["uid"],
+                "school": meta["school"],
+                "aliases": meta["aliases"][:8],
+                "region": meta["region"],
                 "totalScore": 0.0,
                 "decayedScore": 0.0,
                 "byRetireYear": defaultdict(float),
@@ -904,212 +938,136 @@ def export_rankings(db_path: Path, meta_dir: Path) -> None:
                 "studentCount": 0,
                 "activeStudents": 0,
             }
-            school_stats[ns] = entry
+            school_stats[sid] = entry
         return entry
 
-    for name, rows in by_name.items():
-        # Step 1: group by (reg, norm_school) and split on >6y gap
-        buckets: dict[tuple[str, str], list[tuple]] = defaultdict(list)
-        for row in rows:
-            buckets[(row[8], row[7])].append(row)
+    for pid, prows in by_person.items():
+        p_uid, name, p_reg, p_cohort = persons_dim[pid]
+        years = [r[0] for r in prows]
+        min_y, max_y = min(years), max(years)
+        retire_year = max(p_cohort, max_y) if p_cohort is not None else max_y
+        retired_years = max(0, REF_YEAR - retire_year)
+        decay_factor = DEFAULT_DECAY ** retired_years
 
-        base_clusters: list[dict] = []
-        for (reg, ns), list_rows in buckets.items():
-            list_rows.sort(key=lambda x: x[0])
-            subs: list[list[tuple]] = []
-            for r in list_rows:
-                if not subs or r[0] - subs[-1][-1][0] > 6:
-                    subs.append([r])
-                else:
-                    subs[-1].append(r)
-            for srows in subs:
-                years = [r[0] for r in srows]
-                cohorts = [c for r in srows if (c := estimate_cohort(r[0], r[5])) is not None]
-                base_clusters.append(
-                    {
-                        "reg": reg,
-                        "ns": ns,
-                        "min_y": min(years),
-                        "max_y": max(years),
-                        "cohort": round(sum(cohorts) / len(cohorts)) if cohorts else None,
-                        "subjects": {r[1] for r in srows},
-                        "rows": srows,
-                    }
-                )
+        # Deduplicate per (subject, year, series, stage) taking max base_points
+        dedup: dict[tuple, tuple[float, tuple]] = {}
+        for r in prows:
+            year, subject, series, stage, award_level, grade, raw_school, sid, reg = r
+            pts = compute_base_points(series, stage, award_level)
+            dkey = (subject, year, series or "", stage or "")
+            prev = dedup.get(dkey)
+            if prev is None or pts > prev[0]:
+                dedup[dkey] = (pts, r)
 
-        # Step 2: high-confidence Union-Find merge within same name
-        n_c = len(base_clusters)
-        if n_c > 1:
-            parent = list(range(n_c))
+        total_pts = 0.0
+        by_subj: dict[str, float] = defaultdict(float)
+        intl_gold = 0
+        selection_cnt = 0
+        nat_gold = 0
+        reg_first = 0
+        best_prio = (-1, "")
+        schools_seen_by_year: dict[int, int] = {}
+        school_raw_for_person: dict[int, str] = {}
+        reg_counter: Counter[str] = Counter()
+        person_schools_credited: set[int] = set()
 
-            def find(i: int) -> int:
-                while parent[i] != i:
-                    parent[i] = parent[parent[i]]
-                    i = parent[i]
-                return i
+        for pts, r in dedup.values():
+            year, subject, series, stage, award_level, grade, raw_school, sid, reg = r
+            total_pts += pts
+            by_subj[subject] += pts
+            if reg:
+                reg_counter[reg] += 1
+            ser = (series or "").lower()
+            stg = (stage or "").lower()
+            if ser in WORLD_OLYMPIADS and award_level == 1:
+                intl_gold += 1
+            if stg == "selection":
+                selection_cnt += 1
+            if stg in ("national", "national_final") and award_level == 1:
+                nat_gold += 1
+            if stg in ("regional", "league") and ser != "csp-j-s" and award_level == 1:
+                reg_first += 1
 
-            for i in range(n_c):
-                a = base_clusters[i]
-                for j in range(i + 1, n_c):
-                    b = base_clusters[j]
-                    ri, rj = find(i), find(j)
-                    if ri == rj:
-                        continue
-                    if max(a["max_y"], b["max_y"]) - min(a["min_y"], b["min_y"]) > 6:
-                        continue
-                    same_reg = bool(a["reg"] and b["reg"] and a["reg"] == b["reg"])
-                    one_missing_reg = not a["reg"] or not b["reg"]
-                    same_ns = bool(a["ns"] and b["ns"] and a["ns"] == b["ns"])
-                    if same_ns and (same_reg or one_missing_reg):
-                        parent[rj] = ri
-                        continue
-                    if not same_reg:
-                        continue
-                    ca, cb = a["cohort"], b["cohort"]
-                    if ca is not None and cb is not None:
-                        if abs(ca - cb) <= 1:
-                            parent[rj] = ri
-                        continue
-                    gap = max(0, max(a["min_y"], b["min_y"]) - min(a["max_y"], b["max_y"]))
-                    if gap <= 1 and (a["subjects"] & b["subjects"]):
-                        parent[rj] = ri
+            prio = award_priority_label(series, stage, award_level)
+            if prio[0] > best_prio[0]:
+                best_prio = prio
 
-            merged_map: dict[int, list[tuple]] = defaultdict(list)
-            for i in range(n_c):
-                merged_map[find(i)].extend(base_clusters[i]["rows"])
-            person_row_groups = list(merged_map.values())
-        else:
-            person_row_groups = [base_clusters[0]["rows"]]
+            if sid is not None and sid in schools_dim:
+                if sid not in schools_seen_by_year or year < schools_seen_by_year[sid]:
+                    schools_seen_by_year[sid] = year
+                if raw_school and (sid not in school_raw_for_person or len(raw_school) > len(school_raw_for_person[sid])):
+                    school_raw_for_person[sid] = raw_school
 
-        # Step 3: Score each merged person & attribute deduplicated points to their schools
-        for prows in person_row_groups:
-            years = [r[0] for r in prows]
-            min_y, max_y = min(years), max(years)
-            cohorts = [c for r in prows if (c := estimate_cohort(r[0], r[5])) is not None]
-            # Graduation year = retire_year (capped to max_y if they competed after estimated cohort)
-            est_cohort = round(sum(cohorts) / len(cohorts)) if cohorts else None
-            retire_year = max(est_cohort, max_y) if est_cohort is not None else max_y
-            retired_years = max(0, REF_YEAR - retire_year)
-            decay_factor = DEFAULT_DECAY ** retired_years
-
-            # Deduplicate per (subject, year, series, stage) taking max base_points
-            dedup: dict[tuple, tuple[float, tuple]] = {}
-            for r in prows:
-                year, subject, series, stage, award_level, grade, raw_school, ns, reg = r
-                pts = compute_base_points(series, stage, award_level)
-                dkey = (subject, year, series or "", stage or "")
-                prev = dedup.get(dkey)
-                if prev is None or pts > prev[0]:
-                    dedup[dkey] = (pts, r)
-
-            total_pts = 0.0
-            by_subj: dict[str, float] = defaultdict(float)
-            intl_gold = 0
-            selection_cnt = 0
-            nat_gold = 0
-            reg_first = 0
-            best_prio = (-1, "")
-            schools_seen_by_year: dict[str, int] = {}
-            school_raw_for_person: dict[str, str] = {}
-            reg_counter: Counter[str] = Counter()
-            person_schools_credited: set[str] = set()
-
-            for pts, r in dedup.values():
-                year, subject, series, stage, award_level, grade, raw_school, ns, reg = r
-                total_pts += pts
-                by_subj[subject] += pts
-                if reg:
-                    reg_counter[reg] += 1
-                ser = (series or "").lower()
-                stg = (stage or "").lower()
+                se = get_school_entry(sid)
+                se["totalScore"] += pts
+                se["decayedScore"] += pts * decay_factor
+                se["byRetireYear"][str(retire_year)] += pts
+                se["bySubject"][subject] += pts
+                se["bySubjectDecayed"][subject] += pts * decay_factor
                 if ser in WORLD_OLYMPIADS and award_level == 1:
-                    intl_gold += 1
+                    se["intlGold"] += 1
                 if stg == "selection":
-                    selection_cnt += 1
+                    se["selectionCount"] += 1
                 if stg in ("national", "national_final") and award_level == 1:
-                    nat_gold += 1
+                    se["nationalGold"] += 1
                 if stg in ("regional", "league") and ser != "csp-j-s" and award_level == 1:
-                    reg_first += 1
+                    se["regionalFirst"] += 1
+                person_schools_credited.add(sid)
 
-                prio = award_priority_label(series, stage, award_level)
-                if prio[0] > best_prio[0]:
-                    best_prio = prio
+        for sid in person_schools_credited:
+            se = get_school_entry(sid)
+            se["studentCount"] += 1
+            if retired_years == 0:
+                se["activeStudents"] += 1
 
-                if ns:
-                    if ns not in schools_seen_by_year or year < schools_seen_by_year[ns]:
-                        schools_seen_by_year[ns] = year
-                    if raw_school and (ns not in school_raw_for_person or len(raw_school) > len(school_raw_for_person[ns])):
-                        school_raw_for_person[ns] = raw_school
-
-                    se = get_school_entry(ns)
-                    se["totalScore"] += pts
-                    se["decayedScore"] += pts * decay_factor
-                    se["byRetireYear"][str(retire_year)] += pts
-                    se["bySubject"][subject] += pts
-                    se["bySubjectDecayed"][subject] += pts * decay_factor
-                    if ser in WORLD_OLYMPIADS and award_level == 1:
-                        se["intlGold"] += 1
-                    if stg == "selection":
-                        se["selectionCount"] += 1
-                    if stg in ("national", "national_final") and award_level == 1:
-                        se["nationalGold"] += 1
-                    if stg in ("regional", "league") and ser != "csp-j-s" and award_level == 1:
-                        se["regionalFirst"] += 1
-                    person_schools_credited.add(ns)
-
-            for ns in person_schools_credited:
-                se = get_school_entry(ns)
-                se["studentCount"] += 1
-                if retired_years == 0:
-                    se["activeStudents"] += 1
-
-            # Keep candidates with meaningful points (>= 40) for personal leaderboard sorting
-            if total_pts >= 40.0:
-                ordered_schools = [
-                    school_raw_for_person.get(ns, ns)
-                    for ns, _ in sorted(schools_seen_by_year.items(), key=lambda kv: kv[1])
-                ]
-                primary_reg = reg_counter.most_common(1)[0][0] if reg_counter else ""
-                person_entries.append(
-                    {
-                        "name": name,
-                        "region": primary_reg,
-                        "schools": ordered_schools or ["未注明学校"],
-                        "subjects": sorted(by_subj.keys()),
-                        "minYear": min_y,
-                        "maxYear": max_y,
-                        "retireYear": retire_year,
-                        "retiredYears": retired_years,
-                        "isActive": retired_years == 0,
-                        "totalScore": round(total_pts, 1),
-                        "decayedScore": round(total_pts * decay_factor, 1),
-                        "bySubject": {k: round(v, 1) for k, v in by_subj.items()},
-                        "intlGold": intl_gold,
-                        "selectionCount": selection_cnt,
-                        "nationalGold": nat_gold,
-                        "regionalFirst": reg_first,
-                        "topAward": best_prio[1],
-                        "eventCount": len(dedup),
-                    }
-                )
+        if total_pts >= 40.0:
+            ordered_schools = [
+                school_raw_for_person.get(sid, schools_dim[sid]["school"])
+                for sid, _ in sorted(schools_seen_by_year.items(), key=lambda kv: kv[1])
+            ]
+            primary_reg = reg_counter.most_common(1)[0][0] if reg_counter else p_reg
+            person_entries.append(
+                {
+                    "personUid": p_uid,
+                    "name": name,
+                    "region": primary_reg,
+                    "schools": ordered_schools or ["未注明学校"],
+                    "subjects": sorted(by_subj.keys()),
+                    "minYear": min_y,
+                    "maxYear": max_y,
+                    "retireYear": retire_year,
+                    "retiredYears": retired_years,
+                    "isActive": retired_years == 0,
+                    "totalScore": round(total_pts, 1),
+                    "decayedScore": round(total_pts * decay_factor, 1),
+                    "bySubject": {k: round(v, 1) for k, v in by_subj.items()},
+                    "intlGold": intl_gold,
+                    "selectionCount": selection_cnt,
+                    "nationalGold": nat_gold,
+                    "regionalFirst": reg_first,
+                    "topAward": best_prio[1],
+                    "eventCount": len(dedup),
+                }
+            )
 
     # Select top schools (union of Top 200 by total, Top 200 by decayed, and Top 60 per subject)
     all_schools = list(school_stats.values())
-    selected_school_keys: set[str] = set()
+    selected_school_ids: set[int] = set()
     for s in sorted(all_schools, key=lambda x: x["totalScore"], reverse=True)[:200]:
-        selected_school_keys.add(s["norm"])
+        selected_school_ids.add(s["id"])
     for s in sorted(all_schools, key=lambda x: x["decayedScore"], reverse=True)[:200]:
-        selected_school_keys.add(s["norm"])
+        selected_school_ids.add(s["id"])
     for subj in SUBJECTS:
         for s in sorted(all_schools, key=lambda x: x["bySubject"].get(subj, 0.0), reverse=True)[:60]:
             if s["bySubject"].get(subj, 0.0) > 0:
-                selected_school_keys.add(s["norm"])
+                selected_school_ids.add(s["id"])
 
     schools_out = []
-    for key in selected_school_keys:
-        s = school_stats[key]
+    for sid in selected_school_ids:
+        s = school_stats[sid]
         schools_out.append(
             {
+                "schoolUid": s["uid"],
                 "school": s["school"],
                 "aliases": s["aliases"],
                 "region": s["region"],

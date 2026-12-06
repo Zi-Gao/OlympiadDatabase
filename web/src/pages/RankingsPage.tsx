@@ -542,7 +542,12 @@ export function RankingsPage({
                     <tr
                       key={s.school}
                       onClick={() =>
-                        onOpenEntity({ type: "school", school: s.school, region: s.region })
+                        onOpenEntity({
+                          type: "school",
+                          schoolUid: s.schoolUid,
+                          school: s.school,
+                          region: s.region,
+                        })
                       }
                       className="cursor-pointer hover:bg-[#fafafa] dark:hover:bg-[#1c2330] transition-colors"
                     >
@@ -622,7 +627,7 @@ export function RankingsPage({
                   <th className="py-2.5 pl-4 pr-2 w-12">#</th>
                   <th className="py-2.5 px-2 min-w-[100px]">选手</th>
                   <th className="py-2.5 px-2 min-w-[180px]">学校轨迹</th>
-                  <th className="py-2.5 px-2 w-24">学科</th>
+                  <th className="py-2.5 px-2 whitespace-nowrap">学科</th>
                   <th className="py-2.5 px-2 w-28">最高荣誉</th>
                   <th className="py-2.5 px-2 w-24">状态 / 届次</th>
                   <th className="py-2.5 px-2 w-28 text-right">
@@ -644,6 +649,7 @@ export function RankingsPage({
                       onClick={() =>
                         onOpenEntity({
                           type: "person",
+                          personUid: p.personUid,
                           name: p.name,
                           focusSchool: p.schools[p.schools.length - 1],
                           focusRegion: p.region,
@@ -687,8 +693,8 @@ export function RankingsPage({
                           {p.eventCount} 项去重获奖
                         </div>
                       </td>
-                      <td className="py-2.5 px-2">
-                        <div className="flex flex-wrap gap-1">
+                      <td className="py-2.5 px-2 whitespace-nowrap">
+                        <div className="flex flex-nowrap items-center gap-1">
                           {p.subjects.map((s) => (
                             <SubjectTag key={s} subject={s} />
                           ))}

@@ -202,6 +202,7 @@ export interface PersonSchoolSegment {
 
 export interface PersonCluster {
   key: string;
+  personUid?: string;
   name: string;
   region: string;
   school: string;
@@ -303,8 +304,11 @@ function buildClusterFromRecords(
     .filter((c): c is number => c !== null);
   const subjects = Array.from(new Set(recs.map((x) => x.subject)));
 
+  const personUid = sortedDesc.find((x) => x.person_uid)?.person_uid || undefined;
+
   return {
-    key: `${name}::${region}::${normSchool}::${idx}`,
+    key: personUid || `${name}::${region}::${normSchool}::${idx}`,
+    personUid,
     name,
     region,
     school: primarySchool,
@@ -375,6 +379,47 @@ function shouldHighConfidenceMerge(a: PersonCluster, b: PersonCluster): string |
  * 2) Union-Find high-confidence merge for same-province cohort/subject-continuous progressions
  */
 export function clusterPersonRecords(rows: RecordRow[]): PersonCluster[] {
+  // Single source of truth: when SQLite-resolved person_uid is present, group directly by person_uid!
+  const hasEntityIds = rows.some((r) => Boolean(r.person_uid));
+  if (hasEntityIds) {
+    const byUid = new Map<string, RecordRow[]>();
+    const fallback: RecordRow[] = [];
+    for (const r of rows) {
+      if (r.person_uid) {
+        const arr = byUid.get(r.person_uid);
+        if (arr) arr.push(r);
+        else byUid.set(r.person_uid, [r]);
+      } else {
+        fallback.push(r);
+      }
+    }
+    const clusters: PersonCluster[] = [];
+    let idx = 0;
+    for (const [, recs] of byUid) {
+      clusters.push(buildClusterFromRecords(recs, idx++));
+    }
+    if (fallback.length > 0) {
+      const fbBuckets = new Map<string, RecordRow[]>();
+      for (const r of fallback) {
+        const name = (r.name || r.participant_code || "未知").trim();
+        const region = (r.region || "未知地区").trim();
+        const normSchool = r.school ? normalizeSchoolName(r.school) : "未注明学校";
+        const key = `${name}::${region}::${normSchool}`;
+        const arr = fbBuckets.get(key) || [];
+        arr.push(r);
+        fbBuckets.set(key, arr);
+      }
+      for (const [, recs] of fbBuckets) {
+        clusters.push(buildClusterFromRecords(recs, idx++));
+      }
+    }
+    return clusters.sort(
+      (a, b) =>
+        b.records.length - a.records.length ||
+        (b.maxYear ?? 0) - (a.maxYear ?? 0)
+    );
+  }
+
   const buckets = new Map<string, RecordRow[]>();
   for (const r of rows) {
     const name = (r.name || r.participant_code || "未知").trim();

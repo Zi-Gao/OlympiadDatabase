@@ -38,16 +38,23 @@ function getInitialTab(): NavTab {
 function getInitialEntity(): EntityTarget | null {
   const p = new URLSearchParams(window.location.search);
   const type = p.get("entity");
+  const id = p.get("id") || undefined;
   if (type === "school") {
-    const school = p.get("eSchool");
-    if (school) {
-      return { type: "school", school, region: p.get("eRegion") || undefined };
+    const school = p.get("eSchool") || "";
+    if (school || id) {
+      return {
+        type: "school",
+        schoolUid: id,
+        school,
+        region: p.get("eRegion") || undefined,
+      };
     }
   } else if (type === "person") {
-    const name = p.get("eName");
-    if (name) {
+    const name = p.get("eName") || "";
+    if (name || id) {
       return {
         type: "person",
+        personUid: id,
         name,
         focusSchool: p.get("eSchool") || undefined,
         focusRegion: p.get("eRegion") || undefined,
@@ -176,10 +183,12 @@ export default function App() {
       params = new URLSearchParams();
       params.set("entity", entityTarget.type);
       if (entityTarget.type === "school") {
-        params.set("eSchool", entityTarget.school);
+        if (entityTarget.schoolUid) params.set("id", entityTarget.schoolUid);
+        if (entityTarget.school) params.set("eSchool", entityTarget.school);
         if (entityTarget.region) params.set("eRegion", entityTarget.region);
       } else {
-        params.set("eName", entityTarget.name);
+        if (entityTarget.personUid) params.set("id", entityTarget.personUid);
+        if (entityTarget.name) params.set("eName", entityTarget.name);
         if (entityTarget.focusSchool) params.set("eSchool", entityTarget.focusSchool);
         if (entityTarget.focusRegion) params.set("eRegion", entityTarget.focusRegion);
       }
@@ -271,6 +280,7 @@ export default function App() {
     >
       {entityTarget?.type === "school" ? (
         <SchoolEntityPage
+          schoolUid={entityTarget.schoolUid}
           school={entityTarget.school}
           region={entityTarget.region}
           schools={schools}
@@ -285,6 +295,7 @@ export default function App() {
         />
       ) : entityTarget?.type === "person" ? (
         <PersonEntityPage
+          personUid={entityTarget.personUid}
           name={entityTarget.name}
           focusSchool={entityTarget.focusSchool}
           focusRegion={entityTarget.focusRegion}

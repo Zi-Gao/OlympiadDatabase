@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
+from entity_resolution import resolve_entities
 from source_files import HTML_EXTENSIONS, SPREADSHEET_EXTENSIONS, extension, reference_name
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +72,30 @@ CREATE TABLE notice_sources (
     UNIQUE (notice_id, source_index, source_file_id)
 );
 
+CREATE TABLE schools (
+    id INTEGER PRIMARY KEY,
+    uid TEXT NOT NULL UNIQUE,
+    uid_int INTEGER NOT NULL UNIQUE,
+    canonical_name TEXT NOT NULL,
+    norm_name TEXT NOT NULL,
+    region TEXT,
+    aliases_json TEXT NOT NULL,
+    record_count INTEGER NOT NULL CHECK (record_count >= 0)
+);
+
+CREATE TABLE persons (
+    id INTEGER PRIMARY KEY,
+    uid TEXT NOT NULL UNIQUE,
+    uid_int INTEGER NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    region TEXT,
+    primary_school_id INTEGER REFERENCES schools (id),
+    cohort INTEGER,
+    min_year INTEGER,
+    max_year INTEGER,
+    record_count INTEGER NOT NULL CHECK (record_count >= 0)
+);
+
 CREATE TABLE records (
     notice_id INTEGER NOT NULL,
     row_number INTEGER NOT NULL CHECK (row_number > 0),
@@ -86,6 +111,8 @@ CREATE TABLE records (
     rank INTEGER,
     province_award TEXT,
     participant_code TEXT,
+    school_id INTEGER REFERENCES schools (id),
+    person_id INTEGER REFERENCES persons (id),
     CHECK (coalesce(trim(name), '') <> '' OR coalesce(trim(participant_code), '') <> ''),
     PRIMARY KEY (notice_id, row_number),
     FOREIGN KEY (notice_id, source_index, source_file_id)
@@ -115,10 +142,13 @@ CREATE TABLE catalog_errors (
 );
 
 CREATE VIEW record_provenance AS
-SELECT r.*, n.subject, n.series, n.year, n.stage, n.title AS notice_title, n.url AS notice_url,
+SELECT r.*, sc.uid AS school_uid, pe.uid AS person_uid,
+       n.subject, n.series, n.year, n.stage, n.title AS notice_title, n.url AS notice_url,
        n.publication_status, s.provenance, s.reprint_url, s.related_notice_url, s.source_note,
        f.url AS source_url, f.archive_member, f.processing_method, f.processing_note
 FROM records AS r
+LEFT JOIN schools AS sc ON sc.id = r.school_id
+LEFT JOIN persons AS pe ON pe.id = r.person_id
 JOIN notices AS n ON n.id = r.notice_id
 JOIN notice_sources AS s ON s.notice_id = r.notice_id AND s.source_index = r.source_index
 JOIN source_files AS f ON f.id = r.source_file_id;
@@ -129,7 +159,12 @@ CREATE INDEX notice_sources_file ON notice_sources (source_file_id);
 CREATE INDEX notice_sources_provenance ON notice_sources (provenance);
 CREATE INDEX records_file ON records (source_file_id, source_index);
 CREATE INDEX records_name ON records (name);
+CREATE INDEX records_school_id ON records (school_id) WHERE school_id IS NOT NULL;
+CREATE INDEX records_person_id ON records (person_id) WHERE person_id IS NOT NULL;
 CREATE INDEX records_participant_code ON records (participant_code) WHERE participant_code IS NOT NULL;
+CREATE INDEX persons_name ON persons (name);
+CREATE INDEX persons_primary_school ON persons (primary_school_id) WHERE primary_school_id IS NOT NULL;
+CREATE INDEX schools_norm_name ON schools (norm_name);
 """
 NOTICE_INSERT = """
 INSERT INTO notices VALUES (
@@ -335,6 +370,8 @@ def build_database(root, destination=None):
                     "INSERT INTO catalog_errors (subject, source, reason) VALUES (:subject, :source, :reason)",
                     manifest["catalog_errors"],
                 )
+                overrides_path = root / "sources" / "entity_overrides.json"
+                resolve_entities(db, overrides_path if overrides_path.is_file() else None)
             db.executescript(INDEXES)
             if db.execute("PRAGMA foreign_key_check").fetchone():
                 raise ValueError("database contains a broken source or announcement link")

@@ -3,12 +3,13 @@ export type SubjectId = "math" | "physics" | "chemistry" | "biology" | "informat
 export type NavTab = "search" | "rankings" | "notices" | "sql" | "stats";
 
 export type EntityTarget =
-  | { type: "school"; school: string; region?: string }
-  | { type: "person"; name: string; focusSchool?: string; focusRegion?: string };
+  | { type: "school"; schoolUid?: string; school: string; region?: string }
+  | { type: "person"; personUid?: string; name: string; focusSchool?: string; focusRegion?: string };
 
 export type NameMatchMode = "exact" | "prefix" | "contains" | "initials" | "pinyin" | "fuzzy";
 
 export type SortKey =
+  | "points_desc"
   | "year_desc"
   | "year_asc"
   | "rank_asc"
@@ -171,9 +172,14 @@ export interface RecordRow {
   archive_member: string;
   processing_method: string;
   processing_note: string;
+  school_id?: number | null;
+  school_uid?: string | null;
+  person_id?: number | null;
+  person_uid?: string | null;
 }
 
 export interface SchoolRankingItem {
+  schoolUid?: string;
   school: string;
   aliases: string[];
   region: string;
@@ -191,6 +197,7 @@ export interface SchoolRankingItem {
 }
 
 export interface PersonRankingItem {
+  personUid?: string;
   name: string;
   region: string;
   schools: string[];

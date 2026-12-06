@@ -21,7 +21,7 @@ export const DEFAULT_FILTERS: SearchFilters = {
   rankMax: "",
   publicationStatuses: [],
   provenances: [],
-  sort: "year_desc",
+  sort: "points_desc",
   pageSize: 100,
   page: 1,
 };
@@ -152,6 +152,8 @@ export function buildWhereClauses(f: SearchFilters): string[] {
 
 function buildOrderBy(sort: SortKey): string {
   switch (sort) {
+    case "points_desc":
+      return "r.award_level ASC NULLS LAST, n.year DESC NULLS LAST, r.rank ASC NULLS LAST";
     case "year_asc":
       return "n.year ASC NULLS LAST, r.award_level ASC NULLS LAST, r.rank ASC NULLS LAST";
     case "rank_asc":
@@ -356,7 +358,7 @@ export function filtersToSearchParams(f: SearchFilters): URLSearchParams {
   if (f.rankMax) p.set("rMax", f.rankMax);
   if (f.publicationStatuses.length) p.set("pub", f.publicationStatuses.join(","));
   if (f.provenances.length) p.set("prov", f.provenances.join(","));
-  if (f.sort !== "year_desc") p.set("sort", f.sort);
+  if (f.sort !== "points_desc") p.set("sort", f.sort);
   if (f.page > 1) p.set("page", String(f.page));
   return p;
 }
@@ -404,9 +406,10 @@ export function searchParamsToFilters(p: URLSearchParams): SearchFilters {
     publicationStatuses: split("pub"),
     provenances: split("prov"),
     sort:
-      sort && ["year_desc", "year_asc", "rank_asc", "score_desc", "name_asc"].includes(sort)
+      sort &&
+      ["points_desc", "year_desc", "year_asc", "rank_asc", "score_desc", "name_asc"].includes(sort)
         ? sort
-        : "year_desc",
+        : "points_desc",
     page: Math.max(1, parseInt(p.get("page") || "1", 10) || 1),
   };
 }

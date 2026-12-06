@@ -12,6 +12,7 @@ import type {
 } from "../types/data";
 import { formatBytes, formatDuration } from "./labels";
 import { buildNameMatchMask } from "./nameMatch";
+import { computeBasePoints } from "./scoring";
 
 const SUBJECTS: readonly SubjectId[] = [
   "math",
@@ -405,6 +406,11 @@ export interface DictsAndDims {
   provinceAwards: string[];
   schools: string[];
   names: string[];
+  /** ODB v2: 1-based entity UID tables (0 = NULL) */
+  schoolEntityUids: Uint32Array;
+  personEntityUids: Uint32Array;
+  schoolUidToEntityId: Map<string, number>;
+  personUidToEntityId: Map<string, number>;
 }
 
 export interface SubjectPartition {
@@ -420,11 +426,17 @@ export interface SubjectPartition {
   provinceAwardId: Uint8Array;
   schoolId: Uint16Array | Uint32Array;
   nameId: Uint32Array;
+  schoolEntityId: Uint16Array | Uint32Array;
+  personEntityId: Uint32Array;
   score: Float32Array; // NaN = NULL
   rank: Uint16Array; // 0 = NULL
   participantCode: Map<number, string>;
   /** Contiguous [start, end) range for each noticeIdx in this partition */
   noticeRanges: Map<number, [number, number]>;
+}
+
+function formatEntityUid(prefix: "s" | "p", u32: number): string {
+  return `${prefix}_${(u32 >>> 0).toString(16).padStart(8, "0")}`;
 }
 
 function parseDictsPayload(buf: Uint8Array): DictsAndDims {
@@ -532,6 +544,38 @@ function parseDictsPayload(buf: Uint8Array): DictsAndDims {
   const schoolsRes = decodeFrontCodedStrings(buf, pos);
   pos = schoolsRes.nextPos;
   const namesRes = decodeFrontCodedStrings(buf, pos);
+  pos = namesRes.nextPos;
+
+  const version = buf[4];
+  let schoolEntityUids = new Uint32Array(1);
+  let personEntityUids = new Uint32Array(1);
+  const schoolUidToEntityId = new Map<string, number>();
+  const personUidToEntityId = new Map<string, number>();
+
+  if (version >= 2 && pos + 8 <= buf.byteLength) {
+    const sCount = readU32(buf, pos);
+    pos += 4;
+    schoolEntityUids = new Uint32Array(sCount + 1);
+    if (sCount > 0) {
+      const sView = new Uint32Array(buf.slice(pos, pos + sCount * 4).buffer);
+      schoolEntityUids.set(sView, 1);
+      pos += sCount * 4;
+      for (let i = 1; i <= sCount; i++) {
+        schoolUidToEntityId.set(formatEntityUid("s", schoolEntityUids[i]), i);
+      }
+    }
+    const pCount = readU32(buf, pos);
+    pos += 4;
+    personEntityUids = new Uint32Array(pCount + 1);
+    if (pCount > 0) {
+      const pView = new Uint32Array(buf.slice(pos, pos + pCount * 4).buffer);
+      personEntityUids.set(pView, 1);
+      pos += pCount * 4;
+      for (let i = 1; i <= pCount; i++) {
+        personUidToEntityId.set(formatEntityUid("p", personEntityUids[i]), i);
+      }
+    }
+  }
 
   return {
     notices,
@@ -546,6 +590,10 @@ function parseDictsPayload(buf: Uint8Array): DictsAndDims {
     provinceAwards,
     schools: schoolsRes.values,
     names: namesRes.values,
+    schoolEntityUids,
+    personEntityUids,
+    schoolUidToEntityId,
+    personUidToEntityId,
   };
 }
 
@@ -667,6 +715,21 @@ function parseRecordsPayload(
     for (let i = 0; i < pcCount; i++) {
       participantCode.set(pcIdxs[i], pcStrs[i]);
     }
+  } else {
+    pos += pcIdxLen + pcStrLen;
+  }
+
+  // ODB v2: entity foreign keys (school_entity_id, person_entity_id)
+  const version = buf[4];
+  let schoolEntityId: Uint16Array | Uint32Array = new Uint16Array(n);
+  let personEntityId = new Uint32Array(n);
+  if (version >= 2 && pos < buf.byteLength) {
+    const seDec = decodeBytePlanesU16(buf, pos, n);
+    schoolEntityId = seDec.arr;
+    pos = seDec.nextPos;
+    const peDec = decodeBytePlanesU32(buf, pos, n);
+    personEntityId = peDec.arr;
+    pos = peDec.nextPos;
   }
 
   // Build contiguous notice ranges (rows are sorted by year DESC, notice_id, row_number)
@@ -692,6 +755,8 @@ function parseRecordsPayload(
     provinceAwardId,
     schoolId,
     nameId,
+    schoolEntityId,
+    personEntityId,
     score,
     rank,
     participantCode,
@@ -1220,6 +1285,16 @@ class ColumnarEngine {
     const aw = p.awardLevel[i];
     const sc = p.score[i];
     const rk = p.rank[i];
+    const seId = p.schoolEntityId[i];
+    const peId = p.personEntityId[i];
+    const schoolUid =
+      seId > 0 && seId < d.schoolEntityUids.length
+        ? formatEntityUid("s", d.schoolEntityUids[seId])
+        : null;
+    const personUid =
+      peId > 0 && peId < d.personEntityUids.length
+        ? formatEntityUid("p", d.personEntityUids[peId])
+        : null;
 
     return {
       notice_id: notice.id,
@@ -1251,6 +1326,10 @@ class ColumnarEngine {
       archive_member: sf?.archive_member ?? "",
       processing_method: sf?.processing_method ?? "",
       processing_note: sf?.processing_note ?? "",
+      school_id: seId > 0 ? seId : null,
+      school_uid: schoolUid,
+      person_id: peId > 0 ? peId : null,
+      person_uid: personUid,
     };
   }
 
@@ -1561,6 +1640,16 @@ class ColumnarEngine {
       const bRk = bP.rank[bI] || 999999;
 
       switch (sort) {
+        case "points_desc": {
+          const aPts = computeBasePoints(aNotice.series, aNotice.stage, aP.awardLevel[aI] || null);
+          const bPts = computeBasePoints(bNotice.series, bNotice.stage, bP.awardLevel[bI] || null);
+          if (aPts !== bPts) return bPts - aPts;
+          const ay = aY ?? -999999;
+          const by = bY ?? -999999;
+          if (ay !== by) return by - ay;
+          if (aAw !== bAw) return aAw - bAw;
+          return aRk - bRk;
+        }
         case "year_asc": {
           const ay = aY ?? 999999;
           const by = bY ?? 999999;
@@ -1964,6 +2053,52 @@ class ColumnarEngine {
       region,
       sharedNotices,
     }));
+  }
+
+  /** Fast lookup of all records for a resolved person entity UID (p_xxxxxxxx). */
+  getPersonRecordsByUid(personUid: string, limit = 1000): RecordRow[] {
+    const d = this.dicts;
+    if (!d) return [];
+    const peId = d.personUidToEntityId.get(personUid);
+    if (!peId) return [];
+    const out: RecordRow[] = [];
+    for (const s of SUBJECTS) {
+      const p = this.partitions.get(s);
+      if (!p) continue;
+      const peArr = p.personEntityId;
+      for (let i = 0; i < p.count; i++) {
+        if (peArr[i] === peId) {
+          out.push(this.materializeRow(p, i));
+          if (out.length >= limit) break;
+        }
+      }
+      if (out.length >= limit) break;
+    }
+    out.sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || (a.award_level ?? 99) - (b.award_level ?? 99));
+    return out;
+  }
+
+  /** Fast lookup of all records for a resolved school entity UID (s_xxxxxxxx). */
+  getSchoolRecordsByUid(schoolUid: string, limit = 15000): RecordRow[] {
+    const d = this.dicts;
+    if (!d) return [];
+    const seId = d.schoolUidToEntityId.get(schoolUid);
+    if (!seId) return [];
+    const out: RecordRow[] = [];
+    for (const s of SUBJECTS) {
+      const p = this.partitions.get(s);
+      if (!p) continue;
+      const seArr = p.schoolEntityId;
+      for (let i = 0; i < p.count; i++) {
+        if (seArr[i] === seId) {
+          out.push(this.materializeRow(p, i));
+          if (out.length >= limit) break;
+        }
+      }
+      if (out.length >= limit) break;
+    }
+    out.sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || (a.award_level ?? 99) - (b.award_level ?? 99));
+    return out;
   }
 
   /**

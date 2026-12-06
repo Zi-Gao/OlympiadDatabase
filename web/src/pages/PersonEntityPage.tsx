@@ -35,6 +35,7 @@ import { AwardBadge, ProvenanceTag, PubStatusTag, SubjectTag } from "../componen
 import { EngineLoadingPanel } from "../components/EngineLoadingPanel";
 
 interface Props {
+  personUid?: string;
   name: string;
   focusSchool?: string;
   focusRegion?: string;
@@ -51,6 +52,7 @@ interface Props {
 const DECAY_PRESETS = [0.7, 0.8, 0.85, 0.9];
 
 export function PersonEntityPage({
+  personUid,
   name,
   focusSchool,
   focusRegion,
@@ -71,9 +73,25 @@ export function PersonEntityPage({
 
   const clusters = useMemo<PersonCluster[]>(() => {
     if (engineStatus.phase !== "ready") return [];
-    const rows = columnarEngine.getPersonRecords(name, 800);
-    return clusterPersonRecords(rows);
-  }, [engineStatus.phase, name]);
+    let resolvedName = name;
+    let uidRows: RecordRow[] = [];
+    if (personUid) {
+      uidRows = columnarEngine.getPersonRecordsByUid(personUid, 800);
+      if (!resolvedName && uidRows.length > 0 && uidRows[0].name) {
+        resolvedName = uidRows[0].name;
+      }
+    }
+    const nameRows = resolvedName ? columnarEngine.getPersonRecords(resolvedName, 1200) : [];
+    const combined = nameRows.length > 0 ? nameRows : uidRows;
+    if (uidRows.length > 0 && nameRows.length > 0) {
+      const seen = new Set(nameRows.map((r) => `${r.notice_id}:${r.row_number}`));
+      for (const r of uidRows) {
+        const k = `${r.notice_id}:${r.row_number}`;
+        if (!seen.has(k)) combined.push(r);
+      }
+    }
+    return clusterPersonRecords(combined);
+  }, [engineStatus.phase, name, personUid]);
 
   useEffect(() => {
     if (clusters.length === 0) {
@@ -81,13 +99,15 @@ export function PersonEntityPage({
       return;
     }
     const matched =
+      (personUid ? clusters.find((c) => c.personUid === personUid) : undefined) ||
       clusters.find(
         (c) =>
           (!focusSchool || c.school === focusSchool || c.schools.includes(focusSchool)) &&
           (!focusRegion || c.region === focusRegion)
-      ) || clusters[0];
+      ) ||
+      clusters[0];
     setActiveClusterKey(matched.key);
-  }, [clusters, focusSchool, focusRegion]);
+  }, [clusters, personUid, focusSchool, focusRegion]);
 
   const activePerson = useMemo(() => {
     if (clusters.length === 0) return null;
@@ -208,7 +228,18 @@ export function PersonEntityPage({
                 <button
                   key={c.key}
                   type="button"
-                  onClick={() => setActiveClusterKey(c.key)}
+                  onClick={() => {
+                    setActiveClusterKey(c.key);
+                    if (c.personUid) {
+                      onOpenEntity({
+                        type: "person",
+                        personUid: c.personUid,
+                        name: c.name,
+                        focusSchool: c.school,
+                        focusRegion: c.region,
+                      });
+                    }
+                  }}
                   className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                     isAct
                       ? "border-[#18181b] bg-[#18181b] text-white dark:border-[#388bfd]/50 dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
@@ -243,6 +274,14 @@ export function PersonEntityPage({
                     <h1 className="text-lg font-semibold text-[#09090b] dark:text-[#e6edf3]">
                       {activePerson.name}
                     </h1>
+                    {activePerson.personUid && (
+                      <span
+                        title="数据库全局唯一实体 ID（同校同名严格区分）"
+                        className="rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-1.5 py-0.5 font-mono text-[10px] text-[#71717a] dark:text-[#8b949e]"
+                      >
+                        {activePerson.personUid}
+                      </span>
+                    )}
                     <span className="rounded bg-[#f4f4f5] dark:bg-[#212833] px-2 py-0.5 text-xs font-medium text-[#52525b] dark:text-[#b1bac4]">
                       {activePerson.region}
                     </span>
