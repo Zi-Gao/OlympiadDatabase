@@ -713,5 +713,35 @@
     "file_name": "fj1.pdf",
     "method": "pdf_text",
     "processing_note": "使用 pdftotext -layout 解析青海省数学学会 2020 年全国高中数学联赛获奖名单 PDF（6 页），逐号核验 1–270 无缺漏（一等奖 33、二等奖 118、三等奖 119，共 270 条）。"
+  },
+  {
+    "url": "http://www.msln.org.cn/Upload/files/2025/11/2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E8%BE%BD%E5%AE%81%E8%B5%9B%E5%8C%BA%E4%BA%8C%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95-1.pdf",
+    "file_name": "2025年全国中学生数学奥林匹克竞赛（预赛）辽宁赛区二等奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取文本型 PDF 表格，共 415 条二等奖记录，序号 1-415 连续完整。"
+  },
+  {
+    "url": "http://www.msln.org.cn/Upload/files/2025/11/2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E8%BE%BD%E5%AE%81%E8%B5%9B%E5%8C%BA%E4%B8%89%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95-1.pdf",
+    "file_name": "2025年全国中学生数学奥林匹克竞赛（预赛）辽宁赛区三等奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取文本型 PDF 表格，共 373 条三等奖记录，序号 1-373 连续完整。"
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=15601509",
+    "file_name": "2025年高中数学联赛宁夏赛区获奖名单(公示).pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取文本型 PDF，截取二等奖（145 名）与三等奖（153 名）共 298 条记录，与标题人数完全一致。"
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2025/1110/c6856a583379/page.htm",
+    "file_name": "2025年全国中学生数学奥林匹克竞赛（预赛）天津赛区获奖名单.html",
+    "method": "html_table",
+    "processing_note": "解析官方 HTML 表格，截取二等奖 123 条与三等奖 111 条共 234 条记录。"
+  },
+  {
+    "url": "https://www.hast.net.cn/2025/11-07/119559.html",
+    "file_name": "2025年全国中学生数学奥林匹克竞赛（预赛）河南赛区二、三等奖名单公示.html",
+    "method": "html_table",
+    "processing_note": "解析河南省科协官方 HTML 表格，提取二等奖 341 条与三等奖 509 条共 850 条记录。"
   }
 ]
