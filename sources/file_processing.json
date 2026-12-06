@@ -1583,5 +1583,23 @@
     "file_name": "ERI3OQ6K0518VKQ8.html",
     "method": "html_text",
     "processing_note": "Extracted 57 first-prize records for 2019 Jiangxi math league from 163.com reprint."
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/jOvMe0zV",
+    "file_name": "jOvMe0zV.html",
+    "method": "html_table",
+    "processing_note": "从高考直通车HTML表格提取2016年全国高中数学联赛山东赛区一等奖66名（含总分与年级），与省队9人去重。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/PwRmdEOd",
+    "file_name": "PwRmdEOd.html",
+    "method": "html_table",
+    "processing_note": "从高考直通车HTML表格提取2016年全国高中数学联赛山西赛区一等奖46名（含名次与年级）。"
+  },
+  {
+    "url": "http://61.48.81.194:81/jcms/dh/web48/site/attach/0/9794db02ca51400090b1c7850d5ebd5f.pdf",
+    "file_name": "2022年全国高中数学联赛北京赛区获奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取官方双栏 PDF 文本；原件含一等奖77人、二等奖263人、三等奖211人，已过滤一等奖（全国省一名单已入库）避免重复，仅录入二、三等奖共474人。"
   }
 ]

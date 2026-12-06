@@ -1,0 +1,4769 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "2022年全国高中数学联赛北京赛区获奖名单",
+    "url": "http://61.48.81.194:81/jcms/dh/web48/site/attach/0/9794db02ca51400090b1c7850d5ebd5f.pdf",
+    "catalog_url": "https://www.math.pku.edu.cn/",
+    "year": 2022,
+    "published_at": "2022-11-01",
+    "region": "北京",
+    "publisher": "北京数学会",
+    "stage": "regional",
+    "series": "math-league",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "http://61.48.81.194:81/jcms/dh/web48/site/attach/0/9794db02ca51400090b1c7850d5ebd5f.pdf",
+      "label": "2022年全国高中数学联赛北京赛区获奖名单.pdf",
+      "member": null,
+      "rows": 474
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "冯骏骁",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "余敏健",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李天圣",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张济之",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘思源",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李奕睿",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张浩然",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王伟智",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨景涵",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈郅垚",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴子超",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "顾悦瑶",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "占扬",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吕佳冉",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "袁小禾",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陶语辰",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "房伯文",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "闵朗",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李瀚博",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孔凡毅",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李仁凯",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "翟凌飞",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邢韶宇",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋辰昊",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张远洋",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李天屹",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡峣",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "梁浩宇",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "焦玮宸",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "石继墨",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵宸",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张雁博",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨启文",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李天一",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张斯睿",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李京阳",
+      "region": "北京",
+      "school": "北京中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卢思翰",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "于昊弘",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐路凌",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "许智彬",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "琚明臻",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨润欣",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈祥彦",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "程亦白",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄冬畅",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡逍",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李克舟",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李浩明",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "代奇岳",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李铭博",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邓怡馨",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张芙瑶",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "毛嘉琛",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李贽宇",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨伯岩",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘岳然",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王子豪",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐锦琪",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杜元楚",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴仁海",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马迹昀",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨景超",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "瞿艺达",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨若朝",
+      "region": "北京",
+      "school": "北京汇文中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王志泽",
+      "region": "北京",
+      "school": "北师大实验中学丰台学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨元篪",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王敏达",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王小龙",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "董弋非",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙启航",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王一博",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张逸轩",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "袁睿",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张梓桐",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴天祥",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘沛宁",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "许靖峰",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王子衡",
+      "region": "北京",
+      "school": "北京交通大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郭俊游",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘子墨",
+      "region": "北京",
+      "school": "北京理工大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王家童",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "顾浩昱",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王一诺",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王轶",
+      "region": "北京",
+      "school": "北京市第一七一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王星运",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卫丁恺",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "姚一凡",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何墨尘",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈卓然",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡格致",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘一鸣",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "武林",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "高广博禛",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曹硕",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘欣扬",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈锦阳",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孟欣毅",
+      "region": "北京",
+      "school": "北京中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘子铭",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "乔博源",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马鹏宇",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汪昕",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王梓铭",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王鹤淞",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈湧澎",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王显然",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "冯君阳",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张皓翔",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卢靖轩",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张奕辰",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙胤博",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "熊思成",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐朝",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "高恩城",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王禹轩",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "贺子祺",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖遥",
+      "region": "北京",
+      "school": "北京市育英学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄闰中",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨佳仪",
+      "region": "北京",
+      "school": "北京市第八十中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李天勤",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张维轩",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘润昕",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李烁菲",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孟乐天",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陶羽翘",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "袁佳逸",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "侯博文",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张岱川",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王泽远",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张云帆",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "解佳宁",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曲相如",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马铮",
+      "region": "北京",
+      "school": "中国人民大学附属中学分校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄子晔",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "瞿子恒",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "廉梓铭",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "涂智予",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭宇轩",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王彦博",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卿晨",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "范潇帷",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王怡宁",
+      "region": "北京",
+      "school": "北京师范大学第二附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "高欢瑜",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙安江",
+      "region": "北京",
+      "school": "首都师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "原博",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王一诺",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵子淳",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭博",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邱扬",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王浩哲",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "石岩",
+      "region": "北京",
+      "school": "北京市朝阳外国语学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈沐昕",
+      "region": "北京",
+      "school": "北京市第八十中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王子齐",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "辛宗昊",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "白孟轩",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐博洋",
+      "region": "北京",
+      "school": "北京市陈经纶中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "董淇羽",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张尊瀚",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "符宇涵",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵一丁",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卢雨辰",
+      "region": "北京",
+      "school": "首都师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈卓远",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王帅骅",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邓文骐",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵逸轩",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "任弈海",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵宇航",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孟诗琦",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑哲昊",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王琪",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周煜",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王一安",
+      "region": "北京",
+      "school": "首都师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "文凯杰",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "高恺闻",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何昊源",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谷奕辰",
+      "region": "北京",
+      "school": "北京市陈经纶中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李嘉乐",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王润沣",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘昌灏",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨博文",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马煜宸",
+      "region": "北京",
+      "school": "北京市东直门中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "董彦成",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙虹毅",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "董亦骐",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "崔楮焓",
+      "region": "北京",
+      "school": "北京师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "梁宝中",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郭佳申",
+      "region": "北京",
+      "school": "北京市育英学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘文珊",
+      "region": "北京",
+      "school": "首都师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李豫畦",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗绍轩",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王铭泽",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "夏侯唐俊",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "闻开蒙",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐家和",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈希",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵少寒",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "储云浩",
+      "region": "北京",
+      "school": "北京市第一七一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邓超",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "龚宸千溆",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郭愈杰",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郭梓墨",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "华天羽",
+      "region": "北京",
+      "school": "北京亦庄实验中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "娄启晟",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李亨",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨思瀚",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "权欣",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈春芃",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邵寓桥",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "董斯涵",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙靖翔",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "葛畅",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐牧云",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "林瑞浩",
+      "region": "北京",
+      "school": "北京市第八十中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "万翰如",
+      "region": "北京",
+      "school": "北京市第八十中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗天奕",
+      "region": "北京",
+      "school": "北京市第八十中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王欣佳",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "舒泽宽",
+      "region": "北京",
+      "school": "北京中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王越",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王佳芃",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "姚春至",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王奕彭",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵紫若",
+      "region": "北京",
+      "school": "北京师范大学第二附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "崔瀚文",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "钟锐",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "崔翀",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "莫云翔",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王悦然",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王珈睿",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张泽文",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "余朗坤",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曹天坤",
+      "region": "北京",
+      "school": "北京市朝阳外国语学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈祉安",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈子凡",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "崔熙良",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘苏昊",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杜知瀚",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙钰杰",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "金润禾",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙正嘉",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "向元熙",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "隗和夫",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨嘉伟",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "薛海若",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何昊升",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨咏",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "魏梓曦",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "余之众",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖子健",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "詹晓宇",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "须天健",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周斯畅",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "牛沄鲲",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "辜墨临",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "冯圣凯",
+      "region": "北京",
+      "school": "北京亦庄实验中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张智翔",
+      "region": "北京",
+      "school": "北京师范大学第二附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李唱白",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘思予",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴翼翰",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "艾飞宇",
+      "region": "北京",
+      "school": "北京交通大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "侯文悦",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李天旭",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾景轩",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵之煊",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "房明灏",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "丰飞扬",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马鸣远",
+      "region": "北京",
+      "school": "北京市朝阳外国语学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李卓励",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "毛思睿",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "魏胜新",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "梅润松",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "常瀚堃",
+      "region": "北京",
+      "school": "北京师范大学第二附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "任喜悦",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "崔铭雁",
+      "region": "北京",
+      "school": "北京师范大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "芮思铭",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郭可萱",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "申应君",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何天衢",
+      "region": "北京",
+      "school": "首都师范大学附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "苏家骥",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋天乐",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汪鸣谦",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "廖艺凯",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王博文",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "浦馨羽",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖杨",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "申楸萌",
+      "region": "北京",
+      "school": "北京市东直门中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张皓然",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐逐风",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "毕利",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "宣希平",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "程子墨",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张朴泽",
+      "region": "北京",
+      "school": "北京中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "董思佳",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴禹洲",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李博然",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "姚梦溪",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李佳旺",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈俊霖",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘思延",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "丁晓彤",
+      "region": "北京",
+      "school": "北京市建华实验学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘昕雨",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘嘉和",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘振翮",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "沈梓儒",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "涂晋喆",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "武雨安",
+      "region": "北京",
+      "school": "北京市第一六一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王敬博",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "许旌宸",
+      "region": "北京",
+      "school": "北京汇文中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王骏飞",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "余越",
+      "region": "北京",
+      "school": "北京市通州区潞河中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王穆雍",
+      "region": "北京",
+      "school": "北京师范大学第二附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张景颐",
+      "region": "北京",
+      "school": "北京师范大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴博扬",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "董宇思",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐海毓",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "殷铭瑄",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "龚睿",
+      "region": "北京",
+      "school": null,
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张宸",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡寓嘉",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张戈飞",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "金恺暄",
+      "region": "北京",
+      "school": "北京中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张景祺",
+      "region": "北京",
+      "school": "中国人民大学附属中学分校",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李知临",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张湛良",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘可为",
+      "region": "北京",
+      "school": "北京市第八十中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑皓天",
+      "region": "北京",
+      "school": "首都师范大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘馨阳",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邓宇晨",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "姜子猷",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩奕安",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘畅",
+      "region": "北京",
+      "school": "北京市朝阳外国语学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李时宇",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "苏铭羽",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘征宁",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卫明淇",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "沈奕霖",
+      "region": "北京",
+      "school": "北京市第八十中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑书灿",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王佳禾",
+      "region": "北京",
+      "school": "首都师范大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陆锐",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "羊瑞",
+      "region": "北京",
+      "school": "北京汇文中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "辛雨哲",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨子睿",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "闫锦",
+      "region": "北京",
+      "school": "北京市第八十中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "叶笑宇",
+      "region": "北京",
+      "school": "首都师范大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张博广",
+      "region": "北京",
+      "school": "北京景山学校",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张城宗",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑睿琦",
+      "region": "北京",
+      "school": "北京市朝阳外国语学校",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孔德睿",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈清扬",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李昊洋",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蓝天瑞",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邓础函",
+      "region": "北京",
+      "school": "北京师范大学第二附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘孟歆",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "丁森永",
+      "region": "北京",
+      "school": "北京市密云区第二中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘睿泽",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "耿哲",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "石昊天",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "巩思博",
+      "region": "北京",
+      "school": "北京市东直门中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖韵航",
+      "region": "北京",
+      "school": "北京汇文中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩博弈",
+      "region": "北京",
+      "school": "北京亦庄实验中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢承蓉",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何家豪",
+      "region": "北京",
+      "school": "北京汇文中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "许峻恺",
+      "region": "北京",
+      "school": "北京市朝阳外国语学校",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡祖宁",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨瀚喆",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄子熙",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张家禾",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黎云瑞",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张语佳",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李奕则",
+      "region": "北京",
+      "school": null,
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "宋静远",
+      "region": "北京",
+      "school": "北京市八一学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾祉黎",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘亦恒",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈俊言",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马鹏程",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "冯际鸣",
+      "region": "北京",
+      "school": "北京师范大学第二附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孟子杰",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡婉琳",
+      "region": "北京",
+      "school": "北京汇文中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "任逸",
+      "region": "北京",
+      "school": "北京市密云区第二中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡轩铭",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "石天皓",
+      "region": "北京",
+      "school": null,
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘恒怿",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘兆睿",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "隋润祥",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马元亨",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "万熙卓",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "潘翼",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王翼",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "钱添",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王浩鑫",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "童思齐",
+      "region": "北京",
+      "school": "北京师范大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王吉睿",
+      "region": "北京",
+      "school": "北京师范大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王子悦",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "魏洲航",
+      "region": "北京",
+      "school": "日坛中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐乐礼",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "夏嘉忆",
+      "region": "北京",
+      "school": "清华大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "衣威旭",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐泽宇",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "余美行",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐子复",
+      "region": "北京",
+      "school": "北京市建华实验学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张钧玮",
+      "region": "北京",
+      "school": "北京市通州区潞河中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "许纪玮",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张钟渠",
+      "region": "北京",
+      "school": "首都师范大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨成瑞",
+      "region": "北京",
+      "school": "北京市京源学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈月",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨谨毓",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈卓凡",
+      "region": "北京",
+      "school": "北京大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "冷子涵",
+      "region": "北京",
+      "school": "北京中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "董泽宇",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张熙锴",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑赫",
+      "region": "北京",
+      "school": "北京亦庄实验中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "类恺平",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑景文",
+      "region": "北京",
+      "school": "北京市昌平区第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李程",
+      "region": "北京",
+      "school": "化大附中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱思雨",
+      "region": "北京",
+      "school": "北京市昌平区第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李鉴哲",
+      "region": "北京",
+      "school": "北京市第一六六中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "宗平",
+      "region": "北京",
+      "school": "北京市延庆区第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "梁光宇",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张天翼",
+      "region": "北京",
+      "school": "北京市十一学校",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "林子宸",
+      "region": "北京",
+      "school": "北京交通大学附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "单岂沐",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘方洲",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李宗骏",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘浩宸",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张润璞",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "莫昀睿",
+      "region": "北京",
+      "school": "北京市第八中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈谦",
+      "region": "北京",
+      "school": "高二M322100188屈幼钧男",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "苟建峰",
+      "region": "北京",
+      "school": "北京市延庆区第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "任依冉",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄洪忻",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谭雪贻",
+      "region": "北京",
+      "school": "北京师范大学第二附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李仲浩",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "田子非",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "宋凯瑜",
+      "region": "北京",
+      "school": "北京市第五中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王凌峰",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙思伟",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "严之行",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张鉴吾",
+      "region": "北京",
+      "school": "北京师范大学第二附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陶昱澄",
+      "region": "北京",
+      "school": null,
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵子谦",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王勇贺",
+      "region": "北京",
+      "school": "北京师范大学第二附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱宸谊",
+      "region": "北京",
+      "school": "北京市朝阳外国语学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "魏启昌",
+      "region": "北京",
+      "school": "北京市建华实验学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "金浩然",
+      "region": "北京",
+      "school": "北京市顺义牛栏山第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张爔朗",
+      "region": "北京",
+      "school": "北京市顺义牛栏山第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杜伊童",
+      "region": "北京",
+      "school": "北京市顺义牛栏山第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱正楷",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "段奕潇",
+      "region": "北京",
+      "school": "北京市延庆区第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何雨",
+      "region": "北京",
+      "school": "北京师范大学第二附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡羽桐",
+      "region": "北京",
+      "school": "北京市昌平区第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李俊良",
+      "region": "北京",
+      "school": "北京市通州区潞河中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马悦婷",
+      "region": "北京",
+      "school": "北京市顺义牛栏山第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李沛涵",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗凯文",
+      "region": "北京",
+      "school": "北京市通州区潞河中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "梅祖铭",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郭相宜",
+      "region": "北京",
+      "school": "北京市密云区第二中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王诗颖",
+      "region": "北京",
+      "school": "北京市第一0一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "苑婷",
+      "region": "北京",
+      "school": "北京市延庆区第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖律行",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张启政",
+      "region": "北京",
+      "school": "北京市通州区潞河中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "苑中宇",
+      "region": "北京",
+      "school": "北京市第二中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵栩晨",
+      "region": "北京",
+      "school": "北京景山学校远洋分校",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "范宣浩",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩志成",
+      "region": "北京",
+      "school": null,
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "顾佳栩",
+      "region": "北京",
+      "school": "中国人民大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李柏澄",
+      "region": "北京",
+      "school": "北京市大峪中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曹文杰",
+      "region": "北京",
+      "school": "北京市大兴区第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张辰晰",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "闫子鸣",
+      "region": "北京",
+      "school": null,
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱陈立志",
+      "region": "北京",
+      "school": "北京市第十二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄勃翔",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "佟雨隆",
+      "region": "北京",
+      "school": "北师大燕化附中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄翀",
+      "region": "北京",
+      "school": "北京市第四中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "沈柏村",
+      "region": "北京",
+      "school": "北京师范大学良乡附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "姜懿轩",
+      "region": "北京",
+      "school": "北师大实验中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "屈幼钧",
+      "region": "北京",
+      "school": null,
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    }
+  ]
+}
