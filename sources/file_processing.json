@@ -743,5 +743,587 @@
     "file_name": "2025年全国中学生数学奥林匹克竞赛（预赛）河南赛区二、三等奖名单公示.html",
     "method": "html_table",
     "processing_note": "解析河南省科协官方 HTML 表格，提取二等奖 341 条与三等奖 509 条共 850 条记录。"
+  },
+  {
+    "url": "http://139.155.71.72/upload/Attachments/files/20261112/6393011431861113196734989.pdf",
+    "file_name": "6393011431861113196734989.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取文本型 PDF，正则解析全部 695 条记录（序号 1-695 连续无缺失），过滤一等奖 97 人后保留二等奖 396 人与三等奖 202 人（共 598 人）。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/0O751x42",
+    "file_name": "2024年全国高中数学联赛天津赛区二等奖名单",
+    "method": "html_table",
+    "processing_note": "解析高考直通车转载的天津赛区名单 HTML 表格，序号 1–94 连续无缺漏，条数与序号一致。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/L2l85xn2",
+    "file_name": "2024年全国高中数学联赛天津赛区三等奖名单",
+    "method": "html_table",
+    "processing_note": "解析高考直通车转载的天津赛区名单 HTML 表格，序号 1–113 连续无缺漏，条数与序号一致。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/PwkZYoXO",
+    "file_name": "2024年全国高中数学联赛上海赛区二等奖名单",
+    "method": "html_table",
+    "processing_note": "解析高考直通车转载的上海赛区名单 HTML 表格，序号 1–283 连续无缺漏，条数与序号一致。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/rOA8lnRz",
+    "file_name": "2024年全国高中数学联赛上海赛区三等奖名单",
+    "method": "html_table",
+    "processing_note": "解析高考直通车转载的上海赛区名单 HTML 表格，序号 1–457 连续无缺漏，条数与序号一致。"
+  },
+  {
+    "url": "https://math.sysu.edu.cn/sites/default/files/2026-10/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95.pdf",
+    "file_name": "2026年全国中学生数学奥林匹克竞赛（预赛）二等奖公示名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取文本型 PDF，正则解析全部 720 条二等奖记录（序号 1-720 连续无缺失）。"
+  },
+  {
+    "url": "https://math.sysu.edu.cn/sites/default/files/2026-10/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95.pdf",
+    "file_name": "2026年全国中学生数学奥林匹克竞赛（预赛）三等奖公示名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取文本型 PDF，正则解析全部 738 条三等奖记录（序号 1-738 连续无缺失）。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/r21k9BaO",
+    "file_name": "2026年全国高中数学联赛江西赛区二三等奖获奖名单公示（31张公示图）",
+    "method": "image_transcription",
+    "processing_note": "使用多模态 read_file 逐张识读 31 张公示图片，核对二等奖 548 条（序号 1-548）、三等奖 292 条（序号 1-292），总计 840 条与图片序号完全吻合。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/VwaqGk8w",
+    "file_name": "2026年全国高中数学联赛重庆赛区二三等奖获奖名单公示（32张公示图）",
+    "method": "image_transcription",
+    "processing_note": "使用多模态 read_file 逐张识读 32 张公示图片，核对二等奖 507 条（M226400001-M226400507）、三等奖 507 条（M326400001-M326400507），总计 1,014 条与图片序号完全吻合。"
+  },
+  {
+    "url": "http://www.gsms.org.cn/20251128.pdf",
+    "file_name": "2025年全国中学生数学奥林匹克竞赛（预赛）甘肃赛区获奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "pdftotext -layout 提取文本型 PDF 表格，编号 1-695 连续；一等奖 74 条（已过滤，与全国省一名单重复）、二等奖 295 条、三等奖 326 条，入库二三等奖 621 条。"
+  },
+  {
+    "url": "http://139.155.71.72/upload/Attachments/files/20251108/6389822887066998317469453.pdf",
+    "file_name": "2025年全国高中数学联赛（四川赛区）获奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "pdftotext -layout 提取文本型 PDF，序号 1-677 连续；过滤一等奖 95 条，入库二等奖 390 条、三等奖 192 条（共 582 条）。"
+  },
+  {
+    "url": "https://sdmsmath.sdu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=2032514100&wbfileid=16782792",
+    "file_name": "2025年全国中学生数学奥林匹克竞赛（预赛）二等奖名单（山东）带编号.pdf",
+    "method": "pdf_text",
+    "processing_note": "pdftotext -layout 提取文本型 PDF，编号 M225250001-M225251092 连续完整，共 1092 条。"
+  },
+  {
+    "url": "https://sdmsmath.sdu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=2032514100&wbfileid=16782793",
+    "file_name": "2025年全国中学生数学奥林匹克竞赛（预赛）三等奖名单（山东）带编号.pdf",
+    "method": "pdf_text",
+    "processing_note": "pdftotext -layout 提取文本型 PDF，编号 M325250001-M325250478 连续完整，共 478 条。"
+  },
+  {
+    "url": "https://math.sysu.edu.cn/sites/default/files/2025-11/%E4%BA%8C%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95.pdf",
+    "file_name": "2025年全国中学生数学奥林匹克竞赛二等奖名单（广东赛区）.pdf",
+    "method": "image_transcription",
+    "processing_note": "扫描版 PDF（11 页），渲染为 150dpi PNG 后由多模态识读助手逐页直接转录，编号 M225510001-M225510465 连续完整，共 465 条。"
+  },
+  {
+    "url": "https://math.sysu.edu.cn/sites/default/files/2025-11/%E4%B8%89%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95_2_0.pdf",
+    "file_name": "2025年全国中学生数学奥林匹克竞赛三等奖名单（广东赛区）.pdf",
+    "method": "image_transcription",
+    "processing_note": "扫描版 PDF（13 页），渲染为 150dpi PNG 后由多模态识读助手逐页直接转录，编号 M325510001-M325510530 连续完整，共 530 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/eOGY0RL2",
+    "file_name": "2024年全国高中数学联赛贵州赛区二等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的贵州赛区二等奖长图，序号 1–346 连续无缺漏，共 346 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/kzLkrVy2",
+    "file_name": "2024年全国高中数学联赛贵州赛区三等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的贵州赛区三等奖长图，序号 1–474 连续无缺漏，共 474 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/bOKq1eA2",
+    "file_name": "2024年全国高中数学联赛重庆赛区二等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的重庆赛区二等奖长图，序号 1–423 连续无缺漏，共 423 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/gzQen08z",
+    "file_name": "2024年全国高中数学联赛重庆赛区三等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的重庆赛区三等奖长图，序号 1–436 连续无缺漏，共 436 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/MOm3X382",
+    "file_name": "2024年全国高中数学联赛福建赛区二等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的福建赛区二等奖长图，序号 1–213 连续无缺漏，共 213 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/3zZpgpXw",
+    "file_name": "2024年全国高中数学联赛福建赛区三等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的福建赛区三等奖长图，序号 1–418 连续无缺漏，共 418 条。"
+  },
+  {
+    "url": "http://www.msln.org.cn/Upload/files/2026/11/04/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E8%B5%9B%EF%BC%88%E8%BE%BD%E5%AE%81%E8%B5%9B%E5%8C%BA%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95.pdf",
+    "file_name": "2026年全国中学生数学奥赛（辽宁赛区）二等奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取文本型 PDF，正则解析全部 356 条二等奖记录（序号 1-356 连续无缺失）。"
+  },
+  {
+    "url": "http://www.msln.org.cn/Upload/files/2026/11/04/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E8%B5%9B%EF%BC%88%E8%BE%BD%E5%AE%81%E8%B5%9B%E5%8C%BA%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95.pdf",
+    "file_name": "2026年全国中学生数学奥赛（辽宁赛区）三等奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取文本型 PDF，正则解析全部 388 条三等奖记录（序号 1-388 连续无缺失）。"
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2026/1106/c6856a606184/page.htm",
+    "file_name": "2026年全国高中数学联赛天津赛区获奖名单（含编号）",
+    "method": "html_table",
+    "processing_note": "解析 HTML 表格全部 324 条记录（序号 1-324 连续无缺失），过滤一等奖后保留二等奖与三等奖共 242 条。"
+  },
+  {
+    "url": "http://www.hnssxxh.org.cn/wp-content/uploads/2025/10/%E9%99%84%E4%BB%B63-2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95%EF%BC%88%E6%B9%96%E5%8D%97%E8%B5%9B%E5%8C%BA%EF%BC%89.pdf",
+    "file_name": "附件3-2025年全国中学生数学奥林匹克竞赛（预赛）二等奖公示名单（湖南赛区）.pdf",
+    "method": "pdf_text",
+    "processing_note": "pdftotext -layout 提取文本型 PDF，序号 1-378 连续完整，共 378 条。"
+  },
+  {
+    "url": "http://www.hnssxxh.org.cn/wp-content/uploads/2025/10/%E9%99%84%E4%BB%B64-2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95%EF%BC%88%E6%B9%96%E5%8D%97%E8%B5%9B%E5%8C%BA%EF%BC%89.pdf",
+    "file_name": "附件4-2025年全国中学生数学奥林匹克竞赛（预赛）三等奖公示名单（湖南赛区）.pdf",
+    "method": "pdf_text",
+    "processing_note": "pdftotext -layout 提取文本型 PDF，序号 1-261 连续完整，共 261 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/qO054qRw",
+    "file_name": "2024年全国高中数学联赛北京赛区二等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的北京赛区二等奖公示图（6张），序号 1–502 连续无缺漏，共 502 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/bzqgYR6w",
+    "file_name": "2024年全国高中数学联赛北京赛区三等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的北京赛区三等奖公示图（5张），序号 1–370 连续无缺漏，共 370 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/E2Jb1bb2",
+    "file_name": "2024年全国高中数学联赛辽宁赛区二等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的辽宁赛区二等奖公示图（6张），序号 1–407 连续无缺漏，共 407 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/QzeB0BoO",
+    "file_name": "2024年全国高中数学联赛辽宁赛区三等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的辽宁赛区三等奖公示图（6张），序号 1–353 连续无缺漏，共 353 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/bzqgpgmw",
+    "file_name": "2024年全国高中数学联赛四川赛区二等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的四川赛区二等奖公示图（8张），序号 1–376 连续无缺漏，共 376 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/kzLk1kx2",
+    "file_name": "2024年全国高中数学联赛四川赛区三等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的四川赛区三等奖公示图（4张），序号 1–192 连续无缺漏，共 192 条。"
+  },
+  {
+    "url": "https://oss.dahe.cn/hnkx/2026/11/11/pdf/f35ce820-1794363067601.pdf?attname=2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%EF%BC%882026%E5%B9%B4%E5%85%A8%E5%9B%BD%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E8%81%94%E8%B5%9B%EF%BC%89%E6%B2%B3%E5%8D%97%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E3%80%90%E9%99%84%E5%B8%A6%E8%AF%81%E4%B9%A6%E7%BC%96%E5%8F%B7%E3%80%91.pdf",
+    "file_name": "2026年全国中学生数学奥林匹克竞赛（预赛）（2026年全国高中数学联赛）河南赛区获奖名单【附带证书编号】.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取文本型 PDF，正则解析全部 948 条记录，过滤一等奖 100 人后保留二等奖 281 人与三等奖 567 人（共 848 人）。"
+  },
+  {
+    "url": "http://www.gsms.org.cn/20261118.pdf",
+    "file_name": "2026 年全国中学生数学奥林匹克竞赛（预赛）甘肃赛区获奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取文本型 PDF，正则解析全部 786 条记录（序号 1-786 连续无缺失），过滤一等奖 70 人后保留二等奖 335 人与三等奖 381 人（共 716 人）。"
+  },
+  {
+    "url": "http://www.hnssxxh.org.cn/wp-content/uploads/2026/11/%E9%99%84%E4%BB%B63-2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95%EF%BC%88%E6%B9%96%E5%8D%97%E8%B5%9B%E5%8C%BA%EF%BC%89.docx",
+    "file_name": "附件3-2026年全国中学生数学奥林匹克竞赛（预赛）二等奖名单（湖南赛区）.docx",
+    "method": "doc_text",
+    "processing_note": "解析 DOCX XML 表格全部 406 条二等奖记录（M226410001-M226410406 连续无缺失）。"
+  },
+  {
+    "url": "http://www.hnssxxh.org.cn/wp-content/uploads/2026/11/%E9%99%84%E4%BB%B64-2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95%EF%BC%88%E6%B9%96%E5%8D%97%E8%B5%9B%E5%8C%BA%EF%BC%89.docx",
+    "file_name": "附件4-2026年全国中学生数学奥林匹克竞赛（预赛）三等奖名单（湖南赛区）.docx",
+    "method": "doc_text",
+    "processing_note": "解析 DOCX XML 表格全部 398 条三等奖记录（M326410001-M326410398 连续无缺失）。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/p2NM5PGw",
+    "file_name": "2024年全国高中数学联赛浙江赛区二等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的浙江赛区二等奖公示图（10张），序号 1–390 连续无缺漏，共 390 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/VOYqY3bO",
+    "file_name": "2024年全国高中数学联赛浙江赛区三等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的浙江赛区三等奖公示图（11张），序号 1–421 连续无缺漏，共 421 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/ROEJ1JAw",
+    "file_name": "2024年全国高中数学联赛甘肃赛区二等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的甘肃赛区二等奖公示图，序号 1–296 连续无缺漏，共 296 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/qO0515mw",
+    "file_name": "2024年全国高中数学联赛甘肃赛区三等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的甘肃赛区三等奖公示图，序号 1–304 连续无缺漏，共 304 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/VOYqkbKO",
+    "file_name": "2025年全国高中数学联赛重庆赛区二等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 10 张、三等奖 7 张），多模态逐页直接转录，二等奖 501 条、三等奖 343 条，共 844 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/XwyZvVp2",
+    "file_name": "2025年全国高中数学联赛重庆赛区三等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 10 张、三等奖 7 张），多模态逐页直接转录，二等奖 501 条、三等奖 343 条，共 844 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/L2l8kJ02",
+    "file_name": "2025年全国高中数学联赛贵州赛区二等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 10 张、三等奖 10 张），多模态逐页直接转录，二等奖 368 条、三等奖 398 条（含 gz_2/03.jpg 中 1 条三等奖），共 766 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/MOm3kJ92",
+    "file_name": "2025年全国高中数学联赛贵州赛区三等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 10 张、三等奖 10 张），多模态逐页直接转录，二等奖 368 条、三等奖 398 条（含 gz_2/03.jpg 中 1 条三等奖），共 766 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/bOKqdJl2",
+    "file_name": "2025年全国高中数学联赛上海赛区二等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 13 张、三等奖 21 张），多模态逐页直接转录，二等奖 294 条、三等奖 472 条，共 766 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/gzQekJqz",
+    "file_name": "2025年全国高中数学联赛上海赛区三等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 13 张、三等奖 21 张），多模态逐页直接转录，二等奖 294 条、三等奖 472 条，共 766 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/ROEJxYkw",
+    "file_name": "2025年全国高中数学联赛北京赛区二等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 6 张、三等奖 6 张），多模态逐页直接转录，二等奖 481 条、三等奖 428 条，共 909 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/qO05R8yw",
+    "file_name": "2025年全国高中数学联赛北京赛区三等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 6 张、三等奖 6 张），多模态逐页直接转录，二等奖 481 条、三等奖 428 条，共 909 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/BOx5M5Bw",
+    "file_name": "2024年全国高中数学联赛山西赛区二等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的山西赛区二等奖公示图（12张），序号 1–493 连续无缺漏，共 493 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/YzrEnEW2",
+    "file_name": "2024年全国高中数学联赛山西赛区三等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的山西赛区三等奖公示图（19张），序号 1–777 连续无缺漏，共 777 条。"
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=14328440",
+    "file_name": "2023年全国奥林匹克数学竞赛宁夏赛区二等奖获奖名单(公示).pdf",
+    "method": "pdf_text",
+    "processing_note": "宁夏数学会官方公示文本型PDF，使用pdftotext -layout提取全部145条二等奖记录并核对序号1-145连续无缺漏。"
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=14328442",
+    "file_name": "2023年全国奥林匹克数学竞赛宁夏赛区三等奖获奖名单(公示).pdf",
+    "method": "pdf_text",
+    "processing_note": "宁夏数学会官方公示文本型PDF，使用pdftotext -layout提取全部155条三等奖记录并核对序号1-155连续无缺漏。"
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2023/1106/c6856a527602/page.htm",
+    "file_name": "page.htm",
+    "method": "html_table",
+    "processing_note": "天津市数学会官网公示HTML表格，提取二等奖90条、三等奖122条共212条记录（跳过一等奖75条以避免与全国省一汇总表重复）。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/bzqg71Bw",
+    "file_name": "bzqg71Bw",
+    "method": "html_table",
+    "processing_note": "高考直通车转载广东赛区二等奖HTML表格，提取353条记录。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/eOGYdBo2",
+    "file_name": "eOGYdBo2",
+    "method": "html_table",
+    "processing_note": "高考直通车转载广东赛区三等奖HTML表格，提取413条记录。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/1zp58qLO",
+    "file_name": "1zp58qLO",
+    "method": "html_table",
+    "processing_note": "高考直通车转载江苏赛区二等奖HTML表格，提取912条记录。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/72n6Wg62",
+    "file_name": "72n6Wg62",
+    "method": "html_table",
+    "processing_note": "高考直通车转载江苏赛区三等奖HTML表格，提取1929条记录。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/xO3EMAR2",
+    "file_name": "2025年全国高中数学联赛内蒙古赛区二等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 3 张、三等奖 4 张），多模态逐页直接转录，二等奖 135 条、三等奖 109 条，共 244 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/pzMmNGQz",
+    "file_name": "2025年全国高中数学联赛内蒙古赛区三等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 3 张、三等奖 4 张），多模态逐页直接转录，二等奖 135 条、三等奖 109 条，共 244 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/BOx5DBaw",
+    "file_name": "2025年全国高中数学联赛云南赛区二等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 9 张、三等奖 10 张），多模态逐页直接转录，二等奖 367 条、三等奖 511 条，共 878 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/YzrEk7e2",
+    "file_name": "2025年全国高中数学联赛云南赛区三等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 9 张、三等奖 10 张），多模态逐页直接转录，二等奖 367 条、三等奖 511 条，共 878 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/eOGYPnE2",
+    "file_name": "2025年全国高中数学联赛山西赛区二等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 15 张、三等奖 19 张），多模态逐页直接转录，二等奖 591 条、三等奖 779 条，共 1,370 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/bzqgkqAw",
+    "file_name": "2025年全国高中数学联赛山西赛区三等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 15 张、三等奖 19 张），多模态逐页直接转录，二等奖 591 条、三等奖 779 条，共 1,370 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/ROEJx74w",
+    "file_name": "2025年全国高中数学联赛河北赛区二等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 26 张、三等奖 14 张），多模态逐页直接转录，二等奖 768 条、三等奖 392 条，共 1,160 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/qO05RXMw",
+    "file_name": "2025年全国高中数学联赛河北赛区三等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 26 张、三等奖 14 张），多模态逐页直接转录，二等奖 768 条、三等奖 392 条，共 1,160 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/0O751Ya2",
+    "file_name": "2024年全国高中数学联赛广东赛区二等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的广东赛区二等奖公示图（12张），序号 1–388 连续无缺漏，共 388 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/L2l85Ky2",
+    "file_name": "2024年全国高中数学联赛广东赛区三等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的广东赛区三等奖公示图（14张），序号 1–548 连续无缺漏，共 548 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/12dKY5Ww",
+    "file_name": "2024年全国高中数学联赛江苏赛区二等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的江苏赛区二等奖公示图（25张），序号 1–996 连续无缺漏，共 996 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/yw6JRGYw",
+    "file_name": "2024年全国高中数学联赛江苏赛区三等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的江苏赛区三等奖公示图（16张），序号 1–636 连续无缺漏，共 636 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/bzqgkmWw",
+    "file_name": "2025年全国高中数学联赛浙江赛区三等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（9 张），多模态逐页直接转录，三等奖 377 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/YzrEkL92",
+    "file_name": "2025年全国高中数学联赛湖北赛区二等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 9 张、三等奖 7 张），多模态逐页直接转录，二等奖 457 条、三等奖 332 条，共 789 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/v2PPYqj2",
+    "file_name": "2025年全国高中数学联赛湖北赛区三等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 9 张、三等奖 7 张），多模态逐页直接转录，二等奖 457 条、三等奖 332 条，共 789 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/v2PP48d2",
+    "file_name": "2024年全国高中数学联赛山东赛区二等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的山东赛区二等奖公示图（22张），序号 1–1055 连续无缺漏，共 1055 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/AO5kvEo2",
+    "file_name": "2024年全国高中数学联赛山东赛区三等奖名单",
+    "method": "image_transcription",
+    "processing_note": "多模态逐页识读高考直通车转载的山东赛区三等奖公示图（9张），序号 1–416 连续无缺漏，共 416 条。"
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2022/1220/c6856a502457/page.htm",
+    "file_name": "page.htm",
+    "method": "html_table",
+    "processing_note": "Parsed inline HTML table from Tianjin Mathematical Society (filtered out 1st prize, kept 93 2nd + 107 3rd = 200)."
+  },
+  {
+    "url": "http://www.gsms.org.cn/pdf/2023-01-10.pdf",
+    "file_name": "2023-01-10.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted text via pdftotext -layout from Gansu Mathematical Society PDF (filtered out 1st prize, kept 301 2nd + 303 3rd = 604, matching official summary counts)."
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=11879286",
+    "file_name": "nx_2nd_2022.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted text via pdftotext -layout from Ningxia Mathematical Society 2nd prize PDF (146 records)."
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=11879287",
+    "file_name": "nx_3rd_2022.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted text via pdftotext -layout from Ningxia Mathematical Society 3rd prize PDF (154 records)."
+  },
+  {
+    "url": "http://www.hnssxxh.org.cn/wp-content/uploads/2022/12/关于2022年全国中学生数学奥林匹克（预赛）湖南赛区获奖结果的公布.pdf",
+    "file_name": "关于2022年全国中学生数学奥林匹克（预赛）湖南赛区获奖结果的公布.pdf",
+    "method": "image_transcription",
+    "processing_note": "Rendered 28-page scanned PDF to PNGs and transcribed 2nd (380) and 3rd (254) prize records via multimodal read_file, verified against certificate IDs M222070001-380 and M322070001-254."
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=14666167",
+    "file_name": "2024年二等奖公示名单.pdf",
+    "method": "image_transcription",
+    "processing_note": "宁夏数学会官方扫描版 PDF（4页）多模态逐页识读，序号 1–145 连续无缺漏，共 145 条。"
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=14666168",
+    "file_name": "2024年三等奖公示名单.pdf",
+    "method": "image_transcription",
+    "processing_note": "宁夏数学会官方扫描版 PDF（5页）多模态逐页识读，序号 1–155 连续无缺漏，共 155 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/0O75a3X2",
+    "file_name": "sh_2_00.png",
+    "method": "image_transcription",
+    "processing_note": "Transcribed 272 2nd-prize records from gaokaozhitongche image via multimodal read_file."
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/bzqg4MAw",
+    "file_name": "sh_3_00..17.png",
+    "method": "image_transcription",
+    "processing_note": "Transcribed 458 3rd-prize records from 18 gaokaozhitongche images via multimodal read_file."
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/E2Jb4Ry2",
+    "file_name": "2025年全国高中数学联赛安徽赛区二等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 25 张、三等奖 34 张），多模态逐页直接转录，二等奖 705 条、三等奖 953 条，共 1,658 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/3zZpkDEw",
+    "file_name": "2025年全国高中数学联赛安徽赛区三等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 25 张、三等奖 34 张），多模态逐页直接转录，二等奖 705 条、三等奖 953 条，共 1,658 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/Pw4ljEJw",
+    "file_name": "2025年全国高中数学联赛江苏赛区二等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 28 张、三等奖 63 张），多模态逐页直接转录，二等奖 1,125 条、三等奖 2,558 条，共 3,683 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/12dKkgAw",
+    "file_name": "2025年全国高中数学联赛江苏赛区三等奖名单（高考直通车）",
+    "method": "image_transcription",
+    "processing_note": "高考直通车转载图片（二等奖 28 张、三等奖 63 张），多模态逐页直接转录，二等奖 1,125 条、三等奖 2,558 条，共 3,683 条。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/9OXJ19j2",
+    "file_name": "js_2_00.png",
+    "method": "image_transcription",
+    "processing_note": "Transcribed 1,013 2nd-prize records from gaokaozhitongche image via multimodal read_file."
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/Pw4laMew",
+    "file_name": "js_3_00..01.png",
+    "method": "image_transcription",
+    "processing_note": "Transcribed 1,976 3rd-prize records from 2 gaokaozhitongche images via multimodal read_file."
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/bOKq9lA2",
+    "file_name": "gd_2_00..08.png",
+    "method": "image_transcription",
+    "processing_note": "Transcribed 299 2nd-prize records from 9 gaokaozhitongche images via multimodal read_file."
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/r21kabaO",
+    "file_name": "gd_3_00..12.png",
+    "method": "image_transcription",
+    "processing_note": "Transcribed 423 3rd-prize records from 13 gaokaozhitongche images via multimodal read_file."
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2021/1018/c6856a408035/page.htm",
+    "file_name": "page.htm",
+    "method": "html_table",
+    "processing_note": "Parsed HTML table from Tianjin Mathematical Society notice, filtering out 1st prize to keep 2nd (86) and 3rd (113) prize records."
+  },
+  {
+    "url": "http://www.gsms.org.cn/pdf/7.pdf",
+    "file_name": "7.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted text from 24-page Gansu Mathematical Society PDF via pdftotext -layout, filtering out 1st prize (68) to keep 2nd (313) and 3rd (320) prize records."
+  },
+  {
+    "url": "https://www.hnssxxh.org.cn/?p=370",
+    "file_name": "?p=370",
+    "method": "html_table",
+    "processing_note": "Parsed HTML tables 3 and 4 from Hunan Mathematical Society notice (?p=370) for 2nd (288) and 3rd (332) prize records."
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=7773238",
+    "file_name": "2021年数学联赛获奖名单.pdf",
+    "method": "image_transcription",
+    "processing_note": "Rendered 10-page scanned Ningxia Mathematical Society PDF to PNGs and transcribed 2nd (140) and 3rd (160) prize records via multimodal read_file, verified against page sequence numbers."
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/bO9xrGKz",
+    "file_name": "bO9xrGKz",
+    "method": "image_transcription",
+    "processing_note": "Transcribed 2nd (198) and 3rd (167) prize records from 6 PNG images on gaokaozhitongche via multimodal read_file."
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/p2NMLgjw",
+    "file_name": "p2NMLgjw",
+    "method": "image_transcription",
+    "processing_note": "Transcribed 2nd (623) and 3rd (991) prize records from 69 PNG images on gaokaozhitongche via 6 parallel multimodal read_file helpers."
   }
 ]
