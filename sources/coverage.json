@@ -16166,6 +16166,26 @@
       "record_type": "awards",
       "region": "福建",
       "published_at": "2016-10-19"
+    },
+    {
+      "subject": "math",
+      "year": 2019,
+      "stage": "regional",
+      "series": "math-league",
+      "region": "天津",
+      "edition": null,
+      "published_at": "2019-10-30",
+      "title": "2019年全国高中数学联赛（天津赛区）一等奖名单",
+      "url": "https://www.xiaoxiaotong.org/AttachFile/2019/10/31050021/637080496763136516.pdf",
+      "reprint_url": null,
+      "catalog_url": "https://www.cms.org.cn/competition/NationalHighSchoolMathematicsLeague.html",
+      "publisher": "天津市数学会",
+      "publication_status": "published",
+      "record_type": "awards",
+      "status": "collected",
+      "data_file": "data/math/2019/math-league-tianjin-2019.json",
+      "row_count": 63,
+      "issues": []
     }
   ],
   "catalog_errors": []

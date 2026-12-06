@@ -1565,5 +1565,11 @@
     "file_name": "2fededfe-1167-4548-bf1f-00dbba4a4429.pdf",
     "method": "pdf_text",
     "processing_note": "pdftotext -layout 提取福建省2016年全国高中数学联赛一等奖44名、二等奖108名、三等奖149名，共301条，人数与正文统计完全一致。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/2019/10/31050021/637080496763136516.pdf",
+    "file_name": "637080496763136516.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 63 first-prize records for 2019 Tianjin math league from official xiaoxiaotong.org PDF."
   }
 ]
