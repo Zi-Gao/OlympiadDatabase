@@ -24,6 +24,15 @@
       "method": "html_text",
       "note": "结合APhO 2012官方会议纪要PDF(olimpicos.net/files/apho/APhO_2012_Minutes.pdf)及中学/高校报道核实5名金牌选手（含总分第一姚文杰43.60分、最佳理论刘尚），其余3人待补。",
       "rows": 5
+    },
+    {
+      "url": "https://www.hnsdfz.org/xxbm/kjcxc/jpyl/hjxs/content_10019",
+      "label": "湖南师大附中金牌摇篮：2012年第13届APhO金牌罗恒",
+      "member": null,
+      "file_type": "html",
+      "method": "html_text",
+      "note": "补录第13届APhO中国队金牌选手罗恒（湖南师大附中）。",
+      "rows": 1
     }
   ],
   "issues": [],
@@ -87,6 +96,18 @@
       "rank": null,
       "province_award": null,
       "source_index": 0
+    },
+    {
+      "name": "罗恒",
+      "region": "湖南",
+      "school": "湖南师大附中",
+      "grade": null,
+      "result": "金牌",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
     }
   ]
 }

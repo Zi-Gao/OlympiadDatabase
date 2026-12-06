@@ -13800,7 +13800,7 @@
       "publication_status": "published",
       "record_type": "scores",
       "data_file": "data/physics/2012/apho-3272acd61762.json",
-      "row_count": 5,
+      "row_count": 6,
       "issues": [],
       "status": "partial"
     },
@@ -13838,9 +13838,9 @@
       "publication_status": "published",
       "record_type": "awards",
       "data_file": "data/math/2006/cmo-f86b8ea07f4d.json",
-      "row_count": 27,
+      "row_count": 134,
       "issues": [],
-      "status": "partial"
+      "status": "collected"
     },
     {
       "subject": "math",
