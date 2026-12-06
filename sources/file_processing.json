@@ -1547,5 +1547,11 @@
     "file_name": "关于2024年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf",
     "method": "pdf_text",
     "processing_note": "使用 pdftotext -layout 提取官方 PDF 文本；原件含附件1-4（决赛、一、二、三等奖），已过滤附件1决赛与附件2一等奖（全国省一名单已入库）避免重复，仅录入附件3二等奖（378人）与附件4三等奖（261人）共639人。"
+  },
+  {
+    "url": "https://liaoning.xiaoxiaotong.org/AttachFile/2019/10/35050021/637072716976467944.xlsx",
+    "file_name": "637072716976467944.xlsx",
+    "method": "xlsx_xml",
+    "processing_note": "Parsed 64 first-prize records for 2019 Liaoning math league from official xlsx attachment."
   }
 ]

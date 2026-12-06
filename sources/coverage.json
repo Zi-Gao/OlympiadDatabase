@@ -13603,7 +13603,7 @@
       "issues": [
         {
           "url": "https://app.gaokaozhitongche.com/news/h/0O75Pja2",
-          "reason": "本汇总收录 24 省区 1,621 条；甘肃、青海已由官方公告补齐，尚缺江苏、浙江、海南、西藏、陕西 5 省区完整省一名单",
+          "reason": "本汇总收录 24 省区 1,621 条；甘肃、青海、海南已由官方公告补齐，尚缺江苏、浙江、西藏、陕西 4 省区完整省一名单",
           "category": "coverage"
         }
       ]
@@ -16108,6 +16108,26 @@
       "region": "湖南",
       "published_at": "2024-11-08",
       "catalog_url": "https://www.hnssxxh.org.cn/?cat=15"
+    },
+    {
+      "subject": "math",
+      "year": 2019,
+      "stage": "regional",
+      "title": "2019年全国高中数学联赛（辽宁赛区）一等奖名单",
+      "url": "https://liaoning.xiaoxiaotong.org/news/ArticleView.aspx?AID=244509&FrontColumnID=3504",
+      "publisher": "辽宁省数学会",
+      "status": "collected",
+      "data_file": "data/math/2019/math-league-liaoning-2019.json",
+      "issues": [],
+      "row_count": 64,
+      "series": "math-league",
+      "region": "辽宁",
+      "edition": null,
+      "published_at": "2019-10-21",
+      "reprint_url": null,
+      "catalog_url": "https://www.cms.org.cn/competition/NationalHighSchoolMathematicsLeague.html",
+      "publication_status": "published",
+      "record_type": "awards"
     }
   ],
   "catalog_errors": []
