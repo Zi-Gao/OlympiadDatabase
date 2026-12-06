@@ -623,15 +623,9 @@
       "edition": null,
       "publication_status": "published",
       "record_type": "awards",
-      "status": "partial",
+      "status": "collected",
       "row_count": 15669,
-      "issues": [
-        {
-          "url": "http://www.botany.org.cn/upload/editor/files/20180904163454054.pdf",
-          "reason": "HTTP Error 404: Not Found（经核查 Wayback Machine 无存档，现有 29 省区缺青海、西藏，该 404 附件应为青海赛区）",
-          "category": "access"
-        }
-      ],
+      "issues": [],
       "data_file": "data/biology/2018/chsbo-12363d61b384.json"
     },
     {
@@ -13609,7 +13603,7 @@
       "issues": [
         {
           "url": "https://app.gaokaozhitongche.com/news/h/0O75Pja2",
-          "reason": "已收录 24 省区 1,621 条，缺江苏、浙江、海南、甘肃、西藏、陕西、青海 7 省区完整省一名单",
+          "reason": "本汇总收录 24 省区 1,621 条；甘肃、青海已由官方公告补齐，尚缺江苏、浙江、海南、西藏、陕西 5 省区完整省一名单",
           "category": "coverage"
         }
       ]
@@ -14195,6 +14189,44 @@
       "row_count": 115,
       "retained_previous": false,
       "issues": []
+    },
+    {
+      "subject": "math",
+      "title": "关于2020年高中数学联赛甘肃赛区复评结果暨参加第三十六届全国中学生数学冬令营营员名单的公告",
+      "url": "https://www.xiaoxiaotong.org/News/noticleView.aspx?AID=246951",
+      "catalog_url": "https://www.xiaoxiaotong.org/",
+      "year": 2020,
+      "published_at": "2020-10-19",
+      "region": "甘肃",
+      "publisher": "甘肃省青少年科技活动中心、甘肃省数学会",
+      "stage": "regional",
+      "series": "math-league",
+      "edition": null,
+      "publication_status": "published",
+      "record_type": "awards",
+      "status": "collected",
+      "row_count": 565,
+      "issues": [],
+      "data_file": "data/math/2020/math-league-gansu-2020.json"
+    },
+    {
+      "subject": "math",
+      "title": "2020年全国高中数学联赛获奖名单及参加冬令营学生名单公示（青海赛区）",
+      "url": "https://math.qhnu.edu.cn/info/1170/1899.htm",
+      "catalog_url": "https://math.qhnu.edu.cn/qhssxxh/qgzxsxls.htm",
+      "year": 2020,
+      "published_at": "2020-10-18",
+      "region": "青海",
+      "publisher": "青海省数学学会",
+      "stage": "regional",
+      "series": "math-league",
+      "edition": null,
+      "publication_status": "published",
+      "record_type": "awards",
+      "status": "collected",
+      "row_count": 270,
+      "issues": [],
+      "data_file": "data/math/2020/math-league-qinghai-2020.json"
     }
   ],
   "catalog_errors": []
