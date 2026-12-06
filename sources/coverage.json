@@ -628,7 +628,7 @@
       "issues": [
         {
           "url": "http://www.botany.org.cn/upload/editor/files/20180904163454054.pdf",
-          "reason": "HTTP Error 404: Not Found",
+          "reason": "HTTP Error 404: Not Found（经核查 Wayback Machine 无存档，现有 29 省区缺青海、西藏，该 404 附件应为青海赛区）",
           "category": "access"
         }
       ],
@@ -5464,15 +5464,9 @@
       "edition": null,
       "publication_status": "published",
       "record_type": "awards",
-      "status": "partial",
+      "status": "collected",
       "row_count": 3520,
-      "issues": [
-        {
-          "url": "https://www.xiaoxiaotong.org/AttachFile/2018/12/3905002101/636812658407384253.rar",
-          "reason": "公告记载三等奖 2,003 人，四份个人奖附件可识别三等奖 2,002 人，差 1 人。",
-          "category": "review"
-        }
-      ],
+      "issues": [],
       "data_file": "data/informatics/2018/noip-fdef9504d405.json"
     },
     {
@@ -13618,7 +13612,13 @@
       "region": null,
       "published_at": null,
       "publication_status": "published",
-      "issues": []
+      "issues": [
+        {
+          "url": "https://app.gaokaozhitongche.com/news/h/0O75Pja2",
+          "reason": "已收录 24 省区 1,621 条，缺江苏、浙江、海南、甘肃、西藏、陕西、青海 7 省区完整省一名单",
+          "category": "coverage"
+        }
+      ]
     },
     {
       "subject": "physics",
