@@ -16206,6 +16206,26 @@
       "publication_status": "published",
       "record_type": "award",
       "reprint_url": "https://blog.sina.com.cn/s/blog_4ee63ce90102dvms.html"
+    },
+    {
+      "subject": "math",
+      "year": 2019,
+      "stage": "regional",
+      "series": "math-league",
+      "region": "江西",
+      "edition": null,
+      "published_at": "2019-10-25",
+      "title": "2019年全国高中数学联赛（江西赛区）一等奖名单",
+      "url": "https://www.163.com/dy/article/ERI3OQ6K0518VKQ8.html",
+      "reprint_url": "https://www.163.com/dy/article/ERI3OQ6K0518VKQ8.html",
+      "catalog_url": "https://www.cms.org.cn/competition/NationalHighSchoolMathematicsLeague.html",
+      "publisher": "江西省数学会",
+      "publication_status": "published",
+      "record_type": "awards",
+      "status": "collected",
+      "data_file": "data/math/2019/math-league-jiangxi-2019.json",
+      "row_count": 57,
+      "issues": []
     }
   ],
   "catalog_errors": []

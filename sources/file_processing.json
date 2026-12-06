@@ -1577,5 +1577,11 @@
     "file_name": "4ee63ce9tb0fcaa8b16a6.jpg",
     "method": "image_transcription",
     "processing_note": "新浪博客《第28届全国物理竞赛决赛获奖名单和省市统计（2011年）》所附4张原件扫描图（一等奖50人、二等奖96人、三等奖134人，共280人），经多模态识读逐行核对。"
+  },
+  {
+    "url": "https://www.163.com/dy/article/ERI3OQ6K0518VKQ8.html",
+    "file_name": "ERI3OQ6K0518VKQ8.html",
+    "method": "html_text",
+    "processing_note": "Extracted 57 first-prize records for 2019 Jiangxi math league from 163.com reprint."
   }
 ]
