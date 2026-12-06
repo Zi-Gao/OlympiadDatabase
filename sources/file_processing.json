@@ -1601,5 +1601,35 @@
     "file_name": "2022年全国高中数学联赛北京赛区获奖名单.pdf",
     "method": "pdf_text",
     "processing_note": "使用 pdftotext -layout 提取官方双栏 PDF 文本；原件含一等奖77人、二等奖263人、三等奖211人，已过滤一等奖（全国省一名单已入库）避免重复，仅录入二、三等奖共474人。"
+  },
+  {
+    "url": "https://liaoning.xiaoxiaotong.org/AttachFile/2017/10/35050021/636443675484628278.xlsx",
+    "file_name": "2.省一等奖公示名单.xlsx",
+    "method": "xlsx_xml",
+    "processing_note": "从全国青少年科技创新活动服务平台官方附件提取（60条）。"
+  },
+  {
+    "url": "https://liaoning.xiaoxiaotong.org/AttachFile/2017/10/35050021/636443675630946647.xlsx",
+    "file_name": "3.省二等奖公示名单.xlsx",
+    "method": "xlsx_xml",
+    "processing_note": "从全国青少年科技创新活动服务平台官方附件提取（372条）。"
+  },
+  {
+    "url": "https://liaoning.xiaoxiaotong.org/AttachFile/2017/10/35050021/636443675775034888.xlsx",
+    "file_name": "4.省三等奖公示名单.xlsx",
+    "method": "xlsx_xml",
+    "processing_note": "从全国青少年科技创新活动服务平台官方附件提取（578条）。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/2019/4/33050021/636899078958349736.pdf",
+    "file_name": "2018年全国高中数学联赛（山西赛区）二等奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "从全国青少年科技创新活动服务平台官方附件提取（440条）。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/2019/4/33050021/636899084947980256.pdf",
+    "file_name": "2018年全国高中数学联赛（山西赛区）三等奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "从全国青少年科技创新活动服务平台官方附件提取（769条）。"
   }
 ]
