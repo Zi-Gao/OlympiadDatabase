@@ -27,10 +27,65 @@
   ],
   "issues": [],
   "records": [
-    {"name": "Chenghan Yang", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
-    {"name": "Yuancheng Ning", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
-    {"name": "Chenyang Yu", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
-    {"name": "Kewei Hu", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0},
-    {"name": "Yiyang Lu", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": null, "province_award": null, "source_index": 0}
+    {
+      "name": "杨承翰",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold Medal",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "宁元成",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold Medal",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "余晨洋",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold Medal",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡可为",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold Medal",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "路逸阳",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold Medal",
+      "award_level": 1,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    }
   ]
 }

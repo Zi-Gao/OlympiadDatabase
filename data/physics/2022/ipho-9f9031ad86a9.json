@@ -27,10 +27,65 @@
   ],
   "issues": [],
   "records": [
-    {"name": "Guowei Xu", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 1, "province_award": null, "source_index": 0},
-    {"name": "Mingxuan Yang", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 2, "province_award": null, "source_index": 0},
-    {"name": "Zirui Liu", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 3, "province_award": null, "source_index": 0},
-    {"name": "Qiancheng Li", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 4, "province_award": null, "source_index": 0},
-    {"name": "Yuqi Ren", "region": "中国", "school": null, "grade": null, "result": "Gold Medal", "award_level": 1, "score": null, "rank": 5, "province_award": null, "source_index": 0}
+    {
+      "name": "徐国玮",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold Medal",
+      "award_level": 1,
+      "score": null,
+      "rank": 1,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨明轩",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold Medal",
+      "award_level": 1,
+      "score": null,
+      "rank": 2,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘子睿",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold Medal",
+      "award_level": 1,
+      "score": null,
+      "rank": 3,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "黎千诚",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold Medal",
+      "award_level": 1,
+      "score": null,
+      "rank": 4,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "任雨奇",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold Medal",
+      "award_level": 1,
+      "score": null,
+      "rank": 5,
+      "province_award": null,
+      "source_index": 0
+    }
   ]
 }
