@@ -16186,6 +16186,26 @@
       "data_file": "data/math/2019/math-league-tianjin-2019.json",
       "row_count": 63,
       "issues": []
+    },
+    {
+      "subject": "physics",
+      "year": 2011,
+      "stage": "national",
+      "series": "cpho",
+      "title": "2011年第28届全国中学生物理竞赛决赛获奖名单",
+      "url": "https://blog.sina.com.cn/s/blog_4ee63ce90102dvms.html",
+      "publisher": "教子砖家梦里江河（新浪博客转载）",
+      "status": "collected",
+      "data_file": "data/physics/2011/cpho-28th-finals.json",
+      "issues": [],
+      "row_count": 280,
+      "edition": 28,
+      "published_at": "2011-11-04",
+      "region": null,
+      "catalog_url": null,
+      "publication_status": "published",
+      "record_type": "award",
+      "reprint_url": "https://blog.sina.com.cn/s/blog_4ee63ce90102dvms.html"
     }
   ],
   "catalog_errors": []
