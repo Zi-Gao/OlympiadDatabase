@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { BarChart3, Database, FileText, Moon, Search, Sun, Terminal, Trophy } from "lucide-react";
+import { BarChart3, FileText, Moon, Search, Sun, Terminal, Trophy } from "lucide-react";
 import type { EngineStatus, ManifestData, NavTab } from "../types/data";
 import { formatNumber } from "../lib/labels";
+import { BrandIcon } from "./BrandIcon";
 
 interface Props {
   activeTab: NavTab;
@@ -40,9 +41,7 @@ export function Layout({
               onClick={() => onTabChange("search")}
               className="flex items-center gap-2 text-left"
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#09090b] dark:bg-[#fafafa] text-[#fafafa] dark:text-[#09090b]">
-                <Database className="h-3.5 w-3.5" />
-              </span>
+              <BrandIcon className="h-6 w-6 shrink-0" />
               <span className="text-sm font-semibold tracking-tight">OlympiadDB</span>
               {manifest && (
                 <span className="hidden lg:inline-block font-mono text-[11px] text-[#71717a] tabular-nums">
