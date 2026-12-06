@@ -25,9 +25,53 @@
   ],
   "issues": [],
   "records": [
-    {"name": "Xiaochuan Wang", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 194, "rank": 2, "province_award": null, "source_index": 0},
-    {"name": "Lei Chen", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 190, "rank": 4, "province_award": null, "source_index": 0},
-    {"name": "Shenjie Li", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 176, "rank": 18, "province_award": null, "source_index": 0},
-    {"name": "Yijin Wang", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 176, "rank": 18, "province_award": null, "source_index": 0}
+    {
+      "name": "王小川",
+      "region": "中国",
+      "school": "四川省成都市第七中学",
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 194,
+      "rank": 2,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈磊",
+      "region": "中国",
+      "school": "福建师范大学附属中学",
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 190,
+      "rank": 4,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "李申杰",
+      "region": "中国",
+      "school": "南京市金陵中学",
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 176,
+      "rank": 18,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "王益进",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 176,
+      "rank": 18,
+      "province_award": null,
+      "source_index": 0
+    }
   ]
 }

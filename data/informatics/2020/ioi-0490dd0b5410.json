@@ -25,9 +25,53 @@
   ],
   "issues": [],
   "records": [
-    {"name": "Yuxiang Luo", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 592.62, "rank": 3, "province_award": null, "source_index": 0},
-    {"name": "Yuyang Zhou", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 592.62, "rank": 3, "province_award": null, "source_index": 0},
-    {"name": "Zhanpeng Wang", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 592.62, "rank": 3, "province_award": null, "source_index": 0},
-    {"name": "Mingrun Jiang", "region": "中国", "school": null, "grade": null, "result": "Gold", "award_level": 1, "score": 592.24, "rank": 7, "province_award": null, "source_index": 0}
+    {
+      "name": "罗煜翔",
+      "region": "中国",
+      "school": "浙江省宁波市镇海中学",
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 592.62,
+      "rank": 3,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "周雨扬",
+      "region": "中国",
+      "school": "浙江省绍兴市第一中学",
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 592.62,
+      "rank": 3,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "王展鹏",
+      "region": "中国",
+      "school": "浙江省绍兴市第一中学",
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 592.62,
+      "rank": 3,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋明润",
+      "region": "中国",
+      "school": "四川省成都市第七中学",
+      "grade": null,
+      "result": "Gold",
+      "award_level": 1,
+      "score": 592.24,
+      "rank": 7,
+      "province_award": null,
+      "source_index": 0
+    }
   ]
 }
