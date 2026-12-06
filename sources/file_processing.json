@@ -1529,5 +1529,23 @@
     "file_name": "guangdong_2019_p1.png",
     "method": "image_transcription",
     "processing_note": "从高考直通车转载的2019广东数学联赛公示截图多模态识读提取84名一等奖，核对序号1-84完全一致"
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=18119747",
+    "file_name": "2026年全国中学生奥林匹克数学竞赛（预赛）宁夏赛区获奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取官方 PDF 文本；原表含一等奖42人、二等奖151人、三等奖177人，已过滤一等奖（全国省一名单已入库）避免重复，仅录入二、三等奖共328人。"
+  },
+  {
+    "url": "https://www.hnssxxh.org.cn/wp-content/uploads/2023/11/关于2023年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf",
+    "file_name": "关于2023年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取官方 PDF 文本；原件含附件1-4（决赛、一、二、三等奖），已过滤附件1决赛与附件2一等奖（全国省一名单已入库）避免重复，仅录入附件3二等奖（380人）与附件4三等奖（254人）共634人。"
+  },
+  {
+    "url": "https://www.hnssxxh.org.cn/wp-content/uploads/2024/11/关于2024年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf",
+    "file_name": "关于2024年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取官方 PDF 文本；原件含附件1-4（决赛、一、二、三等奖），已过滤附件1决赛与附件2一等奖（全国省一名单已入库）避免重复，仅录入附件3二等奖（378人）与附件4三等奖（261人）共639人。"
   }
 ]

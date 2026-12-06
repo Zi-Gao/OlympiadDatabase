@@ -1,0 +1,6419 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "2024年全国中学生数学奥林匹克竞赛(预赛) 湖南赛区最终获奖名单的公布",
+    "url": "https://www.hnssxxh.org.cn/?p=620",
+    "catalog_url": "https://www.hnssxxh.org.cn/?cat=15",
+    "year": 2024,
+    "published_at": "2024-11-08",
+    "region": "湖南",
+    "publisher": "湖南省数学学会",
+    "stage": "regional",
+    "series": "math-league",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://www.hnssxxh.org.cn/wp-content/uploads/2024/11/关于2024年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf",
+      "label": "关于2024年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf",
+      "member": null,
+      "rows": 639
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "肖贵银",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑旭超",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "申君豪",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周钰皓",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄恒毅",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "文烨",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "贺书俊",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄泓玏",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马云祥",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐铭晟",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李汝曦",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谭果果",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李昱峰",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王懿鑫",
+      "region": "湖南",
+      "school": "颐华高级中学（平江）",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何家鹏",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "许云",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱熙涵",
+      "region": "湖南",
+      "school": "永州市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "申展鹏",
+      "region": "湖南",
+      "school": "岳阳市郡华高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘岱儆",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨津宁",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗杰伟",
+      "region": "湖南",
+      "school": "湖南省隆回县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "董博睿",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "姚亦航",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈玉树",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨子骞",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈韬州",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "方柏涵",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭锦程",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "付予康",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡俊豪",
+      "region": "湖南",
+      "school": "湖南省新化县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邹庆勇",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周子杰",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李昂烨",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李邵峰",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "姚泓臣",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "文敬麒",
+      "region": "湖南",
+      "school": "湖南省桃源县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "万柯廷",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曹武睿",
+      "region": "湖南",
+      "school": "娄底市第三中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢乐",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘嘉文",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王俊宇",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "封目卿",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖展",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李家齐",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "匡易航",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘一宁",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周传乐",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈果",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "武瑞晨",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡之瀚",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈冠中",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "申轩泽",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "阳麒霖",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈健",
+      "region": "湖南",
+      "school": "耒阳市正源学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张子韬",
+      "region": "湖南",
+      "school": "湖南省沅江市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵比丘",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖瑞鑫",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王权浩",
+      "region": "湖南",
+      "school": "衡山县岳云中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "董荣荣",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "石坤达",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李厚霖",
+      "region": "湖南",
+      "school": "邵阳市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈健坤",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谭杰焕",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "文嘉妤",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "宋鑫旺",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢承睿",
+      "region": "湖南",
+      "school": "宁乡市第一高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄昊",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张可欣",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈恺轩",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖飞扬",
+      "region": "湖南",
+      "school": "湖南省沅江市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘天昊",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐楚喆",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "贺祺隽",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳思毅",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曹睿洋",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郭力文",
+      "region": "湖南",
+      "school": "安仁县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨浩宇",
+      "region": "湖南",
+      "school": "醴陵市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李谌",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "熊文龙",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴冕",
+      "region": "湖南",
+      "school": "涟源市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谭犇",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王俊人",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "魏乐泉",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "岳颖含",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄燦然",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邹文博",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张晰治",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "林江颖",
+      "region": "湖南",
+      "school": "邵东市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汤舜杰",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾彦开",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曹品秋",
+      "region": "湖南",
+      "school": "衡阳市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘煜譞",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谭子科",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢世瑾",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王瑞鹏",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘瀚哲",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈泽成",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨顺杰",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李存熙",
+      "region": "湖南",
+      "school": "永兴县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李梓鑫",
+      "region": "湖南",
+      "school": "宁乡市第一高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵锦鹏",
+      "region": "湖南",
+      "school": "邵阳市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "夏雨桥",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邱敏涛",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "戚发祥",
+      "region": "湖南",
+      "school": "新邵县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱恩彤",
+      "region": "湖南",
+      "school": "湖南省桃源县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周承杰",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨劲愈",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈子蕊",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴雄飞",
+      "region": "湖南",
+      "school": "衡阳市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "苏子鑫",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周子恒",
+      "region": "湖南",
+      "school": "湖南师大附中梅溪湖中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱铭宇",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭劲铭",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "艾敬高",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋宇轩",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李阳杰",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张敬东",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李昊阳",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周雨晨",
+      "region": "湖南",
+      "school": "长郡·浏阳实验学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭鹏",
+      "region": "湖南",
+      "school": "浏阳市新翰高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "向政霖",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汪家铭",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李瑶",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "戴冠儒",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡昊威",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李乐城",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘煜祺",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑默然",
+      "region": "湖南",
+      "school": "湖南省新田第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "金钰",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吕子轩",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李刘帅",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈思而",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴清扬",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "甘宇豪",
+      "region": "湖南",
+      "school": "长郡·浏阳实验学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "颜家旺",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴嘉航",
+      "region": "湖南",
+      "school": "涟源市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩睿萱",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭星博",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "袁畅",
+      "region": "湖南",
+      "school": "宁乡市第一高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "戴钧旭",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋宇杭",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐君昊",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "熊柯钦",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王志恒",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "席明道",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "沈炜涛",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周子荀",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "秦朗",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周子扬",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "梁瀚文",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐君豪",
+      "region": "湖南",
+      "school": "会同县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵越",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘梓琛",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "潘乐一",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘曦成",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘宇潇",
+      "region": "湖南",
+      "school": "浏阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "易想",
+      "region": "湖南",
+      "school": "常德市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "方浩然",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "羊冠霖",
+      "region": "湖南",
+      "school": "长沙市明德中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "林帅",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈实",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李雨翰",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴高旺",
+      "region": "湖南",
+      "school": "浏阳市新翰高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "易俊鹏",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈麒羽",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王鸿宇",
+      "region": "湖南",
+      "school": "醴陵市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李雨轩",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘一帆",
+      "region": "湖南",
+      "school": "邵阳市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "晏琪翔",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "向虹丞",
+      "region": "湖南",
+      "school": "芷江侗族自治县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "段文博",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "叶志斌",
+      "region": "湖南",
+      "school": "醴陵市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郭鑫",
+      "region": "湖南",
+      "school": "益阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "凌晟杰",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王晨翔",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘洋",
+      "region": "湖南",
+      "school": "洞口县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢一骏",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王儒涵",
+      "region": "湖南",
+      "school": "湖南省桃源县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈沛曦",
+      "region": "湖南",
+      "school": "湖南省桃源县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒲仁智",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李禹衡",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨力康",
+      "region": "湖南",
+      "school": "邵阳县第一高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "柏广杰",
+      "region": "湖南",
+      "school": "湖南省宁远县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "康熠南",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄忠源",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "夏晨曦",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡祥",
+      "region": "湖南",
+      "school": "湖南省衡南县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳飞宇",
+      "region": "湖南",
+      "school": "长郡·浏阳实验学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "饶芸宁",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卢冠多",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "姚孜谦",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "任泽顺",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李彦徵",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李振阳",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何中信",
+      "region": "湖南",
+      "school": "湖南省桃源县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘梓奥",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗钰斐",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "雷子铭",
+      "region": "湖南",
+      "school": "湖南省常德芷兰实验学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "代鑫",
+      "region": "湖南",
+      "school": "长沙县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "钟杞钰",
+      "region": "湖南",
+      "school": "湖南省平江县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周柯然",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "尹薛轲",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈方泽",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张宇轩",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "贺伟军",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢昊锟",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "钟涛",
+      "region": "湖南",
+      "school": "炎陵县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李仁祖",
+      "region": "湖南",
+      "school": "汉寿县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱赫",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "袁家琛",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈恒轩",
+      "region": "湖南",
+      "school": "永兴县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘泽轩",
+      "region": "湖南",
+      "school": "湖南省隆回县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张旭森",
+      "region": "湖南",
+      "school": "泸溪县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢小辉",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王杰",
+      "region": "湖南",
+      "school": "衡阳县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "梁晋恺",
+      "region": "湖南",
+      "school": "耒阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周子俨",
+      "region": "湖南",
+      "school": "永州市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘宇",
+      "region": "湖南",
+      "school": "湖南省衡南县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭朝瑾",
+      "region": "湖南",
+      "school": "浏阳市新翰高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杜齐舰",
+      "region": "湖南",
+      "school": "郴州市第二中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邹瑞轩",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡一可",
+      "region": "湖南",
+      "school": "浏阳市新翰高级中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾金贤",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈晨",
+      "region": "湖南",
+      "school": "汉寿县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐玮喆",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邹志谦",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王绍钧",
+      "region": "湖南",
+      "school": "宁乡市第一高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳森辰",
+      "region": "湖南",
+      "school": "湖南省新化县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "甘皓予",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴镇宇",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周星鹏",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘熙程",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李可为",
+      "region": "湖南",
+      "school": "津市市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张扬",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李崇睿",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "钟楚瑜",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李俊霖",
+      "region": "湖南",
+      "school": "湖南省岳阳县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "尹星辰",
+      "region": "湖南",
+      "school": "邵东市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "贾正宇",
+      "region": "湖南",
+      "school": "炎陵县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "匡玟萱",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李牧原",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周雨烨",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王诗琪",
+      "region": "湖南",
+      "school": "邵东市创新高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡梓康",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖文博",
+      "region": "湖南",
+      "school": "永州市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐浩翔",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汤博",
+      "region": "湖南",
+      "school": "宁乡市第一高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卢文熙",
+      "region": "湖南",
+      "school": "永州市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汤瑀森",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "单艺",
+      "region": "湖南",
+      "school": "邵东市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张洪维",
+      "region": "湖南",
+      "school": "湖南省岳阳县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖焕林",
+      "region": "湖南",
+      "school": "洞口县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "冯俊铭",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "成子玄",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈芋均",
+      "region": "湖南",
+      "school": "蓝山县第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈瀚铭",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖宇洋",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖正可",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周冉",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵俊博",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈宁泰",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谭泽煜",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "糜仕达",
+      "region": "湖南",
+      "school": "湖南省常德芷兰实验学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周怀祖",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张森",
+      "region": "湖南",
+      "school": "湖南省隆回县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何思颖",
+      "region": "湖南",
+      "school": "益阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗文浩",
+      "region": "湖南",
+      "school": "湖南省桃源县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李思危",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴逸梵",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谭元琨",
+      "region": "湖南",
+      "school": "湘乡市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李品澳",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧黄河",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐学谦",
+      "region": "湖南",
+      "school": "湖南省东安县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李昕靓",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡昌均",
+      "region": "湖南",
+      "school": "浏阳市新翰高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邹海洋",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "余仁杰",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋诗语",
+      "region": "湖南",
+      "school": "湖南省新田第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李政阳",
+      "region": "湖南",
+      "school": "益阳市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "冯达",
+      "region": "湖南",
+      "school": "湘乡市东山学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈玺兆",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐浩晟",
+      "region": "湖南",
+      "school": "湖南省祁阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "向云帆",
+      "region": "湖南",
+      "school": "龙山县皇仓中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王梓晗",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汤盟",
+      "region": "湖南",
+      "school": "师大思沁高级中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邓传森",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王子墨",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王文星",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭宇晨",
+      "region": "湖南",
+      "school": "石门县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "熊锐航",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "叶雨岑",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋鑫国",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "成飞宇",
+      "region": "湖南",
+      "school": "永州市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李昊轩",
+      "region": "湖南",
+      "school": "醴陵市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭诗峰",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邓奥鑫",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "苏子龙",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑泽康",
+      "region": "湖南",
+      "school": "湖南省宁远县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李子鑫",
+      "region": "湖南",
+      "school": "耒阳市正源学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡家伟",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张杰",
+      "region": "湖南",
+      "school": "耒阳市正源学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋鸣谦",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈然",
+      "region": "湖南",
+      "school": "新宁县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李智",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李瀚成",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱磐",
+      "region": "湖南",
+      "school": "永州市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周子皓",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱辰宇",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "鲁帅宾",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "龙乔辉",
+      "region": "湖南",
+      "school": "湖南省茶陵县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李秋语",
+      "region": "湖南",
+      "school": "湖南省祁东县第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐一然",
+      "region": "湖南",
+      "school": "湖南省常德芷兰实验学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐翰林",
+      "region": "湖南",
+      "school": "湖南省祁阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王梓轩",
+      "region": "湖南",
+      "school": "湖南省常德芷兰实验学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李沛哲",
+      "region": "湖南",
+      "school": "常德市鼎城区第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李响",
+      "region": "湖南",
+      "school": "湖南省宁远县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张旭帆",
+      "region": "湖南",
+      "school": "长沙县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢振家",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王子逸",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐浩轩",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王炳权",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张哲毓",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "程子陵",
+      "region": "湖南",
+      "school": "永州市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘凯峰",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖亮",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱旭",
+      "region": "湖南",
+      "school": "桑植县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谭梓彦",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "习雨曦",
+      "region": "湖南",
+      "school": "益阳市箴言中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖锦辉",
+      "region": "湖南",
+      "school": "湖南省隆回县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘桓池",
+      "region": "湖南",
+      "school": "浏阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "舒渊锦",
+      "region": "湖南",
+      "school": "邵阳市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "夏晨浩",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳张城",
+      "region": "湖南",
+      "school": "长沙市长郡梅溪湖中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "龙楚麒",
+      "region": "湖南",
+      "school": "湘乡市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "滕子墨",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王哲铭",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张家祥",
+      "region": "湖南",
+      "school": "湖南省临湘市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐康博",
+      "region": "湖南",
+      "school": "长沙市实验中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄开",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨连之",
+      "region": "湖南",
+      "school": "永州市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李少航",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周佳澎",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "任晓东",
+      "region": "湖南",
+      "school": "汝城县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王珣",
+      "region": "湖南",
+      "school": "郴州市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "钟宇航",
+      "region": "湖南",
+      "school": "湖南师大第二附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘智翔",
+      "region": "湖南",
+      "school": "湘乡市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "廖悦洋",
+      "region": "湖南",
+      "school": "湖南省澧县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周子全",
+      "region": "湖南",
+      "school": "永州市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邓铎",
+      "region": "湖南",
+      "school": "湖南省隆回县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳伟朋",
+      "region": "湖南",
+      "school": "湖南省桂阳县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾嘉权",
+      "region": "湖南",
+      "school": "湖南省新化县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "田若兮",
+      "region": "湖南",
+      "school": "龙山县皇仓中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘子涵",
+      "region": "湖南",
+      "school": "涟源市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "石家豪",
+      "region": "湖南",
+      "school": "涟源市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡书凡",
+      "region": "湖南",
+      "school": "南县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄冠豪",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "高睿锴",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "熊智扬",
+      "region": "湖南",
+      "school": "宁乡市第一高级中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李世翔",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "匡俊昊",
+      "region": "湖南",
+      "school": "耒阳市正源学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "潘福川",
+      "region": "湖南",
+      "school": "衡阳县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "舒熙皓",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄铄婷",
+      "region": "湖南",
+      "school": "石门县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王泰源",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汪舒涵",
+      "region": "湖南",
+      "school": "醴陵市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "袁卓",
+      "region": "湖南",
+      "school": "洞口县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "毛鸿凯",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳逸宽",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卓麟",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "宋昊锦",
+      "region": "湖南",
+      "school": "长沙市明德中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨臻一",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邱宇森",
+      "region": "湖南",
+      "school": "怀化市第三中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐喆",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王梓豪",
+      "region": "湖南",
+      "school": "湖南省张家界市慈利县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赖鎏宇",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐泽宇",
+      "region": "湖南",
+      "school": "永州市第四中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘俊辉",
+      "region": "湖南",
+      "school": "娄底市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘宇",
+      "region": "湖南",
+      "school": "邵阳县石齐学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "贺文涛",
+      "region": "湖南",
+      "school": "溆浦县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢宇涵",
+      "region": "湖南",
+      "school": "长沙市周南梅溪湖中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "毛宏宇",
+      "region": "湖南",
+      "school": "湖南省武冈市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邓子茜",
+      "region": "湖南",
+      "school": "永州市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "龙泽翔",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭陈弘",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邓邵予",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王子翔",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "钟鑫哲",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周勉之",
+      "region": "湖南",
+      "school": "永州市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李佳乐",
+      "region": "湖南",
+      "school": "资兴市市立中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "高琰",
+      "region": "湖南",
+      "school": "华容县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "田园盎然",
+      "region": "湖南",
+      "school": "湖南省澧县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡鼎胜",
+      "region": "湖南",
+      "school": "永州市第四中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖傒予",
+      "region": "湖南",
+      "school": "湖南省常宁市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖君博",
+      "region": "湖南",
+      "school": "汉寿县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗简",
+      "region": "湖南",
+      "school": "邵阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王宏磊",
+      "region": "湖南",
+      "school": "永州市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李博奥",
+      "region": "湖南",
+      "school": "湖南省平江县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李子舜",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈家祺",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李智",
+      "region": "湖南",
+      "school": "湖南省澧县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "丁瑞",
+      "region": "湖南",
+      "school": "汉寿县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "范祎博涵",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周子航",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘铭榛",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "文湘",
+      "region": "湖南",
+      "school": "永州市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘浩华",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘焕泽",
+      "region": "湖南",
+      "school": "湖南省祁阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈彦均",
+      "region": "湖南",
+      "school": "宜章县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李子衿",
+      "region": "湖南",
+      "school": "浏阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "漆鹏豪",
+      "region": "湖南",
+      "school": "醴陵市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "艾嘉祺",
+      "region": "湖南",
+      "school": "长沙县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陶宇轩",
+      "region": "湖南",
+      "school": "邵阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王璐",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾百川",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "梁朋",
+      "region": "湖南",
+      "school": "耒阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘耀华",
+      "region": "湖南",
+      "school": "双峰县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨淞皓",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘墨涵",
+      "region": "湖南",
+      "school": "长沙市周南中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汤易博",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "熊佑霖",
+      "region": "湖南",
+      "school": "湖南湘乡第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘东俊",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘晋玮",
+      "region": "湖南",
+      "school": "长沙市周南中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "龚文杰",
+      "region": "湖南",
+      "school": "湖南省茶陵县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵铎棋",
+      "region": "湖南",
+      "school": "邵东市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾烨之",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨博为",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘育佳",
+      "region": "湖南",
+      "school": "石门县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邹语敖",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐永安",
+      "region": "湖南",
+      "school": "湖南省东安县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张奕恩",
+      "region": "湖南",
+      "school": "湖南省澧县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张仁剑",
+      "region": "湖南",
+      "school": "永州市第四中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周睿风",
+      "region": "湖南",
+      "school": "湖南省隆回县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "姚睿祺",
+      "region": "湖南",
+      "school": "益阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳乐琦",
+      "region": "湖南",
+      "school": "湖南省宁远县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "梁矗",
+      "region": "湖南",
+      "school": "宜章县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵泽宇",
+      "region": "湖南",
+      "school": "长沙市雅礼洋湖实验中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何雅",
+      "region": "湖南",
+      "school": "道县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王若萌",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张竞亓",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李宇晨",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "向立萍",
+      "region": "湖南",
+      "school": "湖南省武冈市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘帅",
+      "region": "湖南",
+      "school": "湖南省武冈市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋楚江",
+      "region": "湖南",
+      "school": "湖南省祁阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "符雨泽",
+      "region": "湖南",
+      "school": "桃江县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾诗杰",
+      "region": "湖南",
+      "school": "湘西土家族苗族自治州民族中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张智",
+      "region": "湖南",
+      "school": "湖南省桃源县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖晓刚",
+      "region": "湖南",
+      "school": "涟源市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾博毅",
+      "region": "湖南",
+      "school": "永州市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "秦朗",
+      "region": "湖南",
+      "school": "湖南省岳阳县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "夏裕航",
+      "region": "湖南",
+      "school": "桂阳县第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "段骧",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑昱纬",
+      "region": "湖南",
+      "school": "湖南省祁阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "尹威",
+      "region": "湖南",
+      "school": "常德市鼎城区第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭洋",
+      "region": "湖南",
+      "school": "湖南师大第二附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "尹刘昊",
+      "region": "湖南",
+      "school": "湖南省攸县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "姚泰然",
+      "region": "湖南",
+      "school": "湖南省桃源县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗振麟",
+      "region": "湖南",
+      "school": "涟源市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘淇元",
+      "region": "湖南",
+      "school": "湖南常德淮阳中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王若晴",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周晨熹",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾梓杰",
+      "region": "湖南",
+      "school": "湖南省武冈市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "金杨",
+      "region": "湖南",
+      "school": "江华瑶族自治县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙小刚",
+      "region": "湖南",
+      "school": "邵阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王心朗",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王亦玚",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘嘉祥",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴烨谦",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张渤杨",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱睿轩",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄柏文",
+      "region": "湖南",
+      "school": "涟源市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谭柳鸿",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖淇仁",
+      "region": "湖南",
+      "school": "桃江县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭锐斌",
+      "region": "湖南",
+      "school": "浏阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾青云",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙裕",
+      "region": "湖南",
+      "school": "长沙市周南梅溪湖中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "沈怀远",
+      "region": "湖南",
+      "school": "湖南省临湘市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王子晗",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈远曦",
+      "region": "湖南",
+      "school": "新宁县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黎助昆",
+      "region": "湖南",
+      "school": "湖南省岳阳县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李文韬",
+      "region": "湖南",
+      "school": "湖南省汨罗市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王子轩",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邝展颖",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "宋俊锡",
+      "region": "湖南",
+      "school": "长沙市第六中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "粟春华",
+      "region": "湖南",
+      "school": "怀化市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曹文聪",
+      "region": "湖南",
+      "school": "永兴县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何松霖",
+      "region": "湖南",
+      "school": "长沙市明德中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张楚涵",
+      "region": "湖南",
+      "school": "长沙市明德中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐毅",
+      "region": "湖南",
+      "school": "湖南省祁阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢承熙",
+      "region": "湖南",
+      "school": "湖南省祁阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵浚哲",
+      "region": "湖南",
+      "school": "湖南省澧县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张杰乔",
+      "region": "湖南",
+      "school": "湖南省桂东县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨家晰",
+      "region": "湖南",
+      "school": "湘西土家族苗族自治州民族中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈彦昌",
+      "region": "湖南",
+      "school": "浏阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李佳澍",
+      "region": "湖南",
+      "school": "湘潭钢铁集团有限公司第一子弟中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗湘强",
+      "region": "湖南",
+      "school": "冷水江市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "段珩宇",
+      "region": "湖南",
+      "school": "湖南省新化县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "首志安",
+      "region": "湖南",
+      "school": "浏阳市田家炳实验中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "向铮",
+      "region": "湖南",
+      "school": "湖南省安乡县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王炫宇",
+      "region": "湖南",
+      "school": "双峰县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "费梓戈",
+      "region": "湖南",
+      "school": "湖南省岳阳县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗楚林",
+      "region": "湖南",
+      "school": "湘潭钢铁集团有限公司第一子弟中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何心睿",
+      "region": "湖南",
+      "school": "醴陵市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "游轶涵",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "向麒麟",
+      "region": "湖南",
+      "school": "湖南省武冈市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汤梓",
+      "region": "湖南",
+      "school": "湖南省岳阳县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈一鸣",
+      "region": "湖南",
+      "school": "永州市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何嘉文",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "林熙淙",
+      "region": "湖南",
+      "school": "张家界市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周子轩",
+      "region": "湖南",
+      "school": "衡阳县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘宇浩",
+      "region": "湖南",
+      "school": "新邵县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "盛晨睿",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王泰涛",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "袁孟源",
+      "region": "湖南",
+      "school": "邵东市创新高级中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "颜萌",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈帆",
+      "region": "湖南",
+      "school": "永州市第四中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘哲轩",
+      "region": "湖南",
+      "school": "湘潭钢铁集团有限公司第一子弟中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "伍学恩",
+      "region": "湖南",
+      "school": "邵阳县石齐学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖隆册",
+      "region": "湖南",
+      "school": "衡阳市铁一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蔡子逸",
+      "region": "湖南",
+      "school": "安仁县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曹永",
+      "region": "湖南",
+      "school": "湖南省沅江市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "仇志杰",
+      "region": "湖南",
+      "school": "怀化市郡永实验学校",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "程奕铭",
+      "region": "湖南",
+      "school": "湖南师大附中梅溪湖中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李政达",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "常永熙",
+      "region": "湖南",
+      "school": "衡阳县第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "苏庭葳",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡俊杰",
+      "region": "湖南",
+      "school": "邵阳市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王铭煜",
+      "region": "湖南",
+      "school": "长沙市长郡滨江中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "石睿庄",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李世杰",
+      "region": "湖南",
+      "school": "湖南省岳阳县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周维清",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾君文",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "田文涛",
+      "region": "湖南",
+      "school": "石门县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳铭洲",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "贺岚旗",
+      "region": "湖南",
+      "school": "郴州市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "姜宇航",
+      "region": "湖南",
+      "school": "湖南省桂东县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李雨沐",
+      "region": "湖南",
+      "school": "湖南省新化县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙悦洋",
+      "region": "湖南",
+      "school": "浏阳市田家炳实验中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "董承浩",
+      "region": "湖南",
+      "school": "湖南省攸县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖诗敏",
+      "region": "湖南",
+      "school": "永顺县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曹铭宇",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何子佩",
+      "region": "湖南",
+      "school": "郴州市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾梓熠",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵健宇",
+      "region": "湖南",
+      "school": "长沙市长郡中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳仕俊",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王泽诚",
+      "region": "湖南",
+      "school": "湘潭县第一中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周猷恒",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "田轩宇",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩晨",
+      "region": "湖南",
+      "school": "邵阳市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾昭涵",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴星泽",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋训辉",
+      "region": "湖南",
+      "school": "湖南省澧县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "易新华",
+      "region": "湖南",
+      "school": "湖南省临澧县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "萧欢宸",
+      "region": "湖南",
+      "school": "湘潭钢铁集团有限公司第一子弟中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卜浩恩",
+      "region": "湖南",
+      "school": "常德市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "范品一",
+      "region": "湖南",
+      "school": "桃江县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "雷米特",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧智铭",
+      "region": "湖南",
+      "school": "衡阳市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘俊",
+      "region": "湖南",
+      "school": "邵阳市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "寻千芷",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "宁子欣",
+      "region": "湖南",
+      "school": "衡阳县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘杨立",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳宇灏",
+      "region": "湖南",
+      "school": "湖南省宁远县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "林宇鑫",
+      "region": "湖南",
+      "school": "浏阳市田家炳实验中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王臻琢",
+      "region": "湖南",
+      "school": "衡山县岳云中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈静仪",
+      "region": "湖南",
+      "school": "益阳市箴言中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汤行健",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈涵",
+      "region": "湖南",
+      "school": "江华瑶族自治县第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑晓波",
+      "region": "湖南",
+      "school": "耒阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马承宇",
+      "region": "湖南",
+      "school": "南县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张宇翔",
+      "region": "湖南",
+      "school": "湖南省张家界市慈利县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "龚奥扬",
+      "region": "湖南",
+      "school": "桃江县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨格平",
+      "region": "湖南",
+      "school": "益阳市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘澎鸿",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陶锦培",
+      "region": "湖南",
+      "school": "株洲市九方中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨竣博",
+      "region": "湖南",
+      "school": "芷江侗族自治县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "滕飞杨",
+      "region": "湖南",
+      "school": "湘西土家族苗族自治州民族中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵海鈨",
+      "region": "湖南",
+      "school": "湘西土家族苗族自治州民族中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曹志鹏",
+      "region": "湖南",
+      "school": "新化县资江中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孟海明",
+      "region": "湖南",
+      "school": "邵阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张龙葭",
+      "region": "湖南",
+      "school": "涟源市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢一鸣",
+      "region": "湖南",
+      "school": "涟源市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "田凌豪",
+      "region": "湖南",
+      "school": "永顺县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭子扬",
+      "region": "湖南",
+      "school": "湖南省茶陵县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵雨轩",
+      "region": "湖南",
+      "school": "湘潭钢铁集团有限公司第一子弟中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡海斌",
+      "region": "湖南",
+      "school": "双峰县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐梓宸",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘忱焕",
+      "region": "湖南",
+      "school": "邵东市创新高级中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卢锐",
+      "region": "湖南",
+      "school": "湖南省岳阳市第十五中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢家喻",
+      "region": "湖南",
+      "school": "长沙市雅礼中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "简榕涛",
+      "region": "湖南",
+      "school": "新宁县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡雅伦",
+      "region": "湖南",
+      "school": "湖南省汨罗市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "颜文凯",
+      "region": "湖南",
+      "school": "湖南省茶陵县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "尹晴",
+      "region": "湖南",
+      "school": "湖南省茶陵县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张宗康",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢俊皓",
+      "region": "湖南",
+      "school": "岳阳市云溪区第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周铭宇",
+      "region": "湖南",
+      "school": "安化县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄宇翔",
+      "region": "湖南",
+      "school": "娄底市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "粟渡",
+      "region": "湖南",
+      "school": "娄底市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张伯颖",
+      "region": "湖南",
+      "school": "长沙市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "滕明慧",
+      "region": "湖南",
+      "school": "怀化市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何政",
+      "region": "湖南",
+      "school": "汝城县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李俊哲",
+      "region": "湖南",
+      "school": "怀化市雅礼实验学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王登皓",
+      "region": "湖南",
+      "school": "蓝山县第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "梁坤",
+      "region": "湖南",
+      "school": "洞口县第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "毛米娜",
+      "region": "湖南",
+      "school": "武陵源区第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谭嘉耀",
+      "region": "湖南",
+      "school": "湖南师大第二附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "伍相蓉",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "金政宇",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谭淼",
+      "region": "湖南",
+      "school": "湘潭凤凰中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘泽轩",
+      "region": "湖南",
+      "school": "宁乡市第一高级中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邓思睿",
+      "region": "湖南",
+      "school": "湖南省澧县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗治翔",
+      "region": "湖南",
+      "school": "湖南省祁东县育贤中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄利伟",
+      "region": "湖南",
+      "school": "湖南省隆回县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡杰",
+      "region": "湖南",
+      "school": "衡阳师范学院祁东附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "万博文",
+      "region": "湖南",
+      "school": "湖南省常宁市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐浩斌",
+      "region": "湖南",
+      "school": "湖南省常宁市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "雷志毅",
+      "region": "湖南",
+      "school": "湘潭钢铁集团有限公司第一子弟中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谢云豹",
+      "region": "湖南",
+      "school": "邵阳市湘郡铭志学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "艾可惟",
+      "region": "湖南",
+      "school": "衡阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "谭鹏毅",
+      "region": "湖南",
+      "school": "醴陵市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王源杰",
+      "region": "湖南",
+      "school": "双峰县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王子源",
+      "region": "湖南",
+      "school": "湖南省攸县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邓宇桐",
+      "region": "湖南",
+      "school": "长郡·浏阳实验学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵煜哲",
+      "region": "湖南",
+      "school": "邵阳市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭祺",
+      "region": "湖南",
+      "school": "涟源市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黎人杰",
+      "region": "湖南",
+      "school": "洞口县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "付铮",
+      "region": "湖南",
+      "school": "洞口县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖睿",
+      "region": "湖南",
+      "school": "长沙麓山国际实验学校",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖璟达",
+      "region": "湖南",
+      "school": "长沙市南雅中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾子昊",
+      "region": "湖南",
+      "school": "益阳市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "戴天祥",
+      "region": "湖南",
+      "school": "浏阳市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周雄鹰",
+      "region": "湖南",
+      "school": "岳阳市第一中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈康在",
+      "region": "湖南",
+      "school": "湖南省岳阳县第一中学",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "彭旭韬",
+      "region": "湖南",
+      "school": "湖南师范大学附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱灿峰",
+      "region": "湖南",
+      "school": "双峰县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨靖轩",
+      "region": "湖南",
+      "school": "长沙县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "聂钟宇杰",
+      "region": "湖南",
+      "school": "涟源市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗梓翔",
+      "region": "湖南",
+      "school": "株洲市第二中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈海天",
+      "region": "湖南",
+      "school": "衡阳市第八中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    }
+  ]
+}
