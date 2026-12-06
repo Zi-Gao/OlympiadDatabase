@@ -19,8 +19,8 @@ interface Props {
 function getHeaderStatusText(status: EngineStatus): string {
   if (status.phase === "ready") {
     return status.bootElapsedMs !== null
-      ? `DuckDB 就绪 · ${formatDuration(status.bootElapsedMs)}`
-      : "DuckDB 就绪";
+      ? `列存就绪 · ${formatDuration(status.bootElapsedMs)}`
+      : "列存就绪";
   }
   if (status.phase === "error") return "引擎异常";
   if (status.phase === "loading_meta") return "元数据…";
@@ -202,7 +202,7 @@ export function Layout({
 
       <footer className="border-t border-[#e4e4e7] dark:border-[#27272a] py-4 text-[11px] text-[#71717a]">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
-          <span>OlympiadDatabase · 中国五大学科竞赛公开记录检索平台（纯浏览器 DuckDB-WASM）</span>
+          <span>OlympiadDatabase · 中国五大学科竞赛公开记录检索平台（纯浏览器列存引擎）</span>
           {manifest && (
             <span className="font-mono tabular-nums">
               版本 {manifest.version} · {formatNumber(manifest.totals.records)} 条记录 ·{" "}

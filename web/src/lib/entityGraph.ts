@@ -1,5 +1,5 @@
 import type { RecordRow, SchoolTuple, SubjectId } from "../types/data";
-import { duckEngine } from "./duckdb";
+import { columnarEngine } from "./columnarEngine";
 
 const PROVINCE_PREFIXES = [
   "黑龙江省", "内蒙古自治区", "新疆维吾尔自治区", "广西壮族自治区", "宁夏回族自治区", "西藏自治区",
@@ -181,43 +181,12 @@ export function findRelatedSchools(
     .slice(0, limit);
 }
 
-/** Query DuckDB for schools sharing contestants with targetSchool (same name + same region). */
+/** Query in-memory columnar index for schools sharing contestants with targetSchool. */
 export async function fetchSchoolCoOccurrence(
   targetSchool: string,
   targetRegion: string
 ): Promise<{ school: string; region: string; shared: number; total: number }[]> {
-  const esc = (s: string) => `'${s.replace(/'/g, "''")}'`;
-  const regionFilter = targetRegion ? `AND r2.region = ${esc(targetRegion)}` : "";
-  const sql = `
-    WITH target_people AS (
-      SELECT DISTINCT name, region
-      FROM records
-      WHERE school = ${esc(targetSchool)}
-        AND name IS NOT NULL AND TRIM(name) <> ''
-    )
-    SELECT
-      r2.school AS school,
-      MAX(r2.region) AS region,
-      COUNT(DISTINCT r2.name) AS shared,
-      COUNT(*) AS total
-    FROM records AS r2
-    JOIN target_people AS tp
-      ON r2.name = tp.name AND (tp.region IS NULL OR r2.region = tp.region)
-    WHERE r2.school IS NOT NULL
-      AND r2.school <> ${esc(targetSchool)}
-      ${regionFilter}
-    GROUP BY r2.school
-    HAVING COUNT(DISTINCT r2.name) >= 3
-    ORDER BY shared DESC
-    LIMIT 8;
-  `;
-  const res = await duckEngine.query(sql);
-  return res.rows.map((r) => ({
-    school: String(r.school),
-    region: String(r.region || ""),
-    shared: Number(r.shared || 0),
-    total: Number(r.total || 0),
-  }));
+  return columnarEngine.getSchoolCoOccurrence(targetSchool, targetRegion);
 }
 
 export type PersonRelationKind = "school_segment" | "likely_same" | "teammate";
@@ -260,7 +229,7 @@ export interface RelatedPersonNode {
   cluster?: PersonCluster;
 }
 
-/** Query DuckDB for top teammates who appeared in the same notices & same school as this person. */
+/** Query in-memory columnar index for top teammates who appeared in the same notices & same school. */
 export async function fetchPersonTeammates(
   person: PersonCluster,
   limit = 7
@@ -268,36 +237,7 @@ export async function fetchPersonTeammates(
   const noticeIds = Array.from(new Set(person.records.map((r) => r.notice_id)));
   const realSchools = person.schools.filter((s) => s && s !== "未注明学校");
   if (noticeIds.length === 0 || realSchools.length === 0) return [];
-
-  const esc = (s: string) => `'${s.replace(/'/g, "''")}'`;
-  const idList = noticeIds.slice(0, 40).join(", ");
-  const schoolList = realSchools.map(esc).join(", ");
-  const minShared = noticeIds.length >= 3 ? 2 : 1;
-
-  const sql = `
-    SELECT
-      r.name AS name,
-      MAX(r.school) AS school,
-      MAX(r.region) AS region,
-      COUNT(DISTINCT r.notice_id) AS shared_notices
-    FROM records AS r
-    WHERE r.notice_id IN (${idList})
-      AND r.school IN (${schoolList})
-      AND r.name IS NOT NULL
-      AND TRIM(r.name) <> ''
-      AND r.name <> ${esc(person.name)}
-    GROUP BY r.name
-    HAVING COUNT(DISTINCT r.notice_id) >= ${minShared}
-    ORDER BY shared_notices DESC, COUNT(*) DESC
-    LIMIT ${limit};
-  `;
-  const res = await duckEngine.query(sql);
-  return res.rows.map((r) => ({
-    name: String(r.name),
-    school: String(r.school || ""),
-    region: String(r.region || ""),
-    sharedNotices: Number(r.shared_notices || 0),
-  }));
+  return columnarEngine.getPersonTeammates(noticeIds, realSchools, person.name, limit);
 }
 
 function estimateCohort(year: number | null, grade: string | null): number | null {

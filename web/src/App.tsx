@@ -9,7 +9,8 @@ import type {
   SchoolTuple,
   SearchFilters,
 } from "./types/data";
-import { duckEngine } from "./lib/duckdb";
+import { columnarEngine } from "./lib/columnarEngine";
+import { sqlEngine } from "./lib/sqlEngine";
 import {
   DEFAULT_FILTERS,
   filtersToSearchParams,
@@ -43,7 +44,7 @@ export default function App() {
   const [notices, setNotices] = useState<NoticeItem[]>([]);
   const [schools, setSchools] = useState<SchoolTuple[]>([]);
   const [rankings, setRankings] = useState<RankingsData | null>(null);
-  const [engineStatus, setEngineStatus] = useState<EngineStatus>(duckEngine.getStatus());
+  const [engineStatus, setEngineStatus] = useState<EngineStatus>(columnarEngine.getStatus());
   const [bootNonce, setBootNonce] = useState<number>(0);
 
   const [filters, setFilters] = useState<SearchFilters>(() =>
@@ -65,18 +66,16 @@ export default function App() {
     }
   }, [dark]);
 
-  // Subscribe to DuckDB engine status
-  useEffect(() => duckEngine.subscribe(setEngineStatus), []);
+  // Subscribe to columnar engine status
+  useEffect(() => columnarEngine.subscribe(setEngineStatus), []);
 
-  // Load static metadata first, then boot DuckDB-WASM
+  // Load static metadata first, then boot zero-WASM columnar engine
   useEffect(() => {
     let cancelled = false;
     async function boot() {
       const base = import.meta.env.BASE_URL;
       const manifestUrl = `${base}data/meta/manifest.json`;
-      duckEngine.beginManifestLoad(manifestUrl);
-      // Warm up DuckDB-WASM runtime immediately in parallel with manifest.json
-      duckEngine.warmupRuntime().catch(() => {});
+      columnarEngine.beginManifestLoad(manifestUrl);
 
       let m: ManifestData;
       try {
@@ -85,26 +84,22 @@ export default function App() {
         m = await mResp.json();
       } catch (err) {
         if (!cancelled) {
-          duckEngine.markManifestError(err);
+          columnarEngine.markManifestError(err);
         }
         throw err;
       }
 
       if (cancelled) return;
       setManifest(m);
-      duckEngine.markManifestLoaded(m);
+      columnarEngine.markManifestLoaded(m);
 
-      // Start DuckDB-WASM loading in parallel with notices & schools metadata
-      duckEngine.init(m).catch(() => {});
+      // Load ultra-compact columnar binary partitions in parallel with schools autocomplete
+      columnarEngine.init(m).catch(() => {});
 
-      const [nResp, sResp, rResp] = await Promise.all([
-        fetch(`${base}data/meta/notices.json?v=${encodeURIComponent(m.version)}`),
-        fetch(`${base}data/meta/schools.json?v=${encodeURIComponent(m.version)}`),
-        fetch(`${base}data/meta/rankings.json?v=${encodeURIComponent(m.version)}`),
-      ]);
-      if (!cancelled && nResp.ok) setNotices(await nResp.json());
+      const sResp = await fetch(
+        `${base}data/meta/schools.json?v=${encodeURIComponent(m.version)}`
+      );
       if (!cancelled && sResp.ok) setSchools(await sResp.json());
-      if (!cancelled && rResp.ok) setRankings(await rResp.json());
     }
     boot().catch((err) => {
       console.error("Failed to load metadata:", err);
@@ -114,8 +109,35 @@ export default function App() {
     };
   }, [bootNonce]);
 
+  // Lazy-load notices.json & rankings.json only when those tabs are visited
+  useEffect(() => {
+    if (!manifest) return;
+    let cancelled = false;
+    const base = import.meta.env.BASE_URL;
+    if (activeTab === "notices" && notices.length === 0) {
+      fetch(`${base}data/meta/notices.json?v=${encodeURIComponent(manifest.version)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (!cancelled && data) setNotices(data);
+        })
+        .catch(() => {});
+    }
+    if (activeTab === "rankings" && !rankings) {
+      fetch(`${base}data/meta/rankings.json?v=${encodeURIComponent(manifest.version)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (!cancelled && data) setRankings(data);
+        })
+        .catch(() => {});
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab, manifest, notices.length, rankings]);
+
   const handleRetryBoot = useCallback(() => {
-    duckEngine.reset().finally(() => {
+    sqlEngine.reset();
+    columnarEngine.reset().finally(() => {
       setBootNonce((n) => n + 1);
     });
   }, []);

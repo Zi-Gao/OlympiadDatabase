@@ -1,0 +1,378 @@
+import initSqlJs, { type Database } from "sql.js";
+import sqlWasmUrl from "sql.js/dist/sql-wasm.wasm?url";
+import type {
+  RawNoticeIssueRow,
+  RawNoticeRow,
+  RawNoticeSourceRow,
+  RawSourceFileRow,
+} from "./columnarEngine";
+
+export interface SerializedPartition {
+  count: number;
+  noticeIdx: Uint16Array;
+  rowNumber: Uint32Array;
+  sourceIndex: Uint8Array;
+  awardLevel: Uint8Array;
+  regionId: Uint16Array;
+  gradeId: Uint16Array;
+  resultId: Uint16Array;
+  provinceAwardId: Uint8Array;
+  schoolId: Uint16Array | Uint32Array;
+  nameId: Uint32Array;
+  score: Float32Array;
+  rank: Uint16Array;
+  participantCodeEntries: [number, string][];
+}
+
+export interface SqlWorkerInitPayload {
+  notices: RawNoticeRow[];
+  sourceFiles: RawSourceFileRow[];
+  noticeSources: RawNoticeSourceRow[];
+  noticeIssues: RawNoticeIssueRow[];
+  regions: string[];
+  grades: string[];
+  results: string[];
+  provinceAwards: string[];
+  schools: string[];
+  names: string[];
+  partitions: SerializedPartition[];
+}
+
+type WorkerRequest =
+  | { type: "init"; id: number; payload: SqlWorkerInitPayload }
+  | { type: "query"; id: number; sql: string };
+
+let db: Database | null = null;
+
+function postProgress(message: string, percent: number) {
+  self.postMessage({ type: "progress", message, percent });
+}
+
+async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
+  postProgress("正在加载 SQLite-WASM (672 KiB)…", 10);
+  const SQL = await initSqlJs({
+    locateFile: () => sqlWasmUrl,
+  });
+
+  if (db) {
+    db.close();
+  }
+  const database = new SQL.Database();
+  db = database;
+  database.run("PRAGMA synchronous = OFF; PRAGMA journal_mode = OFF; PRAGMA temp_store = MEMORY;");
+
+  postProgress("正在创建数据表与元数据…", 20);
+  db.run(`
+    CREATE TABLE notices (
+      id INTEGER PRIMARY KEY,
+      url TEXT,
+      title TEXT,
+      subject TEXT,
+      series TEXT,
+      year INTEGER,
+      edition INTEGER,
+      stage TEXT,
+      record_type TEXT,
+      publisher TEXT,
+      region TEXT,
+      published_at TEXT,
+      publication_status TEXT,
+      catalog_url TEXT,
+      status TEXT,
+      data_file TEXT,
+      row_count INTEGER,
+      retained_previous INTEGER
+    );
+    CREATE TABLE source_files (
+      id INTEGER PRIMARY KEY,
+      url TEXT,
+      archive_member TEXT,
+      file_name TEXT,
+      file_type TEXT,
+      processing_method TEXT,
+      processing_note TEXT,
+      method_basis TEXT,
+      reprint_page TEXT,
+      related_notice TEXT,
+      sha256 TEXT
+    );
+    CREATE TABLE notice_sources (
+      notice_id INTEGER NOT NULL,
+      source_index INTEGER NOT NULL,
+      source_file_id INTEGER NOT NULL,
+      label TEXT,
+      row_count INTEGER,
+      source_note TEXT,
+      provenance TEXT,
+      reprint_url TEXT,
+      related_notice_url TEXT,
+      PRIMARY KEY (notice_id, source_index)
+    );
+    CREATE TABLE notice_issues (
+      id INTEGER PRIMARY KEY,
+      notice_id INTEGER,
+      url TEXT,
+      archive_member TEXT,
+      category TEXT,
+      reason TEXT
+    );
+    CREATE TABLE _d_region (id INTEGER PRIMARY KEY, v TEXT NOT NULL);
+    CREATE TABLE _d_grade (id INTEGER PRIMARY KEY, v TEXT NOT NULL);
+    CREATE TABLE _d_result (id INTEGER PRIMARY KEY, v TEXT NOT NULL);
+    CREATE TABLE _d_province_award (id INTEGER PRIMARY KEY, v TEXT NOT NULL);
+    CREATE TABLE _d_school (id INTEGER PRIMARY KEY, v TEXT NOT NULL);
+    CREATE TABLE _d_name (id INTEGER PRIMARY KEY, v TEXT NOT NULL);
+    CREATE TABLE _records (
+      notice_id INTEGER NOT NULL,
+      row_number INTEGER NOT NULL,
+      source_index INTEGER NOT NULL,
+      source_file_id INTEGER NOT NULL,
+      name_id INTEGER,
+      region_id INTEGER,
+      school_id INTEGER,
+      grade_id INTEGER,
+      result_id INTEGER,
+      award_level INTEGER,
+      score REAL,
+      rank INTEGER,
+      province_award_id INTEGER,
+      participant_code TEXT
+    );
+  `);
+
+  db.run("BEGIN TRANSACTION;");
+
+  // Insert notices
+  {
+    const stmt = db.prepare(
+      "INSERT INTO notices VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+    );
+    for (const n of payload.notices) {
+      stmt.run([
+        n.id, n.url, n.title, n.subject, n.series, n.year, n.edition, n.stage,
+        n.record_type, n.publisher, n.region, n.published_at, n.publication_status,
+        n.catalog_url, n.status, n.data_file, n.row_count, n.retained_previous,
+      ]);
+    }
+    stmt.free();
+  }
+
+  // Insert source_files
+  {
+    const stmt = db.prepare(
+      "INSERT INTO source_files VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+    );
+    for (const sf of payload.sourceFiles) {
+      stmt.run([
+        sf.id, sf.url, sf.archive_member, sf.file_name, sf.file_type,
+        sf.processing_method, sf.processing_note, sf.method_basis,
+        sf.reprint_page, sf.related_notice, sf.sha256,
+      ]);
+    }
+    stmt.free();
+  }
+
+  // Insert notice_sources and build quick lookup for source_file_id
+  const nsSourceFileId = new Map<number, number>();
+  {
+    const stmt = db.prepare(
+      "INSERT INTO notice_sources VALUES (?,?,?,?,?,?,?,?,?)"
+    );
+    for (const ns of payload.noticeSources) {
+      const noticeId = payload.notices[ns.noticeIdx].id;
+      const sfId = payload.sourceFiles[ns.sourceFileIdx].id;
+      nsSourceFileId.set((ns.noticeIdx << 8) | ns.sourceIndex, sfId);
+      stmt.run([
+        noticeId, ns.sourceIndex, sfId, ns.label, ns.row_count,
+        ns.source_note, ns.provenance, ns.reprint_url, ns.related_notice_url,
+      ]);
+    }
+    stmt.free();
+  }
+
+  // Insert notice_issues
+  {
+    const stmt = db.prepare("INSERT INTO notice_issues VALUES (?,?,?,?,?,?)");
+    for (const ni of payload.noticeIssues) {
+      stmt.run([ni.id, ni.notice_id, ni.url, ni.archive_member, ni.category, ni.reason]);
+    }
+    stmt.free();
+  }
+
+  // Insert dictionaries
+  postProgress("正在写入字符串词典…", 32);
+  const insertDict = (table: string, arr: string[]) => {
+    const stmt = database.prepare(`INSERT INTO ${table} VALUES (?, ?)`);
+    for (let i = 1; i < arr.length; i++) {
+      stmt.run([i, arr[i]]);
+    }
+    stmt.free();
+  };
+  insertDict("_d_region", payload.regions);
+  insertDict("_d_grade", payload.grades);
+  insertDict("_d_result", payload.results);
+  insertDict("_d_province_award", payload.provinceAwards);
+  insertDict("_d_school", payload.schools);
+  insertDict("_d_name", payload.names);
+
+  // Insert _records across all 5 partitions
+  const totalRows = payload.partitions.reduce((acc, p) => acc + p.count, 0);
+  let inserted = 0;
+  const noticeIds = payload.notices.map((n) => n.id);
+  const recStmt = db.prepare(
+    "INSERT INTO _records VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+  );
+
+  for (const p of payload.partitions) {
+    const pcMap = new Map<number, string>(p.participantCodeEntries);
+    const n = p.count;
+    for (let i = 0; i < n; i++) {
+      const nIdx = p.noticeIdx[i];
+      const sIdx = p.sourceIndex[i];
+      const sfId = nsSourceFileId.get((nIdx << 8) | sIdx) ?? 0;
+      const nm = p.nameId[i];
+      const rg = p.regionId[i];
+      const sc = p.schoolId[i];
+      const gr = p.gradeId[i];
+      const rs = p.resultId[i];
+      const aw = p.awardLevel[i];
+      const scoreVal = p.score[i];
+      const rk = p.rank[i];
+      const pa = p.provinceAwardId[i];
+
+      recStmt.run([
+        noticeIds[nIdx],
+        p.rowNumber[i],
+        sIdx,
+        sfId,
+        nm > 0 ? nm : null,
+        rg > 0 ? rg : null,
+        sc > 0 ? sc : null,
+        gr > 0 ? gr : null,
+        rs > 0 ? rs : null,
+        aw > 0 ? aw : null,
+        Number.isNaN(scoreVal) ? null : scoreVal,
+        rk > 0 ? rk : null,
+        pa > 0 ? pa : null,
+        pcMap.get(i) ?? null,
+      ]);
+
+      inserted++;
+      if ((inserted & 65535) === 0) {
+        const pct = 35 + Math.round((inserted / Math.max(1, totalRows)) * 50);
+        postProgress(
+          `正在构建内存 SQLite 表 (${inserted.toLocaleString("zh-CN")} / ${totalRows.toLocaleString("zh-CN")})…`,
+          pct
+        );
+      }
+    }
+  }
+  recStmt.free();
+  db.run("COMMIT;");
+
+  postProgress("正在创建查询视图与索引…", 90);
+  db.run(`
+    CREATE INDEX idx_rec_notice ON _records(notice_id);
+    CREATE INDEX idx_rec_name ON _records(name_id);
+    CREATE INDEX idx_rec_school ON _records(school_id);
+    CREATE VIEW records AS
+      SELECT
+        r.notice_id,
+        r.row_number,
+        r.source_index,
+        r.source_file_id,
+        dn.v AS name,
+        dr.v AS region,
+        ds.v AS school,
+        dg.v AS grade,
+        dres.v AS result,
+        r.award_level,
+        r.score,
+        r.rank,
+        dpa.v AS province_award,
+        r.participant_code
+      FROM _records AS r
+      LEFT JOIN _d_name AS dn ON dn.id = r.name_id
+      LEFT JOIN _d_region AS dr ON dr.id = r.region_id
+      LEFT JOIN _d_school AS ds ON ds.id = r.school_id
+      LEFT JOIN _d_grade AS dg ON dg.id = r.grade_id
+      LEFT JOIN _d_result AS dres ON dres.id = r.result_id
+      LEFT JOIN _d_province_award AS dpa ON dpa.id = r.province_award_id;
+    CREATE VIEW record_provenance AS
+      SELECT
+        r.notice_id,
+        r.row_number,
+        r.source_index,
+        r.source_file_id,
+        r.name,
+        r.region,
+        r.school,
+        r.grade,
+        r.result,
+        r.award_level,
+        r.score,
+        r.rank,
+        r.province_award,
+        r.participant_code,
+        n.subject,
+        n.series,
+        n.year,
+        n.stage,
+        n.title AS notice_title,
+        n.url AS notice_url,
+        n.publication_status,
+        s.provenance,
+        s.reprint_url,
+        s.related_notice_url,
+        s.source_note,
+        f.url AS source_url,
+        f.archive_member,
+        f.processing_method,
+        f.processing_note
+      FROM records AS r
+      JOIN notices AS n ON n.id = r.notice_id
+      JOIN notice_sources AS s ON s.notice_id = r.notice_id AND s.source_index = r.source_index
+      JOIN source_files AS f ON f.id = r.source_file_id;
+    ANALYZE;
+  `);
+
+  postProgress("SQLite-WASM 就绪", 100);
+}
+
+function handleQuery(sql: string) {
+  if (!db) {
+    throw new Error("SQLite-WASM 引擎尚未就绪");
+  }
+  const t0 = performance.now();
+  const results = db.exec(sql);
+  const elapsedMs = Math.round(performance.now() - t0);
+  if (results.length === 0) {
+    return { columns: [], rows: [], elapsedMs, rowCount: 0 };
+  }
+  const last = results[results.length - 1];
+  const columns = last.columns;
+  const rows: Record<string, unknown>[] = last.values.map((vals) => {
+    const obj: Record<string, unknown> = {};
+    for (let i = 0; i < columns.length; i++) {
+      obj[columns[i]] = vals[i];
+    }
+    return obj;
+  });
+  return { columns, rows, elapsedMs, rowCount: rows.length };
+}
+
+self.onmessage = async (ev: MessageEvent<WorkerRequest>) => {
+  const msg = ev.data;
+  try {
+    if (msg.type === "init") {
+      await handleInit(msg.payload);
+      self.postMessage({ type: "ok", id: msg.id });
+    } else if (msg.type === "query") {
+      const res = handleQuery(msg.sql);
+      self.postMessage({ type: "ok", id: msg.id, result: res });
+    }
+  } catch (err) {
+    const error = err instanceof Error ? err.message : String(err);
+    self.postMessage({ type: "error", id: msg.id, error });
+  }
+};

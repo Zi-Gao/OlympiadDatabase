@@ -1,1 +1,1 @@
-duckdb>=1.1.0
+# No external Python packages required — scripts/export_web_data.py uses only the Python standard library.

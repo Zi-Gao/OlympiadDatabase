@@ -11,19 +11,20 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --noEmit",
     "preview": "vite preview",
-    "export-data": "../.venv/bin/python ../scripts/export_web_data.py",
+    "export-data": "python3 ../scripts/export_web_data.py",
     "deploy": "wrangler pages deploy dist"
   },
   "dependencies": {
-    "@duckdb/duckdb-wasm": "^1.29.0",
     "lucide-react": "^0.469.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "sql.js": "^1.13.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/sql.js": "^1.4.9",
     "@vitejs/plugin-react": "^4.3.4",
     "tailwindcss": "^4.0.0",
     "typescript": "~5.7.2",

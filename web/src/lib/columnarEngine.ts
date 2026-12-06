@@ -1,0 +1,1848 @@
+import type {
+  BootLogEntry,
+  BootStep,
+  BootStepId,
+  EngineStatus,
+  ManifestData,
+  ParquetFileProgress,
+  RecordRow,
+  SearchFilters,
+  SortKey,
+  SubjectId,
+} from "../types/data";
+import { formatBytes, formatDuration } from "./labels";
+
+const SUBJECTS: readonly SubjectId[] = [
+  "math",
+  "physics",
+  "chemistry",
+  "biology",
+  "informatics",
+];
+
+const DATA_SPECS: readonly {
+  fileName: string;
+  label: string;
+  subject: SubjectId | null;
+}[] = [
+  { fileName: "dicts.odb.gz", label: "词典与公告元数据", subject: null },
+  { fileName: "records_math.odb.gz", label: "数学记录", subject: "math" },
+  { fileName: "records_physics.odb.gz", label: "物理记录", subject: "physics" },
+  { fileName: "records_chemistry.odb.gz", label: "化学记录", subject: "chemistry" },
+  { fileName: "records_biology.odb.gz", label: "生物记录", subject: "biology" },
+  { fileName: "records_informatics.odb.gz", label: "信息记录", subject: "informatics" },
+];
+
+const CACHE_PREFIX = "olympiad-db-odb-";
+
+const STEP_WEIGHTS: Record<BootStepId, number> = {
+  manifest: 8,
+  select_bundle: 0,
+  worker: 0,
+  wasm: 0,
+  connect: 0,
+  cache: 4,
+  parquet: 78,
+  views: 10,
+};
+
+function createInitialSteps(): BootStep[] {
+  return [
+    { id: "manifest", label: "获取元数据清单 (manifest.json)", status: "pending" },
+    { id: "cache", label: "检查本地 Cache Storage", status: "pending" },
+    { id: "parquet", label: "并行载入并解压高压缩列存分区 (.odb.gz)", status: "pending" },
+    { id: "views", label: "构建内存列存索引", status: "pending" },
+  ];
+}
+
+function createInitialFiles(): ParquetFileProgress[] {
+  return DATA_SPECS.map((spec) => ({
+    fileName: spec.fileName,
+    label: spec.label,
+    status: "pending",
+    fromCache: false,
+    bytesLoaded: 0,
+    bytesTotal: 0,
+  }));
+}
+
+function getHostFromUrl(url: string): string {
+  try {
+    return new URL(url, window.location.href).host;
+  } catch {
+    return "";
+  }
+}
+
+async function readResponseWithProgress(
+  resp: Response,
+  fallbackTotal: number,
+  onProgress: (loaded: number, total: number) => void
+): Promise<Uint8Array> {
+  const contentLength = Number(resp.headers.get("content-length") || 0);
+  const total = contentLength > 0 ? contentLength : fallbackTotal;
+
+  if (!resp.body) {
+    const buf = new Uint8Array(await resp.arrayBuffer());
+    onProgress(buf.byteLength, Math.max(total, buf.byteLength));
+    return buf;
+  }
+
+  const reader = resp.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let loaded = 0;
+  let lastEmit = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) {
+      chunks.push(value);
+      loaded += value.byteLength;
+      const now = performance.now();
+      if (now - lastEmit >= 80) {
+        lastEmit = now;
+        onProgress(loaded, Math.max(total, loaded));
+      }
+    }
+  }
+
+  const result = new Uint8Array(loaded);
+  let offset = 0;
+  for (const chunk of chunks) {
+    result.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  onProgress(loaded, Math.max(total, loaded));
+  return result;
+}
+
+/** Decompress gzip bytes using native browser DecompressionStream (C++/SIMD). */
+async function gunzip(compressed: Uint8Array): Promise<Uint8Array> {
+  if (typeof DecompressionStream === "undefined") {
+    throw new Error("当前浏览器不支持 DecompressionStream，请升级浏览器后重试。");
+  }
+  const ds = new DecompressionStream("gzip");
+  const writer = ds.writable.getWriter();
+  writer.write(compressed as unknown as BufferSource);
+  writer.close();
+
+  const reader = ds.readable.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) {
+      chunks.push(value);
+      total += value.byteLength;
+    }
+  }
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    out.set(c, offset);
+    offset += c.byteLength;
+  }
+  return out;
+}
+
+// ============================================================================
+// ODB1 Binary Decoders
+// ============================================================================
+
+const utf8Decoder = new TextDecoder("utf-8");
+
+function readU32(buf: Uint8Array, pos: number): number {
+  return (
+    (buf[pos] |
+      (buf[pos + 1] << 8) |
+      (buf[pos + 2] << 16) |
+      (buf[pos + 3] << 24)) >>>
+    0
+  );
+}
+
+function decodeDeltaZigzagUvarint(
+  buf: Uint8Array,
+  start: number,
+  byteLen: number,
+  count: number,
+  target: Uint16Array | Uint32Array
+): void {
+  let pos = start;
+  const end = start + byteLen;
+  let prev = 0;
+  for (let i = 0; i < count && pos < end; i++) {
+    let u = 0;
+    let shift = 0;
+    while (true) {
+      const b = buf[pos++];
+      u |= (b & 0x7f) << shift;
+      if ((b & 0x80) === 0) break;
+      shift += 7;
+    }
+    const d = (u >>> 1) ^ -(u & 1);
+    prev += d;
+    target[i] = prev;
+  }
+}
+
+function decodeDeltaUvarint(
+  buf: Uint8Array,
+  start: number,
+  byteLen: number,
+  count: number
+): Uint32Array {
+  const out = new Uint32Array(count);
+  let pos = start;
+  const end = start + byteLen;
+  let prev = 0;
+  for (let i = 0; i < count && pos < end; i++) {
+    let d = 0;
+    let shift = 0;
+    while (true) {
+      const b = buf[pos++];
+      d |= (b & 0x7f) << shift;
+      if ((b & 0x80) === 0) break;
+      shift += 7;
+    }
+    prev += d;
+    out[i] = prev;
+  }
+  return out;
+}
+
+function decodeFrontCodedStrings(
+  buf: Uint8Array,
+  start: number
+): { values: string[]; nextPos: number } {
+  const count = readU32(buf, start);
+  let pos = start + 4;
+  // 1-based dictionary: index 0 is "" (unused / NULL sentinel)
+  const values = new Array<string>(count + 1);
+  values[0] = "";
+
+  let prevBuf = new Uint8Array(256);
+  let prevLen = 0;
+
+  for (let i = 1; i <= count; i++) {
+    const prefixLen = buf[pos++];
+    let sufLen = 0;
+    let shift = 0;
+    while (true) {
+      const b = buf[pos++];
+      sufLen |= (b & 0x7f) << shift;
+      if ((b & 0x80) === 0) break;
+      shift += 7;
+    }
+    const fullLen = prefixLen + sufLen;
+    if (fullLen > prevBuf.length) {
+      const next = new Uint8Array(Math.max(fullLen, prevBuf.length * 2));
+      next.set(prevBuf.subarray(0, prevLen), 0);
+      prevBuf = next;
+    }
+    prevBuf.set(buf.subarray(pos, pos + sufLen), prefixLen);
+    pos += sufLen;
+    prevLen = fullLen;
+    values[i] = utf8Decoder.decode(prevBuf.subarray(0, fullLen));
+  }
+
+  return { values, nextPos: pos };
+}
+
+function decodeNewlineDict(buf: Uint8Array, start: number, byteLen: number): string[] {
+  if (byteLen === 0) return [""];
+  const text = utf8Decoder.decode(buf.subarray(start, start + byteLen));
+  const parts = text.split("\n");
+  const out = new Array<string>(parts.length + 1);
+  out[0] = "";
+  for (let i = 0; i < parts.length; i++) {
+    out[i + 1] = parts[i];
+  }
+  return out;
+}
+
+function decodeBytePlanesU16(
+  buf: Uint8Array,
+  start: number,
+  n: number
+): { arr: Uint16Array | Uint32Array; nextPos: number } {
+  const width = buf[start];
+  const p0 = start + 1;
+  if (width === 2) {
+    const arr = new Uint16Array(n);
+    const p1 = p0 + n;
+    for (let i = 0; i < n; i++) {
+      arr[i] = buf[p0 + i] | (buf[p1 + i] << 8);
+    }
+    return { arr, nextPos: p0 + 2 * n };
+  }
+  const arr = new Uint32Array(n);
+  const p1 = p0 + n;
+  const p2 = p1 + n;
+  for (let i = 0; i < n; i++) {
+    arr[i] = buf[p0 + i] | (buf[p1 + i] << 8) | (buf[p2 + i] << 16);
+  }
+  return { arr, nextPos: p0 + 3 * n };
+}
+
+function decodeBytePlanesU32(
+  buf: Uint8Array,
+  start: number,
+  n: number
+): { arr: Uint32Array; nextPos: number } {
+  const width = buf[start];
+  const p0 = start + 1;
+  const arr = new Uint32Array(n);
+  if (width === 2) {
+    const p1 = p0 + n;
+    for (let i = 0; i < n; i++) {
+      arr[i] = buf[p0 + i] | (buf[p1 + i] << 8);
+    }
+    return { arr, nextPos: p0 + 2 * n };
+  }
+  const p1 = p0 + n;
+  const p2 = p1 + n;
+  for (let i = 0; i < n; i++) {
+    arr[i] = buf[p0 + i] | (buf[p1 + i] << 8) | (buf[p2 + i] << 16);
+  }
+  return { arr, nextPos: p0 + 3 * n };
+}
+
+// ============================================================================
+// In-Memory Data Structures
+// ============================================================================
+
+export interface RawNoticeRow {
+  id: number;
+  url: string;
+  title: string;
+  subject: SubjectId;
+  series: string | null;
+  year: number | null;
+  edition: number | null;
+  stage: string | null;
+  record_type: string | null;
+  publisher: string | null;
+  region: string | null;
+  published_at: string | null;
+  publication_status: string | null;
+  catalog_url: string | null;
+  status: string;
+  data_file: string | null;
+  row_count: number;
+  retained_previous: number;
+}
+
+export interface RawSourceFileRow {
+  id: number;
+  url: string;
+  archive_member: string;
+  file_name: string | null;
+  file_type: string | null;
+  processing_method: string;
+  processing_note: string;
+  method_basis: string | null;
+  reprint_page: string | null;
+  related_notice: string | null;
+  sha256: string | null;
+}
+
+export interface RawNoticeSourceRow {
+  noticeIdx: number;
+  sourceIndex: number;
+  sourceFileIdx: number;
+  label: string | null;
+  row_count: number;
+  source_note: string | null;
+  provenance: string;
+  reprint_url: string | null;
+  related_notice_url: string | null;
+}
+
+export interface RawNoticeIssueRow {
+  id: number;
+  notice_id: number;
+  url: string;
+  archive_member: string | null;
+  category: string;
+  reason: string;
+}
+
+export interface DictsAndDims {
+  notices: RawNoticeRow[];
+  noticeIdToIdx: Map<number, number>;
+  sourceFiles: RawSourceFileRow[];
+  noticeSources: RawNoticeSourceRow[];
+  /** Key: (noticeIdx << 8) | sourceIndex -> RawNoticeSourceRow */
+  noticeSourceMap: Map<number, RawNoticeSourceRow>;
+  noticeIssues: RawNoticeIssueRow[];
+  regions: string[];
+  grades: string[];
+  results: string[];
+  provinceAwards: string[];
+  schools: string[];
+  names: string[];
+}
+
+export interface SubjectPartition {
+  subject: SubjectId;
+  count: number;
+  noticeIdx: Uint16Array;
+  rowNumber: Uint32Array;
+  sourceIndex: Uint8Array;
+  awardLevel: Uint8Array;
+  regionId: Uint16Array;
+  gradeId: Uint16Array;
+  resultId: Uint16Array;
+  provinceAwardId: Uint8Array;
+  schoolId: Uint16Array | Uint32Array;
+  nameId: Uint32Array;
+  score: Float32Array; // NaN = NULL
+  rank: Uint16Array; // 0 = NULL
+  participantCode: Map<number, string>;
+  /** Contiguous [start, end) range for each noticeIdx in this partition */
+  noticeRanges: Map<number, [number, number]>;
+}
+
+function parseDictsPayload(buf: Uint8Array): DictsAndDims {
+  if (
+    buf[0] !== 0x4f ||
+    buf[1] !== 0x44 ||
+    buf[2] !== 0x42 ||
+    buf[3] !== 0x31 ||
+    buf[5] !== 0
+  ) {
+    throw new Error("无效的 dicts.odb.gz 文件头");
+  }
+  let pos = 6;
+  const dimsLen = readU32(buf, pos);
+  pos += 4;
+  const dimsObj = JSON.parse(
+    utf8Decoder.decode(buf.subarray(pos, pos + dimsLen))
+  ) as {
+    notices: unknown[][];
+    sourceFiles: unknown[][];
+    noticeSources: unknown[][];
+    noticeIssues: unknown[][];
+  };
+  pos += dimsLen;
+
+  const notices: RawNoticeRow[] = dimsObj.notices.map((r) => ({
+    id: r[0] as number,
+    url: r[1] as string,
+    title: r[2] as string,
+    subject: r[3] as SubjectId,
+    series: (r[4] as string | null) ?? null,
+    year: (r[5] as number | null) ?? null,
+    edition: (r[6] as number | null) ?? null,
+    stage: (r[7] as string | null) ?? null,
+    record_type: (r[8] as string | null) ?? null,
+    publisher: (r[9] as string | null) ?? null,
+    region: (r[10] as string | null) ?? null,
+    published_at: (r[11] as string | null) ?? null,
+    publication_status: (r[12] as string | null) ?? null,
+    catalog_url: (r[13] as string | null) ?? null,
+    status: r[14] as string,
+    data_file: (r[15] as string | null) ?? null,
+    row_count: r[16] as number,
+    retained_previous: r[17] as number,
+  }));
+
+  const noticeIdToIdx = new Map<number, number>();
+  for (let i = 0; i < notices.length; i++) {
+    noticeIdToIdx.set(notices[i].id, i);
+  }
+
+  const sourceFiles: RawSourceFileRow[] = dimsObj.sourceFiles.map((r) => ({
+    id: r[0] as number,
+    url: r[1] as string,
+    archive_member: (r[2] as string) ?? "",
+    file_name: (r[3] as string | null) ?? null,
+    file_type: (r[4] as string | null) ?? null,
+    processing_method: (r[5] as string) ?? "",
+    processing_note: (r[6] as string) ?? "",
+    method_basis: (r[7] as string | null) ?? null,
+    reprint_page: (r[8] as string | null) ?? null,
+    related_notice: (r[9] as string | null) ?? null,
+    sha256: (r[10] as string | null) ?? null,
+  }));
+
+  const noticeSources: RawNoticeSourceRow[] = dimsObj.noticeSources.map((r) => ({
+    noticeIdx: r[0] as number,
+    sourceIndex: r[1] as number,
+    sourceFileIdx: r[2] as number,
+    label: (r[3] as string | null) ?? null,
+    row_count: r[4] as number,
+    source_note: (r[5] as string | null) ?? null,
+    provenance: (r[6] as string) ?? "",
+    reprint_url: (r[7] as string | null) ?? null,
+    related_notice_url: (r[8] as string | null) ?? null,
+  }));
+
+  const noticeSourceMap = new Map<number, RawNoticeSourceRow>();
+  for (const ns of noticeSources) {
+    noticeSourceMap.set((ns.noticeIdx << 8) | ns.sourceIndex, ns);
+  }
+
+  const noticeIssues: RawNoticeIssueRow[] = dimsObj.noticeIssues.map((r) => ({
+    id: r[0] as number,
+    notice_id: r[1] as number,
+    url: r[2] as string,
+    archive_member: (r[3] as string | null) ?? null,
+    category: r[4] as string,
+    reason: r[5] as string,
+  }));
+
+  const readSmall = (): string[] => {
+    const len = readU32(buf, pos);
+    pos += 4;
+    const arr = decodeNewlineDict(buf, pos, len);
+    pos += len;
+    return arr;
+  };
+
+  const regions = readSmall();
+  const grades = readSmall();
+  const results = readSmall();
+  const provinceAwards = readSmall();
+
+  const schoolsRes = decodeFrontCodedStrings(buf, pos);
+  pos = schoolsRes.nextPos;
+  const namesRes = decodeFrontCodedStrings(buf, pos);
+
+  return {
+    notices,
+    noticeIdToIdx,
+    sourceFiles,
+    noticeSources,
+    noticeSourceMap,
+    noticeIssues,
+    regions,
+    grades,
+    results,
+    provinceAwards,
+    schools: schoolsRes.values,
+    names: namesRes.values,
+  };
+}
+
+function parseRecordsPayload(
+  subject: SubjectId,
+  buf: Uint8Array
+): SubjectPartition {
+  if (
+    buf[0] !== 0x4f ||
+    buf[1] !== 0x44 ||
+    buf[2] !== 0x42 ||
+    buf[3] !== 0x31 ||
+    buf[5] !== 1
+  ) {
+    throw new Error(`无效的 records_${subject}.odb.gz 文件头`);
+  }
+  const n = readU32(buf, 6);
+  let pos = 10;
+
+  const noticeIdx = new Uint16Array(n);
+  const noticeLen = readU32(buf, pos);
+  pos += 4;
+  decodeDeltaZigzagUvarint(buf, pos, noticeLen, n, noticeIdx);
+  pos += noticeLen;
+
+  const rowNumber = new Uint32Array(n);
+  const rowNumLen = readU32(buf, pos);
+  pos += 4;
+  decodeDeltaZigzagUvarint(buf, pos, rowNumLen, n, rowNumber);
+  pos += rowNumLen;
+
+  const sourceIndex = buf.slice(pos, pos + n);
+  pos += n;
+
+  const awardLevel = buf.slice(pos, pos + n);
+  pos += n;
+
+  const regionId = new Uint16Array(n);
+  const regLen = readU32(buf, pos);
+  pos += 4;
+  decodeDeltaZigzagUvarint(buf, pos, regLen, n, regionId);
+  pos += regLen;
+
+  const gradeId = new Uint16Array(n);
+  const grdLen = readU32(buf, pos);
+  pos += 4;
+  decodeDeltaZigzagUvarint(buf, pos, grdLen, n, gradeId);
+  pos += grdLen;
+
+  const resultId = new Uint16Array(n);
+  const resLen = readU32(buf, pos);
+  pos += 4;
+  decodeDeltaZigzagUvarint(buf, pos, resLen, n, resultId);
+  pos += resLen;
+
+  const provinceAwardId = buf.slice(pos, pos + n);
+  pos += n;
+
+  const schDec = decodeBytePlanesU16(buf, pos, n);
+  const schoolId = schDec.arr;
+  pos = schDec.nextPos;
+
+  const nameDec = decodeBytePlanesU32(buf, pos, n);
+  const nameId = nameDec.arr;
+  pos = nameDec.nextPos;
+
+  // Sparse score
+  const score = new Float32Array(n);
+  score.fill(NaN);
+  const scCount = readU32(buf, pos);
+  const scIdxLen = readU32(buf, pos + 4);
+  pos += 8;
+  if (scCount > 0) {
+    const scIdxs = decodeDeltaUvarint(buf, pos, scIdxLen, scCount);
+    pos += scIdxLen;
+    // Copy to aligned buffer for Float32Array view
+    const f32Bytes = buf.slice(pos, pos + scCount * 4);
+    const f32Vals = new Float32Array(f32Bytes.buffer);
+    pos += scCount * 4;
+    for (let i = 0; i < scCount; i++) {
+      score[scIdxs[i]] = f32Vals[i];
+    }
+  } else {
+    pos += scIdxLen;
+  }
+
+  // Sparse rank
+  const rank = new Uint16Array(n);
+  const rkCount = readU32(buf, pos);
+  const rkIdxLen = readU32(buf, pos + 4);
+  const rkValLen = readU32(buf, pos + 8);
+  pos += 12;
+  if (rkCount > 0) {
+    const rkIdxs = decodeDeltaUvarint(buf, pos, rkIdxLen, rkCount);
+    pos += rkIdxLen;
+    const rkVals = new Uint16Array(rkCount);
+    decodeDeltaZigzagUvarint(buf, pos, rkValLen, rkCount, rkVals);
+    pos += rkValLen;
+    for (let i = 0; i < rkCount; i++) {
+      rank[rkIdxs[i]] = rkVals[i];
+    }
+  } else {
+    pos += rkIdxLen + rkValLen;
+  }
+
+  // Sparse participant_code
+  const participantCode = new Map<number, string>();
+  const pcCount = readU32(buf, pos);
+  const pcIdxLen = readU32(buf, pos + 4);
+  const pcStrLen = readU32(buf, pos + 8);
+  pos += 12;
+  if (pcCount > 0) {
+    const pcIdxs = decodeDeltaUvarint(buf, pos, pcIdxLen, pcCount);
+    pos += pcIdxLen;
+    const pcStrs = utf8Decoder
+      .decode(buf.subarray(pos, pos + pcStrLen))
+      .split("\n");
+    pos += pcStrLen;
+    for (let i = 0; i < pcCount; i++) {
+      participantCode.set(pcIdxs[i], pcStrs[i]);
+    }
+  }
+
+  // Build contiguous notice ranges (rows are sorted by year DESC, notice_id, row_number)
+  const noticeRanges = new Map<number, [number, number]>();
+  let i = 0;
+  while (i < n) {
+    const nIdx = noticeIdx[i];
+    const start = i;
+    while (i < n && noticeIdx[i] === nIdx) i++;
+    noticeRanges.set(nIdx, [start, i]);
+  }
+
+  return {
+    subject,
+    count: n,
+    noticeIdx,
+    rowNumber,
+    sourceIndex,
+    awardLevel,
+    regionId,
+    gradeId,
+    resultId,
+    provinceAwardId,
+    schoolId,
+    nameId,
+    score,
+    rank,
+    participantCode,
+    noticeRanges,
+  };
+}
+
+// ============================================================================
+// Binary Search on 1-based UTF-16 Sorted Dictionary
+// ============================================================================
+
+function binarySearchExact(dict: string[], target: string): number {
+  let lo = 1;
+  let hi = dict.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >>> 1;
+    const v = dict[mid];
+    if (v === target) return mid;
+    if (v < target) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return -1;
+}
+
+function binarySearchPrefixRange(dict: string[], prefix: string): [number, number] {
+  let lo = 1;
+  let hi = dict.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (dict[mid] < prefix) lo = mid + 1;
+    else hi = mid;
+  }
+  const start = lo;
+  // Upper bound: find first string not starting with prefix
+  let end = start;
+  // Since prefix matches are contiguous in UTF-16 sorted order, binary search the end
+  let rLo = start;
+  let rHi = dict.length;
+  while (rLo < rHi) {
+    const mid = (rLo + rHi) >>> 1;
+    if (dict[mid].startsWith(prefix)) rLo = mid + 1;
+    else rHi = mid;
+  }
+  end = rLo;
+  return [start, end];
+}
+
+// ============================================================================
+// ColumnarEngine
+// ============================================================================
+
+function computeOverallPercent(
+  steps: BootStep[],
+  files: ParquetFileProgress[]
+): number {
+  let score = 0;
+  for (const step of steps) {
+    const w = STEP_WEIGHTS[step.id] ?? 0;
+    if (step.status === "done" || step.status === "skipped") {
+      score += w;
+    } else if (step.status === "active") {
+      if (step.id === "parquet") {
+        const knownTotal = files.reduce((acc, f) => acc + f.bytesTotal, 0);
+        const knownLoaded = files.reduce((acc, f) => acc + f.bytesLoaded, 0);
+        const doneCount = files.filter((f) => f.status === "done").length;
+        const ratio =
+          knownTotal > 0
+            ? Math.min(0.98, knownLoaded / knownTotal)
+            : doneCount / Math.max(1, files.length);
+        score += w * ratio;
+      } else {
+        score += w * 0.3;
+      }
+    }
+  }
+  return Math.max(2, Math.min(100, Math.round(score)));
+}
+
+export interface SearchResult {
+  total: number;
+  rows: RecordRow[];
+  elapsedMs: number;
+}
+
+type StatusListener = (status: EngineStatus) => void;
+
+class ColumnarEngine {
+  private dicts: DictsAndDims | null = null;
+  private partitions = new Map<SubjectId, SubjectPartition>();
+  private initPromise: Promise<void> | null = null;
+  private listeners = new Set<StatusListener>();
+  private status: EngineStatus = this.makeFreshStatus();
+
+  private makeFreshStatus(): EngineStatus {
+    return {
+      phase: "idle",
+      message: "等待初始化",
+      loadedFiles: 0,
+      totalFiles: DATA_SPECS.length,
+      fromCache: false,
+      bootStartedAt: null,
+      bootElapsedMs: null,
+      activeStepId: null,
+      bundleName: "零 WASM 列存引擎",
+      steps: createInitialSteps(),
+      files: createInitialFiles(),
+      logs: [],
+      overallPercent: 0,
+    };
+  }
+
+  subscribe(listener: StatusListener): () => void {
+    this.listeners.add(listener);
+    listener(this.status);
+    return () => this.listeners.delete(listener);
+  }
+
+  getStatus(): EngineStatus {
+    return this.status;
+  }
+
+  isReady(): boolean {
+    return this.status.phase === "ready" && this.dicts !== null;
+  }
+
+  getRawData(): {
+    dicts: DictsAndDims;
+    partitions: Map<SubjectId, SubjectPartition>;
+  } {
+    if (!this.dicts) {
+      throw new Error("列存数据引擎尚未初始化完成。");
+    }
+    return { dicts: this.dicts, partitions: this.partitions };
+  }
+
+  private emit(patch: Partial<EngineStatus>): void {
+    const nextSteps = patch.steps ?? this.status.steps;
+    const nextFiles = patch.files ?? this.status.files;
+    const nextPhase = patch.phase ?? this.status.phase;
+    const overallPercent =
+      nextPhase === "ready"
+        ? 100
+        : (patch.overallPercent ?? computeOverallPercent(nextSteps, nextFiles));
+
+    this.status = {
+      ...this.status,
+      ...patch,
+      steps: nextSteps,
+      files: nextFiles,
+      overallPercent,
+    };
+    for (const listener of this.listeners) {
+      listener(this.status);
+    }
+  }
+
+  private log(text: string, level: BootLogEntry["level"] = "info"): void {
+    const start = this.status.bootStartedAt ?? performance.now();
+    const entry: BootLogEntry = {
+      atMs: Math.max(0, Math.round(performance.now() - start)),
+      level,
+      text,
+    };
+    const logs = [...this.status.logs, entry].slice(-80);
+    this.status = { ...this.status, logs };
+  }
+
+  private updateStep(id: BootStepId, patch: Partial<BootStep>): BootStep[] {
+    return this.status.steps.map((s) => (s.id === id ? { ...s, ...patch } : s));
+  }
+
+  private startStep(id: BootStepId, detail?: string, host?: string): void {
+    const now = performance.now();
+    const steps = this.updateStep(id, {
+      status: "active",
+      startedAt: now,
+      endedAt: undefined,
+      elapsedMs: undefined,
+      error: undefined,
+      detail,
+      host,
+    });
+    this.emit({ steps, activeStepId: id });
+  }
+
+  private finishStep(
+    id: BootStepId,
+    detail?: string,
+    status: "done" | "skipped" = "done"
+  ): number {
+    const now = performance.now();
+    const prev = this.status.steps.find((s) => s.id === id);
+    const elapsedMs = prev?.startedAt ? Math.max(1, Math.round(now - prev.startedAt)) : 0;
+    const steps = this.updateStep(id, {
+      status,
+      endedAt: now,
+      elapsedMs,
+      detail: detail ?? prev?.detail,
+    });
+    this.emit({ steps });
+    return elapsedMs;
+  }
+
+  private failStep(id: BootStepId, errorMsg: string): void {
+    const now = performance.now();
+    const prev = this.status.steps.find((s) => s.id === id);
+    const elapsedMs = prev?.startedAt ? Math.max(1, Math.round(now - prev.startedAt)) : 0;
+    const steps = this.updateStep(id, {
+      status: "error",
+      endedAt: now,
+      elapsedMs,
+      error: errorMsg,
+    });
+    this.log(`步骤「${prev?.label ?? id}」失败: ${errorMsg}`, "error");
+    this.emit({
+      phase: "error",
+      message: `在「${prev?.label ?? id}」阶段失败`,
+      error: errorMsg,
+      steps,
+      bootElapsedMs: this.status.bootStartedAt
+        ? Math.round(now - this.status.bootStartedAt)
+        : null,
+    });
+  }
+
+  beginManifestLoad(url: string): void {
+    if (this.isReady()) return;
+    const now = performance.now();
+    const host = getHostFromUrl(url);
+    const fresh = this.makeFreshStatus();
+    fresh.bootStartedAt = now;
+    fresh.phase = "loading_meta";
+    fresh.message = "正在获取元数据清单…";
+    fresh.activeStepId = "manifest";
+    fresh.bundleHost = host;
+    fresh.steps = fresh.steps.map((s) =>
+      s.id === "manifest"
+        ? { ...s, status: "active", startedAt: now, detail: url, host }
+        : s
+    );
+    fresh.logs = [{ atMs: 0, level: "info", text: `开始请求元数据: ${url}` }];
+    this.status = fresh;
+    this.emit({});
+  }
+
+  markManifestLoaded(manifest: ManifestData): void {
+    const bytesByFile = new Map<string, number>();
+    if (manifest.totals.dictsBytes) {
+      bytesByFile.set("dicts.odb.gz", manifest.totals.dictsBytes);
+    }
+    for (const subj of manifest.subjects) {
+      const name = subj.parquetFile.split("/").pop() || subj.parquetFile;
+      bytesByFile.set(name, subj.bytes);
+    }
+    const files = this.status.files.map((f) => ({
+      ...f,
+      bytesTotal: bytesByFile.get(f.fileName) ?? f.bytesTotal,
+    }));
+    const detail = `v${manifest.version} · ${manifest.totals.records.toLocaleString("zh-CN")} 条记录 · ${formatBytes(manifest.totals.parquetBytes)}`;
+    const ms = this.finishStep("manifest", detail);
+    this.log(`manifest.json 载入完成 (${formatDuration(ms)}) — ${detail}`);
+    this.emit({ files });
+  }
+
+  markManifestError(err: unknown): void {
+    const msg = err instanceof Error ? err.message : String(err);
+    this.failStep("manifest", msg);
+  }
+
+  async reset(): Promise<void> {
+    this.initPromise = null;
+    this.dicts = null;
+    this.partitions.clear();
+    this.status = this.makeFreshStatus();
+    this.emit({});
+  }
+
+  async init(manifest: ManifestData): Promise<void> {
+    if (this.isReady()) return;
+    if (this.initPromise) return this.initPromise;
+
+    this.initPromise = this._doInit(manifest).catch((err) => {
+      this.initPromise = null;
+      const msg = err instanceof Error ? err.message : String(err);
+      const activeStep =
+        this.status.steps.find((s) => s.status === "active") ??
+        this.status.steps.find((s) => s.id === (this.status.activeStepId ?? "parquet"));
+      if (activeStep && activeStep.status !== "error") {
+        this.failStep(activeStep.id, msg);
+      } else if (this.status.phase !== "error") {
+        this.emit({ phase: "error", message: "引擎初始化失败", error: msg });
+      }
+      throw err;
+    });
+    return this.initPromise;
+  }
+
+  private async _doInit(manifest: ManifestData): Promise<void> {
+    if (!this.status.bootStartedAt) {
+      this.status = {
+        ...this.makeFreshStatus(),
+        bootStartedAt: performance.now(),
+      };
+      this.markManifestLoaded(manifest);
+    }
+
+    // 1. Open versioned Cache Storage (and purge old versions + legacy DuckDB caches)
+    this.startStep("cache", `检查 ${CACHE_PREFIX}${manifest.version}`);
+    const cacheName = `${CACHE_PREFIX}${manifest.version}`;
+    let cache: Cache | null = null;
+    if (typeof caches !== "undefined") {
+      try {
+        cache = await caches.open(cacheName);
+        caches.keys().then((keys) => {
+          for (const k of keys) {
+            if (
+              (k.startsWith(CACHE_PREFIX) && k !== cacheName) ||
+              k.startsWith("olympiad-db-parquet-") ||
+              k.startsWith("olympiad-db-wasm-")
+            ) {
+              caches.delete(k).catch(() => {});
+            }
+          }
+        });
+        const cacheMs = this.finishStep("cache", `已启用 (${manifest.version})`);
+        this.log(`Cache Storage 可用 (${formatDuration(cacheMs)})`);
+      } catch {
+        cache = null;
+        this.finishStep("cache", "不可用（将直接网络下载）", "skipped");
+      }
+    } else {
+      this.finishStep("cache", "当前环境不支持 Cache API", "skipped");
+    }
+
+    // 2. Parallel download + native gunzip + unpack all 6 .odb.gz files
+    let loaded = 0;
+    let cacheHits = 0;
+    const base = import.meta.env.BASE_URL;
+    const dataHost = getHostFromUrl(`${base}data/bin/dicts.odb.gz`);
+
+    this.startStep("parquet", `0/${DATA_SPECS.length} 分区 · ${dataHost}`, dataHost);
+
+    const updateFile = (
+      fileName: string,
+      patch: Partial<ParquetFileProgress>
+    ) => {
+      const files = this.status.files.map((f) =>
+        f.fileName === fileName ? { ...f, ...patch } : f
+      );
+      const totalBytesLoaded = files.reduce((acc, f) => acc + f.bytesLoaded, 0);
+      const totalBytesExpected = files.reduce(
+        (acc, f) => acc + Math.max(f.bytesTotal, f.bytesLoaded),
+        0
+      );
+      const detailParts = [
+        `${loaded}/${DATA_SPECS.length} 分区`,
+        totalBytesExpected > 0
+          ? `${formatBytes(totalBytesLoaded)} / ${formatBytes(totalBytesExpected)}`
+          : formatBytes(totalBytesLoaded),
+      ];
+      if (cacheHits > 0) detailParts.push(`缓存命中 ${cacheHits}`);
+
+      const steps = this.updateStep("parquet", {
+        bytesLoaded: totalBytesLoaded,
+        bytesTotal: totalBytesExpected,
+        detail: detailParts.join(" · "),
+      });
+
+      this.emit({
+        phase: "loading_data",
+        loadedFiles: loaded,
+        fromCache: cacheHits === DATA_SPECS.length,
+        files,
+        steps,
+        message:
+          cacheHits === loaded && loaded > 0
+            ? `从本地缓存解压数据 (${loaded}/${DATA_SPECS.length})…`
+            : `正在载入高压缩列存分区 (${loaded}/${DATA_SPECS.length} · ${formatBytes(totalBytesLoaded)})…`,
+      });
+    };
+
+    await Promise.all(
+      DATA_SPECS.map(async (spec) => {
+        const { fileName, subject } = spec;
+        const fileStart = performance.now();
+        const url = `${base}data/bin/${fileName}?v=${encodeURIComponent(manifest.version)}`;
+        const existing = this.status.files.find((f) => f.fileName === fileName);
+        const fallbackTotal = existing?.bytesTotal ?? 0;
+
+        try {
+          updateFile(fileName, { status: "downloading", startedAt: fileStart });
+          let compressed: Uint8Array;
+          let hit = false;
+
+          const cached = cache ? await cache.match(url) : undefined;
+          if (cached) {
+            hit = true;
+            cacheHits += 1;
+            compressed = new Uint8Array(await cached.arrayBuffer());
+            updateFile(fileName, {
+              fromCache: true,
+              bytesLoaded: compressed.byteLength,
+              bytesTotal: Math.max(fallbackTotal, compressed.byteLength),
+            });
+          } else {
+            const resp = await fetch(url);
+            if (!resp.ok) {
+              throw new Error(`无法加载 ${fileName} (HTTP ${resp.status})`);
+            }
+            if (cache) {
+              cache.put(url, resp.clone()).catch(() => {});
+            }
+            compressed = await readResponseWithProgress(
+              resp,
+              fallbackTotal,
+              (bLoaded, bTotal) => {
+                updateFile(fileName, { bytesLoaded: bLoaded, bytesTotal: bTotal });
+              }
+            );
+          }
+
+          const byteLength = compressed.byteLength;
+          updateFile(fileName, { status: "registering" });
+
+          const raw = await gunzip(compressed);
+          if (subject === null) {
+            this.dicts = parseDictsPayload(raw);
+          } else {
+            this.partitions.set(subject, parseRecordsPayload(subject, raw));
+          }
+
+          loaded += 1;
+          const elapsedMs = Math.max(1, Math.round(performance.now() - fileStart));
+          this.log(
+            `${fileName} ${hit ? "(缓存)" : "(网络)"} ${formatBytes(byteLength)} → ${formatBytes(raw.byteLength)} · ${formatDuration(elapsedMs)}`
+          );
+          updateFile(fileName, {
+            status: "done",
+            fromCache: hit,
+            bytesLoaded: byteLength,
+            bytesTotal: Math.max(fallbackTotal, byteLength),
+            elapsedMs,
+          });
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          updateFile(fileName, {
+            status: "error",
+            elapsedMs: Math.max(1, Math.round(performance.now() - fileStart)),
+            error: msg,
+          });
+          throw err;
+        }
+      })
+    );
+
+    const totalCompressedBytes = this.status.files.reduce(
+      (acc, f) => acc + f.bytesLoaded,
+      0
+    );
+    this.finishStep(
+      "parquet",
+      `${DATA_SPECS.length} 个分区 · ${formatBytes(totalCompressedBytes)}${
+        cacheHits === DATA_SPECS.length ? " · 全部命中缓存" : ""
+      }`
+    );
+
+    // 3. Finalize index check
+    this.startStep("views", "校验列存索引与映射表");
+    if (!this.dicts) {
+      throw new Error("词典数据未加载");
+    }
+    const viewsMs = this.finishStep("views", "内存列存就绪（零 WASM 开销）");
+    const totalMs = this.status.bootStartedAt
+      ? Math.round(performance.now() - this.status.bootStartedAt)
+      : 0;
+    this.log(`列存引擎就绪 (${formatDuration(viewsMs)})，总启动耗时 ${formatDuration(totalMs)}`);
+
+    this.emit({
+      phase: "ready",
+      loadedFiles: DATA_SPECS.length,
+      fromCache: cacheHits === DATA_SPECS.length,
+      activeStepId: null,
+      bootElapsedMs: totalMs,
+      message:
+        cacheHits === DATA_SPECS.length
+          ? `本地缓存就绪 (${formatDuration(totalMs)})`
+          : `列存引擎就绪 (${formatDuration(totalMs)})`,
+    });
+  }
+
+  // ==========================================================================
+  // Row Materialization Helper
+  // ==========================================================================
+
+  private materializeRow(p: SubjectPartition, i: number): RecordRow {
+    const d = this.dicts!;
+    const nIdx = p.noticeIdx[i];
+    const notice = d.notices[nIdx];
+    const sIdx = p.sourceIndex[i];
+    const ns = d.noticeSourceMap.get((nIdx << 8) | sIdx);
+    const sf = ns ? d.sourceFiles[ns.sourceFileIdx] : undefined;
+
+    const nameId = p.nameId[i];
+    const regionId = p.regionId[i];
+    const schoolId = p.schoolId[i];
+    const gradeId = p.gradeId[i];
+    const resultId = p.resultId[i];
+    const paId = p.provinceAwardId[i];
+    const aw = p.awardLevel[i];
+    const sc = p.score[i];
+    const rk = p.rank[i];
+
+    return {
+      notice_id: notice.id,
+      row_number: p.rowNumber[i],
+      source_index: sIdx,
+      source_file_id: sf ? sf.id : 0,
+      name: nameId > 0 ? d.names[nameId] : null,
+      region: regionId > 0 ? d.regions[regionId] : null,
+      school: schoolId > 0 ? d.schools[schoolId] : null,
+      grade: gradeId > 0 ? d.grades[gradeId] : null,
+      result: resultId > 0 ? d.results[resultId] : null,
+      award_level: aw > 0 ? aw : null,
+      score: Number.isNaN(sc) ? null : sc,
+      rank: rk > 0 ? rk : null,
+      province_award: paId > 0 ? d.provinceAwards[paId] : null,
+      participant_code: p.participantCode.get(i) ?? null,
+      subject: notice.subject,
+      series: notice.series,
+      year: notice.year,
+      stage: notice.stage,
+      notice_title: notice.title,
+      notice_url: notice.url,
+      publication_status: notice.publication_status,
+      provenance: ns?.provenance ?? "",
+      reprint_url: ns?.reprint_url ?? null,
+      related_notice_url: ns?.related_notice_url ?? null,
+      source_note: ns?.source_note ?? null,
+      source_url: sf?.url ?? "",
+      archive_member: sf?.archive_member ?? "",
+      processing_method: sf?.processing_method ?? "",
+      processing_note: sf?.processing_note ?? "",
+    };
+  }
+
+  // ==========================================================================
+  // High-Speed Structured Search (Replaces DuckDB SearchPage Queries)
+  // ==========================================================================
+
+  search(f: SearchFilters): SearchResult {
+    const t0 = performance.now();
+    const d = this.dicts;
+    if (!d) {
+      throw new Error("列存引擎尚未初始化完成，请稍候重试。");
+    }
+
+    const activeSubjects: readonly SubjectId[] =
+      f.subjects.length > 0 && f.subjects.length < 5 ? f.subjects : SUBJECTS;
+
+    // 1. Pre-compute notice mask
+    const yMin = parseInt(f.yearMin, 10);
+    const hasYMin = !Number.isNaN(yMin);
+    const yMax = parseInt(f.yearMax, 10);
+    const hasYMax = !Number.isNaN(yMax);
+    const seriesSet = f.series.length > 0 ? new Set(f.series) : null;
+    const stageSet = f.stages.length > 0 ? new Set(f.stages) : null;
+    const pubSet =
+      f.publicationStatuses.length > 0 ? new Set(f.publicationStatuses) : null;
+    const hasNoticeFilter =
+      hasYMin || hasYMax || seriesSet !== null || stageSet !== null || pubSet !== null;
+
+    let noticeMask: Uint8Array | null = null;
+    if (hasNoticeFilter) {
+      noticeMask = new Uint8Array(d.notices.length);
+      for (let i = 0; i < d.notices.length; i++) {
+        const n = d.notices[i];
+        if (hasYMin && (n.year === null || n.year < yMin)) continue;
+        if (hasYMax && (n.year === null || n.year > yMax)) continue;
+        if (seriesSet && (!n.series || !seriesSet.has(n.series))) continue;
+        if (stageSet && (!n.stage || !stageSet.has(n.stage))) continue;
+        if (pubSet && (!n.publication_status || !pubSet.has(n.publication_status))) continue;
+        noticeMask[i] = 1;
+      }
+    }
+
+    // 2. Provenance filter
+    const provSet = f.provenances.length > 0 ? new Set(f.provenances) : null;
+
+    // 3. Name filter
+    const nameQ = f.name.trim();
+    let nameExactId = -1;
+    let nameRangeStart = -1;
+    let nameRangeEnd = -1;
+    let nameMask: Uint8Array | null = null;
+    if (nameQ) {
+      if (f.nameMode === "exact") {
+        nameExactId = binarySearchExact(d.names, nameQ);
+        if (nameExactId === -1) {
+          return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+        }
+      } else if (f.nameMode === "prefix") {
+        const [s, e] = binarySearchPrefixRange(d.names, nameQ);
+        if (s >= e) {
+          return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+        }
+        nameRangeStart = s;
+        nameRangeEnd = e;
+      } else {
+        const needle = nameQ.toLowerCase();
+        nameMask = new Uint8Array(d.names.length);
+        let hits = 0;
+        for (let i = 1; i < d.names.length; i++) {
+          if (d.names[i].toLowerCase().includes(needle)) {
+            nameMask[i] = 1;
+            hits++;
+          }
+        }
+        if (hits === 0) {
+          return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+        }
+      }
+    }
+
+    // 4. School filter
+    let schoolExactId = -1;
+    let schoolMask: Uint8Array | null = null;
+    if (f.schools.length > 0) {
+      schoolMask = new Uint8Array(d.schools.length);
+      let hits = 0;
+      for (const s of f.schools) {
+        const id = binarySearchExact(d.schools, s);
+        if (id > 0) {
+          schoolMask[id] = 1;
+          hits++;
+        }
+      }
+      if (hits === 0) {
+        return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+      }
+    } else {
+      const schoolQ = f.school.trim();
+      if (schoolQ) {
+        if (f.schoolExact) {
+          schoolExactId = binarySearchExact(d.schools, schoolQ);
+          if (schoolExactId === -1) {
+            return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+          }
+        } else {
+          const needle = schoolQ.toLowerCase();
+          schoolMask = new Uint8Array(d.schools.length);
+          let hits = 0;
+          for (let i = 1; i < d.schools.length; i++) {
+            if (d.schools[i].toLowerCase().includes(needle)) {
+              schoolMask[i] = 1;
+              hits++;
+            }
+          }
+          if (hits === 0) {
+            return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+          }
+        }
+      }
+    }
+
+    // 5. Region filter
+    let regionMask: Uint8Array | null = null;
+    if (f.regions.length > 0) {
+      const regSet = new Set(f.regions);
+      regionMask = new Uint8Array(d.regions.length);
+      let hits = 0;
+      for (let i = 1; i < d.regions.length; i++) {
+        if (regSet.has(d.regions[i])) {
+          regionMask[i] = 1;
+          hits++;
+        }
+      }
+      if (hits === 0) {
+        return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+      }
+    }
+
+    // 6. Award level filter
+    let awardMask: Uint8Array | null = null;
+    if (f.awardLevels.length > 0) {
+      awardMask = new Uint8Array(4);
+      for (const v of f.awardLevels) {
+        if (v === "none") awardMask[0] = 1;
+        else {
+          const n = parseInt(v, 10);
+          if (n >= 1 && n <= 3) awardMask[n] = 1;
+        }
+      }
+    }
+
+    // 7. Result / Province Award keyword
+    const resKw = f.resultKeyword.trim().toLowerCase();
+    let resultMask: Uint8Array | null = null;
+    let paMask: Uint8Array | null = null;
+    if (resKw) {
+      resultMask = new Uint8Array(d.results.length);
+      paMask = new Uint8Array(d.provinceAwards.length);
+      let hits = 0;
+      for (let i = 1; i < d.results.length; i++) {
+        if (d.results[i].toLowerCase().includes(resKw)) {
+          resultMask[i] = 1;
+          hits++;
+        }
+      }
+      for (let i = 1; i < d.provinceAwards.length; i++) {
+        if (d.provinceAwards[i].toLowerCase().includes(resKw)) {
+          paMask[i] = 1;
+          hits++;
+        }
+      }
+      if (hits === 0) {
+        return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+      }
+    }
+
+    // 8. Grade keyword
+    const gradeKw = f.grade.trim().toLowerCase();
+    let gradeMask: Uint8Array | null = null;
+    if (gradeKw) {
+      gradeMask = new Uint8Array(d.grades.length);
+      let hits = 0;
+      for (let i = 1; i < d.grades.length; i++) {
+        if (d.grades[i].toLowerCase().includes(gradeKw)) {
+          gradeMask[i] = 1;
+          hits++;
+        }
+      }
+      if (hits === 0) {
+        return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+      }
+    }
+
+    // 9. Score, rank, participant_code
+    const sMin = parseFloat(f.scoreMin);
+    const hasSMin = !Number.isNaN(sMin);
+    const sMax = parseFloat(f.scoreMax);
+    const hasSMax = !Number.isNaN(sMax);
+    const rMax = parseInt(f.rankMax, 10);
+    const hasRMax = !Number.isNaN(rMax) && rMax > 0;
+    const codePrefix = f.participantCode.trim().toLowerCase();
+
+    // 10. Scan selected subject partitions
+    // Encode matched reference as (partIdx * 2^21 + rowIdx) in a flat number[]
+    const partList: SubjectPartition[] = [];
+    for (const s of activeSubjects) {
+      const p = this.partitions.get(s);
+      if (p) partList.push(p);
+    }
+
+    const matches: number[] = [];
+    const notices = d.notices;
+    const nsMap = d.noticeSourceMap;
+
+    for (let pIdx = 0; pIdx < partList.length; pIdx++) {
+      const p = partList[pIdx];
+      const n = p.count;
+      const baseRef = pIdx * 2097152; // 2^21 (> 2M rows per partition)
+
+      const noticeIdxArr = p.noticeIdx;
+      const sourceIndexArr = p.sourceIndex;
+      const nameIdArr = p.nameId;
+      const schoolIdArr = p.schoolId;
+      const regionIdArr = p.regionId;
+      const awardArr = p.awardLevel;
+      const gradeIdArr = p.gradeId;
+      const resultIdArr = p.resultId;
+      const paIdArr = p.provinceAwardId;
+      const scoreArr = p.score;
+      const rankArr = p.rank;
+      const pcMap = p.participantCode;
+
+      for (let i = 0; i < n; i++) {
+        if (nameExactId !== -1 && nameIdArr[i] !== nameExactId) continue;
+        if (nameRangeStart !== -1) {
+          const nid = nameIdArr[i];
+          if (nid < nameRangeStart || nid >= nameRangeEnd) continue;
+        }
+        if (nameMask && !nameMask[nameIdArr[i]]) continue;
+
+        if (schoolExactId !== -1 && schoolIdArr[i] !== schoolExactId) continue;
+        if (schoolMask && !schoolMask[schoolIdArr[i]]) continue;
+
+        if (regionMask && !regionMask[regionIdArr[i]]) continue;
+        if (awardMask && !awardMask[awardArr[i]]) continue;
+
+        if (noticeMask && !noticeMask[noticeIdxArr[i]]) continue;
+        if (gradeMask && !gradeMask[gradeIdArr[i]]) continue;
+        if (resultMask && !resultMask[resultIdArr[i]] && !paMask![paIdArr[i]]) continue;
+
+        if (hasSMin || hasSMax) {
+          const sc = scoreArr[i];
+          if (Number.isNaN(sc)) continue;
+          if (hasSMin && sc < sMin) continue;
+          if (hasSMax && sc > sMax) continue;
+        }
+        if (hasRMax) {
+          const rk = rankArr[i];
+          if (rk === 0 || rk > rMax) continue;
+        }
+        if (codePrefix) {
+          const pc = pcMap.get(i);
+          if (!pc || !pc.toLowerCase().startsWith(codePrefix)) continue;
+        }
+        if (provSet) {
+          const ns = nsMap.get((noticeIdxArr[i] << 8) | sourceIndexArr[i]);
+          if (!ns || !provSet.has(ns.provenance)) continue;
+        }
+
+        matches.push(baseRef + i);
+      }
+    }
+
+    const total = matches.length;
+    if (total === 0) {
+      return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+    }
+
+    // 11. Sort matches (matching SQL NULLS LAST semantics exactly)
+    const offset = Math.max(0, (f.page - 1) * f.pageSize);
+    const limit = offset + f.pageSize;
+    const sort: SortKey = f.sort;
+
+    const cmp = (aRef: number, bRef: number): number => {
+      const aP = partList[Math.floor(aRef / 2097152)];
+      const aI = aRef & 2097151;
+      const bP = partList[Math.floor(bRef / 2097152)];
+      const bI = bRef & 2097151;
+
+      const aNotice = notices[aP.noticeIdx[aI]];
+      const bNotice = notices[bP.noticeIdx[bI]];
+      const aY = aNotice.year;
+      const bY = bNotice.year;
+      const aAw = aP.awardLevel[aI] || 99;
+      const bAw = bP.awardLevel[bI] || 99;
+      const aRk = aP.rank[aI] || 999999;
+      const bRk = bP.rank[bI] || 999999;
+
+      switch (sort) {
+        case "year_asc": {
+          const ay = aY ?? 999999;
+          const by = bY ?? 999999;
+          if (ay !== by) return ay - by;
+          if (aAw !== bAw) return aAw - bAw;
+          return aRk - bRk;
+        }
+        case "rank_asc": {
+          if (aRk !== bRk) return aRk - bRk;
+          const ay = aY ?? -999999;
+          const by = bY ?? -999999;
+          if (ay !== by) return by - ay;
+          return aAw - bAw;
+        }
+        case "score_desc": {
+          const aS = aP.score[aI];
+          const bS = bP.score[bI];
+          const aNull = Number.isNaN(aS);
+          const bNull = Number.isNaN(bS);
+          if (aNull !== bNull) return aNull ? 1 : -1;
+          if (!aNull && aS !== bS) return bS - aS;
+          const ay = aY ?? -999999;
+          const by = bY ?? -999999;
+          if (ay !== by) return by - ay;
+          return aAw - bAw;
+        }
+        case "name_asc": {
+          const aN = aP.nameId[aI] || 0x7fffffff;
+          const bN = bP.nameId[bI] || 0x7fffffff;
+          if (aN !== bN) return aN - bN;
+          const ay = aY ?? -999999;
+          const by = bY ?? -999999;
+          return by - ay;
+        }
+        case "year_desc":
+        default: {
+          const ay = aY ?? -999999;
+          const by = bY ?? -999999;
+          if (ay !== by) return by - ay;
+          if (aAw !== bAw) return aAw - bAw;
+          if (aRk !== bRk) return aRk - bRk;
+          if (aNotice.id !== bNotice.id) return bNotice.id - aNotice.id;
+          return aP.rowNumber[aI] - bP.rowNumber[bI];
+        }
+      }
+    };
+
+    // Fast top-K partial selection when matches is huge and limit is small (e.g. default unfiltered page 1)
+    let pageRefs: number[];
+    if (matches.length > 5000 && limit <= 1000) {
+      // Partial quickselect / bounded sort via maintaining top-K heap? Even simpler: quickselect top `limit`
+      pageRefs = selectTopK(matches, limit, cmp).slice(offset, limit);
+    } else {
+      matches.sort(cmp);
+      pageRefs = matches.slice(offset, limit);
+    }
+
+    const rows = pageRefs.map((ref) => {
+      const p = partList[Math.floor(ref / 2097152)];
+      return this.materializeRow(p, ref & 2097151);
+    });
+
+    return {
+      total,
+      rows,
+      elapsedMs: Math.round(performance.now() - t0),
+    };
+  }
+
+  // ==========================================================================
+  // Notice Roster, Person Lookup, School Co-occurrence, Teammates
+  // ==========================================================================
+
+  getNoticeRoster(noticeId: number, limit = 2000): RecordRow[] {
+    const d = this.dicts;
+    if (!d) return [];
+    const nIdx = d.noticeIdToIdx.get(noticeId);
+    if (nIdx === undefined) return [];
+    const notice = d.notices[nIdx];
+    const p = this.partitions.get(notice.subject);
+    if (!p) return [];
+    const range = p.noticeRanges.get(nIdx);
+    if (!range) return [];
+    const [start, end] = range;
+    const take = Math.min(end - start, limit);
+    const out = new Array<RecordRow>(take);
+    for (let k = 0; k < take; k++) {
+      out[k] = this.materializeRow(p, start + k);
+    }
+    return out;
+  }
+
+  getPersonRecords(name: string, limit = 500): RecordRow[] {
+    const d = this.dicts;
+    if (!d) return [];
+    const nameId = binarySearchExact(d.names, name);
+    if (nameId <= 0) return [];
+
+    const rows: RecordRow[] = [];
+    for (const s of SUBJECTS) {
+      const p = this.partitions.get(s);
+      if (!p) continue;
+      const arr = p.nameId;
+      for (let i = 0; i < p.count; i++) {
+        if (arr[i] === nameId) {
+          rows.push(this.materializeRow(p, i));
+        }
+      }
+    }
+    rows.sort((a, b) => (b.year ?? -999999) - (a.year ?? -999999));
+    return rows.slice(0, limit);
+  }
+
+  getSchoolCoOccurrence(
+    targetSchool: string,
+    targetRegion: string
+  ): { school: string; region: string; shared: number; total: number }[] {
+    const d = this.dicts;
+    if (!d) return [];
+    const targetSchoolId = binarySearchExact(d.schools, targetSchool);
+    if (targetSchoolId <= 0) return [];
+
+    let targetRegionId = -1;
+    if (targetRegion) {
+      targetRegionId = d.regions.indexOf(targetRegion);
+    }
+
+    // 1. Collect (nameId, regionId) pairs for targetSchool
+    const targetNames = new Set<number>();
+    const targetNameRegion = new Map<number, Set<number>>();
+    for (const s of SUBJECTS) {
+      const p = this.partitions.get(s);
+      if (!p) continue;
+      const sch = p.schoolId;
+      const nm = p.nameId;
+      const reg = p.regionId;
+      for (let i = 0; i < p.count; i++) {
+        if (sch[i] === targetSchoolId) {
+          const nid = nm[i];
+          if (nid === 0) continue;
+          targetNames.add(nid);
+          let rSet = targetNameRegion.get(nid);
+          if (!rSet) {
+            rSet = new Set<number>();
+            targetNameRegion.set(nid, rSet);
+          }
+          rSet.add(reg[i]);
+        }
+      }
+    }
+    if (targetNames.size === 0) return [];
+
+    // 2. Scan all rows for matching names in other schools
+    const stats = new Map<
+      number,
+      { names: Set<number>; total: number; maxRegion: string }
+    >();
+    for (const s of SUBJECTS) {
+      const p = this.partitions.get(s);
+      if (!p) continue;
+      const sch = p.schoolId;
+      const nm = p.nameId;
+      const reg = p.regionId;
+      for (let i = 0; i < p.count; i++) {
+        const nid = nm[i];
+        if (!targetNames.has(nid)) continue;
+        const sid = sch[i];
+        if (sid === 0 || sid === targetSchoolId) continue;
+        const rid = reg[i];
+        if (targetRegionId > 0 && rid !== targetRegionId) continue;
+        const allowedRegions = targetNameRegion.get(nid)!;
+        if (!allowedRegions.has(0) && !allowedRegions.has(rid)) continue;
+
+        let st = stats.get(sid);
+        if (!st) {
+          st = { names: new Set(), total: 0, maxRegion: "" };
+          stats.set(sid, st);
+        }
+        st.names.add(nid);
+        st.total += 1;
+        const rName = rid > 0 ? d.regions[rid] : "";
+        if (rName > st.maxRegion) st.maxRegion = rName;
+      }
+    }
+
+    const out: { school: string; region: string; shared: number; total: number }[] = [];
+    for (const [sid, st] of stats) {
+      if (st.names.size >= 3) {
+        out.push({
+          school: d.schools[sid],
+          region: st.maxRegion,
+          shared: st.names.size,
+          total: st.total,
+        });
+      }
+    }
+    out.sort((a, b) => b.shared - a.shared);
+    return out.slice(0, 8);
+  }
+
+  getPersonTeammates(
+    noticeIds: number[],
+    schools: string[],
+    excludeName: string,
+    limit = 7
+  ): { name: string; school: string; region: string; sharedNotices: number }[] {
+    const d = this.dicts;
+    if (!d || noticeIds.length === 0 || schools.length === 0) return [];
+
+    const schoolIds = new Set<number>();
+    for (const s of schools) {
+      const id = binarySearchExact(d.schools, s);
+      if (id > 0) schoolIds.add(id);
+    }
+    if (schoolIds.size === 0) return [];
+
+    const excludeNameId = binarySearchExact(d.names, excludeName);
+    const minShared = noticeIds.length >= 3 ? 2 : 1;
+    const stats = new Map<
+      number,
+      { notices: Set<number>; total: number; school: string; region: string }
+    >();
+
+    for (const nid of noticeIds.slice(0, 40)) {
+      const nIdx = d.noticeIdToIdx.get(nid);
+      if (nIdx === undefined) continue;
+      const p = this.partitions.get(d.notices[nIdx].subject);
+      if (!p) continue;
+      const range = p.noticeRanges.get(nIdx);
+      if (!range) continue;
+
+      const [start, end] = range;
+      const sch = p.schoolId;
+      const nm = p.nameId;
+      const reg = p.regionId;
+      for (let i = start; i < end; i++) {
+        const sid = sch[i];
+        if (!schoolIds.has(sid)) continue;
+        const nameId = nm[i];
+        if (nameId === 0 || nameId === excludeNameId) continue;
+
+        let st = stats.get(nameId);
+        if (!st) {
+          st = { notices: new Set(), total: 0, school: "", region: "" };
+          stats.set(nameId, st);
+        }
+        st.notices.add(nIdx);
+        st.total += 1;
+        const sName = d.schools[sid];
+        if (sName > st.school) st.school = sName;
+        const rName = reg[i] > 0 ? d.regions[reg[i]] : "";
+        if (rName > st.region) st.region = rName;
+      }
+    }
+
+    const out: {
+      name: string;
+      school: string;
+      region: string;
+      sharedNotices: number;
+      total: number;
+    }[] = [];
+    for (const [nameId, st] of stats) {
+      if (st.notices.size >= minShared) {
+        out.push({
+          name: d.names[nameId],
+          school: st.school,
+          region: st.region,
+          sharedNotices: st.notices.size,
+          total: st.total,
+        });
+      }
+    }
+    out.sort((a, b) => b.sharedNotices - a.sharedNotices || b.total - a.total);
+    return out.slice(0, limit).map(({ name, school, region, sharedNotices }) => ({
+      name,
+      school,
+      region,
+      sharedNotices,
+    }));
+  }
+}
+
+/** O(N log K) bounded max-heap top-K selection so huge unfiltered queries sort in ~10ms. */
+function selectTopK(
+  arr: number[],
+  k: number,
+  cmp: (a: number, b: number) => number
+): number[] {
+  const heap: number[] = [];
+  const siftUp = (idx: number) => {
+    while (idx > 0) {
+      const parent = (idx - 1) >>> 1;
+      // Max-heap: keep the WORST element at heap[0]
+      if (cmp(heap[idx], heap[parent]) > 0) {
+        const tmp = heap[idx];
+        heap[idx] = heap[parent];
+        heap[parent] = tmp;
+        idx = parent;
+      } else break;
+    }
+  };
+  const siftDown = (idx: number) => {
+    const len = heap.length;
+    while (true) {
+      const left = idx * 2 + 1;
+      const right = left + 1;
+      let largest = idx;
+      if (left < len && cmp(heap[left], heap[largest]) > 0) largest = left;
+      if (right < len && cmp(heap[right], heap[largest]) > 0) largest = right;
+      if (largest === idx) break;
+      const tmp = heap[idx];
+      heap[idx] = heap[largest];
+      heap[largest] = tmp;
+      idx = largest;
+    }
+  };
+
+  for (let i = 0; i < arr.length; i++) {
+    const val = arr[i];
+    if (heap.length < k) {
+      heap.push(val);
+      siftUp(heap.length - 1);
+    } else if (cmp(val, heap[0]) < 0) {
+      heap[0] = val;
+      siftDown(0);
+    }
+  }
+  heap.sort(cmp);
+  return heap;
+}
+
+export const columnarEngine = new ColumnarEngine();

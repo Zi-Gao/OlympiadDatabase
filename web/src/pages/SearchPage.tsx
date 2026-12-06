@@ -41,7 +41,7 @@ import {
 import { clusterPersonRecords } from "../lib/entityGraph";
 import { scorePersonCluster } from "../lib/scoring";
 import type { GraphTarget } from "../components/EntityGraphModal";
-import { duckEngine } from "../lib/duckdb";
+import { columnarEngine } from "../lib/columnarEngine";
 import { AwardBadge, ProvenanceTag, PubStatusTag, SubjectTag } from "../components/AwardBadge";
 import { EngineLoadingPanel } from "../components/EngineLoadingPanel";
 import { SchoolCombobox } from "../components/SchoolCombobox";
@@ -138,39 +138,31 @@ export function SearchPage({
     });
   };
 
-  const { countSql, dataSql, readableSql } = useMemo(
-    () => buildSearchQueries(filters),
-    [filters]
-  );
+  const { readableSql } = useMemo(() => buildSearchQueries(filters), [filters]);
 
   // Execute query whenever filters change and engine is ready
   useEffect(() => {
     if (engineStatus.phase !== "ready") return;
     const seq = ++querySeq.current;
-    const timer = setTimeout(async () => {
+    const timer = setTimeout(() => {
       setLoading(true);
       setError(null);
       try {
-        const t0 = performance.now();
-        const [cntRes, dataRes] = await Promise.all([
-          duckEngine.query(countSql),
-          duckEngine.query(dataSql),
-        ]);
+        const res = columnarEngine.search(filters);
         if (seq !== querySeq.current) return;
-        const total = Number(cntRes.rows[0]?.total ?? 0);
-        setTotalCount(total);
-        setRows(dataRes.rows as unknown as RecordRow[]);
-        setElapsedMs(Math.round(performance.now() - t0));
+        setTotalCount(res.total);
+        setRows(res.rows);
+        setElapsedMs(res.elapsedMs);
       } catch (err) {
         if (seq !== querySeq.current) return;
         setError(err instanceof Error ? err.message : String(err));
       } finally {
         if (seq === querySeq.current) setLoading(false);
       }
-    }, 120);
+    }, 60);
 
     return () => clearTimeout(timer);
-  }, [engineStatus.phase, countSql, dataSql]);
+  }, [engineStatus.phase, filters]);
 
   const personGroups = useMemo(
     () => (viewMode === "timeline" ? clusterPersonRecords(rows) : []),

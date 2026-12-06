@@ -165,7 +165,7 @@ export function EngineLoadingPanel({
         return `  [${s.status}] ${s.label} | ${dur}${s.detail ? ` | ${s.detail}` : ""}${s.error ? ` | ERR: ${s.error}` : ""}`;
       }),
       ``,
-      `Parquet Files:`,
+      `Data Partitions:`,
       ...engineStatus.files.map(
         (f) =>
           `  [${f.status}${f.fromCache ? "/cache" : ""}] ${f.fileName} | ${formatBytes(f.bytesLoaded)}/${formatBytes(f.bytesTotal)}${f.elapsedMs ? ` | ${formatDuration(f.elapsedMs)}` : ""}${f.error ? ` | ERR: ${f.error}` : ""}`

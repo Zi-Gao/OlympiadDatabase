@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronRight, Download, Play, RotateCcw, Table2 } from "lucide-react";
 import type { EngineStatus } from "../types/data";
-import { duckEngine, type SqlQueryResult } from "../lib/duckdb";
+import { sqlEngine, type SqlEngineStatus, type SqlQueryResult } from "../lib/sqlEngine";
 import { downloadCsv, downloadJson, formatNumber } from "../lib/labels";
 import { EngineLoadingPanel } from "../components/EngineLoadingPanel";
 
@@ -205,7 +205,10 @@ export function SqlWorkbenchPage({
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [openTable, setOpenTable] = useState<string>("record_provenance");
+  const [sqlStatus, setSqlStatus] = useState<SqlEngineStatus>(sqlEngine.getStatus());
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => sqlEngine.subscribe(setSqlStatus), []);
 
   useEffect(() => {
     if (initialSql && initialSql !== sql) {
@@ -221,7 +224,7 @@ export function SqlWorkbenchPage({
       setRunning(true);
       setError(null);
       try {
-        const res = await duckEngine.query(target);
+        const res = await sqlEngine.query(target);
         setResult(res);
       } catch (err) {
         setError(err instanceof Error ? err.message : String(err));
@@ -233,7 +236,7 @@ export function SqlWorkbenchPage({
     [sql, engineStatus.phase]
   );
 
-  // Auto-run once when engine becomes ready and we have no result yet
+  // Lazy-boot SQLite-WASM & auto-run once when columnar data is ready
   useEffect(() => {
     if (engineStatus.phase === "ready" && !result && !error && !running) {
       runSql();
@@ -345,10 +348,10 @@ export function SqlWorkbenchPage({
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] px-3.5 py-2">
             <div className="flex items-center gap-2 text-xs">
               <span className="font-mono font-semibold text-[#09090b] dark:text-[#fafafa]">
-                DuckDB SQL
+                SQLite SQL
               </span>
               <span className="text-[11px] text-[#71717a]">
-                全库 1,193,565 行本地内存只读执行 · ⌘Enter 运行
+                按需 SQLite-WASM (672 KiB) 本地内存只读执行 · ⌘Enter 运行
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -390,13 +393,32 @@ export function SqlWorkbenchPage({
             }}
             rows={10}
             spellCheck={false}
-            placeholder="输入标准 SQL（DuckDB 语法），例如：SELECT * FROM record_provenance WHERE name = '张三' LIMIT 100;"
+            placeholder="输入标准 SQL（SQLite 语法），例如：SELECT * FROM record_provenance WHERE name = '张三' LIMIT 100;"
             className="w-full resize-y bg-white dark:bg-[#111113] p-4 font-mono text-xs leading-relaxed text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:outline-none"
           />
         </div>
 
         {engineStatus.phase !== "ready" && (
           <EngineLoadingPanel engineStatus={engineStatus} onRetry={onRetryBoot} />
+        )}
+
+        {engineStatus.phase === "ready" && sqlStatus.phase === "loading" && (
+          <div className="rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] p-4 space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-[#09090b] dark:text-[#fafafa]">
+                {sqlStatus.message}
+              </span>
+              <span className="font-mono text-[#71717a] tabular-nums">
+                {sqlStatus.percent}%
+              </span>
+            </div>
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#f4f4f5] dark:bg-[#27272a]">
+              <div
+                className="h-full bg-[#18181b] dark:bg-[#fafafa] transition-all duration-200"
+                style={{ width: `${Math.max(5, sqlStatus.percent)}%` }}
+              />
+            </div>
+          </div>
         )}
 
         {error && (

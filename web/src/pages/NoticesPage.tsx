@@ -9,7 +9,7 @@ import {
   downloadCsv,
   formatNumber,
 } from "../lib/labels";
-import { duckEngine } from "../lib/duckdb";
+import { columnarEngine } from "../lib/columnarEngine";
 import { AwardBadge, ProvenanceTag, PubStatusTag, SubjectTag } from "../components/AwardBadge";
 
 interface Props {
@@ -42,21 +42,12 @@ export function NoticesPage({ notices, engineStatus, onSelectRecord }: Props) {
 
   useEffect(() => {
     if (!selectedNotice || engineStatus.phase !== "ready") return;
-    let cancelled = false;
     setRosterLoading(true);
-    duckEngine
-      .query(
-        `SELECT * FROM record_provenance WHERE notice_id = ${selectedNotice.id} ORDER BY row_number ASC LIMIT 2000;`
-      )
-      .then((res) => {
-        if (!cancelled) setRoster(res.rows as unknown as RecordRow[]);
-      })
-      .finally(() => {
-        if (!cancelled) setRosterLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
+    try {
+      setRoster(columnarEngine.getNoticeRoster(selectedNotice.id, 2000));
+    } finally {
+      setRosterLoading(false);
+    }
   }, [selectedNotice, engineStatus.phase]);
 
   const filteredRoster = useMemo(() => {

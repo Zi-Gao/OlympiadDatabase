@@ -68,6 +68,7 @@ export interface ManifestData {
     minYear: number;
     maxYear: number;
     parquetBytes: number;
+    dictsBytes?: number;
   };
   subjects: SubjectSummary[];
   facets: {

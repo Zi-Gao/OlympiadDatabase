@@ -1,25 +1,25 @@
-"""Export olympiads.sqlite3 to compact static Parquet & JSON assets for Cloudflare Pages."""
+"""Export olympiads.sqlite3 to ultra-compact columnar binary (.odb.gz) & JSON assets."""
 
 from __future__ import annotations
 
 import argparse
-import csv
+import gzip
 import hashlib
 import json
 import re
 import sqlite3
-import tempfile
+import struct
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-
-import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "olympiads.sqlite3"
 DEFAULT_OUT = ROOT / "web" / "public" / "data"
 SUBJECTS = ("math", "physics", "chemistry", "biology", "informatics")
 MAX_PAGES_FILE_BYTES = 25 * 1024 * 1024  # Cloudflare Pages 25 MiB single-file limit
+ODB_MAGIC = b"ODB1"
+ODB_VERSION = 1
 
 
 def sha256_files(paths: list[Path]) -> str:
@@ -32,185 +32,357 @@ def sha256_files(paths: list[Path]) -> str:
     return h.hexdigest()[:12]
 
 
-def export_parquet(db_path: Path, parquet_dir: Path) -> dict[str, dict[str, int | str]]:
-    parquet_dir.mkdir(parents=True, exist_ok=True)
+def _uvarint_encode(nums: list[int]) -> bytes:
+    out = bytearray()
+    for x in nums:
+        while x >= 0x80:
+            out.append((x & 0x7F) | 0x80)
+            x >>= 7
+        out.append(x)
+    return bytes(out)
+
+
+def _delta_uvarint_encode(nums: list[int]) -> bytes:
+    out = bytearray()
+    prev = 0
+    for x in nums:
+        d = x - prev
+        prev = x
+        while d >= 0x80:
+            out.append((d & 0x7F) | 0x80)
+            d >>= 7
+        out.append(d)
+    return bytes(out)
+
+
+def _delta_zigzag_uvarint_encode(nums: list[int]) -> bytes:
+    out = bytearray()
+    prev = 0
+    for x in nums:
+        d = x - prev
+        prev = x
+        u = (-2 * d - 1) if d < 0 else (2 * d)
+        while u >= 0x80:
+            out.append((u & 0x7F) | 0x80)
+            u >>= 7
+        out.append(u)
+    return bytes(out)
+
+
+def _front_code_strings(strings: list[str]) -> bytes:
+    """Front-code sorted UTF-8 strings: u32 count + [u8 prefix_len, uvarint suffix_len, suffix_bytes]."""
+    out = bytearray(struct.pack("<I", len(strings)))
+    prev = b""
+    for s in strings:
+        b = s.encode("utf-8")
+        limit = min(len(prev), len(b), 255)
+        p = 0
+        while p < limit and prev[p] == b[p]:
+            p += 1
+        suf = b[p:]
+        out.append(p)
+        sl = len(suf)
+        while sl >= 0x80:
+            out.append((sl & 0x7F) | 0x80)
+            sl >>= 7
+        out.append(sl)
+        out.extend(suf)
+        prev = b
+    return bytes(out)
+
+
+def _write_odb_gz(path: Path, payload: bytes) -> int:
+    # mtime=0 ensures deterministic SHA-256 hashes across runs
+    compressed = gzip.compress(payload, compresslevel=9, mtime=0)
+    path.write_bytes(compressed)
+    return len(compressed)
+
+
+def _pack_byte_planes(nums: list[int], width: int) -> bytes:
+    n = len(nums)
+    out = bytearray(1 + n * width)
+    out[0] = width
+    offset = 1
+    for shift in range(0, width * 8, 8):
+        if shift == 0:
+            for i, x in enumerate(nums):
+                out[offset + i] = x & 0xFF
+        else:
+            for i, x in enumerate(nums):
+                out[offset + i] = (x >> shift) & 0xFF
+        offset += n
+    return bytes(out)
+
+
+def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[str, int | str]], dict[str, int | str]]:
+    bin_dir.mkdir(parents=True, exist_ok=True)
+    # Remove any stale files in bin_dir
+    for old in bin_dir.glob("*.odb.gz"):
+        old.unlink()
+
     sq = sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True)
-    con = duckdb.connect(":memory:")
 
-    subject_meta: dict[str, dict[str, int | str]] = {}
+    # 1. Load dimension tables
+    notices_rows = sq.execute(
+        """
+        SELECT id, url, title, subject, series, year, edition, stage,
+               record_type, publisher, region, published_at, publication_status,
+               catalog_url, status, data_file, row_count, retained_previous
+        FROM notices
+        ORDER BY id
+        """
+    ).fetchall()
+    notice_id_to_idx = {r[0]: i for i, r in enumerate(notices_rows)}
 
-    record_cols = (
-        "notice_id",
-        "row_number",
-        "source_index",
-        "source_file_id",
-        "name",
-        "region",
-        "school",
-        "grade",
-        "result",
-        "award_level",
-        "score",
-        "rank",
-        "province_award",
-        "participant_code",
-    )
-    record_types = (
-        "{'notice_id': 'BIGINT', 'row_number': 'BIGINT', 'source_index': 'INTEGER', "
-        "'source_file_id': 'BIGINT', 'name': 'VARCHAR', 'region': 'VARCHAR', "
-        "'school': 'VARCHAR', 'grade': 'VARCHAR', 'result': 'VARCHAR', "
-        "'award_level': 'INTEGER', 'score': 'DOUBLE', 'rank': 'BIGINT', "
-        "'province_award': 'VARCHAR', 'participant_code': 'VARCHAR'}"
-    )
+    sf_rows = sq.execute(
+        """
+        SELECT id, url, archive_member, file_name, file_type,
+               processing_method, processing_note, method_basis,
+               reprint_page, related_notice, sha256
+        FROM source_files
+        ORDER BY id
+        """
+    ).fetchall()
+    sf_id_to_idx = {r[0]: i for i, r in enumerate(sf_rows)}
 
-    with tempfile.TemporaryDirectory() as tmpdir:
-        tmp_root = Path(tmpdir)
+    ns_rows_raw = sq.execute(
+        """
+        SELECT notice_id, source_index, source_file_id, label, row_count,
+               source_note, provenance, reprint_url, related_notice_url
+        FROM notice_sources
+        ORDER BY notice_id, source_index
+        """
+    ).fetchall()
+    ns_rows = [
+        [
+            notice_id_to_idx[r[0]],
+            r[1],
+            sf_id_to_idx[r[2]],
+            r[3],
+            r[4],
+            r[5],
+            r[6],
+            r[7],
+            r[8],
+        ]
+        for r in ns_rows_raw
+    ]
 
-        for subject in SUBJECTS:
-            csv_path = tmp_root / f"records_{subject}.csv"
-            cur = sq.execute(
-                """
-                SELECT
-                    r.notice_id,
-                    r.row_number,
-                    r.source_index,
-                    r.source_file_id,
-                    r.name,
-                    r.region,
-                    r.school,
-                    r.grade,
-                    r.result,
-                    r.award_level,
-                    CASE WHEN r.score IS NULL OR TRIM(CAST(r.score AS TEXT)) = '' THEN NULL ELSE CAST(r.score AS REAL) END,
-                    r.rank,
-                    r.province_award,
-                    r.participant_code
-                FROM records AS r
-                JOIN notices AS n ON n.id = r.notice_id
-                WHERE n.subject = ?
-                ORDER BY n.year DESC, r.region, r.school, r.award_level, r.name, r.notice_id, r.row_number
-                """,
-                (subject,),
-            )
-            with csv_path.open("w", encoding="utf-8", newline="") as f:
-                writer = csv.writer(f)
-                writer.writerow(record_cols)
-                while batch := cur.fetchmany(50_000):
-                    writer.writerows(
-                        [tuple("\\N" if v is None else v for v in row) for row in batch]
-                    )
+    ni_rows = [
+        list(r)
+        for r in sq.execute(
+            "SELECT id, notice_id, url, archive_member, category, reason FROM notice_issues ORDER BY id"
+        ).fetchall()
+    ]
 
-            out_file = parquet_dir / f"records_{subject}.parquet"
-            con.execute(
-                f"""
-                COPY (
-                    SELECT * FROM read_csv(
-                        '{csv_path.as_posix()}',
-                        header = true,
-                        delim = ',',
-                        quote = '"',
-                        escape = '"',
-                        nullstr = '\\N',
-                        columns = {record_types}
-                    )
-                ) TO '{out_file.as_posix()}' (
-                    FORMAT PARQUET,
-                    COMPRESSION 'ZSTD',
-                    ROW_GROUP_SIZE 100000
-                );
-                """
-            )
-            row_count = con.execute(
-                f"SELECT COUNT(*) FROM read_parquet('{out_file.as_posix()}')"
-            ).fetchone()[0]
-            subject_meta[subject] = {
-                "parquetFile": f"parquet/records_{subject}.parquet",
-                "records": int(row_count),
-                "bytes": out_file.stat().st_size,
-            }
-
-        dim_specs = (
-            (
-                "notices",
-                (
-                    "id", "url", "title", "subject", "series", "year", "edition", "stage",
-                    "record_type", "publisher", "region", "published_at", "publication_status",
-                    "catalog_url", "status", "data_file", "row_count", "retained_previous",
-                ),
-                "{'id': 'BIGINT', 'url': 'VARCHAR', 'title': 'VARCHAR', 'subject': 'VARCHAR', 'series': 'VARCHAR', 'year': 'INTEGER', 'edition': 'INTEGER', 'stage': 'VARCHAR', 'record_type': 'VARCHAR', 'publisher': 'VARCHAR', 'region': 'VARCHAR', 'published_at': 'VARCHAR', 'publication_status': 'VARCHAR', 'catalog_url': 'VARCHAR', 'status': 'VARCHAR', 'data_file': 'VARCHAR', 'row_count': 'INTEGER', 'retained_previous': 'INTEGER'}",
-                "SELECT id, url, title, subject, series, year, edition, stage, record_type, publisher, region, published_at, publication_status, catalog_url, status, data_file, row_count, retained_previous FROM notices ORDER BY year DESC, subject, id",
-            ),
-            (
-                "source_files",
-                (
-                    "id", "url", "archive_member", "file_name", "file_type",
-                    "processing_method", "processing_note", "method_basis",
-                    "reprint_page", "related_notice", "sha256",
-                ),
-                "{'id': 'BIGINT', 'url': 'VARCHAR', 'archive_member': 'VARCHAR', 'file_name': 'VARCHAR', 'file_type': 'VARCHAR', 'processing_method': 'VARCHAR', 'processing_note': 'VARCHAR', 'method_basis': 'VARCHAR', 'reprint_page': 'VARCHAR', 'related_notice': 'VARCHAR', 'sha256': 'VARCHAR'}",
-                "SELECT id, url, archive_member, file_name, file_type, processing_method, processing_note, method_basis, reprint_page, related_notice, sha256 FROM source_files ORDER BY id",
-            ),
-            (
-                "notice_sources",
-                (
-                    "notice_id", "source_index", "source_file_id", "label", "row_count",
-                    "source_note", "provenance", "reprint_url", "related_notice_url",
-                ),
-                "{'notice_id': 'BIGINT', 'source_index': 'INTEGER', 'source_file_id': 'BIGINT', 'label': 'VARCHAR', 'row_count': 'INTEGER', 'source_note': 'VARCHAR', 'provenance': 'VARCHAR', 'reprint_url': 'VARCHAR', 'related_notice_url': 'VARCHAR'}",
-                "SELECT notice_id, source_index, source_file_id, label, row_count, source_note, provenance, reprint_url, related_notice_url FROM notice_sources ORDER BY notice_id, source_index",
-            ),
-            (
-                "notice_issues",
-                ("id", "notice_id", "url", "archive_member", "category", "reason"),
-                "{'id': 'BIGINT', 'notice_id': 'BIGINT', 'url': 'VARCHAR', 'archive_member': 'VARCHAR', 'category': 'VARCHAR', 'reason': 'VARCHAR'}",
-                "SELECT id, notice_id, url, archive_member, category, reason FROM notice_issues ORDER BY id",
-            ),
+    # Verify source_file_id redundancy invariant
+    sf_mismatch = sq.execute(
+        """
+        SELECT COUNT(*) FROM records r
+        LEFT JOIN notice_sources ns
+          ON ns.notice_id = r.notice_id AND ns.source_index = r.source_index
+        WHERE ns.source_file_id IS NULL OR ns.source_file_id != r.source_file_id
+        """
+    ).fetchone()[0]
+    if sf_mismatch != 0:
+        raise RuntimeError(
+            f"Invariant violated: {sf_mismatch} records have source_file_id != notice_sources.source_file_id"
         )
 
-        for name, cols, col_types, select_sql in dim_specs:
-            csv_path = tmp_root / f"{name}.csv"
-            rows = sq.execute(select_sql).fetchall()
-            with csv_path.open("w", encoding="utf-8", newline="") as f:
-                writer = csv.writer(f)
-                writer.writerow(cols)
-                writer.writerows(
-                    [tuple("\\N" if v is None else v for v in row) for row in rows]
-                )
-            out_file = parquet_dir / f"{name}.parquet"
-            con.execute(
-                f"""
-                COPY (
-                    SELECT * FROM read_csv(
-                        '{csv_path.as_posix()}',
-                        header = true,
-                        delim = ',',
-                        quote = '"',
-                        escape = '"',
-                        nullstr = '\\N',
-                        columns = {col_types}
-                    )
-                ) TO '{out_file.as_posix()}' (FORMAT PARQUET, COMPRESSION 'ZSTD');
-                """
-            )
+    # 2. Build global string dictionaries (1-based index, 0 = NULL)
+    def build_dict(col: str, sort_utf16: bool) -> tuple[list[str], dict[str, int]]:
+        vals = [
+            r[0]
+            for r in sq.execute(
+                f"SELECT DISTINCT {col} FROM records WHERE {col} IS NOT NULL"
+            ).fetchall()
+        ]
+        if sort_utf16:
+            # Exact JavaScript UTF-16 code unit order for O(log N) binary search in JS
+            vals.sort(key=lambda s: s.encode("utf-16-be"))
+        else:
+            vals.sort()
+        return vals, {v: i + 1 for i, v in enumerate(vals)}
+
+    regions, region_map = build_dict("region", False)
+    grades, grade_map = build_dict("grade", False)
+    results, result_map = build_dict("result", False)
+    province_awards, pa_map = build_dict("province_award", False)
+    schools, school_map = build_dict("school", True)
+    names, name_map = build_dict("name", True)
+
+    school_width = 2 if len(schools) <= 0xFFFF else 3
+    name_width = 2 if len(names) <= 0xFFFF else 3
+
+    # 3. Write bin/dicts.odb.gz
+    dims_json = json.dumps(
+        {
+            "notices": [list(r) for r in notices_rows],
+            "sourceFiles": [list(r) for r in sf_rows],
+            "noticeSources": ns_rows,
+            "noticeIssues": ni_rows,
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).encode("utf-8")
+
+    dict_payload = bytearray()
+    dict_payload.extend(ODB_MAGIC)
+    dict_payload.append(ODB_VERSION)
+    dict_payload.append(0)  # kind = 0 (dicts & dims)
+    dict_payload.extend(struct.pack("<I", len(dims_json)))
+    dict_payload.extend(dims_json)
+
+    for small_vocab in (regions, grades, results, province_awards):
+        raw = "\n".join(small_vocab).encode("utf-8")
+        dict_payload.extend(struct.pack("<I", len(raw)))
+        dict_payload.extend(raw)
+
+    dict_payload.extend(_front_code_strings(schools))
+    dict_payload.extend(_front_code_strings(names))
+
+    dicts_file = bin_dir / "dicts.odb.gz"
+    dicts_bytes = _write_odb_gz(dicts_file, bytes(dict_payload))
+    dicts_meta: dict[str, int | str] = {
+        "file": "bin/dicts.odb.gz",
+        "bytes": dicts_bytes,
+    }
+
+    # 4. Write bin/records_<subject>.odb.gz for each subject
+    subject_meta: dict[str, dict[str, int | str]] = {}
+    total_exported = 0
+
+    for subject in SUBJECTS:
+        rows = sq.execute(
+            """
+            SELECT
+                r.notice_id,
+                r.row_number,
+                r.source_index,
+                r.name,
+                r.region,
+                r.school,
+                r.grade,
+                r.result,
+                r.award_level,
+                CASE WHEN r.score IS NULL OR TRIM(CAST(r.score AS TEXT)) = '' THEN NULL ELSE CAST(r.score AS REAL) END,
+                r.rank,
+                r.province_award,
+                r.participant_code
+            FROM records AS r
+            JOIN notices AS n ON n.id = r.notice_id
+            WHERE n.subject = ?
+            ORDER BY n.year DESC NULLS LAST, r.notice_id, r.row_number
+            """,
+            (subject,),
+        ).fetchall()
+
+        n = len(rows)
+        total_exported += n
+
+        notice_idxs = [notice_id_to_idx[r[0]] for r in rows]
+        row_numbers = [int(r[1]) for r in rows]
+        source_idxs = bytes(int(r[2]) for r in rows)
+        award_levels = bytes(0 if r[8] is None else int(r[8]) for r in rows)
+        region_ids = [0 if r[4] is None else region_map[r[4]] for r in rows]
+        grade_ids = [0 if r[6] is None else grade_map[r[6]] for r in rows]
+        result_ids = [0 if r[7] is None else result_map[r[7]] for r in rows]
+        pa_ids = bytes(0 if r[11] is None else pa_map[r[11]] for r in rows)
+        school_ids = [0 if r[5] is None else school_map[r[5]] for r in rows]
+        name_ids = [0 if r[3] is None else name_map[r[3]] for r in rows]
+
+        sc_idx: list[int] = []
+        sc_val: list[float] = []
+        rk_idx: list[int] = []
+        rk_val: list[int] = []
+        pc_idx: list[int] = []
+        pc_val: list[str] = []
+
+        for i, r in enumerate(rows):
+            if r[9] is not None:
+                sc_idx.append(i)
+                sc_val.append(float(r[9]))
+            if r[10] is not None:
+                rk_idx.append(i)
+                rk_val.append(int(r[10]))
+            if r[12] is not None:
+                pc_idx.append(i)
+                pc_val.append(str(r[12]).replace("\n", " "))
+
+        part = bytearray()
+        part.extend(ODB_MAGIC)
+        part.append(ODB_VERSION)
+        part.append(1)  # kind = 1 (subject records)
+        part.extend(struct.pack("<I", n))
+
+        for encoded in (
+            _delta_zigzag_uvarint_encode(notice_idxs),
+            _delta_zigzag_uvarint_encode(row_numbers),
+        ):
+            part.extend(struct.pack("<I", len(encoded)))
+            part.extend(encoded)
+
+        part.extend(source_idxs)
+        part.extend(award_levels)
+
+        for encoded in (
+            _delta_zigzag_uvarint_encode(region_ids),
+            _delta_zigzag_uvarint_encode(grade_ids),
+            _delta_zigzag_uvarint_encode(result_ids),
+        ):
+            part.extend(struct.pack("<I", len(encoded)))
+            part.extend(encoded)
+
+        part.extend(pa_ids)
+        part.extend(_pack_byte_planes(school_ids, school_width))
+        part.extend(_pack_byte_planes(name_ids, name_width))
+
+        # Sparse score
+        sc_idx_enc = _delta_uvarint_encode(sc_idx)
+        part.extend(struct.pack("<II", len(sc_idx), len(sc_idx_enc)))
+        part.extend(sc_idx_enc)
+        if sc_val:
+            part.extend(struct.pack(f"<{len(sc_val)}f", *sc_val))
+
+        # Sparse rank
+        rk_idx_enc = _delta_uvarint_encode(rk_idx)
+        rk_val_enc = _delta_zigzag_uvarint_encode(rk_val)
+        part.extend(struct.pack("<III", len(rk_idx), len(rk_idx_enc), len(rk_val_enc)))
+        part.extend(rk_idx_enc)
+        part.extend(rk_val_enc)
+
+        # Sparse participant_code
+        pc_idx_enc = _delta_uvarint_encode(pc_idx)
+        pc_str_enc = "\n".join(pc_val).encode("utf-8")
+        part.extend(struct.pack("<III", len(pc_idx), len(pc_idx_enc), len(pc_str_enc)))
+        part.extend(pc_idx_enc)
+        part.extend(pc_str_enc)
+
+        out_file = bin_dir / f"records_{subject}.odb.gz"
+        out_bytes = _write_odb_gz(out_file, bytes(part))
+        subject_meta[subject] = {
+            "parquetFile": f"bin/records_{subject}.odb.gz",
+            "records": n,
+            "bytes": out_bytes,
+        }
 
     sqlite_total = sq.execute("SELECT COUNT(*) FROM records").fetchone()[0]
-    parquet_total = sum(int(m["records"]) for m in subject_meta.values())
     sq.close()
-    con.close()
 
-    if sqlite_total != parquet_total:
+    if sqlite_total != total_exported:
         raise RuntimeError(
-            f"Row count mismatch: sqlite={sqlite_total} vs parquet={parquet_total}"
+            f"Row count mismatch: sqlite={sqlite_total} vs exported={total_exported}"
         )
 
-    return subject_meta
+    return subject_meta, dicts_meta
 
 
 def export_meta(
     db_path: Path,
     meta_dir: Path,
-    parquet_dir: Path,
-    subject_parquet_meta: dict[str, dict[str, int | str]],
+    bin_dir: Path,
+    subject_bin_meta: dict[str, dict[str, int | str]],
+    dicts_meta: dict[str, int | str],
 ) -> None:
     meta_dir.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True)
@@ -331,7 +503,7 @@ def export_meta(
     subjects_summary = []
     for s in SUBJECTS:
         sr = subj_lookup.get(s)
-        pm = subject_parquet_meta[s]
+        pm = subject_bin_meta[s]
         subjects_summary.append(
             {
                 "id": s,
@@ -492,9 +664,9 @@ def export_meta(
 
     con.close()
 
-    parquet_files = sorted(parquet_dir.glob("*.parquet"))
-    version = sha256_files(parquet_files)
-    total_parquet_bytes = sum(p.stat().st_size for p in parquet_files)
+    bin_files = sorted(bin_dir.glob("*.odb.gz"))
+    version = sha256_files(bin_files)
+    total_bin_bytes = sum(p.stat().st_size for p in bin_files)
 
     manifest = {
         "version": version,
@@ -508,7 +680,8 @@ def export_meta(
             "distinctSchools": totals_row["distinct_schools"],
             "minYear": totals_row["min_year"],
             "maxYear": totals_row["max_year"],
-            "parquetBytes": total_parquet_bytes,
+            "parquetBytes": total_bin_bytes,
+            "dictsBytes": int(dicts_meta["bytes"]),
         },
         "subjects": subjects_summary,
         "facets": facets,
@@ -1024,12 +1197,12 @@ def main() -> None:
 
     out_dir = args.output
     out_dir.mkdir(parents=True, exist_ok=True)
-    parquet_dir = out_dir / "parquet"
+    bin_dir = out_dir / "bin"
     meta_dir = out_dir / "meta"
 
     if not args.rankings_only:
-        subject_meta = export_parquet(args.db, parquet_dir)
-        export_meta(args.db, meta_dir, parquet_dir, subject_meta)
+        subject_meta, dicts_meta = export_columnar_bin(args.db, bin_dir)
+        export_meta(args.db, meta_dir, bin_dir, subject_meta, dicts_meta)
     export_rankings(args.db, meta_dir)
     verify_output(out_dir)
 

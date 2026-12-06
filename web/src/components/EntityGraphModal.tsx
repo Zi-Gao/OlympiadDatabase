@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Building2, Check, Compass, GitFork, Search, User, Users, X } from "lucide-react";
-import type { EngineStatus, RecordRow, SchoolTuple } from "../types/data";
-import { duckEngine } from "../lib/duckdb";
+import type { EngineStatus, SchoolTuple } from "../types/data";
+import { columnarEngine } from "../lib/columnarEngine";
 import {
   buildRelatedPersons,
   clusterPersonRecords,
@@ -115,29 +115,22 @@ export function EntityGraphModal({
         });
     } else {
       setLoading(true);
-      const esc = target.name.replace(/'/g, "''");
-      duckEngine
-        .query(
-          `SELECT * FROM record_provenance WHERE name = '${esc}' ORDER BY year DESC NULLS LAST LIMIT 500;`
-        )
-        .then((res) => {
-          if (cancelled) return;
-          const clusters = clusterPersonRecords(res.rows as unknown as RecordRow[]);
-          setPersonClusters(clusters);
-          const matched =
-            clusters.find(
-              (c) =>
-                (!target.focusSchool ||
-                  c.school === target.focusSchool ||
-                  c.schools.includes(target.focusSchool)) &&
-                (!target.focusRegion || c.region === target.focusRegion)
-            ) || clusters[0];
-          if (matched) setActiveClusterKey(matched.key);
-        })
-        .catch(() => {})
-        .finally(() => {
-          if (!cancelled) setLoading(false);
-        });
+      try {
+        const rows = columnarEngine.getPersonRecords(target.name, 500);
+        const clusters = clusterPersonRecords(rows);
+        setPersonClusters(clusters);
+        const matched =
+          clusters.find(
+            (c) =>
+              (!target.focusSchool ||
+                c.school === target.focusSchool ||
+                c.schools.includes(target.focusSchool)) &&
+              (!target.focusRegion || c.region === target.focusRegion)
+          ) || clusters[0];
+        if (matched) setActiveClusterKey(matched.key);
+      } finally {
+        setLoading(false);
+      }
     }
 
     return () => {

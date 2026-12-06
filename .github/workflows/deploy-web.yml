@@ -36,16 +36,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: "pip"
-          cache-dependency-path: requirements-web.txt
-
-      - name: Install export dependencies
-        run: python -m pip install --upgrade pip && pip install -r requirements-web.txt
 
       - name: Rebuild SQLite database from data/ and sources/
         run: python scripts/build_database.py
 
-      - name: Export Parquet partitions, metadata, and rankings
+      - name: Export ultra-compact columnar binary partitions, metadata, and rankings
         run: python scripts/export_web_data.py
 
       - name: Set up pnpm

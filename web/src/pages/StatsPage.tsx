@@ -48,7 +48,7 @@ export function StatsPage({ manifest, onJumpRegion, onJumpSchool }: Props) {
             sub: `${formatNumber(manifest.totals.distinctSchools)} 所学校`,
           },
           {
-            label: "静态 Parquet 体积",
+            label: "高压缩列存体积",
             value: formatBytes(manifest.totals.parquetBytes),
             sub: `版本 ${manifest.version} · ZSTD 列存`,
           },

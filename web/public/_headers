@@ -8,5 +8,5 @@
 /data/meta/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
-/data/parquet/*
+/data/bin/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
