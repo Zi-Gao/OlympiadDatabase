@@ -57,7 +57,7 @@ sqlite3 -readonly olympiads.sqlite3 "
 ## 4. 数据源地图与已知死胡同（减少无效试错）
 
 ### 高价值官方入口
-- **中国数学会 (`cms.org.cn`)**：2022 年起集中公示 CMO 与数学联赛附件（注意部分年份数学联赛官网正文仅指引至微信公众号，无直链附件）。
+- **中国数学会 (`cms.org.cn`)**：2022 年起集中公示 CMO 与数学联赛省一附件（注意部分年份官网正文仅指引至微信公众号，无直链附件）；省二、省三等奖由各省分散发布，高成功率官方直链包括：辽宁 `msln.org.cn`、天津 `tms.nankai.edu.cn`、宁夏 `sxtj.nxu.edu.cn`、河南 `hast.net.cn`、甘肃 `gsms.org.cn`、四川 `139.155.71.72`、广东 `math.sysu.edu.cn`、山东 `sdmsmath.sdu.edu.cn`、湖南 `hnssxxh.org.cn`（部分总表含省一，入库时须过滤省一避免与全国省一名单重复）。
 - **中国物理学会 (`cpho.pku.edu.cn` / `cps-net.org.cn`)**：`cpho.pku.edu.cn` 主要覆盖 2013 年起；`cps-net.org.cn` 含 2013 年起 APhO 赛后报道；省学会（如江苏 `jsphys.org.cn`、浙江 `zjps.zju.edu.cn`）常有更全的省赛名单。
 - **中国化学会 (`chemsoc.org.cn/notice/`)**：2015/2016/2018 及 2019 起决赛名单较全；2012/2013/2014/2017 决赛官网仅发获奖统计新闻、无个人名单。
 - **中国动物学会 / 植物学会 (`czs.org.cn` / `botany.org.cn`)**：2014 起生物决赛与联赛较全；2013 决赛两站均无名单。
@@ -69,6 +69,7 @@ sqlite3 -readonly olympiads.sqlite3 "
 - 科协旧公示子站 `gs.cyscc.org.cn`、`cso.xiaoxiaotong.org/pride/` 已关停不可达。
 - `ipho-new.org` 仅存 2024–2026 会议纪要 PDF，无历届个人成绩总表；IPhO 1986–2026 个人成绩维持 `ipho-unofficial.org`（`secondary_archive`）。
 - 2022 化学初赛黑龙江二三等奖：原转载内嵌 `zizzs.com/Fup/image/202211/*.jpg` 均 404 且 Wayback 无存档，公开网页未见完整名单。
+- 数学联赛青海 (`math.qhnu.edu.cn`)、吉林 (`math.nenu.edu.cn`) 附件下载需验证码（按安全规范跳过，勿绕过）；河北师大 (`hebtu.edu.cn`) 返回 403，改查高考直通车。
 
 ### 高价值补充转载源（使用后须标 `reprint` 或 `reprint_verified`）
 - 高考直通车 (`gaokaozhitongche.com`)、自主选拔在线 (`zizzs.com`)：2016–2025 分省联赛/集训队汇总图与 PDF 较全。
@@ -78,7 +79,8 @@ sqlite3 -readonly olympiads.sqlite3 "
 
 ## 5. 多 Agent 并行补齐最佳实践（Swarm / Subagent）
 
-1. **工作区隔离 + 单点串行合入**：多个补采 worker 必须各自在独立工作区（`share` worktree）提交改动，**切忌多个 worker 同时直接编辑主工作区**，因为 `sources/coverage.json`、`sources/notice_provenance.json`、`sources/file_processing.json` 极易产生合并冲突。应由单独的 `integrator` 按验收顺序逐个 cherry-pick、手工无损合并三份 JSON 并重建 SQLite。
+1. **工作区隔离 + 单点串行合入**：多个补采 worker 必须各自在独立工作区（`share` worktree）提交改动，**切忌多个 worker 同时直接编辑主工作区**，因为 `sources/coverage.json`、`sources/notice_provenance.json`、`sources/file_processing.json` 极易产生合并冲突。应由单独的 `integrator` 按验收顺序逐个 cherry-pick、手工无损合并三份 JSON 并重建 SQLite；若沙箱内 worktree 的 `git commit`/`cherry-pick` 因 `.git` 路径或权限受阻，可直接由 `verifier` 审查工作区文件、`integrator` 拷贝新增 JSON 并用脚本无损合并三份 `sources/*.json`。
 2. **独立只读 `verifier` 门禁**：每个补采 commit 合入前先经只读 `verifier` 审查人数、字段、多模态识图质量、三份 `sources/*.json` 同步情况以及 `build_database.py` 构建结果，不合格直接打回原 worker 修正。
 3. **模型分级调度**：Swarm/Subagent 默认统一使用 **Gemini 4 Hydrogen (Low)**（`gemini-4-hydrogen-low`，勿批量开启 Neon）；仅当 Low 不够用（如失联原件深度检索、多源交叉核验、大批量多模态识图或复杂疑难排障）时，再按需升级至 **Gemini 4 Hydrogen (Medium)**（`gemini-4-hydrogen-medium`）。
 4. **按时间逆序分片**：按年份区间切片（如 2026–2027、2022–2025、2020–2021、2018–2019、2016–2017、2013–2015、2009–2012、2000–2008），互不重叠，完成后及时回收已合入的 worker 保持团队精简。
+5. **多模态识图拆片上限**：单个只读识图助手最多分配 **10–12 张图**；大省（20–90 张图）必须按奖级或页段拆成多个并发助手，用完立即 `kill`，已完成的省份随完随送审，避免干等长尾拖慢整体进度。

@@ -1325,5 +1325,209 @@
     "file_name": "p2NMLgjw",
     "method": "image_transcription",
     "processing_note": "Transcribed 2nd (623) and 3rd (991) prize records from 69 PNG images on gaokaozhitongche via 6 parallel multimodal read_file helpers."
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2017/1023/c7351a76013/page.htm",
+    "file_name": "2011年全国高中数学联赛天津赛区获奖名单.htm",
+    "method": "html_table",
+    "processing_note": "从天津市数学会官网（tms.nankai.edu.cn）HTML 表格提取 2011 年天津赛区一、二、三等奖共 544 条记录。"
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2017/1023/c7351a76014/page.htm",
+    "file_name": "2012年全国高中数学联赛天津赛区获奖名单.htm",
+    "method": "html_table",
+    "processing_note": "从天津市数学会官网（tms.nankai.edu.cn）HTML 表格提取 2012 年天津赛区一、二、三等奖共 574 条记录。"
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2017/1023/c7351a76015/page.htm",
+    "file_name": "2013年全国高中数学联赛天津赛区获奖名单.htm",
+    "method": "html_table",
+    "processing_note": "从天津市数学会官网（tms.nankai.edu.cn）HTML 表格提取 2013 年天津赛区一、二、三等奖共 550 条记录。"
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2017/1023/c7351a76016/page.htm",
+    "file_name": "2014年全国高中数学联赛天津赛区获奖名单.htm",
+    "method": "html_table",
+    "processing_note": "从天津市数学会官网（tms.nankai.edu.cn）HTML 表格提取 2014 年天津赛区一、二、三等奖共 519 条记录。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/72ngW9zy",
+    "file_name": "72ngW9zy.html",
+    "method": "html_table",
+    "processing_note": "Parsed 1408 first-prize records from HTML table on gaokaozhitongche.com (2015 CHMO national first-prize list)."
+  },
+  {
+    "url": "https://www.sohu.com/a/124661404_503492",
+    "file_name": "124661404_503492.html",
+    "method": "html_table",
+    "processing_note": "Parsed 51 Liaoning first-prize records from HTML table on sohu.com (2016 CHMO)."
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/info/1114/1429.htm",
+    "file_name": "page.html",
+    "method": "html_table",
+    "processing_note": "Parsed 323 records from official 宁夏 2016 CHMO HTML table."
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/info/1114/1437.htm",
+    "file_name": "page.html",
+    "method": "html_table",
+    "processing_note": "Parsed 300 records from official 宁夏 2015 CHMO HTML table."
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2017/1013/c6856a75188/page.htm",
+    "file_name": "page.htm",
+    "method": "html_table",
+    "processing_note": "Parsed 665 records from official 天津 2016 CHMO HTML table."
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2017/1016/c7351a75295/page.htm",
+    "file_name": "page.htm",
+    "method": "html_table",
+    "processing_note": "Parsed 584 records from official 天津 2015 CHMO HTML table."
+  },
+  {
+    "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzjTJlCHKK6PJJK8sA92cEBJv1P70WZi-InpMlo9FJ6PpejwuuQ06sWvHOMjZjRZojBnNix_e542AMLl4t-I1qereiCSKZjxVrfg0YfjKo6n1bAgPBl3Z96F_NK65BhmexFLJ-5GECSqxGNY2HswvI_fUVTt2Ou0ri5risZSyf-PkjpezgVcrKjTXuqjJIQicQkl9NBq3oj5R-lWE3oBzH2weCWCY=",
+    "file_name": "hainan_2020_p1.html",
+    "method": "html_text",
+    "processing_note": "从公开报道提取海南赛区20名一等奖完整名单"
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2020/1031/c7351a314134/page.htm",
+    "file_name": "tianjin_2020_p23.html",
+    "method": "html_table",
+    "processing_note": "从南开大学天津市数学会官网提取2020年二等奖86人、三等奖128人"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/2020/10/52050021/637382648237757883.pdf",
+    "file_name": "sichuan_2020_p23.pdf",
+    "method": "pdf_text",
+    "processing_note": "从四川省数学会官方PDF提取2020年二等奖390人、三等奖247人"
+  },
+  {
+    "url": "https://math.ecnu.edu.cn/gg/20191024_2019nqggzhshxlsshhsqhjmdgsh.pdf",
+    "file_name": "shanghai_2019_p1.pdf",
+    "method": "pdf_text",
+    "processing_note": "从华东师大/上海市数学会官方PDF提取2019年一等奖75人"
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/86b0ea33-a4f9-4406-9ecc-2387afddae0f.pdf",
+    "file_name": "ningxia_2019_p3.pdf",
+    "method": "pdf_text",
+    "processing_note": "从自主选拔在线PDF提取2019年宁夏三等奖158人"
+  },
+  {
+    "url": "https://cdn.gaokzx.com/zixunzhan/202403/eec986fb-5350-4607-9ab3-7b9a99c15d57.pdf",
+    "file_name": "ningxia_2020_p23.html",
+    "method": "html_table",
+    "processing_note": "从宁夏数学会官网提取2020年二等奖140人、三等奖160人"
+  },
+  {
+    "url": "https://liaoning.xiaoxiaotong.org/AttachFile/2020/10/35050021/637391277529709201.rar",
+    "file_name": "liaoning_2020_p23.html",
+    "method": "html_table",
+    "processing_note": "从辽宁省数学会官网提取2020年二等奖369人、三等奖449人"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/VwaqKKWw",
+    "file_name": "jiangsu_2020_p23.html",
+    "method": "html_table",
+    "processing_note": "从高考直通车HTML表格提取2020年江苏二等奖1038人、三等奖1584人"
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2017/1016/c6856a75282/page.htm",
+    "file_name": "page.htm",
+    "method": "html_table",
+    "processing_note": "Parsed 605 rows (1st/2nd/3rd prizes) from Tianjin Mathematical Society official HTML table."
+  },
+  {
+    "url": "https://tms.nankai.edu.cn/2019/0404/c6856a124508/page.htm",
+    "file_name": "page.htm",
+    "method": "html_table",
+    "processing_note": "Parsed 2nd/3rd prizes from Tianjin Mathematical Society official HTML table, filtering out 1st prizes already in national 2018 list."
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/__local/7/C4/6C/70BDDA734B59201881552345383_5A818516_17B14.pdf",
+    "file_name": "70BDDA734B59201881552345383_5A818516_17B14.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 26 1st prize records from Ningxia Mathematical Society official PDF via pdftotext -layout."
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/25943942-4336-4d13-82f2-8ca4a7905476.pdf",
+    "file_name": "25943942-4336-4d13-82f2-8ca4a7905476.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 137 2nd prize records from Ningxia 2018 PDF via pdftotext -layout."
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/f35b3628-0688-4a7d-931e-c9e34f99b3cf.pdf",
+    "file_name": "f35b3628-0688-4a7d-931e-c9e34f99b3cf.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 163 3rd prize records from Ningxia 2018 PDF via pdftotext -layout."
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/da259e29-3987-4b99-a26d-00b704da09ec.pdf",
+    "file_name": "da259e29-3987-4b99-a26d-00b704da09ec.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 357 3rd prize records from Jiangxi 2018 PDF via pdftotext -layout."
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/ef190649-8b0c-4c6a-84eb-df7673913a70.pdf",
+    "file_name": "ef190649-8b0c-4c6a-84eb-df7673913a70.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 236 1st/2nd/3rd prize records from Jiangxi 2017 PDF via pdftotext -layout."
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/7fbf7897-e290-4b5f-807b-177520fc7d5b.pdf",
+    "file_name": "7fbf7897-e290-4b5f-807b-177520fc7d5b.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 1196 1st/2nd/3rd prize records from Shanxi 2017 PDF via pdftotext -layout."
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/de69f8c6-e835-4ad0-aa42-3e12c7ce8d9a.pdf",
+    "file_name": "de69f8c6-e835-4ad0-aa42-3e12c7ce8d9a.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 1497 1st/2nd/3rd prize records from Anhui 2017 PDF via pdftotext -layout."
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/bf438823-96aa-4ddb-811e-4822139b0d30.pdf",
+    "file_name": "bf438823-96aa-4ddb-811e-4822139b0d30.pdf",
+    "method": "image_transcription",
+    "processing_note": "Rendered 7-page scanned PDF to PNGs and transcribed 84 1st prize records (M175101-M175184) via multimodal read_file."
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/4301cd47-ed62-4551-ab5f-3e703c9ef482.pdf",
+    "file_name": "4301cd47-ed62-4551-ab5f-3e703c9ef482.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 305 1st/2nd/3rd prize records from Neimenggu 2017 PDF."
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/2018/12/41190021/636794514120750002.pdf",
+    "file_name": "636794514120750002.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 0 2nd/3rd prize records from Anhui 2018 official CAST PDF, filtering out 1st prizes."
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/08dd9586-db4b-464e-9d2b-d21d1e0d7b53.pdf",
+    "file_name": "08dd9586-db4b-464e-9d2b-d21d1e0d7b53.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 756 2nd/3rd prize records from Fujian 2018 PDF, filtering out 1st prizes."
+  },
+  {
+    "url": "https://cdn.gaokzx.com/zixunzhan/202403/c45a1afe-77f5-479c-9911-85ee7035bac2.pdf",
+    "file_name": "c45a1afe-77f5-479c-9911-85ee7035bac2.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 52 1st prize records from Zhejiang 2017 PDF."
+  },
+  {
+    "url": "https://www.qinxue100.com/news/zzzs/201711/39961.html",
+    "file_name": "39961.html",
+    "method": "html_table",
+    "processing_note": "Extracted 74 1st prize records from Hunan 2017 HTML table."
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/QzeKyxw1",
+    "file_name": "guangdong_2019_p1.png",
+    "method": "image_transcription",
+    "processing_note": "从高考直通车转载的2019广东数学联赛公示截图多模态识读提取84名一等奖，核对序号1-84完全一致"
   }
 ]
