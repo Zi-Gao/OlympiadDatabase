@@ -1,7 +1,7 @@
 import * as duckdb from "@duckdb/duckdb-wasm";
-import ehWasmUrl from "@duckdb/duckdb-wasm/dist/duckdb-eh.wasm?url";
+import ehWasmAsset from "@duckdb/duckdb-wasm/dist/duckdb-eh.wasm?wasm-chunks";
 import ehWorkerUrl from "@duckdb/duckdb-wasm/dist/duckdb-browser-eh.worker.js?url";
-import mvpWasmUrl from "@duckdb/duckdb-wasm/dist/duckdb-mvp.wasm?url";
+import mvpWasmAsset from "@duckdb/duckdb-wasm/dist/duckdb-mvp.wasm?wasm-chunks";
 import mvpWorkerUrl from "@duckdb/duckdb-wasm/dist/duckdb-browser-mvp.worker.js?url";
 
 import type {
@@ -14,10 +14,21 @@ import type {
 } from "../types/data";
 import { formatBytes, formatDuration } from "./labels";
 
+interface WasmAssetManifest {
+  name: string;
+  totalBytes: number;
+  chunks: string[];
+}
+
 const LOCAL_BUNDLES: duckdb.DuckDBBundles = {
-  mvp: { mainModule: mvpWasmUrl, mainWorker: mvpWorkerUrl },
-  eh: { mainModule: ehWasmUrl, mainWorker: ehWorkerUrl },
+  mvp: { mainModule: mvpWasmAsset.chunks[0], mainWorker: mvpWorkerUrl },
+  eh: { mainModule: ehWasmAsset.chunks[0], mainWorker: ehWorkerUrl },
 };
+
+const WASM_ASSETS_BY_MODULE = new Map<string, WasmAssetManifest>([
+  [mvpWasmAsset.chunks[0], mvpWasmAsset],
+  [ehWasmAsset.chunks[0], ehWasmAsset],
+]);
 
 const PARQUET_SPECS: readonly { fileName: string; label: string }[] = [
   { fileName: "notices.parquet", label: "公告表" },
@@ -136,6 +147,58 @@ async function readResponseWithProgress(
   }
   onProgress(loaded, Math.max(total, loaded));
   return result;
+}
+
+async function fetchWasmAssetWithProgress(
+  asset: WasmAssetManifest,
+  onProgress: (loaded: number, total: number) => void
+): Promise<Uint8Array> {
+  const chunkCount = asset.chunks.length;
+  const loadedPerChunk = new Array<number>(chunkCount).fill(0);
+  const totalPerChunk = new Array<number>(chunkCount).fill(0);
+  let lastEmit = 0;
+
+  const emitProgress = (force = false) => {
+    const now = performance.now();
+    if (!force && now - lastEmit < 80) return;
+    lastEmit = now;
+    const loaded = loadedPerChunk.reduce((sum, n) => sum + n, 0);
+    const inferredTotal = totalPerChunk.reduce((sum, n) => sum + n, 0);
+    const total = Math.max(asset.totalBytes, inferredTotal, loaded);
+    onProgress(loaded, total);
+  };
+
+  const parts = await Promise.all(
+    asset.chunks.map(async (chunkUrl, idx) => {
+      const resp = await fetch(chunkUrl);
+      if (!resp.ok) {
+        throw new Error(
+          `无法加载 DuckDB WASM 分片 ${idx + 1}/${chunkCount} (HTTP ${resp.status})`
+        );
+      }
+      return readResponseWithProgress(resp, 0, (loaded, total) => {
+        loadedPerChunk[idx] = loaded;
+        totalPerChunk[idx] = total;
+        emitProgress(false);
+      });
+    })
+  );
+
+  const totalBytes = parts.reduce((sum, part) => sum + part.byteLength, 0);
+  if (asset.totalBytes > 0 && totalBytes !== asset.totalBytes) {
+    throw new Error(
+      `DuckDB WASM 校验失败：期望 ${asset.totalBytes} 字节，实际接收 ${totalBytes} 字节`
+    );
+  }
+
+  const combined = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const part of parts) {
+    combined.set(part, offset);
+    offset += part.byteLength;
+  }
+  emitProgress(true);
+  return combined;
 }
 
 function computeOverallPercent(
@@ -521,8 +584,27 @@ class DuckDBEngine {
       `同源 Web Worker 已启动 (${workerFromCache ? "缓存" : "网络"}, ${formatBytes(workerSize)}, ${formatDuration(workerMs)})`
     );
 
-    // 3. Load & compile DuckDB-WASM (Cache Storage first, then same-origin static asset)
-    const wasmFileName = getFileNameFromUrl(bundle.mainModule);
+    // 3. Load & compile DuckDB-WASM (Cache Storage first, then same-origin chunked static assets)
+    const wasmAsset: WasmAssetManifest = WASM_ASSETS_BY_MODULE.get(bundle.mainModule) ?? {
+      name: getFileNameFromUrl(bundle.mainModule),
+      totalBytes: 0,
+      chunks: [bundle.mainModule],
+    };
+    const wasmFileName = wasmAsset.name;
+    const wasmCacheKey =
+      wasmAsset.chunks.length > 1
+        ? new URL(
+            `/__wasm_cache__/${wasmAsset.chunks.map(getFileNameFromUrl).join("+")}`,
+            window.location.href
+          ).href
+        : bundle.mainModule;
+
+    if (wasmAsset.chunks.length > 1) {
+      this.log(
+        `WASM 分片 (${wasmAsset.chunks.length} 片, 共 ${formatBytes(wasmAsset.totalBytes)}): ${wasmAsset.chunks.map(getFileNameFromUrl).join(", ")}`
+      );
+    }
+
     this.startStep("wasm", `${wasmFileName} · ${bundleHost}`, bundleHost);
     this.emit({
       phase: this.status.phase === "loading_data" ? "loading_data" : "booting",
@@ -533,7 +615,7 @@ class DuckDBEngine {
     let wasmFromCache = false;
     let wasmSize = 0;
 
-    const cachedWasm = wasmCache ? await wasmCache.match(bundle.mainModule) : undefined;
+    const cachedWasm = wasmCache ? await wasmCache.match(wasmCacheKey) : undefined;
     if (cachedWasm) {
       wasmFromCache = true;
       const wasmBlob = await cachedWasm.blob();
@@ -551,13 +633,8 @@ class DuckDBEngine {
         message: `已从本地缓存读取 ${wasmFileName}，正在编译…`,
       });
     } else {
-      const wasmResp = await fetch(bundle.mainModule);
-      if (!wasmResp.ok) {
-        throw new Error(`无法加载 DuckDB WASM (HTTP ${wasmResp.status})`);
-      }
-      const wasmBytes = await readResponseWithProgress(
-        wasmResp,
-        0,
+      const wasmBytes = await fetchWasmAssetWithProgress(
+        wasmAsset,
         (loaded, total) => {
           const pct = total > 0 ? Math.min(100, Math.round((loaded / total) * 100)) : 0;
           const detail =
@@ -582,7 +659,7 @@ class DuckDBEngine {
       if (wasmCache) {
         wasmCache
           .put(
-            bundle.mainModule,
+            wasmCacheKey,
             new Response(wasmBytes, {
               headers: { "Content-Type": "application/wasm" },
             })
