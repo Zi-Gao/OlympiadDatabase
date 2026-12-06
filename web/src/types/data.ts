@@ -2,6 +2,10 @@ export type SubjectId = "math" | "physics" | "chemistry" | "biology" | "informat
 
 export type NavTab = "search" | "rankings" | "notices" | "sql" | "stats";
 
+export type EntityTarget =
+  | { type: "school"; school: string; region?: string }
+  | { type: "person"; name: string; focusSchool?: string; focusRegion?: string };
+
 export type NameMatchMode = "exact" | "prefix" | "contains";
 
 export type SortKey =

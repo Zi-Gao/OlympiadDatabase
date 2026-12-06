@@ -266,7 +266,7 @@ export function SqlWorkbenchPage({
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
       {/* Left Sidebar: Templates & Schema */}
       <aside className="lg:col-span-3 space-y-4">
-        <div className="rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] p-3">
+        <div className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-3">
           <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">
             常用查询模板
           </div>
@@ -280,9 +280,9 @@ export function SqlWorkbenchPage({
                   onSqlChange(p.sql);
                   runSql(p.sql);
                 }}
-                className="w-full rounded-md px-2.5 py-2 text-left hover:bg-[#f4f4f5] dark:hover:bg-[#18181b] transition-colors"
+                className="w-full rounded-md px-2.5 py-2 text-left hover:bg-[#f4f4f5] dark:hover:bg-[#1c2330] transition-colors"
               >
-                <div className="text-xs font-medium text-[#09090b] dark:text-[#fafafa]">
+                <div className="text-xs font-medium text-[#09090b] dark:text-[#e6edf3]">
                   {p.title}
                 </div>
                 <div className="mt-0.5 text-[11px] text-[#71717a]">{p.desc}</div>
@@ -291,7 +291,7 @@ export function SqlWorkbenchPage({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] p-3">
+        <div className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-3">
           <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">
             表结构速查（点击插入）
           </div>
@@ -308,7 +308,7 @@ export function SqlWorkbenchPage({
                     onClick={() => setOpenTable(isOpen ? "" : t.name)}
                     className="flex w-full items-center justify-between px-2 py-1.5 text-left"
                   >
-                    <span className="flex items-center gap-1.5 font-mono text-xs font-medium text-[#09090b] dark:text-[#fafafa]">
+                    <span className="flex items-center gap-1.5 font-mono text-xs font-medium text-[#09090b] dark:text-[#e6edf3]">
                       <Table2 className="h-3 w-3 text-[#71717a]" />
                       {t.name}
                     </span>
@@ -327,7 +327,7 @@ export function SqlWorkbenchPage({
                             key={col}
                             type="button"
                             onClick={() => insertText(col)}
-                            className="rounded bg-[#f4f4f5] dark:bg-[#18181b] px-1.5 py-0.5 font-mono text-[10px] text-[#3f3f46] dark:text-[#d4d4d8] hover:bg-[#18181b] hover:text-white dark:hover:bg-[#fafafa] dark:hover:text-[#09090b] transition-colors"
+                            className="rounded bg-[#f4f4f5] dark:bg-[#1c2330] px-1.5 py-0.5 font-mono text-[10px] text-[#3f3f46] dark:text-[#b1bac4] hover:bg-[#18181b] hover:text-white dark:hover:bg-[#2f81f7] dark:hover:text-white transition-colors"
                           >
                             {col}
                           </button>
@@ -344,10 +344,10 @@ export function SqlWorkbenchPage({
 
       {/* Right Main Panel: Editor & Result Table */}
       <div className="lg:col-span-9 space-y-4">
-        <div className="rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] px-3.5 py-2">
+        <div className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-3.5 py-2">
             <div className="flex items-center gap-2 text-xs">
-              <span className="font-mono font-semibold text-[#09090b] dark:text-[#fafafa]">
+              <span className="font-mono font-semibold text-[#09090b] dark:text-[#e6edf3]">
                 SQLite SQL
               </span>
               <span className="text-[11px] text-[#71717a]">
@@ -361,7 +361,7 @@ export function SqlWorkbenchPage({
                   setSql("");
                   onSqlChange("");
                 }}
-                className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs text-[#71717a] hover:bg-[#f4f4f5] dark:hover:bg-[#18181b] hover:text-[#09090b] dark:hover:text-[#fafafa]"
+                className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs text-[#71717a] hover:bg-[#f4f4f5] dark:hover:bg-[#1c2330] hover:text-[#09090b] dark:hover:text-[#fafafa]"
               >
                 <RotateCcw className="h-3 w-3" />
                 清空
@@ -370,7 +370,7 @@ export function SqlWorkbenchPage({
                 type="button"
                 disabled={engineStatus.phase !== "ready" || running}
                 onClick={() => runSql()}
-                className="inline-flex h-7 items-center gap-1.5 rounded-md bg-[#18181b] dark:bg-[#fafafa] px-3 text-xs font-medium text-[#fafafa] dark:text-[#09090b] hover:opacity-90 disabled:opacity-40 transition-opacity"
+                className="inline-flex h-7 items-center gap-1.5 rounded-md bg-[#18181b] dark:bg-[#2f81f7] px-3 text-xs font-medium text-[#fafafa] dark:text-white hover:opacity-90 disabled:opacity-40 transition-opacity"
               >
                 <Play className="h-3 w-3 fill-current" />
                 {running ? "执行中…" : "运行 SQL"}
@@ -394,7 +394,7 @@ export function SqlWorkbenchPage({
             rows={10}
             spellCheck={false}
             placeholder="输入标准 SQL（SQLite 语法），例如：SELECT * FROM record_provenance WHERE name = '张三' LIMIT 100;"
-            className="w-full resize-y bg-white dark:bg-[#111113] p-4 font-mono text-xs leading-relaxed text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:outline-none"
+            className="w-full resize-y bg-white dark:bg-[#161b22] p-4 font-mono text-xs leading-relaxed text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] focus:outline-none"
           />
         </div>
 
@@ -403,18 +403,18 @@ export function SqlWorkbenchPage({
         )}
 
         {engineStatus.phase === "ready" && sqlStatus.phase === "loading" && (
-          <div className="rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] p-4 space-y-2">
+          <div className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-4 space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-[#09090b] dark:text-[#fafafa]">
+              <span className="font-medium text-[#09090b] dark:text-[#e6edf3]">
                 {sqlStatus.message}
               </span>
               <span className="font-mono text-[#71717a] tabular-nums">
                 {sqlStatus.percent}%
               </span>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#f4f4f5] dark:bg-[#27272a]">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#f4f4f5] dark:bg-[#212833]">
               <div
-                className="h-full bg-[#18181b] dark:bg-[#fafafa] transition-all duration-200"
+                className="h-full bg-[#18181b] dark:bg-[#2f81f7] transition-all duration-200"
                 style={{ width: `${Math.max(5, sqlStatus.percent)}%` }}
               />
             </div>
@@ -422,16 +422,16 @@ export function SqlWorkbenchPage({
         )}
 
         {error && (
-          <div className="rounded-xl border border-[#d4d4d8] dark:border-[#3f3f46] bg-[#f4f4f5] dark:bg-[#18181b] p-4 font-mono text-xs text-[#09090b] dark:text-[#fafafa] whitespace-pre-wrap">
+          <div className="rounded-xl border border-[#d4d4d8] dark:border-[#3f3f46] bg-[#f4f4f5] dark:bg-[#1c2330] p-4 font-mono text-xs text-[#09090b] dark:text-[#e6edf3] whitespace-pre-wrap">
             {error}
           </div>
         )}
 
         {result && (
-          <div className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113]">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] px-4 py-2 text-xs">
-              <span className="font-mono text-[#52525b] dark:text-[#a1a1aa] tabular-nums">
-                返回 <strong className="text-[#09090b] dark:text-[#fafafa]">{formatNumber(result.rowCount)}</strong> 行 ·{" "}
+          <div className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-4 py-2 text-xs">
+              <span className="font-mono text-[#52525b] dark:text-[#8b949e] tabular-nums">
+                返回 <strong className="text-[#09090b] dark:text-[#e6edf3]">{formatNumber(result.rowCount)}</strong> 行 ·{" "}
                 {result.columns.length} 列 · 耗时 {result.elapsedMs} ms
               </span>
               <div className="flex items-center gap-2">
@@ -444,7 +444,7 @@ export function SqlWorkbenchPage({
                       result.rows
                     )
                   }
-                  className="inline-flex h-6 items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] px-2 text-[11px] font-medium hover:border-[#18181b] dark:hover:border-[#fafafa]"
+                  className="inline-flex h-6 items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2 text-[11px] font-medium hover:border-[#18181b] dark:hover:border-[#58a6ff]"
                 >
                   <Download className="h-3 w-3" />
                   CSV
@@ -457,7 +457,7 @@ export function SqlWorkbenchPage({
                       result.rows
                     )
                   }
-                  className="inline-flex h-6 items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] px-2 text-[11px] font-medium hover:border-[#18181b] dark:hover:border-[#fafafa]"
+                  className="inline-flex h-6 items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2 text-[11px] font-medium hover:border-[#18181b] dark:hover:border-[#58a6ff]"
                 >
                   <Download className="h-3 w-3" />
                   JSON
@@ -467,8 +467,8 @@ export function SqlWorkbenchPage({
 
             <div className="max-h-[560px] overflow-auto">
               <table className="w-full border-collapse text-left text-xs">
-                <thead className="sticky top-0 z-10 bg-[#fafafa] dark:bg-[#09090b]">
-                  <tr className="border-b border-[#e4e4e7] dark:border-[#27272a] font-mono text-[11px] font-medium text-[#71717a]">
+                <thead className="sticky top-0 z-10 bg-[#fafafa] dark:bg-[#0d1117]">
+                  <tr className="border-b border-[#e4e4e7] dark:border-[#2a323f] font-mono text-[11px] font-medium text-[#71717a]">
                     <th className="py-2 pl-4 pr-2 w-10">#</th>
                     {result.columns.map((col) => (
                       <th key={col} className="py-2 px-2.5 whitespace-nowrap">
@@ -477,11 +477,11 @@ export function SqlWorkbenchPage({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#18181b]">
+                <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
                   {result.rows.slice(0, 1000).map((row, idx) => (
                     <tr
                       key={idx}
-                      className="hover:bg-[#fafafa] dark:hover:bg-[#18181b]/60"
+                      className="hover:bg-[#fafafa] dark:hover:bg-[#1c2330]/60"
                     >
                       <td className="py-1.5 pl-4 pr-2 font-mono text-[11px] text-[#a1a1aa] tabular-nums">
                         {idx + 1}
@@ -497,7 +497,7 @@ export function SqlWorkbenchPage({
                             } ${
                               val === null || val === undefined
                                 ? "text-[#a1a1aa]"
-                                : "text-[#09090b] dark:text-[#fafafa]"
+                                : "text-[#09090b] dark:text-[#e6edf3]"
                             }`}
                             title={val === null || val === undefined ? "" : String(val)}
                           >
@@ -510,7 +510,7 @@ export function SqlWorkbenchPage({
                 </tbody>
               </table>
               {result.rowCount > 1000 && (
-                <div className="border-t border-[#e4e4e7] dark:border-[#27272a] px-4 py-2 text-center font-mono text-[11px] text-[#71717a]">
+                <div className="border-t border-[#e4e4e7] dark:border-[#2a323f] px-4 py-2 text-center font-mono text-[11px] text-[#71717a]">
                   表格仅渲染前 1,000 行，导出 CSV / JSON 可获取全部 {formatNumber(result.rowCount)} 行。
                 </div>
               )}

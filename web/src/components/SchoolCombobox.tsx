@@ -85,7 +85,7 @@ export function SchoolCombobox({ value, exact, schools, onChange, onSubmit }: Pr
             }
           }}
           placeholder="学校（38,880 所自动补全或模糊关键词）"
-          className="h-10 w-full rounded-lg border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] pl-9 pr-16 text-sm text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:border-[#18181b] dark:focus:border-[#fafafa] focus:outline-none transition-colors"
+          className="h-10 w-full rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#0d1117] pl-9 pr-16 text-sm text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] dark:placeholder:text-[#6e7681] focus:border-[#18181b] dark:focus:border-[#58a6ff] focus:outline-none transition-colors"
         />
         <div className="absolute right-2 flex items-center gap-1">
           {value && (
@@ -96,8 +96,8 @@ export function SchoolCombobox({ value, exact, schools, onChange, onSubmit }: Pr
                 title={exact ? "当前：精确匹配校名，点击切为模糊包含" : "当前：模糊包含，点击切为精确匹配"}
                 className={`rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors ${
                   exact
-                    ? "bg-[#18181b] text-white dark:bg-[#fafafa] dark:text-[#09090b]"
-                    : "bg-[#f4f4f5] text-[#52525b] dark:bg-[#27272a] dark:text-[#a1a1aa]"
+                    ? "bg-[#18181b] text-white dark:bg-[#2f81f7]/25 dark:text-[#79c0ff]"
+                    : "bg-[#f4f4f5] text-[#52525b] dark:bg-[#212833] dark:text-[#8b949e]"
                 }`}
               >
                 {exact ? "精确" : "包含"}
@@ -108,7 +108,7 @@ export function SchoolCombobox({ value, exact, schools, onChange, onSubmit }: Pr
                   onChange("", false);
                   setOpen(false);
                 }}
-                className="rounded p-0.5 text-[#71717a] hover:bg-[#f4f4f5] dark:hover:bg-[#27272a] hover:text-[#09090b] dark:hover:text-[#fafafa]"
+                className="rounded p-0.5 text-[#71717a] dark:text-[#8b949e] hover:bg-[#f4f4f5] dark:hover:bg-[#212833] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
                 aria-label="清空学校"
               >
                 <X className="h-3.5 w-3.5" />
@@ -119,8 +119,8 @@ export function SchoolCombobox({ value, exact, schools, onChange, onSubmit }: Pr
       </div>
 
       {open && suggestions.length > 0 && (
-        <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-40 max-h-72 overflow-y-auto rounded-lg border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] p-1 shadow-lg">
-          <div className="px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-[#71717a]">
+        <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-40 max-h-72 overflow-y-auto rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-1 shadow-lg dark:shadow-black/50">
+          <div className="px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-[#71717a] dark:text-[#8b949e]">
             {value.trim() ? "匹配学校（Enter 精确选中）" : "记录数最多学校"}
           </div>
           {suggestions.map((item, idx) => (
@@ -135,12 +135,12 @@ export function SchoolCombobox({ value, exact, schools, onChange, onSubmit }: Pr
               }}
               className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs transition-colors ${
                 idx === activeIdx
-                  ? "bg-[#f4f4f5] dark:bg-[#27272a] text-[#09090b] dark:text-[#fafafa]"
-                  : "text-[#3f3f46] dark:text-[#d4d4d8]"
+                  ? "bg-[#f4f4f5] dark:bg-[#212833] text-[#09090b] dark:text-[#e6edf3]"
+                  : "text-[#3f3f46] dark:text-[#b1bac4]"
               }`}
             >
               <span className="truncate pr-2 font-medium">{item[0]}</span>
-              <span className="flex shrink-0 items-center gap-2 text-[11px] text-[#71717a] tabular-nums">
+              <span className="flex shrink-0 items-center gap-2 text-[11px] text-[#71717a] dark:text-[#8b949e] tabular-nums">
                 {item[2] && <span>{item[2]}</span>}
                 <span className="font-mono">{formatNumber(item[1])}</span>
               </span>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type {
   EngineStatus,
+  EntityTarget,
   ManifestData,
   NavTab,
   NoticeItem,
@@ -8,6 +9,7 @@ import type {
   RecordRow,
   SchoolTuple,
   SearchFilters,
+  SubjectId,
 } from "./types/data";
 import { columnarEngine } from "./lib/columnarEngine";
 import { sqlEngine } from "./lib/sqlEngine";
@@ -24,6 +26,8 @@ import { RankingsPage } from "./pages/RankingsPage";
 import { NoticesPage } from "./pages/NoticesPage";
 import { SqlWorkbenchPage } from "./pages/SqlWorkbenchPage";
 import { StatsPage } from "./pages/StatsPage";
+import { SchoolEntityPage } from "./pages/SchoolEntityPage";
+import { PersonEntityPage } from "./pages/PersonEntityPage";
 
 function getInitialTab(): NavTab {
   const t = new URLSearchParams(window.location.search).get("tab");
@@ -31,8 +35,31 @@ function getInitialTab(): NavTab {
   return "search";
 }
 
+function getInitialEntity(): EntityTarget | null {
+  const p = new URLSearchParams(window.location.search);
+  const type = p.get("entity");
+  if (type === "school") {
+    const school = p.get("eSchool");
+    if (school) {
+      return { type: "school", school, region: p.get("eRegion") || undefined };
+    }
+  } else if (type === "person") {
+    const name = p.get("eName");
+    if (name) {
+      return {
+        type: "person",
+        name,
+        focusSchool: p.get("eSchool") || undefined,
+        focusRegion: p.get("eRegion") || undefined,
+      };
+    }
+  }
+  return null;
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>(getInitialTab);
+  const [entityTarget, setEntityTarget] = useState<EntityTarget | null>(getInitialEntity);
   const [dark, setDark] = useState<boolean>(() => {
     const saved = localStorage.getItem("olympiad-theme");
     if (saved === "dark") return true;
@@ -109,7 +136,7 @@ export default function App() {
     };
   }, [bootNonce]);
 
-  // Lazy-load notices.json & rankings.json only when those tabs are visited
+  // Lazy-load notices.json & rankings.json when needed (rankings also useful on entity pages)
   useEffect(() => {
     if (!manifest) return;
     let cancelled = false;
@@ -122,7 +149,7 @@ export default function App() {
         })
         .catch(() => {});
     }
-    if (activeTab === "rankings" && !rankings) {
+    if ((activeTab === "rankings" || entityTarget !== null) && !rankings) {
       fetch(`${base}data/meta/rankings.json?v=${encodeURIComponent(manifest.version)}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
@@ -133,7 +160,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [activeTab, manifest, notices.length, rankings]);
+  }, [activeTab, entityTarget, manifest, notices.length, rankings]);
 
   const handleRetryBoot = useCallback(() => {
     sqlEngine.reset();
@@ -142,31 +169,60 @@ export default function App() {
     });
   }, []);
 
-  // Sync filters & tab to URL query string
+  // Sync filters, tab & entity page to URL query string
   useEffect(() => {
-    const params = activeTab === "search" ? filtersToSearchParams(filters) : new URLSearchParams();
-    if (activeTab !== "search") params.set("tab", activeTab);
+    let params: URLSearchParams;
+    if (entityTarget) {
+      params = new URLSearchParams();
+      params.set("entity", entityTarget.type);
+      if (entityTarget.type === "school") {
+        params.set("eSchool", entityTarget.school);
+        if (entityTarget.region) params.set("eRegion", entityTarget.region);
+      } else {
+        params.set("eName", entityTarget.name);
+        if (entityTarget.focusSchool) params.set("eSchool", entityTarget.focusSchool);
+        if (entityTarget.focusRegion) params.set("eRegion", entityTarget.focusRegion);
+      }
+      if (activeTab !== "search") params.set("tab", activeTab);
+    } else {
+      params = activeTab === "search" ? filtersToSearchParams(filters) : new URLSearchParams();
+      if (activeTab !== "search") params.set("tab", activeTab);
+    }
     const qs = params.toString();
     const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
     window.history.replaceState(null, "", nextUrl);
-  }, [activeTab, filters]);
+  }, [activeTab, entityTarget, filters]);
+
+  const handleTabChange = useCallback((tab: NavTab) => {
+    setEntityTarget(null);
+    setActiveTab(tab);
+  }, []);
+
+  const handleOpenEntity = useCallback((target: EntityTarget) => {
+    setEntityTarget(target);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   const handleOpenSql = useCallback((generatedSql: string) => {
+    setEntityTarget(null);
     setSqlText(generatedSql);
     setActiveTab("sql");
   }, []);
 
   const handleFilterByPerson = useCallback((name: string) => {
+    setEntityTarget(null);
     setFilters({ ...DEFAULT_FILTERS, name, nameMode: "exact" });
     setActiveTab("search");
   }, []);
 
   const handleFilterBySchool = useCallback((school: string) => {
+    setEntityTarget(null);
     setFilters({ ...DEFAULT_FILTERS, school, schoolExact: true });
     setActiveTab("search");
   }, []);
 
   const handleSearchSchools = useCallback((schoolNames: string[]) => {
+    setEntityTarget(null);
     if (schoolNames.length === 1) {
       setFilters({ ...DEFAULT_FILTERS, school: schoolNames[0], schoolExact: true });
     } else {
@@ -176,6 +232,7 @@ export default function App() {
   }, []);
 
   const handleSearchPersonFromGraph = useCallback((name: string, schoolNames?: string[]) => {
+    setEntityTarget(null);
     setFilters({
       ...DEFAULT_FILTERS,
       name,
@@ -186,66 +243,114 @@ export default function App() {
   }, []);
 
   const handleJumpRegion = useCallback((region: string) => {
+    setEntityTarget(null);
     setFilters({ ...DEFAULT_FILTERS, regions: [region] });
+    setActiveTab("search");
+  }, []);
+
+  const handleJumpSubjectYear = useCallback((subject: SubjectId | null, year: number) => {
+    setEntityTarget(null);
+    setFilters({
+      ...DEFAULT_FILTERS,
+      subjects: subject ? [subject] : [],
+      yearMin: String(year),
+      yearMax: String(year),
+    });
     setActiveTab("search");
   }, []);
 
   return (
     <Layout
       activeTab={activeTab}
-      onTabChange={setActiveTab}
+      onTabChange={handleTabChange}
       engineStatus={engineStatus}
       onRetryBoot={handleRetryBoot}
       manifest={manifest}
       dark={dark}
       onToggleDark={() => setDark((d) => !d)}
     >
-      {activeTab === "search" && (
-        <SearchPage
-          manifest={manifest}
+      {entityTarget?.type === "school" ? (
+        <SchoolEntityPage
+          school={entityTarget.school}
+          region={entityTarget.region}
           schools={schools}
-          engineStatus={engineStatus}
-          onRetryBoot={handleRetryBoot}
-          filters={filters}
-          onFiltersChange={setFilters}
-          onOpenSql={handleOpenSql}
-          onSelectRecord={setSelectedRecord}
-          onOpenGraph={setGraphTarget}
-        />
-      )}
-
-      {activeTab === "rankings" && (
-        <RankingsPage
           rankings={rankings}
-          onJumpSchool={handleFilterBySchool}
-          onJumpPerson={handleSearchPersonFromGraph}
-          onOpenGraph={setGraphTarget}
-        />
-      )}
-
-      {activeTab === "notices" && (
-        <NoticesPage
-          notices={notices}
-          engineStatus={engineStatus}
-          onSelectRecord={setSelectedRecord}
-        />
-      )}
-
-      {activeTab === "sql" && (
-        <SqlWorkbenchPage
           engineStatus={engineStatus}
           onRetryBoot={handleRetryBoot}
-          initialSql={sqlText}
-          onSqlChange={setSqlText}
+          onBack={() => setEntityTarget(null)}
+          onOpenEntity={handleOpenEntity}
+          onOpenGraph={setGraphTarget}
+          onSearchSchools={handleSearchSchools}
+          onSelectRecord={setSelectedRecord}
         />
-      )}
+      ) : entityTarget?.type === "person" ? (
+        <PersonEntityPage
+          name={entityTarget.name}
+          focusSchool={entityTarget.focusSchool}
+          focusRegion={entityTarget.focusRegion}
+          rankings={rankings}
+          engineStatus={engineStatus}
+          onRetryBoot={handleRetryBoot}
+          onBack={() => setEntityTarget(null)}
+          onOpenEntity={handleOpenEntity}
+          onOpenGraph={setGraphTarget}
+          onSearchPerson={handleSearchPersonFromGraph}
+          onSelectRecord={setSelectedRecord}
+        />
+      ) : (
+        <>
+          {activeTab === "search" && (
+            <SearchPage
+              manifest={manifest}
+              schools={schools}
+              engineStatus={engineStatus}
+              onRetryBoot={handleRetryBoot}
+              filters={filters}
+              onFiltersChange={setFilters}
+              onOpenSql={handleOpenSql}
+              onSelectRecord={setSelectedRecord}
+              onOpenGraph={setGraphTarget}
+              onOpenEntity={handleOpenEntity}
+            />
+          )}
 
-      {activeTab === "stats" && (
-        <StatsPage
-          manifest={manifest}
-          onJumpRegion={handleJumpRegion}
-          onJumpSchool={handleFilterBySchool}
-        />
+          {activeTab === "rankings" && (
+            <RankingsPage
+              rankings={rankings}
+              onJumpSchool={handleFilterBySchool}
+              onJumpPerson={handleSearchPersonFromGraph}
+              onOpenGraph={setGraphTarget}
+              onOpenEntity={handleOpenEntity}
+            />
+          )}
+
+          {activeTab === "notices" && (
+            <NoticesPage
+              notices={notices}
+              engineStatus={engineStatus}
+              onSelectRecord={setSelectedRecord}
+            />
+          )}
+
+          {activeTab === "sql" && (
+            <SqlWorkbenchPage
+              engineStatus={engineStatus}
+              onRetryBoot={handleRetryBoot}
+              initialSql={sqlText}
+              onSqlChange={setSqlText}
+            />
+          )}
+
+          {activeTab === "stats" && (
+            <StatsPage
+              manifest={manifest}
+              engineStatus={engineStatus}
+              onJumpRegion={handleJumpRegion}
+              onJumpSubjectYear={handleJumpSubjectYear}
+              onOpenEntity={handleOpenEntity}
+            />
+          )}
+        </>
       )}
 
       <ProvenanceDrawer
@@ -254,6 +359,7 @@ export default function App() {
         onFilterByPerson={handleFilterByPerson}
         onFilterBySchool={handleFilterBySchool}
         onOpenGraph={setGraphTarget}
+        onOpenEntity={handleOpenEntity}
       />
 
       <EntityGraphModal
@@ -264,6 +370,7 @@ export default function App() {
         onChangeTarget={setGraphTarget}
         onSearchSchools={handleSearchSchools}
         onSearchPerson={handleSearchPersonFromGraph}
+        onOpenEntity={handleOpenEntity}
       />
     </Layout>
   );

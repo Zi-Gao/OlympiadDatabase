@@ -81,6 +81,44 @@ export function scorePersonCluster(
   };
 }
 
+export interface ScoringEventDetail {
+  key: string;
+  subject: SubjectId;
+  year: number | null;
+  series: string | null;
+  stage: string | null;
+  result: string | null;
+  awardLevel: number | null;
+  points: number;
+  record: RecordRow;
+}
+
+/** Return deduplicated scoring events for a person cluster, sorted by points desc then year desc. */
+export function getPersonScoringBreakdown(cluster: PersonCluster): ScoringEventDetail[] {
+  const map = new Map<string, ScoringEventDetail>();
+  for (const r of cluster.records as RecordRow[]) {
+    const pts = computeBasePoints(r.series, r.stage, r.award_level);
+    const key = `${r.subject}::${r.year ?? ""}::${r.series ?? ""}::${r.stage ?? ""}`;
+    const prev = map.get(key);
+    if (!prev || pts > prev.points) {
+      map.set(key, {
+        key,
+        subject: r.subject,
+        year: r.year,
+        series: r.series,
+        stage: r.stage,
+        result: r.result,
+        awardLevel: r.award_level,
+        points: pts,
+        record: r,
+      });
+    }
+  }
+  return Array.from(map.values()).sort(
+    (a, b) => b.points - a.points || (b.year ?? 0) - (a.year ?? 0)
+  );
+}
+
 /** Dynamically compute a school's decayed score for any decay factor lambda. */
 export function computeSchoolDecayed(
   item: SchoolRankingItem,

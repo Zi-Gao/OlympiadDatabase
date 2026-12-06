@@ -71,8 +71,8 @@ export function MultiSelectPopover({
         onClick={() => setOpen((o) => !o)}
         className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors ${
           selected.length > 0
-            ? "border-[#18181b] bg-[#18181b] text-[#fafafa] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#09090b]"
-            : "border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] text-[#3f3f46] dark:text-[#d4d4d8] hover:border-[#a1a1aa] dark:hover:border-[#52525b]"
+            ? "border-[#18181b] bg-[#18181b] text-[#fafafa] dark:border-[#388bfd]/50 dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
+            : "border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] text-[#3f3f46] dark:text-[#b1bac4] hover:border-[#a1a1aa] dark:hover:border-[#484f58] dark:hover:text-[#e6edf3]"
         }`}
       >
         <span className="max-w-[130px] truncate">{summary}</span>
@@ -91,27 +91,27 @@ export function MultiSelectPopover({
 
       {open && (
         <div
-          className={`absolute top-[calc(100%+4px)] z-40 w-64 rounded-lg border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] p-1.5 shadow-lg ${
+          className={`absolute top-[calc(100%+4px)] z-40 w-64 rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-1.5 shadow-lg dark:shadow-black/50 ${
             align === "right" ? "right-0" : "left-0"
           }`}
         >
           {searchable && (
             <div className="relative mb-1.5">
-              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#71717a]" />
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#71717a] dark:text-[#8b949e]" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={`筛选${label}…`}
                 autoFocus
-                className="h-7 w-full rounded border border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] pl-7 pr-2 text-xs text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:border-[#18181b] dark:focus:border-[#fafafa] focus:outline-none"
+                className="h-7 w-full rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] pl-7 pr-2 text-xs text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] dark:placeholder:text-[#6e7681] focus:border-[#18181b] dark:focus:border-[#58a6ff] focus:outline-none"
               />
             </div>
           )}
 
           <div className="max-h-60 overflow-y-auto space-y-0.5">
             {filtered.length === 0 ? (
-              <div className="px-2 py-4 text-center text-xs text-[#71717a]">无匹配项</div>
+              <div className="px-2 py-4 text-center text-xs text-[#71717a] dark:text-[#8b949e]">无匹配项</div>
             ) : (
               filtered.map((opt) => {
                 const checked = selected.includes(opt.value);
@@ -122,16 +122,16 @@ export function MultiSelectPopover({
                     onClick={() => toggle(opt.value)}
                     className={`flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-xs transition-colors ${
                       checked
-                        ? "bg-[#f4f4f5] dark:bg-[#27272a] text-[#09090b] dark:text-[#fafafa] font-medium"
-                        : "text-[#3f3f46] dark:text-[#d4d4d8] hover:bg-[#fafafa] dark:hover:bg-[#18181b]"
+                        ? "bg-[#f4f4f5] dark:bg-[#212833] text-[#09090b] dark:text-[#e6edf3] font-medium"
+                        : "text-[#3f3f46] dark:text-[#b1bac4] hover:bg-[#fafafa] dark:hover:bg-[#1c2330]"
                     }`}
                   >
                     <span className="flex items-center gap-2 truncate pr-2">
                       <span
                         className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border ${
                           checked
-                            ? "border-[#18181b] bg-[#18181b] text-white dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#09090b]"
-                            : "border-[#d4d4d8] dark:border-[#3f3f46]"
+                            ? "border-[#18181b] bg-[#18181b] text-white dark:border-[#58a6ff] dark:bg-[#2f81f7] dark:text-white"
+                            : "border-[#d4d4d8] dark:border-[#3b4454]"
                         }`}
                       >
                         {checked && <Check className="h-2.5 w-2.5 stroke-[3]" />}
@@ -139,7 +139,7 @@ export function MultiSelectPopover({
                       <span className="truncate">{opt.label}</span>
                     </span>
                     {opt.count !== undefined && (
-                      <span className="shrink-0 font-mono text-[11px] text-[#71717a] tabular-nums">
+                      <span className="shrink-0 font-mono text-[11px] text-[#71717a] dark:text-[#8b949e] tabular-nums">
                         {formatNumber(opt.count)}
                       </span>
                     )}
@@ -150,12 +150,12 @@ export function MultiSelectPopover({
           </div>
 
           {selected.length > 0 && (
-            <div className="mt-1.5 flex items-center justify-between border-t border-[#e4e4e7] dark:border-[#27272a] pt-1.5 px-1">
-              <span className="text-[11px] text-[#71717a]">已选 {selected.length} 项</span>
+            <div className="mt-1.5 flex items-center justify-between border-t border-[#e4e4e7] dark:border-[#2a323f] pt-1.5 px-1">
+              <span className="text-[11px] text-[#71717a] dark:text-[#8b949e]">已选 {selected.length} 项</span>
               <button
                 type="button"
                 onClick={() => onChange([])}
-                className="text-[11px] font-medium text-[#09090b] dark:text-[#fafafa] hover:underline"
+                className="text-[11px] font-medium text-[#09090b] dark:text-[#79c0ff] hover:underline"
               >
                 清空
               </button>

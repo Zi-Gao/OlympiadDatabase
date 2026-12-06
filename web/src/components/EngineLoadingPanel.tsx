@@ -28,11 +28,11 @@ function StepIcon({ status }: { status: BootStep["status"] }) {
   switch (status) {
     case "done":
       return (
-        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#18181b] dark:text-[#fafafa]" />
+        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#18181b] dark:text-emerald-400" />
       );
     case "active":
       return (
-        <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#18181b] dark:text-[#fafafa]" />
+        <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#18181b] dark:text-[#58a6ff]" />
       );
     case "error":
       return (
@@ -52,7 +52,7 @@ function StepIcon({ status }: { status: BootStep["status"] }) {
 function FileStatusBadge({ file }: { file: ParquetFileProgress }) {
   if (file.status === "done") {
     return (
-      <span className="inline-flex items-center gap-0.5 rounded bg-[#f4f4f5] dark:bg-[#27272a] px-1.5 py-0.5 font-mono text-[10px] text-[#3f3f46] dark:text-[#d4d4d8]">
+      <span className="inline-flex items-center gap-0.5 rounded bg-[#f4f4f5] dark:bg-[#212833] px-1.5 py-0.5 font-mono text-[10px] text-[#3f3f46] dark:text-[#b1bac4]">
         {file.fromCache && <HardDrive className="h-2.5 w-2.5" />}
         {file.fromCache ? "缓存" : "完成"}
       </span>
@@ -60,14 +60,14 @@ function FileStatusBadge({ file }: { file: ParquetFileProgress }) {
   }
   if (file.status === "downloading") {
     return (
-      <span className="inline-flex items-center gap-1 rounded bg-[#18181b] dark:bg-[#fafafa] px-1.5 py-0.5 font-mono text-[10px] text-[#fafafa] dark:text-[#09090b]">
+      <span className="inline-flex items-center gap-1 rounded bg-[#18181b] dark:bg-[#2f81f7]/25 px-1.5 py-0.5 font-mono text-[10px] text-[#fafafa] dark:text-[#79c0ff]">
         下载中
       </span>
     );
   }
   if (file.status === "registering") {
     return (
-      <span className="inline-flex items-center gap-1 rounded border border-[#18181b] dark:border-[#fafafa] px-1.5 py-0.5 font-mono text-[10px] text-[#18181b] dark:text-[#fafafa]">
+      <span className="inline-flex items-center gap-1 rounded border border-[#18181b] dark:border-[#58a6ff] px-1.5 py-0.5 font-mono text-[10px] text-[#18181b] dark:text-[#79c0ff]">
         注册中
       </span>
     );
@@ -190,7 +190,7 @@ export function EngineLoadingPanel({
       className={
         isPopover
           ? "space-y-3 text-left"
-          : "rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] p-5 sm:p-6 space-y-4 text-left"
+          : "rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-5 sm:p-6 space-y-4 text-left"
       }
     >
       {/* Header summary */}
@@ -198,13 +198,13 @@ export function EngineLoadingPanel({
         <div className="space-y-0.5 min-w-0">
           <div className="flex items-center gap-2">
             {engineStatus.phase === "ready" ? (
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#18181b] dark:text-[#fafafa]" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#18181b] dark:text-[#e6edf3]" />
             ) : engineStatus.phase === "error" ? (
               <AlertCircle className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
             ) : (
-              <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#18181b] dark:text-[#fafafa]" />
+              <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#18181b] dark:text-[#e6edf3]" />
             )}
-            <h3 className="text-xs sm:text-sm font-semibold text-[#09090b] dark:text-[#fafafa] truncate">
+            <h3 className="text-xs sm:text-sm font-semibold text-[#09090b] dark:text-[#e6edf3] truncate">
               {engineStatus.message}
             </h3>
           </div>
@@ -220,7 +220,7 @@ export function EngineLoadingPanel({
           <button
             type="button"
             onClick={handleCopyDiagnostics}
-            className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#18181b] px-2 text-[11px] font-medium text-[#52525b] dark:text-[#a1a1aa] hover:border-[#18181b] dark:hover:border-[#fafafa] hover:text-[#09090b] dark:hover:text-[#fafafa] transition-colors"
+            className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#1c2330] px-2 text-[11px] font-medium text-[#52525b] dark:text-[#8b949e] hover:border-[#18181b] dark:hover:border-[#58a6ff] hover:text-[#09090b] dark:hover:text-[#e6edf3] transition-colors"
             title="复制加载诊断报告"
           >
             {copied ? (
@@ -239,7 +239,7 @@ export function EngineLoadingPanel({
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex h-7 items-center gap-1 rounded-md bg-[#18181b] dark:bg-[#fafafa] px-2.5 text-[11px] font-medium text-[#fafafa] dark:text-[#09090b] hover:opacity-90 transition-opacity"
+              className="inline-flex h-7 items-center gap-1 rounded-md bg-[#18181b] dark:bg-[#2f81f7] px-2.5 text-[11px] font-medium text-[#fafafa] dark:text-white hover:opacity-90 transition-opacity"
             >
               <RefreshCw className="h-3 w-3" />
               <span>重试</span>
@@ -249,12 +249,12 @@ export function EngineLoadingPanel({
       </div>
 
       {/* Overall progress bar */}
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#f4f4f5] dark:bg-[#27272a]">
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#f4f4f5] dark:bg-[#212833]">
         <div
           className={`h-full transition-all duration-200 ${
             engineStatus.phase === "error"
               ? "bg-red-500 dark:bg-red-400"
-              : "bg-[#18181b] dark:bg-[#fafafa]"
+              : "bg-[#18181b] dark:bg-[#58a6ff]"
           }`}
           style={{ width: `${Math.max(3, engineStatus.overallPercent)}%` }}
         />
@@ -290,7 +290,7 @@ export function EngineLoadingPanel({
       )}
 
       {/* Step-by-step pipeline */}
-      <div className="rounded-lg border border-[#f4f4f5] dark:border-[#1f1f23] bg-[#fafafa]/70 dark:bg-[#09090b]/50 divide-y divide-[#f4f4f5] dark:divide-[#1f1f23]">
+      <div className="rounded-lg border border-[#f4f4f5] dark:border-[#1f2630] bg-[#fafafa]/70 dark:bg-[#0d1117]/50 divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
         {engineStatus.steps.map((step, idx) => {
           const stepElapsed =
             step.elapsedMs !== undefined
@@ -312,7 +312,7 @@ export function EngineLoadingPanel({
               key={step.id}
               className={`px-3 py-2 transition-colors ${
                 step.status === "active"
-                  ? "bg-white dark:bg-[#18181b]/90"
+                  ? "bg-white dark:bg-[#1c2330]/90"
                   : ""
               }`}
             >
@@ -325,9 +325,9 @@ export function EngineLoadingPanel({
                   <span
                     className={`truncate ${
                       step.status === "active"
-                        ? "font-medium text-[#09090b] dark:text-[#fafafa]"
+                        ? "font-medium text-[#09090b] dark:text-[#e6edf3]"
                         : step.status === "done"
-                          ? "text-[#3f3f46] dark:text-[#d4d4d8]"
+                          ? "text-[#3f3f46] dark:text-[#b1bac4]"
                           : step.status === "error"
                             ? "font-medium text-red-700 dark:text-red-300"
                             : "text-[#a1a1aa] dark:text-[#52525b]"
@@ -340,7 +340,7 @@ export function EngineLoadingPanel({
                 <span
                   className={`shrink-0 font-mono text-[11px] tabular-nums ${
                     step.status === "active"
-                      ? "font-medium text-[#09090b] dark:text-[#fafafa]"
+                      ? "font-medium text-[#09090b] dark:text-[#e6edf3]"
                       : step.status === "error"
                         ? "text-red-600 dark:text-red-400"
                         : "text-[#71717a]"
@@ -351,7 +351,7 @@ export function EngineLoadingPanel({
               </div>
 
               {(step.detail || step.error) && (
-                <div className="mt-1 pl-7 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#71717a] dark:text-[#a1a1aa]">
+                <div className="mt-1 pl-7 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">
                   <span className="truncate" title={step.error || step.detail}>
                     {step.error ? `失败: ${step.error}` : step.detail}
                   </span>
@@ -360,9 +360,9 @@ export function EngineLoadingPanel({
 
               {stepPct !== null && step.id !== "parquet" && (
                 <div className="mt-1.5 pl-7">
-                  <div className="h-1 w-full overflow-hidden rounded-full bg-[#e4e4e7] dark:bg-[#27272a]">
+                  <div className="h-1 w-full overflow-hidden rounded-full bg-[#e4e4e7] dark:bg-[#212833]">
                     <div
-                      className="h-full bg-[#18181b] dark:bg-[#fafafa] transition-all duration-150"
+                      className="h-full bg-[#18181b] dark:bg-[#2f81f7] transition-all duration-150"
                       style={{ width: `${Math.max(2, stepPct)}%` }}
                     />
                   </div>
@@ -379,7 +379,7 @@ export function EngineLoadingPanel({
           <button
             type="button"
             onClick={() => setShowFiles((v) => !v)}
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#52525b] dark:text-[#a1a1aa] hover:text-[#09090b] dark:hover:text-[#fafafa]"
+            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#52525b] dark:text-[#8b949e] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
           >
             {showFiles ? (
               <ChevronDown className="h-3.5 w-3.5" />
@@ -422,13 +422,13 @@ export function EngineLoadingPanel({
                       file.status === "error"
                         ? "border-red-300 dark:border-red-800 bg-red-50/40 dark:bg-red-950/20"
                         : file.status === "downloading" || file.status === "registering"
-                          ? "border-[#18181b]/40 dark:border-[#fafafa]/40 bg-white dark:bg-[#18181b]"
-                          : "border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa]/60 dark:bg-[#09090b]/40"
+                          ? "border-[#18181b]/40 dark:border-[#fafafa]/40 bg-white dark:bg-[#1c2330]"
+                          : "border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa]/60 dark:bg-[#0d1117]/40"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="text-xs font-medium text-[#09090b] dark:text-[#fafafa]">
+                        <span className="text-xs font-medium text-[#09090b] dark:text-[#e6edf3]">
                           {file.label}
                         </span>
                         <span className="ml-1.5 font-mono text-[10px] text-[#71717a] truncate">
@@ -451,12 +451,12 @@ export function EngineLoadingPanel({
                       {fileElapsed && <span>{fileElapsed}</span>}
                     </div>
 
-                    <div className="h-1 w-full overflow-hidden rounded-full bg-[#e4e4e7] dark:bg-[#27272a]">
+                    <div className="h-1 w-full overflow-hidden rounded-full bg-[#e4e4e7] dark:bg-[#212833]">
                       <div
                         className={`h-full transition-all duration-150 ${
                           file.status === "error"
                             ? "bg-red-500"
-                            : "bg-[#18181b] dark:bg-[#fafafa]"
+                            : "bg-[#18181b] dark:bg-[#2f81f7]"
                         }`}
                         style={{ width: `${pct}%` }}
                       />
@@ -475,7 +475,7 @@ export function EngineLoadingPanel({
           <button
             type="button"
             onClick={() => setShowLogs((v) => !v)}
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#52525b] dark:text-[#a1a1aa] hover:text-[#09090b] dark:hover:text-[#fafafa]"
+            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#52525b] dark:text-[#8b949e] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
           >
             {showLogs ? (
               <ChevronDown className="h-3.5 w-3.5" />
@@ -486,7 +486,7 @@ export function EngineLoadingPanel({
           </button>
 
           {showLogs && (
-            <div className="max-h-40 overflow-y-auto rounded-lg border border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] p-2.5 font-mono text-[11px] leading-relaxed space-y-0.5">
+            <div className="max-h-40 overflow-y-auto rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] p-2.5 font-mono text-[11px] leading-relaxed space-y-0.5">
               {engineStatus.logs.map((entry, i) => (
                 <div
                   key={i}
@@ -495,7 +495,7 @@ export function EngineLoadingPanel({
                       ? "text-red-600 dark:text-red-400"
                       : entry.level === "warn"
                         ? "text-amber-700 dark:text-amber-300"
-                        : "text-[#52525b] dark:text-[#a1a1aa]"
+                        : "text-[#52525b] dark:text-[#8b949e]"
                   }`}
                 >
                   <span className="shrink-0 text-[#a1a1aa] dark:text-[#52525b] tabular-nums">

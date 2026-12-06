@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type {
   EngineStatus,
+  EntityTarget,
   ManifestData,
   NameMatchMode,
   RecordRow,
@@ -57,6 +58,7 @@ interface Props {
   onOpenSql: (sql: string) => void;
   onSelectRecord: (record: RecordRow) => void;
   onOpenGraph: (target: GraphTarget) => void;
+  onOpenEntity: (target: EntityTarget) => void;
 }
 
 const NAME_MODES: { value: NameMatchMode; label: string }[] = [
@@ -83,11 +85,12 @@ export function SearchPage({
   onOpenSql,
   onSelectRecord,
   onOpenGraph,
+  onOpenEntity,
 }: Props) {
   const [showAdvanced, setShowAdvanced] = useState(
     () => countAdvancedFilters(filters) > 0
   );
-  const [viewMode, setViewMode] = useState<"table" | "timeline">("table");
+  const [viewMode, setViewMode] = useState<"timeline" | "table">("timeline");
   const [rows, setRows] = useState<RecordRow[]>([]);
   const [totalCount, setTotalCount] = useState<number | null>(null);
   const [elapsedMs, setElapsedMs] = useState<number | null>(null);
@@ -253,7 +256,7 @@ export function SearchPage({
   return (
     <div className="space-y-4">
       {/* Compact Search & Filter Panel */}
-      <section className="rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] p-4 space-y-3">
+      <section className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-4 space-y-3">
         {/* Tier 1: Primary person / school / code bar */}
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
           {/* Name input with mode selector */}
@@ -265,9 +268,9 @@ export function SearchPage({
               value={filters.name}
               onChange={(e) => update({ name: e.target.value })}
               placeholder="姓名查找…（按 / 或 ⌘K 聚焦）"
-              className="h-10 w-full rounded-lg border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] pl-9 pr-32 text-sm text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:border-[#18181b] dark:focus:border-[#fafafa] focus:outline-none transition-colors"
+              className="h-10 w-full rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] pl-9 pr-32 text-sm text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] focus:border-[#18181b] dark:focus:border-[#58a6ff] focus:outline-none transition-colors"
             />
-            <div className="absolute right-1.5 top-1.5 flex items-center gap-0.5 rounded-md bg-[#f4f4f5] dark:bg-[#18181b] p-0.5">
+            <div className="absolute right-1.5 top-1.5 flex items-center gap-0.5 rounded-md bg-[#f4f4f5] dark:bg-[#1c2330] p-0.5">
               {NAME_MODES.map((m) => (
                 <button
                   key={m.value}
@@ -275,8 +278,8 @@ export function SearchPage({
                   onClick={() => update({ nameMode: m.value })}
                   className={`rounded px-1.5 py-1 text-[10px] font-medium transition-colors ${
                     filters.nameMode === m.value
-                      ? "bg-[#18181b] text-white dark:bg-[#fafafa] dark:text-[#09090b]"
-                      : "text-[#71717a] hover:text-[#09090b] dark:hover:text-[#fafafa]"
+                      ? "bg-[#18181b] text-white dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
+                      : "text-[#71717a] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
                   }`}
                 >
                   {m.label}
@@ -301,13 +304,13 @@ export function SearchPage({
               value={filters.participantCode}
               onChange={(e) => update({ participantCode: e.target.value })}
               placeholder="准考证号 / 编号"
-              className="h-10 w-full rounded-lg border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] pl-9 pr-7 font-mono text-xs text-[#09090b] dark:text-[#fafafa] placeholder:font-sans placeholder:text-sm placeholder:text-[#a1a1aa] focus:border-[#18181b] dark:focus:border-[#fafafa] focus:outline-none transition-colors"
+              className="h-10 w-full rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] pl-9 pr-7 font-mono text-xs text-[#09090b] dark:text-[#e6edf3] placeholder:font-sans placeholder:text-sm placeholder:text-[#a1a1aa] focus:border-[#18181b] dark:focus:border-[#58a6ff] focus:outline-none transition-colors"
             />
             {filters.participantCode && (
               <button
                 type="button"
                 onClick={() => update({ participantCode: "" })}
-                className="absolute right-2 top-2.5 rounded p-0.5 text-[#71717a] hover:text-[#09090b] dark:hover:text-[#fafafa]"
+                className="absolute right-2 top-2.5 rounded p-0.5 text-[#71717a] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -317,7 +320,7 @@ export function SearchPage({
 
         {/* Merged multi-school chips from Entity Relation Graph */}
         {filters.schools.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] px-3 py-2 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-3 py-2 text-xs">
             <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#71717a]">
               <GitFork className="h-3 w-3" />
               合并检索学校：
@@ -342,7 +345,7 @@ export function SearchPage({
             <button
               type="button"
               onClick={() => update({ schools: [] })}
-              className="ml-auto text-[11px] text-[#71717a] hover:text-[#09090b] dark:hover:text-[#fafafa]"
+              className="ml-auto text-[11px] text-[#71717a] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
             >
               清空合并
             </button>
@@ -352,7 +355,7 @@ export function SearchPage({
         {/* Tier 2: Quick Filter Strip */}
         <div className="flex flex-wrap items-center gap-2 pt-0.5">
           {/* Subject Pills */}
-          <div className="inline-flex items-center rounded-md border border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] p-0.5">
+          <div className="inline-flex items-center rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] p-0.5">
             {SUBJECT_LIST.map((s) => {
               const selected = filters.subjects.includes(s.id);
               return (
@@ -362,8 +365,8 @@ export function SearchPage({
                   onClick={() => toggleSubject(s.id)}
                   className={`rounded px-2.5 py-1 text-xs font-medium transition-colors ${
                     selected
-                      ? "bg-[#18181b] text-[#fafafa] dark:bg-[#fafafa] dark:text-[#09090b]"
-                      : "text-[#52525b] dark:text-[#a1a1aa] hover:text-[#09090b] dark:hover:text-[#fafafa]"
+                      ? "bg-[#18181b] text-[#fafafa] dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
+                      : "text-[#52525b] dark:text-[#8b949e] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
                   }`}
                 >
                   {s.label}
@@ -373,7 +376,7 @@ export function SearchPage({
           </div>
 
           {/* Year Range */}
-          <div className="inline-flex h-8 items-center gap-1 rounded-md border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] px-2 text-xs">
+          <div className="inline-flex h-8 items-center gap-1 rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2 text-xs">
             <span className="text-[#71717a]">年份</span>
             <input
               type="number"
@@ -382,7 +385,7 @@ export function SearchPage({
               value={filters.yearMin}
               onChange={(e) => update({ yearMin: e.target.value })}
               placeholder="1956"
-              className="w-12 bg-transparent text-center font-mono text-xs text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:outline-none tabular-nums"
+              className="w-12 bg-transparent text-center font-mono text-xs text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] focus:outline-none tabular-nums"
             />
             <span className="text-[#a1a1aa]">–</span>
             <input
@@ -392,19 +395,19 @@ export function SearchPage({
               value={filters.yearMax}
               onChange={(e) => update({ yearMax: e.target.value })}
               placeholder="2027"
-              className="w-12 bg-transparent text-center font-mono text-xs text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:outline-none tabular-nums"
+              className="w-12 bg-transparent text-center font-mono text-xs text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] focus:outline-none tabular-nums"
             />
             <button
               type="button"
               onClick={() => update({ yearMin: "2024", yearMax: "2027" })}
-              className="ml-0.5 rounded bg-[#f4f4f5] dark:bg-[#27272a] px-1.5 py-0.5 text-[10px] text-[#52525b] dark:text-[#a1a1aa] hover:text-[#09090b] dark:hover:text-[#fafafa]"
+              className="ml-0.5 rounded bg-[#f4f4f5] dark:bg-[#212833] px-1.5 py-0.5 text-[10px] text-[#52525b] dark:text-[#8b949e] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
             >
               近3年
             </button>
             <button
               type="button"
               onClick={() => update({ yearMin: "2022", yearMax: "2027" })}
-              className="rounded bg-[#f4f4f5] dark:bg-[#27272a] px-1.5 py-0.5 text-[10px] text-[#52525b] dark:text-[#a1a1aa] hover:text-[#09090b] dark:hover:text-[#fafafa]"
+              className="rounded bg-[#f4f4f5] dark:bg-[#212833] px-1.5 py-0.5 text-[10px] text-[#52525b] dark:text-[#8b949e] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
             >
               近5年
             </button>
@@ -430,8 +433,8 @@ export function SearchPage({
             onClick={() => setShowAdvanced((v) => !v)}
             className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors ${
               showAdvanced || advCount > 0
-                ? "border-[#18181b] dark:border-[#fafafa] text-[#09090b] dark:text-[#fafafa] bg-[#f4f4f5] dark:bg-[#18181b]"
-                : "border-[#e4e4e7] dark:border-[#27272a] text-[#52525b] dark:text-[#a1a1aa] hover:border-[#a1a1aa] dark:hover:border-[#52525b]"
+                ? "border-[#18181b] dark:border-[#58a6ff] text-[#09090b] dark:text-[#e6edf3] bg-[#f4f4f5] dark:bg-[#1c2330]"
+                : "border-[#e4e4e7] dark:border-[#2a323f] text-[#52525b] dark:text-[#8b949e] hover:border-[#a1a1aa] dark:hover:border-[#52525b]"
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -447,7 +450,7 @@ export function SearchPage({
             <button
               type="button"
               onClick={() => onFiltersChange(DEFAULT_FILTERS)}
-              className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-xs text-[#71717a] hover:bg-[#f4f4f5] dark:hover:bg-[#18181b] hover:text-[#09090b] dark:hover:text-[#fafafa]"
+              className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-xs text-[#71717a] hover:bg-[#f4f4f5] dark:hover:bg-[#1c2330] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
             >
               <RotateCcw className="h-3 w-3" />
               <span>重置</span>
@@ -457,7 +460,7 @@ export function SearchPage({
 
         {/* Tier 3: Expandable Rich Advanced Selectors */}
         {showAdvanced && (
-          <div className="border-t border-[#e4e4e7] dark:border-[#27272a] pt-3 space-y-2.5">
+          <div className="border-t border-[#e4e4e7] dark:border-[#2a323f] pt-3 space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <MultiSelectPopover
                 label="赛事系列"
@@ -494,23 +497,23 @@ export function SearchPage({
                 value={filters.resultKeyword}
                 onChange={(e) => update({ resultKeyword: e.target.value })}
                 placeholder="奖项关键词（如 集训队 / 金牌 / 省一）"
-                className="h-8 rounded-md border border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] px-2.5 text-xs text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:border-[#18181b] dark:focus:border-[#fafafa] focus:outline-none"
+                className="h-8 rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2.5 text-xs text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] focus:border-[#18181b] dark:focus:border-[#58a6ff] focus:outline-none"
               />
               <input
                 type="text"
                 value={filters.grade}
                 onChange={(e) => update({ grade: e.target.value })}
                 placeholder="年级（如 高二 / 高三 / 初三）"
-                className="h-8 rounded-md border border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] px-2.5 text-xs text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:border-[#18181b] dark:focus:border-[#fafafa] focus:outline-none"
+                className="h-8 rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2.5 text-xs text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] focus:border-[#18181b] dark:focus:border-[#58a6ff] focus:outline-none"
               />
-              <div className="flex h-8 items-center gap-1 rounded-md border border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] px-2 text-xs">
+              <div className="flex h-8 items-center gap-1 rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2 text-xs">
                 <span className="text-[#71717a] shrink-0">分数</span>
                 <input
                   type="number"
                   value={filters.scoreMin}
                   onChange={(e) => update({ scoreMin: e.target.value })}
                   placeholder="最低"
-                  className="w-full bg-transparent font-mono text-xs text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:outline-none"
+                  className="w-full bg-transparent font-mono text-xs text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] focus:outline-none"
                 />
                 <span className="text-[#a1a1aa]">–</span>
                 <input
@@ -518,10 +521,10 @@ export function SearchPage({
                   value={filters.scoreMax}
                   onChange={(e) => update({ scoreMax: e.target.value })}
                   placeholder="最高"
-                  className="w-full bg-transparent font-mono text-xs text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:outline-none"
+                  className="w-full bg-transparent font-mono text-xs text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] focus:outline-none"
                 />
               </div>
-              <div className="flex h-8 items-center gap-1.5 rounded-md border border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] px-2 text-xs">
+              <div className="flex h-8 items-center gap-1.5 rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2 text-xs">
                 <span className="text-[#71717a] shrink-0">名次 ≤</span>
                 <input
                   type="number"
@@ -529,13 +532,13 @@ export function SearchPage({
                   value={filters.rankMax}
                   onChange={(e) => update({ rankMax: e.target.value })}
                   placeholder="如 50"
-                  className="w-full bg-transparent font-mono text-xs text-[#09090b] dark:text-[#fafafa] placeholder:text-[#a1a1aa] focus:outline-none"
+                  className="w-full bg-transparent font-mono text-xs text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] focus:outline-none"
                 />
               </div>
               <select
                 value={filters.sort}
                 onChange={(e) => update({ sort: e.target.value as SortKey })}
-                className="h-8 rounded-md border border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] px-2 text-xs text-[#09090b] dark:text-[#fafafa] focus:border-[#18181b] dark:focus:border-[#fafafa] focus:outline-none"
+                className="h-8 rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2 text-xs text-[#09090b] dark:text-[#e6edf3] focus:border-[#18181b] dark:focus:border-[#58a6ff] focus:outline-none"
               >
                 {SORT_OPTIONS.map((o) => (
                   <option key={o.value} value={o.value}>
@@ -550,7 +553,7 @@ export function SearchPage({
 
       {/* Toolbar above results */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-3 text-[#52525b] dark:text-[#a1a1aa]">
+        <div className="flex items-center gap-3 text-[#52525b] dark:text-[#8b949e]">
           {engineStatus.phase !== "ready" ? (
             <span className="font-mono">{engineStatus.message}</span>
           ) : loading ? (
@@ -558,7 +561,7 @@ export function SearchPage({
           ) : (
             <span className="tabular-nums">
               命中{" "}
-              <strong className="font-mono font-semibold text-[#09090b] dark:text-[#fafafa]">
+              <strong className="font-mono font-semibold text-[#09090b] dark:text-[#e6edf3]">
                 {formatNumber(totalCount)}
               </strong>{" "}
               条记录
@@ -573,37 +576,37 @@ export function SearchPage({
 
         <div className="flex items-center gap-2">
           {/* View mode segmented control */}
-          <div className="inline-flex rounded-md border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] p-0.5">
-            <button
-              type="button"
-              onClick={() => setViewMode("table")}
-              className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium transition-colors ${
-                viewMode === "table"
-                  ? "bg-[#18181b] text-[#fafafa] dark:bg-[#fafafa] dark:text-[#09090b]"
-                  : "text-[#52525b] dark:text-[#a1a1aa]"
-              }`}
-            >
-              <List className="h-3.5 w-3.5" />
-              <span>明细表</span>
-            </button>
+          <div className="inline-flex rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-0.5">
             <button
               type="button"
               onClick={() => setViewMode("timeline")}
               className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium transition-colors ${
                 viewMode === "timeline"
-                  ? "bg-[#18181b] text-[#fafafa] dark:bg-[#fafafa] dark:text-[#09090b]"
-                  : "text-[#52525b] dark:text-[#a1a1aa]"
+                  ? "bg-[#18181b] text-[#fafafa] dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
+                  : "text-[#52525b] dark:text-[#8b949e] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
               }`}
             >
               <Users className="h-3.5 w-3.5" />
               <span>人物履历</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("table")}
+              className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium transition-colors ${
+                viewMode === "table"
+                  ? "bg-[#18181b] text-[#fafafa] dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
+                  : "text-[#52525b] dark:text-[#8b949e] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
+              }`}
+            >
+              <List className="h-3.5 w-3.5" />
+              <span>明细表</span>
             </button>
           </div>
 
           <button
             type="button"
             onClick={() => onOpenSql(readableSql)}
-            className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] px-2.5 text-xs font-medium text-[#3f3f46] dark:text-[#d4d4d8] hover:border-[#18181b] dark:hover:border-[#fafafa] hover:text-[#09090b] dark:hover:text-[#fafafa] transition-colors"
+            className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2.5 text-xs font-medium text-[#3f3f46] dark:text-[#b1bac4] hover:border-[#18181b] dark:hover:border-[#58a6ff] hover:text-[#09090b] dark:hover:text-[#e6edf3] transition-colors"
           >
             <Terminal className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">在 SQL 中打开</span>
@@ -613,7 +616,7 @@ export function SearchPage({
             type="button"
             onClick={handleExportCsv}
             disabled={rows.length === 0}
-            className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] px-2.5 text-xs font-medium text-[#3f3f46] dark:text-[#d4d4d8] hover:border-[#18181b] dark:hover:border-[#fafafa] disabled:opacity-40 transition-colors"
+            className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2.5 text-xs font-medium text-[#3f3f46] dark:text-[#b1bac4] hover:border-[#18181b] dark:hover:border-[#58a6ff] disabled:opacity-40 transition-colors"
           >
             <Download className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">导出 CSV</span>
@@ -623,7 +626,7 @@ export function SearchPage({
 
       {/* Error */}
       {error && (
-        <div className="rounded-lg border border-[#d4d4d8] dark:border-[#3f3f46] bg-[#f4f4f5] dark:bg-[#18181b] px-4 py-3 font-mono text-xs text-[#09090b] dark:text-[#fafafa]">
+        <div className="rounded-lg border border-[#d4d4d8] dark:border-[#3f3f46] bg-[#f4f4f5] dark:bg-[#1c2330] px-4 py-3 font-mono text-xs text-[#09090b] dark:text-[#e6edf3]">
           查询出错：{error}
         </div>
       )}
@@ -634,7 +637,7 @@ export function SearchPage({
       ) : viewMode === "timeline" ? (
         <div className="space-y-3">
           {personGroups.length === 0 && !loading ? (
-            <div className="rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] py-16 text-center text-xs text-[#71717a]">
+            <div className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] py-16 text-center text-xs text-[#71717a]">
               未找到匹配记录，请尝试放宽筛选条件或切换姓名匹配模式。
             </div>
           ) : (
@@ -643,20 +646,53 @@ export function SearchPage({
               return (
               <div
                 key={group.key}
-                className="rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] overflow-hidden"
+                className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] overflow-hidden"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f4f4f5] dark:border-[#18181b] bg-[#fafafa] dark:bg-[#09090b]/50 px-4 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f4f4f5] dark:border-[#18181b] bg-[#fafafa] dark:bg-[#0d1117]/50 px-4 py-2.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold text-[#09090b] dark:text-[#fafafa]">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenEntity({
+                          type: "person",
+                          name: group.name,
+                          focusSchool: group.school,
+                          focusRegion: group.region,
+                        })
+                      }
+                      className="text-sm font-semibold text-[#09090b] dark:text-[#79c0ff] hover:underline"
+                    >
                       {group.name}
-                    </span>
-                    <span className="text-xs text-[#52525b] dark:text-[#a1a1aa]">
-                      {group.region} · {group.schools.join(" → ")}
+                    </button>
+                    <span className="text-xs text-[#52525b] dark:text-[#8b949e]">
+                      {group.region} ·{" "}
+                      {group.schools.map((sc, sIdx) => (
+                        <span key={`${sc}-${sIdx}`}>
+                          {sIdx > 0 && " → "}
+                          {sc !== "未注明学校" ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onOpenEntity({
+                                  type: "school",
+                                  school: sc,
+                                  region: group.region !== "未知地区" ? group.region : undefined,
+                                })
+                              }
+                              className="hover:text-[#09090b] dark:hover:text-[#e6edf3] hover:underline"
+                            >
+                              {sc}
+                            </button>
+                          ) : (
+                            sc
+                          )}
+                        </span>
+                      ))}
                     </span>
                     {group.mergeReason && (
                       <span
                         title={group.mergeReason}
-                        className="rounded border border-[#d4d4d8] dark:border-[#3f3f46] bg-white dark:bg-[#111113] px-1.5 py-0.5 text-[10px] text-[#52525b] dark:text-[#a1a1aa]"
+                        className="rounded border border-[#d4d4d8] dark:border-[#3f3f46] bg-white dark:bg-[#161b22] px-1.5 py-0.5 text-[10px] text-[#52525b] dark:text-[#8b949e]"
                       >
                         已高置信合并 ({group.segments.length} 校)
                       </span>
@@ -674,9 +710,9 @@ export function SearchPage({
                           ? "现役选手（未退役，衰减系数 1.00）"
                           : `退役约 ${score.retiredYears} 年（默认 λ=0.80 衰减后积分）`
                       }
-                      className="inline-flex items-center gap-1.5 rounded bg-[#f4f4f5] dark:bg-[#18181b] px-2 py-0.5 font-mono text-[11px] tabular-nums"
+                      className="inline-flex items-center gap-1.5 rounded bg-[#f4f4f5] dark:bg-[#1c2330] px-2 py-0.5 font-mono text-[11px] tabular-nums"
                     >
-                      <span className="font-semibold text-[#09090b] dark:text-[#fafafa]">
+                      <span className="font-semibold text-[#09090b] dark:text-[#e6edf3]">
                         衰减 {formatNumber(Math.round(score.decayedScore))}
                       </span>
                       <span className="text-[#a1a1aa]">/</span>
@@ -693,6 +729,20 @@ export function SearchPage({
                     <button
                       type="button"
                       onClick={() =>
+                        onOpenEntity({
+                          type: "person",
+                          name: group.name,
+                          focusSchool: group.school,
+                          focusRegion: group.region,
+                        })
+                      }
+                      className="inline-flex items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2 py-0.5 text-[11px] font-medium text-[#3f3f46] dark:text-[#79c0ff] hover:border-[#18181b] dark:hover:border-[#58a6ff]"
+                    >
+                      人物主页
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
                         onOpenGraph({
                           type: "person",
                           name: group.name,
@@ -700,30 +750,30 @@ export function SearchPage({
                           focusRegion: group.region,
                         })
                       }
-                      className="inline-flex items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] px-2 py-0.5 text-[11px] font-medium text-[#3f3f46] dark:text-[#d4d4d8] hover:border-[#18181b] dark:hover:border-[#fafafa]"
+                      className="inline-flex items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2 py-0.5 text-[11px] font-medium text-[#3f3f46] dark:text-[#b1bac4] hover:border-[#18181b] dark:hover:border-[#58a6ff]"
                     >
                       <GitFork className="h-3 w-3" />
                       关联图
                     </button>
                   </div>
                 </div>
-                <div className="divide-y divide-[#f4f4f5] dark:divide-[#18181b]">
+                <div className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
                   {group.records.map((r) => (
                     <button
                       key={`${r.notice_id}-${r.row_number}`}
                       type="button"
                       onClick={() => onSelectRecord(r)}
-                      className="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-left text-xs hover:bg-[#fafafa] dark:hover:bg-[#18181b]/70 transition-colors"
+                      className="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-left text-xs hover:bg-[#fafafa] dark:hover:bg-[#1c2330]/70 transition-colors"
                     >
                       <div className="flex flex-wrap items-center gap-2 min-w-0">
-                        <span className="w-10 shrink-0 font-mono font-medium text-[#09090b] dark:text-[#fafafa] tabular-nums">
+                        <span className="w-10 shrink-0 font-mono font-medium text-[#09090b] dark:text-[#e6edf3] tabular-nums">
                           {r.year ?? "—"}
                         </span>
                         <AwardBadge level={r.award_level} text={r.result} />
                         {r.province_award && (
                           <span className="text-[11px] text-[#71717a]">{r.province_award}</span>
                         )}
-                        <span className="truncate text-[#3f3f46] dark:text-[#d4d4d8]">
+                        <span className="truncate text-[#3f3f46] dark:text-[#b1bac4]">
                           {r.notice_title}
                         </span>
                         <PubStatusTag status={r.publication_status} />
@@ -747,11 +797,11 @@ export function SearchPage({
           )}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113]">
+        <div className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22]">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] text-[11px] font-medium text-[#71717a]">
+                <tr className="border-b border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] text-[11px] font-medium text-[#71717a]">
                   <th className="py-2.5 pl-4 pr-2 w-14">年份</th>
                   <th className="py-2.5 px-2 w-16">学科</th>
                   <th className="py-2.5 px-2 min-w-[84px]">姓名</th>
@@ -762,7 +812,7 @@ export function SearchPage({
                   <th className="py-2.5 pl-2 pr-4 min-w-[200px]">公告与来源</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#18181b]">
+              <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
                 {rows.length === 0 && !loading ? (
                   <tr>
                     <td colSpan={8} className="py-16 text-center text-[#71717a]">
@@ -774,30 +824,64 @@ export function SearchPage({
                     <tr
                       key={`${r.notice_id}-${r.row_number}`}
                       onClick={() => onSelectRecord(r)}
-                      className="cursor-pointer hover:bg-[#fafafa] dark:hover:bg-[#18181b]/70 transition-colors"
+                      className="cursor-pointer hover:bg-[#fafafa] dark:hover:bg-[#1c2330]/70 transition-colors"
                     >
-                      <td className="py-2.5 pl-4 pr-2 font-mono font-medium text-[#09090b] dark:text-[#fafafa] tabular-nums">
+                      <td className="py-2.5 pl-4 pr-2 font-mono font-medium text-[#09090b] dark:text-[#e6edf3] tabular-nums">
                         {r.year ?? "—"}
                       </td>
                       <td className="py-2.5 px-2">
                         <SubjectTag subject={r.subject} />
                       </td>
-                      <td className="py-2.5 px-2 font-medium text-[#09090b] dark:text-[#fafafa]">
-                        <div>{r.name || "—"}</div>
+                      <td className="py-2.5 px-2 font-medium text-[#09090b] dark:text-[#e6edf3]">
+                        {r.name ? (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onOpenEntity({
+                                type: "person",
+                                name: r.name!,
+                                focusSchool: r.school || undefined,
+                                focusRegion: r.region || undefined,
+                              });
+                            }}
+                            className="text-left hover:text-[#18181b] dark:text-[#79c0ff] hover:underline"
+                          >
+                            {r.name}
+                          </button>
+                        ) : (
+                          <div>—</div>
+                        )}
                         {r.participant_code && (
-                          <div className="font-mono text-[10px] text-[#71717a]">
+                          <div className="font-mono text-[10px] text-[#71717a] dark:text-[#8b949e]">
                             {r.participant_code}
                           </div>
                         )}
                       </td>
-                      <td className="py-2.5 px-2 text-[#52525b] dark:text-[#a1a1aa] whitespace-nowrap">
+                      <td className="py-2.5 px-2 text-[#52525b] dark:text-[#8b949e] whitespace-nowrap">
                         {r.region || "—"}
                       </td>
-                      <td className="py-2.5 px-2 text-[#3f3f46] dark:text-[#d4d4d8]">
+                      <td className="py-2.5 px-2 text-[#3f3f46] dark:text-[#b1bac4]">
                         <div className="flex items-center gap-1">
-                          <span className="max-w-[230px] truncate" title={r.school || ""}>
-                            {r.school || "—"}
-                          </span>
+                          {r.school ? (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onOpenEntity({
+                                  type: "school",
+                                  school: r.school!,
+                                  region: r.region || undefined,
+                                });
+                              }}
+                              className="max-w-[230px] truncate text-left hover:text-[#09090b] dark:hover:text-[#79c0ff] hover:underline"
+                              title={r.school}
+                            >
+                              {r.school}
+                            </button>
+                          ) : (
+                            <span>—</span>
+                          )}
                           {r.school && (
                             <button
                               type="button"
@@ -810,7 +894,7 @@ export function SearchPage({
                                   region: r.region || undefined,
                                 });
                               }}
-                              className="shrink-0 rounded p-0.5 text-[#a1a1aa] hover:bg-[#e4e4e7] dark:hover:bg-[#27272a] hover:text-[#09090b] dark:hover:text-[#fafafa]"
+                              className="shrink-0 rounded p-0.5 text-[#a1a1aa] hover:bg-[#e4e4e7] dark:hover:bg-[#27272a] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
                             >
                               <GitFork className="h-3 w-3" />
                             </button>
@@ -830,7 +914,7 @@ export function SearchPage({
                           )}
                         </div>
                       </td>
-                      <td className="py-2.5 px-2 text-right font-mono text-[11px] text-[#52525b] dark:text-[#a1a1aa] tabular-nums whitespace-nowrap">
+                      <td className="py-2.5 px-2 text-right font-mono text-[11px] text-[#52525b] dark:text-[#8b949e] tabular-nums whitespace-nowrap">
                         {r.score !== null && r.score !== undefined ? r.score : "—"}
                         {" / "}
                         {r.rank !== null && r.rank !== undefined ? `#${r.rank}` : "—"}
@@ -838,7 +922,7 @@ export function SearchPage({
                       <td className="py-2.5 pl-2 pr-4">
                         <div className="flex items-center gap-1.5">
                           <span
-                            className="max-w-[260px] truncate text-[#52525b] dark:text-[#a1a1aa]"
+                            className="max-w-[260px] truncate text-[#52525b] dark:text-[#8b949e]"
                             title={r.notice_title}
                           >
                             {r.notice_title}
@@ -855,7 +939,7 @@ export function SearchPage({
 
           {/* Pagination */}
           {totalCount !== null && totalCount > filters.pageSize && (
-            <div className="flex items-center justify-between border-t border-[#e4e4e7] dark:border-[#27272a] bg-[#fafafa] dark:bg-[#09090b] px-4 py-2.5 text-xs">
+            <div className="flex items-center justify-between border-t border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-4 py-2.5 text-xs">
               <span className="font-mono text-[#71717a] tabular-nums">
                 第 {filters.page} / {formatNumber(totalPages)} 页（每页 {filters.pageSize} 条）
               </span>
@@ -864,7 +948,7 @@ export function SearchPage({
                   type="button"
                   disabled={filters.page <= 1}
                   onClick={() => update({ page: filters.page - 1 }, false)}
-                  className="inline-flex h-7 items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] px-2 text-xs text-[#3f3f46] dark:text-[#d4d4d8] disabled:opacity-40 hover:border-[#18181b] dark:hover:border-[#fafafa]"
+                  className="inline-flex h-7 items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2 text-xs text-[#3f3f46] dark:text-[#b1bac4] disabled:opacity-40 hover:border-[#18181b] dark:hover:border-[#58a6ff]"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                   上一页
@@ -873,7 +957,7 @@ export function SearchPage({
                   type="button"
                   disabled={filters.page >= totalPages}
                   onClick={() => update({ page: filters.page + 1 }, false)}
-                  className="inline-flex h-7 items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#27272a] bg-white dark:bg-[#111113] px-2 text-xs text-[#3f3f46] dark:text-[#d4d4d8] disabled:opacity-40 hover:border-[#18181b] dark:hover:border-[#fafafa]"
+                  className="inline-flex h-7 items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2 text-xs text-[#3f3f46] dark:text-[#b1bac4] disabled:opacity-40 hover:border-[#18181b] dark:hover:border-[#58a6ff]"
                 >
                   下一页
                   <ChevronRight className="h-3.5 w-3.5" />

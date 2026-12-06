@@ -117,8 +117,28 @@ async function readResponseWithProgress(
   return result;
 }
 
+function isOdb1Magic(buf: Uint8Array): boolean {
+  return (
+    buf.byteLength >= 6 &&
+    buf[0] === 0x4f &&
+    buf[1] === 0x44 &&
+    buf[2] === 0x42 &&
+    buf[3] === 0x31
+  );
+}
+
+function isGzipMagic(buf: Uint8Array): boolean {
+  return buf.byteLength >= 2 && buf[0] === 0x1f && buf[1] === 0x8b;
+}
+
 /** Decompress gzip bytes using native browser DecompressionStream (C++/SIMD). */
 async function gunzip(compressed: Uint8Array): Promise<Uint8Array> {
+  if (isOdb1Magic(compressed)) {
+    return compressed;
+  }
+  if (!isGzipMagic(compressed)) {
+    throw new Error("分区文件头无效（非 gzip / ODB1 数据），请重试加载");
+  }
   if (typeof DecompressionStream === "undefined") {
     throw new Error("当前浏览器不支持 DecompressionStream，请升级浏览器后重试。");
   }
@@ -1062,27 +1082,37 @@ class ColumnarEngine {
 
         try {
           updateFile(fileName, { status: "downloading", startedAt: fileStart });
-          let compressed: Uint8Array;
+          let compressed: Uint8Array | null = null;
           let hit = false;
 
           const cached = cache ? await cache.match(url) : undefined;
           if (cached) {
-            hit = true;
-            cacheHits += 1;
-            compressed = new Uint8Array(await cached.arrayBuffer());
-            updateFile(fileName, {
-              fromCache: true,
-              bytesLoaded: compressed.byteLength,
-              bytesTotal: Math.max(fallbackTotal, compressed.byteLength),
-            });
-          } else {
+            const cachedBuf = new Uint8Array(await cached.arrayBuffer());
+            if (isGzipMagic(cachedBuf) || isOdb1Magic(cachedBuf)) {
+              hit = true;
+              cacheHits += 1;
+              compressed = cachedBuf;
+              updateFile(fileName, {
+                fromCache: true,
+                bytesLoaded: compressed.byteLength,
+                bytesTotal: Math.max(fallbackTotal, compressed.byteLength),
+              });
+            } else if (cache) {
+              // Evict poisoned cache entry (e.g., dev SPA HTML fallback) and re-fetch
+              await cache.delete(url).catch(() => {});
+            }
+          }
+
+          if (!compressed) {
             const resp = await fetch(url);
             if (!resp.ok) {
               throw new Error(`无法加载 ${fileName} (HTTP ${resp.status})`);
             }
-            if (cache) {
-              cache.put(url, resp.clone()).catch(() => {});
+            const ct = (resp.headers.get("content-type") || "").toLowerCase();
+            if (ct.includes("text/html")) {
+              throw new Error(`分区文件 ${fileName} 尚未就绪（返回了 HTML 页面）`);
             }
+            const cloneForCache = cache ? resp.clone() : null;
             compressed = await readResponseWithProgress(
               resp,
               fallbackTotal,
@@ -1090,6 +1120,13 @@ class ColumnarEngine {
                 updateFile(fileName, { bytesLoaded: bLoaded, bytesTotal: bTotal });
               }
             );
+            if (
+              cloneForCache &&
+              cache &&
+              (isGzipMagic(compressed) || isOdb1Magic(compressed))
+            ) {
+              cache.put(url, cloneForCache).catch(() => {});
+            }
           }
 
           const byteLength = compressed.byteLength;
@@ -1624,6 +1661,129 @@ class ColumnarEngine {
     }
     rows.sort((a, b) => (b.year ?? -999999) - (a.year ?? -999999));
     return rows.slice(0, limit);
+  }
+
+  getSchoolRecords(schoolNames: string[], limit = 15000): RecordRow[] {
+    const d = this.dicts;
+    if (!d || schoolNames.length === 0) return [];
+
+    const schoolIds = new Set<number>();
+    for (const name of schoolNames) {
+      const sid = binarySearchExact(d.schools, name);
+      if (sid > 0) schoolIds.add(sid);
+    }
+    if (schoolIds.size === 0) return [];
+
+    const rows: RecordRow[] = [];
+    for (const s of SUBJECTS) {
+      const p = this.partitions.get(s);
+      if (!p) continue;
+      const sch = p.schoolId;
+      for (let i = 0; i < p.count; i++) {
+        if (schoolIds.has(sch[i])) {
+          rows.push(this.materializeRow(p, i));
+        }
+      }
+    }
+    rows.sort((a, b) => {
+      const ay = a.year ?? -999999;
+      const by = b.year ?? -999999;
+      if (ay !== by) return by - ay;
+      const aa = a.award_level ?? 99;
+      const ba = b.award_level ?? 99;
+      if (aa !== ba) return aa - ba;
+      return (a.rank ?? 999999) - (b.rank ?? 999999);
+    });
+    return rows.slice(0, limit);
+  }
+
+  getSubjectYearStats(): {
+    year: number;
+    subject: SubjectId;
+    notices: number;
+    records: number;
+    award1: number;
+    award2: number;
+    award3: number;
+    schools: number;
+    series: string[];
+  }[] {
+    const d = this.dicts;
+    if (!d) return [];
+
+    type Bucket = {
+      year: number;
+      subject: SubjectId;
+      notices: number;
+      records: number;
+      award1: number;
+      award2: number;
+      award3: number;
+      schoolIds: Set<number>;
+      seriesSet: Set<string>;
+    };
+
+    const map = new Map<string, Bucket>();
+    const getOrCreate = (year: number, subject: SubjectId): Bucket => {
+      const key = `${year}::${subject}`;
+      let b = map.get(key);
+      if (!b) {
+        b = {
+          year,
+          subject,
+          notices: 0,
+          records: 0,
+          award1: 0,
+          award2: 0,
+          award3: 0,
+          schoolIds: new Set<number>(),
+          seriesSet: new Set<string>(),
+        };
+        map.set(key, b);
+      }
+      return b;
+    };
+
+    for (const n of d.notices) {
+      if (n.year === null) continue;
+      const b = getOrCreate(n.year, n.subject);
+      b.notices += 1;
+      if (n.series) b.seriesSet.add(n.series.toUpperCase());
+    }
+
+    for (const s of SUBJECTS) {
+      const p = this.partitions.get(s);
+      if (!p) continue;
+      const nIdxArr = p.noticeIdx;
+      const awArr = p.awardLevel;
+      const schArr = p.schoolId;
+      for (let i = 0; i < p.count; i++) {
+        const notice = d.notices[nIdxArr[i]];
+        if (!notice || notice.year === null) continue;
+        const b = getOrCreate(notice.year, s);
+        b.records += 1;
+        const aw = awArr[i];
+        if (aw === 1) b.award1 += 1;
+        else if (aw === 2) b.award2 += 1;
+        else if (aw === 3) b.award3 += 1;
+        const sid = schArr[i];
+        if (sid > 0) b.schoolIds.add(sid);
+      }
+    }
+
+    return Array.from(map.values())
+      .map((b) => ({
+        year: b.year,
+        subject: b.subject,
+        notices: b.notices,
+        records: b.records,
+        award1: b.award1,
+        award2: b.award2,
+        award3: b.award3,
+        schools: b.schoolIds.size,
+        series: Array.from(b.seriesSet).sort(),
+      }))
+      .sort((a, b) => b.year - a.year || a.subject.localeCompare(b.subject));
   }
 
   getSchoolCoOccurrence(

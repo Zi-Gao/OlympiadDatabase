@@ -529,3 +529,228 @@ export function buildRelatedPersons(
 
   return nodes.sort((a, b) => b.score - a.score).slice(0, limit);
 }
+
+export interface HomonymComparisonDimension {
+  key: "region" | "school" | "time" | "cohort" | "subject";
+  label: string;
+  score: number; // 0..1
+  detailA: string;
+  detailB: string;
+  note: string;
+}
+
+export interface HomonymComparison {
+  a: PersonCluster;
+  b: PersonCluster;
+  overallScore: number; // 0..100
+  verdict: string;
+  verdictLevel: "high" | "medium" | "low";
+  dimensions: HomonymComparisonDimension[];
+}
+
+/**
+ * Multi-dimensional similarity comparison between two distinct PersonClusters sharing the same name.
+ */
+export function comparePersonClusters(a: PersonCluster, b: PersonCluster): HomonymComparison {
+  // 1. Region similarity (weight 0.28)
+  const aReg = a.region && a.region !== "未知地区" ? a.region : "";
+  const bReg = b.region && b.region !== "未知地区" ? b.region : "";
+  let regionScore = 0;
+  let regionNote = "跨省不同地区";
+  if (aReg && bReg) {
+    if (aReg === bReg) {
+      regionScore = 1.0;
+      regionNote = "同省/同赛区";
+    } else {
+      regionScore = 0.0;
+      regionNote = `跨省（${aReg} vs ${bReg}）`;
+    }
+  } else {
+    regionScore = 0.45;
+    regionNote = "一方缺少地区信息";
+  }
+
+  // 2. School name similarity (weight 0.25)
+  const aSchools = a.schools.filter((s) => s && s !== "未注明学校");
+  const bSchools = b.schools.filter((s) => s && s !== "未注明学校");
+  let schoolScore = 0;
+  let schoolNote = "校名无明显重叠";
+  if (aSchools.length === 0 || bSchools.length === 0) {
+    schoolScore = 0.35;
+    schoolNote = "一方未注明学校";
+  } else {
+    for (const sa of aSchools) {
+      const na = normalizeSchoolName(sa);
+      const stemA = schoolCoreStem(na);
+      const biA = bigrams(na);
+      for (const sb of bSchools) {
+        const nb = normalizeSchoolName(sb);
+        if (na === nb) {
+          schoolScore = 1.0;
+          schoolNote = "归一化后同校";
+        } else if (
+          (na.length >= 3 && nb.includes(na)) ||
+          (nb.length >= 3 && na.includes(nb))
+        ) {
+          if (0.78 > schoolScore) {
+            schoolScore = 0.78;
+            schoolNote = "存在简称/分校包含关系";
+          }
+        } else if (stemA.length >= 2 && nb.includes(stemA)) {
+          const sim = 0.5 + jaccard(biA, bigrams(nb)) * 0.3;
+          if (sim > schoolScore) {
+            schoolScore = sim;
+            schoolNote = "同词干关联校";
+          }
+        } else {
+          const sim = jaccard(biA, bigrams(nb));
+          if (sim > schoolScore) {
+            schoolScore = sim;
+            schoolNote = sim >= 0.35 ? `字符相似 ${Math.round(sim * 100)}%` : "不同学校";
+          }
+        }
+      }
+    }
+  }
+
+  // 3. Time continuity (weight 0.22)
+  const spanA =
+    a.minYear !== null && a.maxYear !== null
+      ? a.minYear === a.maxYear
+        ? `${a.minYear}`
+        : `${a.minYear}–${a.maxYear}`
+      : "未知";
+  const spanB =
+    b.minYear !== null && b.maxYear !== null
+      ? b.minYear === b.maxYear
+        ? `${b.minYear}`
+        : `${b.minYear}–${b.maxYear}`
+      : "未知";
+  let timeScore = 0.4;
+  let timeNote = "缺少参赛年份";
+  if (
+    a.minYear !== null &&
+    a.maxYear !== null &&
+    b.minYear !== null &&
+    b.maxYear !== null
+  ) {
+    const gap = Math.max(0, Math.max(a.minYear, b.minYear) - Math.min(a.maxYear, b.maxYear));
+    const totalSpan = Math.max(a.maxYear, b.maxYear) - Math.min(a.minYear, b.minYear);
+    if (gap === 0 && totalSpan <= 6) {
+      timeScore = 1.0;
+      timeNote = "参赛年份重叠";
+    } else if (gap <= 1 && totalSpan <= 6) {
+      timeScore = 0.88;
+      timeNote = `紧密衔接（间隔 ${gap} 年）`;
+    } else if (gap <= 3 && totalSpan <= 7) {
+      timeScore = 0.62;
+      timeNote = `可能为初高中升学（间隔 ${gap} 年）`;
+    } else if (gap <= 5) {
+      timeScore = 0.25;
+      timeNote = `跨度偏大（间隔 ${gap} 年）`;
+    } else {
+      timeScore = 0.0;
+      timeNote = `明显不同时代（间隔 ${gap} 年）`;
+    }
+  }
+
+  // 4. Cohort alignment (weight 0.15)
+  let cohortScore = 0.5;
+  let cohortNote = "年级信息不足";
+  if (a.cohort !== null && b.cohort !== null) {
+    const diff = Math.abs(a.cohort - b.cohort);
+    if (diff === 0) {
+      cohortScore = 1.0;
+      cohortNote = `同为约 ${a.cohort} 届`;
+    } else if (diff === 1) {
+      cohortScore = 0.78;
+      cohortNote = `届次相差 1 年`;
+    } else {
+      cohortScore = 0.0;
+      cohortNote = `届次冲突（相差 ${diff} 年）`;
+    }
+  }
+
+  // 5. Subject overlap (weight 0.10)
+  const setA = new Set<string>(a.subjects);
+  const setB = new Set<string>(b.subjects);
+  const subjectScore = jaccard(setA, setB);
+  const sharedSubs = a.subjects.filter((s) => setB.has(s));
+  const subjectNote =
+    sharedSubs.length > 0
+      ? `共同参加 ${sharedSubs.length} 门学科`
+      : "参赛学科无重合";
+
+  // Weighted score with hard penalty when cohort conflicts or >6y gap
+  let raw =
+    regionScore * 0.28 +
+    schoolScore * 0.25 +
+    timeScore * 0.22 +
+    cohortScore * 0.15 +
+    subjectScore * 0.10;
+  if (timeScore === 0 || cohortScore === 0) {
+    raw *= 0.45;
+  }
+  const overallScore = Math.max(0, Math.min(99, Math.round(raw * 100)));
+
+  let verdict = "低概率 · 大概率为不同人";
+  let verdictLevel: "high" | "medium" | "low" = "low";
+  if (overallScore >= 68) {
+    verdict = "高度疑似同一人（可能为异名/升学）";
+    verdictLevel = "high";
+  } else if (overallScore >= 42) {
+    verdict = "存在一定关联（需结合升学/跨科判断）";
+    verdictLevel = "medium";
+  } else if (timeScore === 0) {
+    verdict = "年代跨度过大 · 不同人";
+    verdictLevel = "low";
+  } else if (regionScore === 0) {
+    verdict = "跨省同名 · 大概率不同人";
+    verdictLevel = "low";
+  }
+
+  const dimensions: HomonymComparisonDimension[] = [
+    {
+      key: "region",
+      label: "赛区地区",
+      score: regionScore,
+      detailA: a.region || "未知",
+      detailB: b.region || "未知",
+      note: regionNote,
+    },
+    {
+      key: "school",
+      label: "就读学校",
+      score: schoolScore,
+      detailA: a.schools.join(" / "),
+      detailB: b.schools.join(" / "),
+      note: schoolNote,
+    },
+    {
+      key: "time",
+      label: "参赛年份",
+      score: timeScore,
+      detailA: spanA,
+      detailB: spanB,
+      note: timeNote,
+    },
+    {
+      key: "cohort",
+      label: "推算届次",
+      score: cohortScore,
+      detailA: a.cohort ? `约 ${a.cohort} 届` : "未知",
+      detailB: b.cohort ? `约 ${b.cohort} 届` : "未知",
+      note: cohortNote,
+    },
+    {
+      key: "subject",
+      label: "学科重合",
+      score: subjectScore,
+      detailA: `${a.subjects.length} 科`,
+      detailB: `${b.subjects.length} 科`,
+      note: subjectNote,
+    },
+  ];
+
+  return { a, b, overallScore, verdict, verdictLevel, dimensions };
+}
