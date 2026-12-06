@@ -3477,15 +3477,9 @@
       "publication_status": "published",
       "record_type": "awards",
       "data_file": "data/chemistry/2007/ccho-1a6efd6a0403.json",
-      "row_count": 849,
-      "issues": [
-        {
-          "url": "https://www.xiaoxiaotong.org/AttachFile/180006/633390267549687500.pdf",
-          "category": "review",
-          "reason": "河北页标题列 34 人，32 条编号以 C0605 开头，与 2007 年公示标题及其余同表编号年份不一致。暂收录其余 849 条，32 条待核对。"
-        }
-      ],
-      "status": "partial"
+      "row_count": 881,
+      "issues": [],
+      "status": "collected"
     },
     {
       "subject": "chemistry",
