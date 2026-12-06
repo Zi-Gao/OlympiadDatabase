@@ -25,11 +25,77 @@
   ],
   "issues": [],
   "records": [
-    {"name": "Yiyi Chen", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 37, "rank": 9, "province_award": null, "source_index": 0},
-    {"name": "Zexuan Ouyang", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 36, "rank": 10, "province_award": null, "source_index": 0},
-    {"name": "Yixiao Li", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 35, "rank": 12, "province_award": null, "source_index": 0},
-    {"name": "Zeyu Wang", "region": "中国", "school": null, "grade": null, "result": "G", "award_level": 1, "score": 31, "rank": 34, "province_award": null, "source_index": 0},
-    {"name": "Rui Yao", "region": "中国", "school": null, "grade": null, "result": "S", "award_level": 2, "score": 30, "rank": 49, "province_award": null, "source_index": 0},
-    {"name": "Qi Ye", "region": "中国", "school": null, "grade": null, "result": "S", "award_level": 2, "score": 30, "rank": 49, "province_award": null, "source_index": 0}
+    {
+      "name": "陈伊一",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "G",
+      "award_level": 1,
+      "score": 37,
+      "rank": 9,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "欧阳泽轩",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "G",
+      "award_level": 1,
+      "score": 36,
+      "rank": 10,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "李一笑",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "G",
+      "award_level": 1,
+      "score": 35,
+      "rank": 12,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "王泽宇",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "G",
+      "award_level": 1,
+      "score": 31,
+      "rank": 34,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "姚睿",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "S",
+      "award_level": 2,
+      "score": 30,
+      "rank": 49,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "叶奇",
+      "region": "中国",
+      "school": null,
+      "grade": null,
+      "result": "S",
+      "award_level": 2,
+      "score": 30,
+      "rank": 49,
+      "province_award": null,
+      "source_index": 0
+    }
   ]
 }
