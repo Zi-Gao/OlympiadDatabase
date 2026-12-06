@@ -2740,7 +2740,7 @@
     {
       "name": "缑文文",
       "region": "青海",
-      "school": "",
+      "school": null,
       "grade": null,
       "result": "三等奖",
       "award_level": 3,
@@ -2858,9 +2858,9 @@
       "source_index": 0
     },
     {
-      "name": "赵",
+      "name": "赵霞",
       "region": "青海",
-      "school": "霞      湟川中学",
+      "school": "湟川中学",
       "grade": null,
       "result": "三等奖",
       "award_level": 3,
@@ -2978,9 +2978,9 @@
       "source_index": 0
     },
     {
-      "name": "吴",
+      "name": "吴昊",
       "region": "青海",
-      "school": "昊      西宁五中",
+      "school": "西宁五中",
       "grade": null,
       "result": "三等奖",
       "award_level": 3,
@@ -2992,7 +2992,7 @@
     {
       "name": "郭力嘉",
       "region": "青海",
-      "school": "",
+      "school": null,
       "grade": null,
       "result": "三等奖",
       "award_level": 3,
