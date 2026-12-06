@@ -247,6 +247,187 @@ export function StatsPage({
         ))}
       </section>
 
+      {/* Subjects + Provenance */}
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-[#09090b] dark:text-[#e6edf3]">
+              五大学科收录规模
+            </h2>
+            <span className="font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">
+              按记录数
+            </span>
+          </div>
+          <div className="space-y-3">
+            {manifest.subjects.map((s) => (
+              <div key={s.id} className="space-y-1">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium text-[#09090b] dark:text-[#e6edf3]">
+                    {SUBJECT_LABEL[s.id] || s.id}
+                    <span className="ml-2 font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">
+                      {s.minYear}–{s.maxYear} · {s.notices} 份公告
+                    </span>
+                  </span>
+                  <span className="font-mono font-medium text-[#09090b] dark:text-[#e6edf3] tabular-nums">
+                    {formatNumber(s.records)}
+                    <span className="ml-1.5 text-[11px] text-[#71717a] dark:text-[#8b949e]">
+                      ({formatBytes(s.bytes)})
+                    </span>
+                  </span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#f4f4f5] dark:bg-[#212833]">
+                  <div
+                    className="h-full rounded-full bg-[#18181b] dark:bg-[#58a6ff]"
+                    style={{ width: `${Math.max(2, (s.records / maxSubjectRecords) * 100)}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-[#09090b] dark:text-[#e6edf3]">
+              数据来源透明度（Provenance）
+            </h2>
+            <span className="font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">
+              按来源行数
+            </span>
+          </div>
+          <div className="space-y-3">
+            {manifest.facets.provenances.map(([prov, count]) => {
+              const pct = ((count / totalProvenanceRows) * 100).toFixed(1);
+              return (
+                <div key={prov} className="space-y-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-medium text-[#09090b] dark:text-[#e6edf3]">
+                      {PROVENANCE_LABEL[prov] || prov}
+                      <span className="ml-2 font-mono text-[10px] text-[#71717a] dark:text-[#8b949e]">
+                        {prov}
+                      </span>
+                    </span>
+                    <span className="font-mono text-[#09090b] dark:text-[#e6edf3] tabular-nums">
+                      {formatNumber(count)}{" "}
+                      <span className="text-[11px] text-[#71717a] dark:text-[#8b949e]">
+                        ({pct}%)
+                      </span>
+                    </span>
+                  </div>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#f4f4f5] dark:bg-[#212833]">
+                    <div
+                      className="h-full rounded-full bg-[#52525b] dark:bg-[#8b949e]"
+                      style={{ width: `${Math.max(1, (count / totalProvenanceRows) * 100)}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Top Provinces & Top Schools */}
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22]">
+          <div className="flex items-center justify-between border-b border-[#e4e4e7] dark:border-[#2a323f] px-4 py-3">
+            <h2 className="text-sm font-semibold text-[#09090b] dark:text-[#e6edf3]">
+              各地区记录分布（点击检索）
+            </h2>
+            <span className="font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">Top 35</span>
+          </div>
+          <div className="max-h-[420px] overflow-y-auto">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead className="sticky top-0 bg-[#fafafa] dark:bg-[#0d1117] text-[11px] text-[#71717a] dark:text-[#8b949e]">
+                <tr className="border-b border-[#e4e4e7] dark:border-[#2a323f]">
+                  <th className="py-2 pl-4 pr-2">地区</th>
+                  <th className="py-2 px-2 text-right">总记录</th>
+                  <th className="py-2 px-2 text-right">一等/金</th>
+                  <th className="py-2 pl-2 pr-4 w-28">占比</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
+                {manifest.stats.topProvinces.map((p) => (
+                  <tr
+                    key={p.region}
+                    onClick={() => onJumpRegion(p.region)}
+                    className="cursor-pointer hover:bg-[#fafafa] dark:hover:bg-[#1c2330] transition-colors"
+                  >
+                    <td className="py-2 pl-4 pr-2 font-medium text-[#09090b] dark:text-[#e6edf3]">
+                      {p.region}
+                    </td>
+                    <td className="py-2 px-2 text-right font-mono tabular-nums">
+                      {formatNumber(p.total)}
+                    </td>
+                    <td className="py-2 px-2 text-right font-mono text-[#52525b] dark:text-[#8b949e] tabular-nums">
+                      {formatNumber(p.award1)}
+                    </td>
+                    <td className="py-2 pl-2 pr-4">
+                      <div className="h-1.5 w-full rounded-full bg-[#f4f4f5] dark:bg-[#212833]">
+                        <div
+                          className="h-full rounded-full bg-[#18181b] dark:bg-[#58a6ff]"
+                          style={{ width: `${(p.total / maxProvinceTotal) * 100}%` }}
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22]">
+          <div className="flex items-center justify-between border-b border-[#e4e4e7] dark:border-[#2a323f] px-4 py-3">
+            <h2 className="text-sm font-semibold text-[#09090b] dark:text-[#e6edf3]">
+              历年累计记录最多学校（点击进入主页）
+            </h2>
+            <span className="font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">Top 50</span>
+          </div>
+          <div className="max-h-[420px] overflow-y-auto">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead className="sticky top-0 bg-[#fafafa] dark:bg-[#0d1117] text-[11px] text-[#71717a] dark:text-[#8b949e]">
+                <tr className="border-b border-[#e4e4e7] dark:border-[#2a323f]">
+                  <th className="py-2 pl-4 pr-2 w-10">#</th>
+                  <th className="py-2 px-2">学校</th>
+                  <th className="py-2 px-2 text-right">总记录</th>
+                  <th className="py-2 pl-2 pr-4 text-right">一等/金</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
+                {manifest.stats.topSchools.map((s, idx) => (
+                  <tr
+                    key={s.school}
+                    onClick={() =>
+                      onOpenEntity({ type: "school", school: s.school, region: s.region })
+                    }
+                    className="cursor-pointer hover:bg-[#fafafa] dark:hover:bg-[#1c2330] transition-colors"
+                  >
+                    <td className="py-2 pl-4 pr-2 font-mono text-[#71717a] dark:text-[#8b949e] tabular-nums">
+                      {idx + 1}
+                    </td>
+                    <td className="py-2 px-2">
+                      <div className="font-medium text-[#09090b] dark:text-[#79c0ff]">
+                        {s.school}
+                      </div>
+                      <div className="text-[10px] text-[#71717a] dark:text-[#8b949e]">
+                        {s.region} · 覆盖 {s.subjects} 学科
+                      </div>
+                    </td>
+                    <td className="py-2 px-2 text-right font-mono tabular-nums">
+                      {formatNumber(s.total)}
+                    </td>
+                    <td className="py-2 pl-2 pr-4 text-right font-mono text-[#52525b] dark:text-[#8b949e] tabular-nums">
+                      {formatNumber(s.award1)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* Big Statistical Table: Competitions by Subject & Year */}
       <section className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e4e4e7] dark:border-[#2a323f] px-4 py-3">
@@ -495,187 +676,6 @@ export function StatsPage({
             </table>
           </div>
         )}
-      </section>
-
-      {/* Subjects + Provenance */}
-      <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#09090b] dark:text-[#e6edf3]">
-              五大学科收录规模
-            </h2>
-            <span className="font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">
-              按记录数
-            </span>
-          </div>
-          <div className="space-y-3">
-            {manifest.subjects.map((s) => (
-              <div key={s.id} className="space-y-1">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#09090b] dark:text-[#e6edf3]">
-                    {SUBJECT_LABEL[s.id] || s.id}
-                    <span className="ml-2 font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">
-                      {s.minYear}–{s.maxYear} · {s.notices} 份公告
-                    </span>
-                  </span>
-                  <span className="font-mono font-medium text-[#09090b] dark:text-[#e6edf3] tabular-nums">
-                    {formatNumber(s.records)}
-                    <span className="ml-1.5 text-[11px] text-[#71717a] dark:text-[#8b949e]">
-                      ({formatBytes(s.bytes)})
-                    </span>
-                  </span>
-                </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#f4f4f5] dark:bg-[#212833]">
-                  <div
-                    className="h-full rounded-full bg-[#18181b] dark:bg-[#58a6ff]"
-                    style={{ width: `${Math.max(2, (s.records / maxSubjectRecords) * 100)}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#09090b] dark:text-[#e6edf3]">
-              数据来源透明度（Provenance）
-            </h2>
-            <span className="font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">
-              按来源行数
-            </span>
-          </div>
-          <div className="space-y-3">
-            {manifest.facets.provenances.map(([prov, count]) => {
-              const pct = ((count / totalProvenanceRows) * 100).toFixed(1);
-              return (
-                <div key={prov} className="space-y-1">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-[#09090b] dark:text-[#e6edf3]">
-                      {PROVENANCE_LABEL[prov] || prov}
-                      <span className="ml-2 font-mono text-[10px] text-[#71717a] dark:text-[#8b949e]">
-                        {prov}
-                      </span>
-                    </span>
-                    <span className="font-mono text-[#09090b] dark:text-[#e6edf3] tabular-nums">
-                      {formatNumber(count)}{" "}
-                      <span className="text-[11px] text-[#71717a] dark:text-[#8b949e]">
-                        ({pct}%)
-                      </span>
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#f4f4f5] dark:bg-[#212833]">
-                    <div
-                      className="h-full rounded-full bg-[#52525b] dark:bg-[#8b949e]"
-                      style={{ width: `${Math.max(1, (count / totalProvenanceRows) * 100)}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Top Provinces & Top Schools */}
-      <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22]">
-          <div className="flex items-center justify-between border-b border-[#e4e4e7] dark:border-[#2a323f] px-4 py-3">
-            <h2 className="text-sm font-semibold text-[#09090b] dark:text-[#e6edf3]">
-              各地区记录分布（点击检索）
-            </h2>
-            <span className="font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">Top 35</span>
-          </div>
-          <div className="max-h-[420px] overflow-y-auto">
-            <table className="w-full border-collapse text-left text-xs">
-              <thead className="sticky top-0 bg-[#fafafa] dark:bg-[#0d1117] text-[11px] text-[#71717a] dark:text-[#8b949e]">
-                <tr className="border-b border-[#e4e4e7] dark:border-[#2a323f]">
-                  <th className="py-2 pl-4 pr-2">地区</th>
-                  <th className="py-2 px-2 text-right">总记录</th>
-                  <th className="py-2 px-2 text-right">一等/金</th>
-                  <th className="py-2 pl-2 pr-4 w-28">占比</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
-                {manifest.stats.topProvinces.map((p) => (
-                  <tr
-                    key={p.region}
-                    onClick={() => onJumpRegion(p.region)}
-                    className="cursor-pointer hover:bg-[#fafafa] dark:hover:bg-[#1c2330] transition-colors"
-                  >
-                    <td className="py-2 pl-4 pr-2 font-medium text-[#09090b] dark:text-[#e6edf3]">
-                      {p.region}
-                    </td>
-                    <td className="py-2 px-2 text-right font-mono tabular-nums">
-                      {formatNumber(p.total)}
-                    </td>
-                    <td className="py-2 px-2 text-right font-mono text-[#52525b] dark:text-[#8b949e] tabular-nums">
-                      {formatNumber(p.award1)}
-                    </td>
-                    <td className="py-2 pl-2 pr-4">
-                      <div className="h-1.5 w-full rounded-full bg-[#f4f4f5] dark:bg-[#212833]">
-                        <div
-                          className="h-full rounded-full bg-[#18181b] dark:bg-[#58a6ff]"
-                          style={{ width: `${(p.total / maxProvinceTotal) * 100}%` }}
-                        />
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22]">
-          <div className="flex items-center justify-between border-b border-[#e4e4e7] dark:border-[#2a323f] px-4 py-3">
-            <h2 className="text-sm font-semibold text-[#09090b] dark:text-[#e6edf3]">
-              历年累计记录最多学校（点击进入主页）
-            </h2>
-            <span className="font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">Top 50</span>
-          </div>
-          <div className="max-h-[420px] overflow-y-auto">
-            <table className="w-full border-collapse text-left text-xs">
-              <thead className="sticky top-0 bg-[#fafafa] dark:bg-[#0d1117] text-[11px] text-[#71717a] dark:text-[#8b949e]">
-                <tr className="border-b border-[#e4e4e7] dark:border-[#2a323f]">
-                  <th className="py-2 pl-4 pr-2 w-10">#</th>
-                  <th className="py-2 px-2">学校</th>
-                  <th className="py-2 px-2 text-right">总记录</th>
-                  <th className="py-2 pl-2 pr-4 text-right">一等/金</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
-                {manifest.stats.topSchools.map((s, idx) => (
-                  <tr
-                    key={s.school}
-                    onClick={() =>
-                      onOpenEntity({ type: "school", school: s.school, region: s.region })
-                    }
-                    className="cursor-pointer hover:bg-[#fafafa] dark:hover:bg-[#1c2330] transition-colors"
-                  >
-                    <td className="py-2 pl-4 pr-2 font-mono text-[#71717a] dark:text-[#8b949e] tabular-nums">
-                      {idx + 1}
-                    </td>
-                    <td className="py-2 px-2">
-                      <div className="font-medium text-[#09090b] dark:text-[#79c0ff]">
-                        {s.school}
-                      </div>
-                      <div className="text-[10px] text-[#71717a] dark:text-[#8b949e]">
-                        {s.region} · 覆盖 {s.subjects} 学科
-                      </div>
-                    </td>
-                    <td className="py-2 px-2 text-right font-mono tabular-nums">
-                      {formatNumber(s.total)}
-                    </td>
-                    <td className="py-2 pl-2 pr-4 text-right font-mono text-[#52525b] dark:text-[#8b949e] tabular-nums">
-                      {formatNumber(s.award1)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
       </section>
 
       {/* Notice Issues Transparency */}

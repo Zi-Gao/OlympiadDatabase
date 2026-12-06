@@ -1,5 +1,19 @@
 import type { PersonCluster } from "./entityGraph";
-import type { PersonRankingItem, RecordRow, SchoolRankingItem, SubjectId } from "../types/data";
+import type {
+  PersonRankingItem,
+  RankingsData,
+  RecordRow,
+  SchoolRankingItem,
+  SubjectId,
+} from "../types/data";
+
+export const ALL_SUBJECTS: readonly SubjectId[] = [
+  "math",
+  "physics",
+  "chemistry",
+  "biology",
+  "informatics",
+];
 
 export const REF_YEAR = 2026;
 export const DEFAULT_DECAY = 0.8;
@@ -165,3 +179,222 @@ export const SCORING_TIERS: { tier: string; examples: string; points: string }[]
   { tier: "省级联赛 / 复赛", examples: "高中数学联赛 / 物理复赛 / 化学初赛 / 生物联赛 / NOIP", points: "省一 25 · 省二 10 · 省三 4" },
   { tier: "CSP-J/S 第二轮", examples: "CCF CSP-J/S 认证评级", points: "一级 10 · 二级 4 · 三级 1.5" },
 ];
+
+// ============================================================================
+// Cross-Subject Alignment & Award Prestige Calibration
+// ============================================================================
+
+export interface SubjectCalibration {
+  /** Equal-mass alignment factor per subject for school decayed scores (all 5 subjects share 20% mass). */
+  schoolDecayedFactors: Record<SubjectId, number>;
+  /** Equal-mass alignment factor per subject for school historical total scores. */
+  schoolTotalFactors: Record<SubjectId, number>;
+  /** Top-5 National Team anchor (= 500 std pts) alignment factor per subject for person decayed scores. */
+  personDecayedFactors: Record<SubjectId, number>;
+  /** Top-5 National Team anchor (= 500 std pts) alignment factor per subject for person historical scores. */
+  personTotalFactors: Record<SubjectId, number>;
+  /** Raw total decayed school score mass per subject (for transparency display). */
+  schoolDecayedMass: Record<SubjectId, number>;
+  /** Raw Top-5 mean decayed person score per subject (for transparency display). */
+  personTop5Decayed: Record<SubjectId, number>;
+}
+
+const PERSON_BENCHMARK_TARGET = 500;
+
+/**
+ * Compute empirical cross-subject normalization factors from the rankings dataset:
+ * - Schools: equal-mass alignment so each of the 5 subjects contributes 20% of total leaderboard mass,
+ *   preventing subjects with more competition tiers (e.g. Informatics CSP/WC/APIO/NOIP/NOI) from dominating.
+ * - Persons: Top-5 National Team anchor (IMO/IPhO/IChO/IBO/IOI each have 4-6 national team members),
+ *   aligning each discipline's elite ceiling to 500 standard points.
+ */
+export function computeSubjectCalibration(
+  rankings: RankingsData,
+  decay: number = DEFAULT_DECAY
+): SubjectCalibration {
+  const schoolDecayedMass: Record<SubjectId, number> = {
+    math: 0,
+    physics: 0,
+    chemistry: 0,
+    biology: 0,
+    informatics: 0,
+  };
+  const schoolTotalMass: Record<SubjectId, number> = {
+    math: 0,
+    physics: 0,
+    chemistry: 0,
+    biology: 0,
+    informatics: 0,
+  };
+
+  for (const s of rankings.schools) {
+    const ratio =
+      Math.abs(decay - DEFAULT_DECAY) < 1e-6 || s.decayedScore <= 0
+        ? 1
+        : computeSchoolDecayed(s, decay, rankings.refYear, "") / s.decayedScore;
+    for (const sub of ALL_SUBJECTS) {
+      schoolTotalMass[sub] += s.bySubject[sub] || 0;
+      schoolDecayedMass[sub] += (s.bySubjectDecayed[sub] || 0) * ratio;
+    }
+  }
+
+  const meanSchoolDecayed =
+    ALL_SUBJECTS.reduce((acc, sub) => acc + schoolDecayedMass[sub], 0) / ALL_SUBJECTS.length;
+  const meanSchoolTotal =
+    ALL_SUBJECTS.reduce((acc, sub) => acc + schoolTotalMass[sub], 0) / ALL_SUBJECTS.length;
+
+  const schoolDecayedFactors = {} as Record<SubjectId, number>;
+  const schoolTotalFactors = {} as Record<SubjectId, number>;
+  for (const sub of ALL_SUBJECTS) {
+    schoolDecayedFactors[sub] =
+      schoolDecayedMass[sub] > 0 ? meanSchoolDecayed / schoolDecayedMass[sub] : 1;
+    schoolTotalFactors[sub] =
+      schoolTotalMass[sub] > 0 ? meanSchoolTotal / schoolTotalMass[sub] : 1;
+  }
+
+  // Persons: Top-5 National Team anchor per subject
+  const personDecayedFactors = {} as Record<SubjectId, number>;
+  const personTotalFactors = {} as Record<SubjectId, number>;
+  const personTop5Decayed = {} as Record<SubjectId, number>;
+
+  for (const sub of ALL_SUBJECTS) {
+    const decVals: number[] = [];
+    const totVals: number[] = [];
+    for (const p of rankings.persons) {
+      const raw = p.bySubject[sub] || 0;
+      if (raw <= 0) continue;
+      totVals.push(raw);
+      const t = Math.max(0, rankings.refYear - p.retireYear);
+      decVals.push(raw * Math.pow(decay, t));
+    }
+    decVals.sort((a, b) => b - a);
+    totVals.sort((a, b) => b - a);
+    const kDec = Math.min(5, decVals.length);
+    const kTot = Math.min(5, totVals.length);
+    const avgDec = kDec > 0 ? decVals.slice(0, kDec).reduce((a, b) => a + b, 0) / kDec : 0;
+    const avgTot = kTot > 0 ? totVals.slice(0, kTot).reduce((a, b) => a + b, 0) / kTot : 0;
+    personTop5Decayed[sub] = Math.round(avgDec * 10) / 10;
+    personDecayedFactors[sub] = avgDec > 0 ? PERSON_BENCHMARK_TARGET / avgDec : 1;
+    personTotalFactors[sub] = avgTot > 0 ? PERSON_BENCHMARK_TARGET / avgTot : 1;
+  }
+
+  return {
+    schoolDecayedFactors,
+    schoolTotalFactors,
+    personDecayedFactors,
+    personTotalFactors,
+    schoolDecayedMass,
+    personTop5Decayed,
+  };
+}
+
+/** Compute cross-subject normalized school score (decayed or historical total). */
+export function computeSchoolNormalized(
+  item: SchoolRankingItem,
+  decay: number,
+  refYear: number,
+  subject: SubjectId | "",
+  cal: SubjectCalibration,
+  metric: "decayed" | "total"
+): number {
+  const factors = metric === "decayed" ? cal.schoolDecayedFactors : cal.schoolTotalFactors;
+  if (subject) {
+    const raw =
+      metric === "decayed"
+        ? computeSchoolDecayed(item, decay, refYear, subject)
+        : item.bySubject[subject] || 0;
+    return Math.round(raw * factors[subject] * 10) / 10;
+  }
+  if (metric === "total") {
+    let sum = 0;
+    for (const sub of ALL_SUBJECTS) {
+      sum += (item.bySubject[sub] || 0) * factors[sub];
+    }
+    return Math.round(sum * 10) / 10;
+  }
+  const ratio =
+    Math.abs(decay - DEFAULT_DECAY) < 1e-6 || item.decayedScore <= 0
+      ? 1
+      : computeSchoolDecayed(item, decay, refYear, "") / item.decayedScore;
+  let sum = 0;
+  for (const sub of ALL_SUBJECTS) {
+    sum += (item.bySubjectDecayed[sub] || 0) * ratio * factors[sub];
+  }
+  return Math.round(sum * 10) / 10;
+}
+
+/** Compute cross-subject normalized person score (decayed or historical total). */
+export function computePersonNormalized(
+  item: PersonRankingItem,
+  decay: number,
+  refYear: number,
+  subject: SubjectId | "",
+  cal: SubjectCalibration,
+  metric: "decayed" | "total"
+): number {
+  const factors = metric === "decayed" ? cal.personDecayedFactors : cal.personTotalFactors;
+  const t = Math.max(0, refYear - item.retireYear);
+  const decayMult = metric === "decayed" ? Math.pow(decay, t) : 1;
+  if (subject) {
+    return Math.round((item.bySubject[subject] || 0) * factors[subject] * decayMult * 10) / 10;
+  }
+  let sum = 0;
+  for (const sub of ALL_SUBJECTS) {
+    sum += (item.bySubject[sub] || 0) * factors[sub];
+  }
+  return Math.round(sum * decayMult * 10) / 10;
+}
+
+export interface AwardPrestigeStatRaw {
+  subject: SubjectId;
+  series: string;
+  stage: string;
+  awardLevel: number;
+  yearsCount: number;
+  totalRecords: number;
+  avgPerYear: number;
+}
+
+export interface AwardPrestigeRow extends AwardPrestigeStatRaw {
+  /** Shannon self-information rarity: log2(50000 / max(avgPerYear, 1)) */
+  rarityBits: number;
+  /** Raw tier points before subject alignment */
+  rawPoints: number;
+  /** Subject-aligned prestige score (school equal-mass calibration) */
+  alignedPoints: number;
+  /** Empirical rarity-calibrated prestige score */
+  empiricalPrestige: number;
+}
+
+const REFERENCE_ANNUAL_COHORT = 50000;
+
+/**
+ * Enrich empirical award statistics with Shannon rarity (bits) and
+ * cross-subject calibrated prestige scores.
+ */
+export function computeAwardPrestigeRows(
+  rawStats: AwardPrestigeStatRaw[],
+  cal: SubjectCalibration | null
+): AwardPrestigeRow[] {
+  return rawStats
+    .map((r) => {
+      const rawPoints = computeBasePoints(r.series, r.stage, r.awardLevel || null);
+      const rarityBits = Math.max(
+        0.5,
+        Math.log2(REFERENCE_ANNUAL_COHORT / Math.max(1, r.avgPerYear))
+      );
+      const subFactor = cal ? cal.personDecayedFactors[r.subject] : 1;
+      const alignedPoints = Math.round(rawPoints * subFactor * 10) / 10;
+      // Empirical rarity modifier relative to a typical 10-bit (~50/yr) national gold benchmark
+      const rarityWeight = Math.min(1.6, Math.max(0.35, rarityBits / 9.0));
+      const empiricalPrestige = Math.round(rawPoints * subFactor * rarityWeight * 10) / 10;
+      return {
+        ...r,
+        rarityBits: Math.round(rarityBits * 100) / 100,
+        rawPoints,
+        alignedPoints,
+        empiricalPrestige,
+      };
+    })
+    .sort((a, b) => b.empiricalPrestige - a.empiricalPrestige || a.avgPerYear - b.avgPerYear);
+}

@@ -61,10 +61,13 @@ interface Props {
   onOpenEntity: (target: EntityTarget) => void;
 }
 
-const NAME_MODES: { value: NameMatchMode; label: string }[] = [
-  { value: "exact", label: "精确" },
-  { value: "prefix", label: "前缀" },
-  { value: "contains", label: "包含" },
+const NAME_MODES: { value: NameMatchMode; label: string; hint: string }[] = [
+  { value: "exact", label: "精确", hint: "姓名精确查找…（按 / 或 ⌘K 聚焦）" },
+  { value: "prefix", label: "前缀", hint: "姓名前缀查找…（如：张）" },
+  { value: "contains", label: "包含", hint: "姓名包含查找…（如：明）" },
+  { value: "initials", label: "首字母", hint: "姓名拼音首字母…（如：zxm 匹配 张小明）" },
+  { value: "pinyin", label: "拼音", hint: "姓名全拼查找…（如：zhangxiaoming 或 zhang xiao）" },
+  { value: "fuzzy", label: "模糊", hint: "智能模糊查找…（支持同音字、跳字、错别字、拼音/首字母）" },
 ];
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
@@ -260,26 +263,41 @@ export function SearchPage({
         {/* Tier 1: Primary person / school / code bar */}
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
           {/* Name input with mode selector */}
-          <div className="relative flex-1 min-w-[220px]">
-            <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#71717a]" />
-            <input
-              ref={nameInputRef}
-              type="text"
-              value={filters.name}
-              onChange={(e) => update({ name: e.target.value })}
-              placeholder="姓名查找…（按 / 或 ⌘K 聚焦）"
-              className="h-10 w-full rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] pl-9 pr-32 text-sm text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] focus:border-[#18181b] dark:focus:border-[#58a6ff] focus:outline-none transition-colors"
-            />
-            <div className="absolute right-1.5 top-1.5 flex items-center gap-0.5 rounded-md bg-[#f4f4f5] dark:bg-[#1c2330] p-0.5">
+          <div className="flex flex-1 min-w-[260px] flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-0 sm:rounded-lg sm:border sm:border-[#e4e4e7] sm:dark:border-[#2a323f] sm:bg-white sm:dark:bg-[#161b22] sm:focus-within:border-[#18181b] sm:dark:focus-within:border-[#58a6ff] transition-colors">
+            <div className="relative flex-1 min-w-[160px]">
+              <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#71717a]" />
+              <input
+                ref={nameInputRef}
+                type="text"
+                value={filters.name}
+                onChange={(e) => update({ name: e.target.value })}
+                placeholder={
+                  NAME_MODES.find((m) => m.value === filters.nameMode)?.hint ||
+                  "姓名查找…（按 / 或 ⌘K 聚焦）"
+                }
+                className="h-10 w-full rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] sm:border-0 bg-white dark:bg-[#161b22] sm:bg-transparent pl-9 pr-7 text-sm text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] focus:border-[#18181b] dark:focus:border-[#58a6ff] sm:focus:border-0 focus:outline-none transition-colors"
+              />
+              {filters.name && (
+                <button
+                  type="button"
+                  onClick={() => update({ name: "" })}
+                  className="absolute right-1.5 top-2.5 rounded p-0.5 text-[#71717a] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+            <div className="flex shrink-0 items-center gap-0.5 rounded-md bg-[#f4f4f5] dark:bg-[#1c2330] p-0.5 sm:mr-1.5">
               {NAME_MODES.map((m) => (
                 <button
                   key={m.value}
                   type="button"
+                  title={m.hint}
                   onClick={() => update({ nameMode: m.value })}
-                  className={`rounded px-1.5 py-1 text-[10px] font-medium transition-colors ${
+                  className={`rounded px-1.5 py-1 text-[10px] font-medium whitespace-nowrap transition-colors ${
                     filters.nameMode === m.value
                       ? "bg-[#18181b] text-white dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
-                      : "text-[#71717a] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
+                      : "text-[#71717a] dark:text-[#8b949e] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
                   }`}
                 >
                   {m.label}
@@ -637,8 +655,41 @@ export function SearchPage({
       ) : viewMode === "timeline" ? (
         <div className="space-y-3">
           {personGroups.length === 0 && !loading ? (
-            <div className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] py-16 text-center text-xs text-[#71717a]">
-              未找到匹配记录，请尝试放宽筛选条件或切换姓名匹配模式。
+            <div className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] py-16 text-center text-xs text-[#71717a] dark:text-[#8b949e] space-y-2">
+              <div>未找到匹配记录，请尝试放宽筛选条件或切换姓名匹配模式。</div>
+              {filters.name.trim() &&
+                (filters.nameMode === "exact" ||
+                  filters.nameMode === "prefix" ||
+                  filters.nameMode === "contains") && (
+                  <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                    {/^[a-zA-Z\s]+$/.test(filters.name.trim()) ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => update({ nameMode: "initials" })}
+                          className="rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2.5 py-1 text-[11px] font-medium text-[#09090b] dark:text-[#79c0ff] hover:border-[#18181b] dark:hover:border-[#58a6ff]"
+                        >
+                          用「首字母」查找 “{filters.name.trim()}”
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => update({ nameMode: "pinyin" })}
+                          className="rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2.5 py-1 text-[11px] font-medium text-[#09090b] dark:text-[#79c0ff] hover:border-[#18181b] dark:hover:border-[#58a6ff]"
+                        >
+                          用「拼音」查找 “{filters.name.trim()}”
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => update({ nameMode: "fuzzy" })}
+                        className="rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2.5 py-1 text-[11px] font-medium text-[#09090b] dark:text-[#79c0ff] hover:border-[#18181b] dark:hover:border-[#58a6ff]"
+                      >
+                        用「模糊 / 同音字」查找 “{filters.name.trim()}”
+                      </button>
+                    )}
+                  </div>
+                )}
             </div>
           ) : (
             personGroups.map((group) => {

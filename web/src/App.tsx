@@ -317,6 +317,7 @@ export default function App() {
           {activeTab === "rankings" && (
             <RankingsPage
               rankings={rankings}
+              engineStatus={engineStatus}
               onJumpSchool={handleFilterBySchool}
               onJumpPerson={handleSearchPersonFromGraph}
               onOpenGraph={setGraphTarget}

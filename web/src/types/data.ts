@@ -6,7 +6,7 @@ export type EntityTarget =
   | { type: "school"; school: string; region?: string }
   | { type: "person"; name: string; focusSchool?: string; focusRegion?: string };
 
-export type NameMatchMode = "exact" | "prefix" | "contains";
+export type NameMatchMode = "exact" | "prefix" | "contains" | "initials" | "pinyin" | "fuzzy";
 
 export type SortKey =
   | "year_desc"

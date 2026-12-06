@@ -55,8 +55,10 @@ export function buildWhereClauses(f: SearchFilters): string[] {
       clauses.push(`r.name = ${esc(name)}`);
     } else if (f.nameMode === "prefix") {
       clauses.push(`r.name LIKE ${esc(escLike(name) + "%")} ESCAPE '\\'`);
-    } else {
+    } else if (f.nameMode === "contains") {
       clauses.push(`r.name LIKE ${esc("%" + escLike(name) + "%")} ESCAPE '\\'`);
+    } else {
+      clauses.push(`/* 客户端 ${f.nameMode} 匹配 */ r.name LIKE ${esc("%" + escLike(name) + "%")} ESCAPE '\\'`);
     }
   }
 
@@ -372,7 +374,14 @@ export function searchParamsToFilters(p: URLSearchParams): SearchFilters {
   return {
     ...DEFAULT_FILTERS,
     name: p.get("name") || "",
-    nameMode: nm === "prefix" || nm === "contains" ? nm : "exact",
+    nameMode:
+      nm === "prefix" ||
+      nm === "contains" ||
+      nm === "initials" ||
+      nm === "pinyin" ||
+      nm === "fuzzy"
+        ? nm
+        : "exact",
     school: p.get("school") || "",
     schoolExact: p.get("schoolExact") === "1",
     schools: (p.get("schools") || "")

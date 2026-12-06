@@ -1,18 +1,25 @@
 import { useMemo, useState } from "react";
-import { Building2, ChevronDown, ChevronUp, GitFork, Info, Search, Trophy, User } from "lucide-react";
-import type { EntityTarget, RankingsData, SubjectId } from "../types/data";
+import { Building2, ChevronDown, ChevronUp, GitFork, Info, Scale, Search, Trophy, User } from "lucide-react";
+import type { EngineStatus, EntityTarget, RankingsData, SubjectId } from "../types/data";
 import type { GraphTarget } from "../components/EntityGraphModal";
-import { SUBJECT_LIST, formatNumber } from "../lib/labels";
+import { STAGE_LABEL, SUBJECT_LIST, formatNumber } from "../lib/labels";
 import {
   DEFAULT_DECAY,
   SCORING_TIERS,
+  computeAwardPrestigeRows,
   computePersonDecayed,
+  computePersonNormalized,
   computeSchoolDecayed,
+  computeSchoolNormalized,
+  computeSubjectCalibration,
 } from "../lib/scoring";
-import { SubjectTag } from "../components/AwardBadge";
+import { columnarEngine } from "../lib/columnarEngine";
+import { matchesPersonKeyword } from "../lib/nameMatch";
+import { AwardBadge, SubjectTag } from "../components/AwardBadge";
 
 interface Props {
   rankings: RankingsData | null;
+  engineStatus: EngineStatus;
   onJumpSchool: (school: string) => void;
   onJumpPerson: (name: string, schools?: string[]) => void;
   onOpenGraph: (target: GraphTarget) => void;
@@ -28,17 +35,32 @@ const DECAY_PRESETS: { value: number; label: string; hint: string }[] = [
 
 export function RankingsPage({
   rankings,
+  engineStatus,
   onOpenGraph,
   onOpenEntity,
 }: Props) {
   const [board, setBoard] = useState<"school" | "person">("school");
   const [metric, setMetric] = useState<"decayed" | "total">("decayed");
+  const [normalized, setNormalized] = useState<boolean>(true);
   const [decay, setDecay] = useState<number>(DEFAULT_DECAY);
   const [subject, setSubject] = useState<SubjectId | "">("");
   const [region, setRegion] = useState<string>("");
   const [keyword, setKeyword] = useState<string>("");
   const [activeOnly, setActiveOnly] = useState<boolean>(false);
   const [showRules, setShowRules] = useState<boolean>(false);
+  const [prestigeSubject, setPrestigeSubject] = useState<SubjectId | "">("");
+
+  const calibration = useMemo(
+    () => (rankings ? computeSubjectCalibration(rankings, decay) : null),
+    [rankings, decay]
+  );
+
+  const prestigeRows = useMemo(() => {
+    if (!showRules || engineStatus.phase !== "ready") return [];
+    const raw = columnarEngine.getAwardPrestigeStats();
+    const all = computeAwardPrestigeRows(raw, calibration);
+    return prestigeSubject ? all.filter((r) => r.subject === prestigeSubject) : all;
+  }, [showRules, engineStatus.phase, calibration, prestigeSubject]);
 
   const regions = useMemo(() => {
     if (!rankings) return [];
@@ -61,8 +83,16 @@ export function RankingsPage({
         return true;
       })
       .map((s) => {
-        const total = subject ? s.bySubject[subject] || 0 : s.totalScore;
-        const decayed = computeSchoolDecayed(s, decay, rankings.refYear, subject);
+        const total =
+          normalized && calibration
+            ? computeSchoolNormalized(s, decay, rankings.refYear, subject, calibration, "total")
+            : subject
+              ? s.bySubject[subject] || 0
+              : s.totalScore;
+        const decayed =
+          normalized && calibration
+            ? computeSchoolNormalized(s, decay, rankings.refYear, subject, calibration, "decayed")
+            : computeSchoolDecayed(s, decay, rankings.refYear, subject);
         return { ...s, viewTotal: total, viewDecayed: decayed };
       })
       .sort((a, b) =>
@@ -71,25 +101,33 @@ export function RankingsPage({
           : b.viewTotal - a.viewTotal
       )
       .slice(0, 150);
-  }, [rankings, region, subject, keyword, decay, metric]);
+  }, [rankings, region, subject, keyword, decay, metric, normalized, calibration]);
 
   const personRows = useMemo(() => {
     if (!rankings) return [];
-    const q = keyword.trim().toLowerCase();
+    const q = keyword.trim();
     return rankings.persons
       .filter((p) => {
         if (activeOnly && !p.isActive) return false;
         if (region && p.region !== region) return false;
         if (subject && !(p.bySubject[subject] > 0)) return false;
         if (q) {
-          const hay = `${p.name} ${p.schools.join(" ")} ${p.region} ${p.topAward}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+          const extra = `${p.schools.join(" ")} ${p.region} ${p.topAward}`;
+          if (!matchesPersonKeyword(p.name, extra, q)) return false;
         }
         return true;
       })
       .map((p) => {
-        const total = subject ? p.bySubject[subject] || 0 : p.totalScore;
-        const decayed = computePersonDecayed(p, decay, rankings.refYear, subject);
+        const total =
+          normalized && calibration
+            ? computePersonNormalized(p, decay, rankings.refYear, subject, calibration, "total")
+            : subject
+              ? p.bySubject[subject] || 0
+              : p.totalScore;
+        const decayed =
+          normalized && calibration
+            ? computePersonNormalized(p, decay, rankings.refYear, subject, calibration, "decayed")
+            : computePersonDecayed(p, decay, rankings.refYear, subject);
         return { ...p, viewTotal: total, viewDecayed: decayed };
       })
       .sort((a, b) =>
@@ -98,7 +136,7 @@ export function RankingsPage({
           : b.viewTotal - a.viewTotal
       )
       .slice(0, 150);
-  }, [rankings, activeOnly, region, subject, keyword, decay, metric]);
+  }, [rankings, activeOnly, region, subject, keyword, decay, metric, normalized, calibration]);
 
   if (!rankings) {
     return (
@@ -176,6 +214,34 @@ export function RankingsPage({
               </button>
             </div>
 
+            <div className="inline-flex rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] p-0.5">
+              <button
+                type="button"
+                onClick={() => setNormalized(true)}
+                title="按五大学科等权 / 国家队基准对齐，消除信息学等赛事频次差异导致的霸榜偏差"
+                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  normalized
+                    ? "bg-[#18181b] text-[#fafafa] dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
+                    : "text-[#52525b] dark:text-[#8b949e]"
+                }`}
+              >
+                <Scale className="h-3 w-3" />
+                五科对齐归一化
+              </button>
+              <button
+                type="button"
+                onClick={() => setNormalized(false)}
+                title="未做跨学科对齐的原始分值累加"
+                className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  !normalized
+                    ? "bg-[#18181b] text-[#fafafa] dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
+                    : "text-[#52525b] dark:text-[#8b949e]"
+                }`}
+              >
+                原始积分
+              </button>
+            </div>
+
             {metric === "decayed" && (
               <div className="inline-flex items-center gap-1 rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2 py-1 text-[11px]">
                 <span className="text-[#71717a] mr-0.5">衰减系数</span>
@@ -204,10 +270,44 @@ export function RankingsPage({
             className="inline-flex items-center gap-1 rounded-md border border-[#e4e4e7] dark:border-[#2a323f] px-2.5 py-1.5 text-xs text-[#52525b] dark:text-[#8b949e] hover:border-[#18181b] dark:hover:border-[#58a6ff] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
           >
             <Info className="h-3.5 w-3.5" />
-            <span>积分与衰减规则</span>
+            <span>含金量测算与规则</span>
             {showRules ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
           </button>
         </div>
+
+        {/* Active Subject Normalization Factor Strip */}
+        {normalized && calibration && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-3 py-1.5 text-[11px]">
+            <span className="font-medium text-[#52525b] dark:text-[#8b949e]">
+              {board === "school" ? "学校榜五科等权系数" : "个人榜国家队基准系数"}：
+            </span>
+            {SUBJECT_LIST.map((s) => {
+              const factor =
+                board === "school"
+                  ? metric === "decayed"
+                    ? calibration.schoolDecayedFactors[s.id]
+                    : calibration.schoolTotalFactors[s.id]
+                  : metric === "decayed"
+                    ? calibration.personDecayedFactors[s.id]
+                    : calibration.personTotalFactors[s.id];
+              return (
+                <span key={s.id} className="inline-flex items-center gap-1 font-mono tabular-nums">
+                  <span className="text-[#52525b] dark:text-[#8b949e]">{s.label}</span>
+                  <span className="font-semibold text-[#09090b] dark:text-[#79c0ff]">
+                    ×{factor.toFixed(2)}
+                  </span>
+                </span>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => setShowRules(true)}
+              className="ml-auto text-[11px] text-[#52525b] dark:text-[#79c0ff] hover:underline"
+            >
+              查看奖项含金量测算表 →
+            </button>
+          </div>
+        )}
 
         {/* Filter strip */}
         <div className="flex flex-wrap items-center gap-2 pt-0.5">
@@ -217,7 +317,11 @@ export function RankingsPage({
               type="text"
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
-              placeholder={board === "school" ? "筛选学校名称或别名…" : "筛选选手姓名或学校…"}
+              placeholder={
+                board === "school"
+                  ? "筛选学校名称或别名…"
+                  : "筛选选手姓名（支持拼音/首字母/模糊）或学校…"
+              }
               className="h-8 w-full rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] pl-8 pr-3 text-xs focus:border-[#18181b] dark:focus:border-[#58a6ff] focus:outline-none"
             />
           </div>
@@ -278,26 +382,26 @@ export function RankingsPage({
           )}
         </div>
 
-        {/* Collapsible Rules Box */}
+        {/* Collapsible Rules & Empirical Award Prestige Box */}
         {showRules && (
           <div className="border-t border-[#e4e4e7] dark:border-[#2a323f] pt-3 space-y-3 text-xs">
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               <div className="rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] p-3 space-y-1.5">
                 <div className="font-semibold text-[#09090b] dark:text-[#e6edf3]">
-                  退役后指数衰减模型（基准年 {rankings.refYear}）
+                  五科对齐归一化与退役衰减模型（基准年 {rankings.refYear}）
                 </div>
                 <p className="font-mono text-[11px] text-[#3f3f46] dark:text-[#b1bac4]">
-                  衰减积分 = 历史总积分 × λ^max(0, {rankings.refYear} - 退役年份)
+                  标准分 = Σ (学科去重积分 × 学科对齐系数 k_s) × λ^max(0, {rankings.refYear} - 退役年份)
                 </p>
-                <p className="leading-relaxed text-[11px] text-[#71717a]">
-                  • <strong>退役年份</strong>：优先按选手年级推算高中毕业届次（如 2025 高二 → 2026 届），缺年级时取其最后参赛年份。<br />
-                  • <strong>现役选手</strong>（退役年份 ≥ {rankings.refYear}）衰减系数为 1.00，不衰减；每退役 1 年乘以 λ（默认 0.80，半衰期约 3.1 年）。<br />
-                  • <strong>去重保护</strong>：同一选手在同年、同赛事系列、同阶段（如公示+正式）仅取最高单次积分，杜绝重复计分。
+                <p className="leading-relaxed text-[11px] text-[#71717a] dark:text-[#8b949e]">
+                  • <strong>学校榜等权对齐</strong>：信息学因含 CSP-J/S、NOIP、WC、APIO 等多频赛事，原始总分体量约为生物的 2.3 倍。通过 <code>k_s = 五科均值 / 学科总分池</code> 使五科总分体量严格各占 20%，消除赛事数量差异。<br />
+                  • <strong>个人榜国家队基准</strong>：每科国际奥赛国家队均为 4–6 人。以各学科 Top-5 均分对齐至 500 标准分，使 IMO / IPhO / IChO / IBO / IOI 顶尖选手公平同榜竞技。<br />
+                  • <strong>退役衰减与去重</strong>：现役选手不衰减，每退役 1 年乘以 λ（默认 0.80）；同年同系列同阶段仅取最高单次积分。
                 </p>
               </div>
               <div className="rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] p-3">
                 <div className="mb-1.5 font-semibold text-[#09090b] dark:text-[#e6edf3]">
-                  单项赛事基础分值表
+                  单项赛事基础分值表（归一化前）
                 </div>
                 <div className="space-y-1 text-[11px]">
                   {SCORING_TIERS.map((t) => (
@@ -305,7 +409,7 @@ export function RankingsPage({
                       <span className="font-medium text-[#09090b] dark:text-[#e6edf3] shrink-0">
                         {t.tier}
                       </span>
-                      <span className="truncate text-[#71717a] hidden sm:inline">{t.examples}</span>
+                      <span className="truncate text-[#71717a] dark:text-[#8b949e] hidden sm:inline">{t.examples}</span>
                       <span className="font-mono text-[#3f3f46] dark:text-[#b1bac4] shrink-0">
                         {t.points}
                       </span>
@@ -313,6 +417,95 @@ export function RankingsPage({
                   ))}
                 </div>
               </div>
+            </div>
+
+            {/* Empirical Award Prestige Table */}
+            <div className="rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4e4e7] dark:border-[#2a323f] px-3 py-2">
+                <div>
+                  <div className="font-semibold text-[#09090b] dark:text-[#e6edf3]">
+                    五科奖项含金量实证测算表（基于年均获奖人数与信息熵稀缺度）
+                  </div>
+                  <div className="text-[10px] text-[#71717a] dark:text-[#8b949e]">
+                    稀缺度 = log₂(50,000 / 年均获奖人数)，越高代表越稀缺；综合含金量结合学科对齐系数与稀缺度修正
+                  </div>
+                </div>
+                <select
+                  value={prestigeSubject}
+                  onChange={(e) => setPrestigeSubject(e.target.value as SubjectId | "")}
+                  className="h-7 rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2 text-[11px] text-[#09090b] dark:text-[#e6edf3] focus:outline-none"
+                >
+                  <option value="">全部五科</option>
+                  {SUBJECT_LIST.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {engineStatus.phase !== "ready" ? (
+                <div className="py-6 text-center text-[11px] text-[#71717a] dark:text-[#8b949e]">
+                  列存引擎加载完成后自动计算各奖项实时含金量…
+                </div>
+              ) : (
+                <div className="max-h-72 overflow-auto">
+                  <table className="w-full border-collapse text-left text-[11px]">
+                    <thead className="sticky top-0 bg-white dark:bg-[#161b22] text-[10px] text-[#71717a] dark:text-[#8b949e]">
+                      <tr className="border-b border-[#e4e4e7] dark:border-[#2a323f]">
+                        <th className="py-1.5 pl-3 pr-2">学科</th>
+                        <th className="py-1.5 px-2">赛事系列</th>
+                        <th className="py-1.5 px-2">阶段</th>
+                        <th className="py-1.5 px-2">奖级</th>
+                        <th className="py-1.5 px-2 text-right">收录年数</th>
+                        <th className="py-1.5 px-2 text-right">年均人数</th>
+                        <th className="py-1.5 px-2 text-right">稀缺度 (bits)</th>
+                        <th className="py-1.5 px-2 text-right">原始分</th>
+                        <th className="py-1.5 px-2 text-right">学科对齐分</th>
+                        <th className="py-1.5 pl-2 pr-3 text-right">含金量指数</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
+                      {prestigeRows.slice(0, 80).map((r) => (
+                        <tr
+                          key={`${r.subject}-${r.series}-${r.stage}-${r.awardLevel}`}
+                          className="hover:bg-white dark:hover:bg-[#1c2330]/70"
+                        >
+                          <td className="py-1.5 pl-3 pr-2">
+                            <SubjectTag subject={r.subject} />
+                          </td>
+                          <td className="py-1.5 px-2 font-mono text-[#09090b] dark:text-[#e6edf3]">
+                            {r.series || "—"}
+                          </td>
+                          <td className="py-1.5 px-2 text-[#52525b] dark:text-[#8b949e]">
+                            {STAGE_LABEL[r.stage] || r.stage || "—"}
+                          </td>
+                          <td className="py-1.5 px-2">
+                            <AwardBadge level={r.awardLevel || null} />
+                          </td>
+                          <td className="py-1.5 px-2 text-right font-mono tabular-nums text-[#71717a] dark:text-[#8b949e]">
+                            {r.yearsCount}
+                          </td>
+                          <td className="py-1.5 px-2 text-right font-mono tabular-nums text-[#09090b] dark:text-[#e6edf3]">
+                            {r.avgPerYear.toLocaleString("zh-CN")}
+                          </td>
+                          <td className="py-1.5 px-2 text-right font-mono tabular-nums text-[#3f3f46] dark:text-[#b1bac4]">
+                            {r.rarityBits.toFixed(2)}
+                          </td>
+                          <td className="py-1.5 px-2 text-right font-mono tabular-nums text-[#71717a] dark:text-[#8b949e]">
+                            {r.rawPoints}
+                          </td>
+                          <td className="py-1.5 px-2 text-right font-mono tabular-nums text-[#09090b] dark:text-[#79c0ff]">
+                            {r.alignedPoints}
+                          </td>
+                          <td className="py-1.5 pl-2 pr-3 text-right font-mono font-semibold tabular-nums text-[#09090b] dark:text-amber-300">
+                            {r.empiricalPrestige}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           </div>
         )}

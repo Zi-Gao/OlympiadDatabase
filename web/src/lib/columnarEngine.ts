@@ -11,6 +11,7 @@ import type {
   SubjectId,
 } from "../types/data";
 import { formatBytes, formatDuration } from "./labels";
+import { buildNameMatchMask } from "./nameMatch";
 
 const SUBJECTS: readonly SubjectId[] = [
   "math",
@@ -1315,6 +1316,16 @@ class ColumnarEngine {
         }
         nameRangeStart = s;
         nameRangeEnd = e;
+      } else if (
+        f.nameMode === "initials" ||
+        f.nameMode === "pinyin" ||
+        f.nameMode === "fuzzy"
+      ) {
+        const res = buildNameMatchMask(d.names, nameQ, f.nameMode);
+        if (res.hits === 0) {
+          return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+        }
+        nameMask = res.mask;
       } else {
         const needle = nameQ.toLowerCase();
         nameMask = new Uint8Array(d.names.length);
@@ -1953,6 +1964,92 @@ class ColumnarEngine {
       region,
       sharedNotices,
     }));
+  }
+
+  /**
+   * Aggregate empirical annual awardee counts by (subject, series, stage, awardLevel)
+   * for scientific award prestige & rarity calibration.
+   */
+  getAwardPrestigeStats(): {
+    subject: SubjectId;
+    series: string;
+    stage: string;
+    awardLevel: number;
+    yearsCount: number;
+    totalRecords: number;
+    avgPerYear: number;
+  }[] {
+    const d = this.dicts;
+    if (!d) return [];
+
+    const buckets = new Map<
+      string,
+      {
+        subject: SubjectId;
+        series: string;
+        stage: string;
+        awardLevel: number;
+        years: Set<number>;
+        totalRecords: number;
+      }
+    >();
+
+    for (const sub of SUBJECTS) {
+      const p = this.partitions.get(sub);
+      if (!p) continue;
+      const notices = d.notices;
+      const nIdxArr = p.noticeIdx;
+      const awArr = p.awardLevel;
+
+      for (let i = 0; i < p.count; i++) {
+        const notice = notices[nIdxArr[i]];
+        if (!notice || !notice.year) continue;
+        const series = notice.series || "";
+        const stage = notice.stage || "";
+        const aw = awArr[i];
+        if (!series && !stage) continue;
+        const key = `${sub}::${series}::${stage}::${aw}`;
+        let b = buckets.get(key);
+        if (!b) {
+          b = {
+            subject: sub,
+            series,
+            stage,
+            awardLevel: aw,
+            years: new Set(),
+            totalRecords: 0,
+          };
+          buckets.set(key, b);
+        }
+        b.years.add(notice.year);
+        b.totalRecords += 1;
+      }
+    }
+
+    const out: {
+      subject: SubjectId;
+      series: string;
+      stage: string;
+      awardLevel: number;
+      yearsCount: number;
+      totalRecords: number;
+      avgPerYear: number;
+    }[] = [];
+
+    for (const b of buckets.values()) {
+      const yearsCount = b.years.size;
+      if (yearsCount === 0) continue;
+      out.push({
+        subject: b.subject,
+        series: b.series,
+        stage: b.stage,
+        awardLevel: b.awardLevel,
+        yearsCount,
+        totalRecords: b.totalRecords,
+        avgPerYear: Math.round((b.totalRecords / yearsCount) * 10) / 10,
+      });
+    }
+    return out;
   }
 }
 
