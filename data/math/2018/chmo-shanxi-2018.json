@@ -10,10 +10,10 @@
     "region": "山西",
     "publisher": "山西省数学会 / 中国科协青少年科技中心",
     "stage": "regional",
-    "series": "chmo",
+    "series": "math-league",
     "edition": 34,
     "publication_status": "published",
-    "record_type": "award"
+    "record_type": "awards"
   },
   "sources": [
     {
@@ -22,7 +22,7 @@
       "member": null,
       "file_type": "pdf",
       "method": "pdf_text",
-      "rows": 440
+      "rows": 462
     },
     {
       "url": "https://www.xiaoxiaotong.org/AttachFile/2019/4/33050021/636899084947980256.pdf",
@@ -30,7 +30,7 @@
       "member": null,
       "file_type": "pdf",
       "method": "pdf_text",
-      "rows": 769
+      "rows": 799
     }
   ],
   "issues": [],
@@ -112,6 +112,18 @@
       "region": "山西",
       "school": "山西大学附中",
       "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "闫思远",
+      "region": "山西",
+      "school": "长治学院太行附属中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -375,6 +387,18 @@
       "name": "赵明宇",
       "region": "山西",
       "school": "山西大学附中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵睿智",
+      "region": "山西",
+      "school": "长治学院太行附属中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -866,8 +890,8 @@
     {
       "name": "任超凡",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "运城市",
+      "school": "运城中学",
+      "grade": null,
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -1092,6 +1116,18 @@
       "source_index": 0
     },
     {
+      "name": "秦胜乾",
+      "region": "山西",
+      "school": "长治学院太行附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
       "name": "史笑屹",
       "region": "山西",
       "school": "临汾一中",
@@ -1180,6 +1216,18 @@
       "region": "山西",
       "school": "长治二中",
       "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "李冰彬",
+      "region": "山西",
+      "school": "长治学院太行附属中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -1298,8 +1346,8 @@
     {
       "name": "王永庆",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "朔州市",
+      "school": "怀仁一中",
+      "grade": null,
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -1464,6 +1512,18 @@
       "source_index": 0
     },
     {
+      "name": "刘晓龙",
+      "region": "山西",
+      "school": "太原市第二外国语学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
       "name": "王庆丰",
       "region": "山西",
       "school": "忻州一中",
@@ -1584,6 +1644,18 @@
       "source_index": 0
     },
     {
+      "name": "陈泽林",
+      "region": "山西",
+      "school": "长治学院太行附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
       "name": "杜宇鹏",
       "region": "山西",
       "school": "吕梁市高级中学",
@@ -1598,8 +1670,8 @@
     {
       "name": "冯怡博",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "运城市",
+      "school": "康杰中学",
+      "grade": null,
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -1659,6 +1731,18 @@
       "name": "李基纶",
       "region": "山西",
       "school": "太原市师苑中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "李嘉旻",
+      "region": "山西",
+      "school": "长治学院太行附属中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -1910,7 +1994,7 @@
     {
       "name": "白胤超",
       "region": "山西",
-      "school": "二等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -2256,6 +2340,18 @@
       "source_index": 0
     },
     {
+      "name": "牛艺霏",
+      "region": "山西",
+      "school": "长治学院太行附属中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
       "name": "潘超",
       "region": "山西",
       "school": "运城中学",
@@ -2296,6 +2392,18 @@
       "region": "山西",
       "school": "孝义中学",
       "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "荣钰",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高二",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -2511,6 +2619,18 @@
       "name": "张亚婕",
       "region": "山西",
       "school": "翼城中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "张有容",
+      "region": "山西",
+      "school": "长治学院太行附属中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -2918,8 +3038,8 @@
     {
       "name": "王麒智",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "忻州市",
+      "school": "忻州师院附中",
+      "grade": null,
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -2955,6 +3075,18 @@
       "name": "杨航",
       "region": "山西",
       "school": "忻州一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨宇豪",
+      "region": "山西",
+      "school": "长治学院太行附属中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -3038,8 +3170,8 @@
     {
       "name": "董涵宇",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "朔州市",
+      "school": "朔州市城区一中",
+      "grade": null,
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3182,8 +3314,8 @@
     {
       "name": "和越洋",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "太原市",
+      "school": "山西大学附中",
+      "grade": null,
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3194,8 +3326,8 @@
     {
       "name": "胡相坤",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "运城市",
+      "school": "康杰中学",
+      "grade": null,
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3432,6 +3564,18 @@
       "source_index": 0
     },
     {
+      "name": "吴泽桉",
+      "region": "山西",
+      "school": "太原市杏花岭实验学校",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
       "name": "徐翔",
       "region": "山西",
       "school": "太原市徐沟中学",
@@ -3459,6 +3603,18 @@
       "name": "李雨桐",
       "region": "山西",
       "school": "阳泉一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨若愚",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -3552,6 +3708,18 @@
       "source_index": 0
     },
     {
+      "name": "赵哲宁",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
       "name": "周瀛",
       "region": "山西",
       "school": "朔州市城区一中",
@@ -3602,7 +3770,7 @@
     {
       "name": "郭若楠",
       "region": "山西",
-      "school": "二等奖",
+      "school": "太原市维刚实验中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -3660,10 +3828,10 @@
       "source_index": 0
     },
     {
-      "name": "女",
+      "name": "曹梦媛",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "太原市",
+      "school": "山西大学附中",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3672,10 +3840,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "陈华清",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "大同市",
+      "school": "大同一中",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3684,10 +3852,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "陈一凡",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "太原市",
+      "school": "山西大学附中",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3696,10 +3864,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "成云显",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "吕梁市",
+      "school": "孝义中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3708,10 +3876,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "崔国宁",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "晋中市",
+      "school": "太谷中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3720,10 +3888,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "崔力文",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "运城市",
+      "school": "康杰中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3732,10 +3900,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "邓佳辰",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "运城市",
+      "school": "康杰中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3744,10 +3912,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "董琛泽",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "太原市",
+      "school": "太原五中",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3756,10 +3924,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "董俊杰",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "朔州市",
+      "school": "朔州市城区一中",
+      "grade": "高二",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3768,10 +3936,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "董祺恺",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "太原市",
+      "school": "太原师院附中",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3780,10 +3948,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "董雅丞",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "朔州市",
+      "school": "怀仁一中",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3792,10 +3960,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "杜佳伟",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "晋中市",
+      "school": "太谷中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3804,10 +3972,10 @@
       "source_index": 0
     },
     {
-      "name": "女",
+      "name": "杜雨琪",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "晋中市",
+      "school": "榆次二中",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3816,10 +3984,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "段国华",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "临汾市",
+      "school": "临汾市同盛中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3828,10 +3996,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "段金涛",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "吕梁市",
+      "school": "吕梁市江阴高级中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3840,10 +4008,10 @@
       "source_index": 0
     },
     {
-      "name": "女",
+      "name": "樊宇韬",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "忻州市",
+      "school": "孝义中学",
+      "grade": "高二",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3852,10 +4020,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "樊圆飞",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "太原市",
+      "school": "忻州一中",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3864,10 +4032,22 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "冯天舒",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "朔州市",
+      "school": "太原五中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "王兴可",
+      "region": "山西",
+      "school": "朔州市城区一中",
+      "grade": "高二",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3888,10 +4068,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "宫茂斌",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "忻州市",
+      "school": "忻州一中",
+      "grade": "高二",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3900,10 +4080,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "郭昊轩",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "太原市",
+      "school": "太原师院附中",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3912,10 +4092,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "郭田子喆",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "运城市",
+      "school": "康杰中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3924,10 +4104,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "刘泱君",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "太原市",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3936,10 +4116,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "郭钟晟",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "大同市",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3948,10 +4128,10 @@
       "source_index": 0
     },
     {
-      "name": "女",
+      "name": "郭子瞻",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "太原市",
+      "school": "山西大学附中",
+      "grade": "高二",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3960,10 +4140,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "贺佳峰",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "朔州市",
+      "school": "大同一中",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3972,10 +4152,10 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "侯慧楠",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "运城市",
+      "school": "山西省实验中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3984,10 +4164,10 @@
       "source_index": 0
     },
     {
-      "name": "女",
+      "name": "侯伊林",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "太原市",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -3996,10 +4176,46 @@
       "source_index": 0
     },
     {
-      "name": "男",
+      "name": "侯峥嵘",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "太原市",
+      "school": "怀仁一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡润玺",
+      "region": "山西",
+      "school": "康杰中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "季佳霓",
+      "region": "山西",
+      "school": "山西省实验中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "冀禹乔",
+      "region": "山西",
+      "school": "太原五中",
+      "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -4035,6 +4251,30 @@
       "name": "贾宇博",
       "region": "山西",
       "school": "忻州一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "靳子辉",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "荆昱阳",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -4356,6 +4596,18 @@
       "source_index": 0
     },
     {
+      "name": "钮宇恒",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
       "name": "潘宇宁",
       "region": "山西",
       "school": "太谷中学",
@@ -4490,7 +4742,7 @@
     {
       "name": "孙力",
       "region": "山西",
-      "school": "太原市知达常青藤中学 二等奖",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -4622,8 +4874,8 @@
     {
       "name": "王世杰",
       "region": "山西",
-      "school": "二等奖",
-      "grade": "太原市",
+      "school": "太原市徐沟中学",
+      "grade": null,
       "result": "二等奖",
       "award_level": 2,
       "score": null,
@@ -4658,7 +4910,7 @@
     {
       "name": "王馨悦",
       "region": "山西",
-      "school": "太原市知达常青藤中学 二等奖",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -4694,7 +4946,7 @@
     {
       "name": "王兆中",
       "region": "山西",
-      "school": "太原市知达常青藤中学 二等奖",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -4730,7 +4982,7 @@
     {
       "name": "王子安",
       "region": "山西",
-      "school": "太原市新希望双语学校 二等奖",
+      "school": "太原市新希望双语学校",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -4982,7 +5234,7 @@
     {
       "name": "张昊",
       "region": "山西",
-      "school": "太原市知达常青藤中学 二等奖",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -4994,7 +5246,7 @@
     {
       "name": "张宏业",
       "region": "山西",
-      "school": "太原市知达常青藤中学 二等奖",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -5066,7 +5318,7 @@
     {
       "name": "张章越",
       "region": "山西",
-      "school": "太原市知达常青藤中学 二等奖",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -5126,7 +5378,7 @@
     {
       "name": "赵哲宇",
       "region": "山西",
-      "school": "太原市知达常青藤中学 二等奖",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -5259,6 +5511,18 @@
       "name": "雷馥榕",
       "region": "山西",
       "school": "太原师院附中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 0
+    },
+    {
+      "name": "卜一兰",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "二等奖",
       "award_level": 2,
@@ -5772,6 +6036,18 @@
       "source_index": 1
     },
     {
+      "name": "吴卓远",
+      "region": "山西",
+      "school": "太原市杏花岭实验学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "范家鑫",
       "region": "山西",
       "school": "康杰中学",
@@ -5916,6 +6192,18 @@
       "source_index": 1
     },
     {
+      "name": "连煜坤",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "潘晋宇",
       "region": "山西",
       "school": "太原市小店一中",
@@ -5955,6 +6243,18 @@
       "name": "唐煜立",
       "region": "山西",
       "school": "忻州一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "王冠森",
+      "region": "山西",
+      "school": "太原市新希望双语学校",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -6146,7 +6446,7 @@
     {
       "name": "白艺彤",
       "region": "山西",
-      "school": "三等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -6195,6 +6495,18 @@
       "name": "曹圆钰",
       "region": "山西",
       "school": "汾阳中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "曹哲瑀",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -6396,6 +6708,18 @@
       "source_index": 1
     },
     {
+      "name": "杜天浩",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "樊易嘉",
       "region": "山西",
       "school": "山西大学附中",
@@ -6458,7 +6782,7 @@
     {
       "name": "高晓旭",
       "region": "山西",
-      "school": "三等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -6519,6 +6843,30 @@
       "name": "郭子枫",
       "region": "山西",
       "school": "山西省实验中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "郭子亨",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "韩抒夏",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -6732,6 +7080,18 @@
       "source_index": 1
     },
     {
+      "name": "康怀宇",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "康乔",
       "region": "山西",
       "school": "山西大学附中",
@@ -6770,7 +7130,7 @@
     {
       "name": "李林蔚",
       "region": "山西",
-      "school": "三等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -6888,6 +7248,18 @@
       "source_index": 1
     },
     {
+      "name": "李佐龙",
+      "region": "山西",
+      "school": "长治学院太行附属中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "梁卓彦",
       "region": "山西",
       "school": "介休一中",
@@ -6902,7 +7274,19 @@
     {
       "name": "刘畅",
       "region": "山西",
-      "school": "三等奖",
+      "school": "太原新希望双语学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "刘海航",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -6924,9 +7308,21 @@
       "source_index": 1
     },
     {
+      "name": "刘浩渊",
+      "region": "山西",
+      "school": "太原市新希望双语学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "刘力华",
       "region": "山西",
-      "school": "三等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -6974,7 +7370,7 @@
     {
       "name": "刘渊涛",
       "region": "山西",
-      "school": "三等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -6987,6 +7383,18 @@
       "name": "路子玉",
       "region": "山西",
       "school": "康杰中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "麻言荣",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -7048,6 +7456,18 @@
       "region": "山西",
       "school": "翼城中学",
       "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "任璐瑶",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": null,
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -7250,7 +7670,7 @@
     {
       "name": "王首之",
       "region": "山西",
-      "school": "三等奖",
+      "school": "临汾市第一实验中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -7299,6 +7719,18 @@
       "name": "王一凡",
       "region": "山西",
       "school": "晋城二中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "王一鸣",
+      "region": "山西",
+      "school": "长治学院太行附属中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -7548,9 +7980,21 @@
       "source_index": 1
     },
     {
+      "name": "薛承珺",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "薛泓宇",
       "region": "山西",
-      "school": "三等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -7644,6 +8088,18 @@
       "source_index": 1
     },
     {
+      "name": "杨效瑞",
+      "region": "山西",
+      "school": "太原市新希望双语学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "杨颖林",
       "region": "山西",
       "school": "忻州一中",
@@ -7692,6 +8148,18 @@
       "source_index": 1
     },
     {
+      "name": "阴堂炜",
+      "region": "山西",
+      "school": "太原市第二外国语学校",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "原帅文",
       "region": "山西",
       "school": "山西大学附中",
@@ -7718,8 +8186,8 @@
     {
       "name": "云蛟",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "朔州市",
+      "school": "怀仁一中",
+      "grade": null,
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -8390,8 +8858,8 @@
     {
       "name": "禹坤煜",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "太原市",
+      "school": "太原市志达中学",
+      "grade": null,
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -9062,7 +9530,7 @@
     {
       "name": "李维",
       "region": "山西",
-      "school": "三等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -9183,6 +9651,18 @@
       "name": "曹泽宇",
       "region": "山西",
       "school": "襄汾中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "陈嘉怡",
+      "region": "山西",
+      "school": "长治学院太行附属中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -9708,6 +10188,18 @@
       "source_index": 1
     },
     {
+      "name": "贾宇楷",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "贾子杰",
       "region": "山西",
       "school": "翼城中学",
@@ -9746,7 +10238,7 @@
     {
       "name": "金卓诗",
       "region": "山西",
-      "school": "三等奖",
+      "school": "太原新希望双语学校",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -10322,7 +10814,7 @@
     {
       "name": "慕晨浩",
       "region": "山西",
-      "school": "三等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -10383,6 +10875,18 @@
       "name": "祁蕴婕",
       "region": "山西",
       "school": "高平一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "钱禹辰",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -10670,7 +11174,7 @@
     {
       "name": "王铨辉",
       "region": "山西",
-      "school": "三等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -10695,6 +11199,18 @@
       "name": "王思文",
       "region": "山西",
       "school": "怀仁一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "王涛",
+      "region": "山西",
+      "school": "太原市新希望双语学校",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -10768,6 +11284,18 @@
       "region": "山西",
       "school": "忻州市实验中学",
       "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "王跃陶",
+      "region": "山西",
+      "school": "吕梁市江阴高级中学",
+      "grade": null,
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -11138,7 +11666,7 @@
     {
       "name": "张富凯",
       "region": "山西",
-      "school": "三等奖",
+      "school": "太原新希望双语学校",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -11174,8 +11702,8 @@
     {
       "name": "张杰",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "晋中市",
+      "school": "太谷二中",
+      "grade": null,
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -11268,6 +11796,18 @@
       "source_index": 1
     },
     {
+      "name": "张午阳",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "张夏妍",
       "region": "山西",
       "school": "山西省实验中学",
@@ -11330,8 +11870,8 @@
     {
       "name": "张一帆",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "太原市",
+      "school": "太原市令德中学",
+      "grade": null,
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -11666,8 +12206,8 @@
     {
       "name": "张天宇",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "太原市",
+      "school": "山西省实验中学",
+      "grade": null,
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -11738,8 +12278,8 @@
     {
       "name": "李博飞",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "太原市",
+      "school": "太原市志达中学",
+      "grade": null,
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -11762,8 +12302,8 @@
     {
       "name": "林凯",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "朔州市",
+      "school": "怀仁一中",
+      "grade": null,
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -12194,8 +12734,8 @@
     {
       "name": "马进龙",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "朔州市",
+      "school": "怀仁一中",
+      "grade": null,
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -12612,6 +13152,18 @@
       "source_index": 1
     },
     {
+      "name": "柴羽乐",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "常国振",
       "region": "山西",
       "school": "太谷中学",
@@ -12804,6 +13356,18 @@
       "source_index": 1
     },
     {
+      "name": "范昶昊",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "范宇航",
       "region": "山西",
       "school": "太原五中",
@@ -12914,7 +13478,7 @@
     {
       "name": "郭夏怡",
       "region": "山西",
-      "school": "三等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -12984,10 +13548,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "韩松澎",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "太原市",
+      "school": "山西大学附中",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -12996,10 +13560,10 @@
       "source_index": 1
     },
     {
-      "name": "女",
+      "name": "韩玉婕",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "晋中市",
+      "school": "灵石一中",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13008,10 +13572,10 @@
       "source_index": 1
     },
     {
-      "name": "女",
+      "name": "郝雅荣",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "阳泉市",
+      "school": "阳泉十五中",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13020,10 +13584,10 @@
       "source_index": 1
     },
     {
-      "name": "女",
+      "name": "贺子涵",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "晋城市",
+      "school": "晋城一中",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13032,10 +13596,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "侯星楷凌",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "吕梁市",
+      "school": "孝义中学",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13044,10 +13608,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "侯智升",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "阳泉市",
+      "school": "盂县一中",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13068,10 +13632,10 @@
       "source_index": 1
     },
     {
-      "name": "女",
+      "name": "霍丽英",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "晋中市",
+      "school": "太谷二中启航学校",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13080,10 +13644,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "霍永胜",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "朔州市",
+      "school": "朔州市城区一中",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13092,10 +13656,10 @@
       "source_index": 1
     },
     {
-      "name": "女",
+      "name": "贾文佳",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "吕梁市",
+      "school": "汾阳中学",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13104,10 +13668,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "贾智博",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "运城市",
+      "school": "康杰中学",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13116,10 +13680,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "焦金鑫",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "朔州市",
+      "school": "朔州市城区一中",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13128,10 +13692,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "解正宇",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "临汾市",
+      "school": "翼城中学",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13140,10 +13704,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "晋若洲",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "晋城市",
+      "school": "晋城二中",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13164,10 +13728,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "康浚鹏",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "太原市",
+      "school": "山西省实验中学",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13176,10 +13740,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "亢恒越",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "忻州市",
+      "school": "忻州市高级中学",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13188,10 +13752,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "赵培森",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "阳泉市",
+      "school": "阳泉十一中",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13212,10 +13776,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "李华峰",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "太原市",
+      "school": "山西大学附中",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13224,10 +13788,10 @@
       "source_index": 1
     },
     {
-      "name": "女",
+      "name": "李慧颖",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "朔州市",
+      "school": "怀仁一中",
+      "grade": "高二",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13260,10 +13824,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "李世辉",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "太原市",
+      "school": "山西省实验中学",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13272,10 +13836,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "李肖磊",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "朔州市",
+      "school": "怀仁一中",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13284,10 +13848,10 @@
       "source_index": 1
     },
     {
-      "name": "女",
+      "name": "李星萍",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "忻州市",
+      "school": "忻州市范亭中学",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13296,10 +13860,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "李晔冕",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "太原市",
+      "school": "山西省实验中学",
+      "grade": "高二",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13308,10 +13872,10 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "李懿恒",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "晋城市",
+      "school": "太原市新希望双语学校",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13320,10 +13884,22 @@
       "source_index": 1
     },
     {
-      "name": "女",
+      "name": "李子涵",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "晋中市",
+      "school": "高平一中实验学校",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "李紫苑",
+      "region": "山西",
+      "school": "太谷中学",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13368,10 +13944,22 @@
       "source_index": 1
     },
     {
-      "name": "男",
+      "name": "刘浩宇",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "朔州市",
+      "school": "怀仁一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "刘景瑞",
+      "region": "山西",
+      "school": "吕梁市江阴高级中学",
+      "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13440,6 +14028,18 @@
       "source_index": 1
     },
     {
+      "name": "鲁泓泰",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
       "name": "罗彬",
       "region": "山西",
       "school": "忻州市实验中学",
@@ -13466,7 +14066,7 @@
     {
       "name": "吕雨柔",
       "region": "山西",
-      "school": "三等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -13622,7 +14222,7 @@
     {
       "name": "申立春",
       "region": "山西",
-      "school": "三等奖",
+      "school": "临汾市第一实验中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -13670,8 +14270,8 @@
     {
       "name": "司博",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "临汾市",
+      "school": "临汾一中",
+      "grade": null,
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -13814,8 +14414,8 @@
     {
       "name": "王煊彬",
       "region": "山西",
-      "school": "三等奖",
-      "grade": "太原市",
+      "school": "太原市志达中学",
+      "grade": null,
       "result": "三等奖",
       "award_level": 3,
       "score": null,
@@ -14090,7 +14690,7 @@
     {
       "name": "杨曜嘉",
       "region": "山西",
-      "school": "三等奖",
+      "school": "吕梁市江阴高级中学",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -14115,6 +14715,18 @@
       "name": "姚泽龙",
       "region": "山西",
       "school": "大同市实验中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "义宇赫",
+      "region": "山西",
+      "school": "太原市第二外国语学校",
       "grade": "高三",
       "result": "三等奖",
       "award_level": 3,
@@ -14416,6 +15028,18 @@
       "region": "山西",
       "school": "太原五中",
       "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "rank": null,
+      "province_award": null,
+      "source_index": 1
+    },
+    {
+      "name": "李昂蔚",
+      "region": "山西",
+      "school": "太原市知达常青藤中学",
+      "grade": "高二",
       "result": "三等奖",
       "award_level": 3,
       "score": null,

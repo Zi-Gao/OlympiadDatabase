@@ -1,4 +1,13 @@
 {
+  "http://139.155.71.72/News/7051": {
+    "http://139.155.71.72/upload/Attachments/files/20251108/6389822887066998317469453.pdf": "primary"
+  },
+  "http://139.155.71.72/News/7057": {
+    "http://139.155.71.72/upload/Attachments/files/20261112/6393011431861113196734989.pdf": "primary"
+  },
+  "http://61.48.81.194:81/jcms/dh/web48/site/attach/0/9794db02ca51400090b1c7850d5ebd5f.pdf": {
+    "http://61.48.81.194:81/jcms/dh/web48/site/attach/0/9794db02ca51400090b1c7850d5ebd5f.pdf": "primary"
+  },
   "http://kpzg.people.com.cn/BIG5/n1/2023/0531/c404214-40003363.html": {
     "http://kpzg.people.com.cn/BIG5/n1/2023/0531/c404214-40003363.html": "primary"
   },
@@ -285,6 +294,18 @@
   "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml#apho2007": {
     "http://www.gaokao.com/e/20091027/4b8bd44499d38.shtml": "reprint_verified"
   },
+  "http://www.gsms.org.cn/20261118.pdf": {
+    "http://www.gsms.org.cn/20261118.pdf": "primary"
+  },
+  "http://www.gsms.org.cn/pdf/2023-01-10.pdf": {
+    "http://www.gsms.org.cn/pdf/2023-01-10.pdf": "primary"
+  },
+  "http://www.gsms.org.cn/xkjs.htm": {
+    "http://www.gsms.org.cn/20251128.pdf": "primary"
+  },
+  "http://www.gsms.org.cn/xkjs/1.htm#2021": {
+    "http://www.gsms.org.cn/pdf/7.pdf": "primary"
+  },
   "http://www.mathoe.com/dispbbs.asp?boardid=47&id=388": {
     "http://www.mathoe.com/dispbbs.asp?boardid=47&id=388": "reprint"
   },
@@ -297,6 +318,14 @@
   },
   "http://www.mathoe.com/dispbbs.asp?boardid=47&id=393": {
     "http://www.mathoe.com/dispbbs.asp?boardid=47&id=393": "reprint"
+  },
+  "http://www.msln.org.cn/newsOne/1148.cshtml": {
+    "http://www.msln.org.cn/Upload/files/2025/11/2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E8%BE%BD%E5%AE%81%E8%B5%9B%E5%8C%BA%E4%BA%8C%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95-1.pdf": "primary",
+    "http://www.msln.org.cn/Upload/files/2025/11/2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E8%BE%BD%E5%AE%81%E8%B5%9B%E5%8C%BA%E4%B8%89%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95-1.pdf": "primary"
+  },
+  "http://www.msln.org.cn/newsOne/1160.cshtml": {
+    "http://www.msln.org.cn/Upload/files/2026/11/04/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E8%B5%9B%EF%BC%88%E8%BE%BD%E5%AE%81%E8%B5%9B%E5%8C%BA%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95.pdf": "primary",
+    "http://www.msln.org.cn/Upload/files/2026/11/04/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E8%B5%9B%EF%BC%88%E8%BE%BD%E5%AE%81%E8%B5%9B%E5%8C%BA%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95.pdf": "primary"
   },
   "http://www.renhuiedu.cn/renhuiedu/shownews.asp?id=406": {
     "http://www.renhuiedu.cn/renhuiedu/shownews.asp?id=406": "reprint"
@@ -312,6 +341,14 @@
   },
   "http://www.renhuiedu.cn/renhuiedu/shownews.asp?id=411": {
     "http://www.renhuiedu.cn/renhuiedu/shownews.asp?id=411": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/0O751Ya2": {
+    "https://app.gaokaozhitongche.com/news/h/0O751Ya2": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/L2l85Ky2": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/0O751x42": {
+    "https://app.gaokaozhitongche.com/news/h/0O751x42": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/L2l85xn2": "reprint"
   },
   "https://app.gaokaozhitongche.com/news/h/0O75Pja2": {
     "https://app.gaokaozhitongche.com/news/h/12dKVZAw": "reprint",
@@ -339,15 +376,160 @@
     "https://app.gaokaozhitongche.com/news/h/xO3EYlN2": "reprint",
     "https://cdn.zizzs.com/zixunzhan/202310/d5d0cab0-8e17-4cd6-8b38-c5703dd13122.pdf": "reprint"
   },
+  "https://app.gaokaozhitongche.com/news/h/0O75a3X2": {
+    "https://app.gaokaozhitongche.com/news/h/0O75a3X2": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/bzqg4MAw": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/12dKY5Ww": {
+    "https://app.gaokaozhitongche.com/news/h/12dKY5Ww": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/yw6JRGYw": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/1zp58qLO": {
+    "https://app.gaokaozhitongche.com/news/h/1zp58qLO": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/72n6Wg62": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/72ngW9zy": {
+    "https://app.gaokaozhitongche.com/news/h/72ngW9zy": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/9OXJ19j2": {
+    "https://app.gaokaozhitongche.com/news/h/9OXJ19j2": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/Pw4laMew": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/BOx5DBaw": {
+    "https://app.gaokaozhitongche.com/news/h/BOx5DBaw": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/YzrEk7e2": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/BOx5M5Bw": {
+    "https://app.gaokaozhitongche.com/news/h/BOx5M5Bw": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/YzrEnEW2": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/E2Jb1bb2": {
+    "https://app.gaokaozhitongche.com/news/h/E2Jb1bb2": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/QzeB0BoO": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/E2Jb4Ry2": {
+    "https://app.gaokaozhitongche.com/news/h/E2Jb4Ry2": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/3zZpkDEw": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/L2l8kJ02": {
+    "https://app.gaokaozhitongche.com/news/h/L2l8kJ02": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/MOm3kJ92": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/MOm3X382": {
+    "https://app.gaokaozhitongche.com/news/h/MOm3X382": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/3zZpgpXw": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/Pw4ljEJw": {
+    "https://app.gaokaozhitongche.com/news/h/Pw4ljEJw": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/12dKkgAw": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/PwRmdEOd": {
+    "https://app.gaokaozhitongche.com/news/h/PwRmdEOd": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/PwkZYoXO": {
+    "https://app.gaokaozhitongche.com/news/h/PwkZYoXO": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/rOA8lnRz": "reprint"
+  },
   "https://app.gaokaozhitongche.com/news/h/QOgE1RD2": {
     "https://img.gaokaozhitongche.com/uploads/img/2022/1107/1667815407997410.png": "reprint",
     "https://imgs.app.gaokaozhitongche.com/uploads/img/2022/1107/1667815446245081.jpg": "reprint"
   },
+  "https://app.gaokaozhitongche.com/news/h/QzeKyxw1": {
+    "https://app.gaokaozhitongche.com/news/h/QzeKyxw1": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/ROEJ1JAw": {
+    "https://app.gaokaozhitongche.com/news/h/ROEJ1JAw": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/qO0515mw": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/ROEJx74w": {
+    "https://app.gaokaozhitongche.com/news/h/ROEJx74w": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/qO05RXMw": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/ROEJxYkw": {
+    "https://app.gaokaozhitongche.com/news/h/ROEJxYkw": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/qO05R8yw": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/VOYqkbKO": {
+    "https://app.gaokaozhitongche.com/news/h/VOYqkbKO": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/XwyZvVp2": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/VwaqGk8w": {
+    "https://app.gaokaozhitongche.com/news/h/VwaqGk8w": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/VwaqKKWw": {
+    "https://app.gaokaozhitongche.com/news/h/VwaqKKWw": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/YzrEkL92": {
+    "https://app.gaokaozhitongche.com/news/h/YzrEkL92": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/v2PPYqj2": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/bO9xrGKz": {
+    "https://app.gaokaozhitongche.com/news/h/bO9xrGKz": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/bOKq1eA2": {
+    "https://app.gaokaozhitongche.com/news/h/bOKq1eA2": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/gzQen08z": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/bOKq9lA2": {
+    "https://app.gaokaozhitongche.com/news/h/bOKq9lA2": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/r21kabaO": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/bOKqdJl2": {
+    "https://app.gaokaozhitongche.com/news/h/bOKqdJl2": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/gzQekJqz": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/bzqg71Bw": {
+    "https://app.gaokaozhitongche.com/news/h/bzqg71Bw": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/eOGYdBo2": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/bzqgkmWw": {
+    "https://app.gaokaozhitongche.com/news/h/bzqgkmWw": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/bzqgpgmw": {
+    "https://app.gaokaozhitongche.com/news/h/bzqgpgmw": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/kzLk1kx2": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/eOGY0RL2": {
+    "https://app.gaokaozhitongche.com/news/h/eOGY0RL2": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/kzLkrVy2": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/eOGYPnE2": {
+    "https://app.gaokaozhitongche.com/news/h/eOGYPnE2": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/bzqgkqAw": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/jOvMe0zV": {
+    "https://app.gaokaozhitongche.com/news/h/jOvMe0zV": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/p2NM5PGw": {
+    "https://app.gaokaozhitongche.com/news/h/p2NM5PGw": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/VOYqY3bO": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/p2NMLgjw": {
+    "https://app.gaokaozhitongche.com/news/h/p2NMLgjw": "reprint"
+  },
   "https://app.gaokaozhitongche.com/news/h/pzMgAxw4#selection": {
     "https://app.gaokaozhitongche.com/news/h/pzMgAxw4": "reprint_verified"
   },
+  "https://app.gaokaozhitongche.com/news/h/qO054qRw": {
+    "https://app.gaokaozhitongche.com/news/h/qO054qRw": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/bzqgYR6w": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/r21k9BaO": {
+    "https://app.gaokaozhitongche.com/news/h/r21k9BaO": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/v2PP48d2": {
+    "https://app.gaokaozhitongche.com/news/h/v2PP48d2": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/AO5kvEo2": "reprint"
+  },
+  "https://app.gaokaozhitongche.com/news/h/xO3EMAR2": {
+    "https://app.gaokaozhitongche.com/news/h/xO3EMAR2": "reprint",
+    "https://app.gaokaozhitongche.com/news/h/pzMmNGQz": "reprint"
+  },
   "https://blog.sina.com.cn/s/blog_4ee63ce901017l4m.html": {
     "https://blog.sina.com.cn/s/blog_4ee63ce901017l4m.html": "reprint"
+  },
+  "https://blog.sina.com.cn/s/blog_4ee63ce90102dvms.html": {
+    "http://s7.sinaimg.cn/orignal/4ee63ce9tb0fcaa8b16a6": "reprint"
   },
   "https://blog.sina.com.cn/s/blog_4ee63ce90102dwts.html": {
     "https://blog.sina.com.cn/s/blog_4ee63ce90102dwts.html": "reprint"
@@ -360,8 +542,50 @@
     "https://www.ahmasez.cn/secondinformation/info.aspx?itemid=3110": "primary",
     "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=32959": "primary"
   },
+  "https://cdn.gaokzx.com/zixunzhan/202403/c45a1afe-77f5-479c-9911-85ee7035bac2.pdf": {
+    "https://cdn.gaokzx.com/zixunzhan/202403/c45a1afe-77f5-479c-9911-85ee7035bac2.pdf": "reprint"
+  },
+  "https://cdn.gaokzx.com/zixunzhan/202403/eec986fb-5350-4607-9ab3-7b9a99c15d57.pdf": {
+    "https://cdn.gaokzx.com/zixunzhan/202403/eec986fb-5350-4607-9ab3-7b9a99c15d57.pdf": "primary"
+  },
+  "https://cdn.zizzs.com/zixunzhan/202310/08dd9586-db4b-464e-9d2b-d21d1e0d7b53.pdf": {
+    "https://cdn.zizzs.com/zixunzhan/202310/08dd9586-db4b-464e-9d2b-d21d1e0d7b53.pdf": "reprint"
+  },
+  "https://cdn.zizzs.com/zixunzhan/202310/25943942-4336-4d13-82f2-8ca4a7905476.pdf": {
+    "https://cdn.zizzs.com/zixunzhan/202310/25943942-4336-4d13-82f2-8ca4a7905476.pdf": "reprint"
+  },
+  "https://cdn.zizzs.com/zixunzhan/202310/2fededfe-1167-4548-bf1f-00dbba4a4429.pdf": {
+    "https://cdn.zizzs.com/zixunzhan/202310/2fededfe-1167-4548-bf1f-00dbba4a4429.pdf": "reprint"
+  },
   "https://cdn.zizzs.com/zixunzhan/202310/3884a3d4-aa24-454e-b3aa-1442a33d4a8a.pdf": {
     "https://cdn.zizzs.com/zixunzhan/202310/3884a3d4-aa24-454e-b3aa-1442a33d4a8a.pdf": "reprint"
+  },
+  "https://cdn.zizzs.com/zixunzhan/202310/4301cd47-ed62-4551-ab5f-3e703c9ef482.pdf": {
+    "https://cdn.zizzs.com/zixunzhan/202310/4301cd47-ed62-4551-ab5f-3e703c9ef482.pdf": "reprint"
+  },
+  "https://cdn.zizzs.com/zixunzhan/202310/7fbf7897-e290-4b5f-807b-177520fc7d5b.pdf": {
+    "https://cdn.zizzs.com/zixunzhan/202310/7fbf7897-e290-4b5f-807b-177520fc7d5b.pdf": "reprint"
+  },
+  "https://cdn.zizzs.com/zixunzhan/202310/86b0ea33-a4f9-4406-9ecc-2387afddae0f.pdf": {
+    "https://cdn.zizzs.com/zixunzhan/202310/86b0ea33-a4f9-4406-9ecc-2387afddae0f.pdf": "reprint"
+  },
+  "https://cdn.zizzs.com/zixunzhan/202310/8c5a351d-9e9a-4120-9e37-4b03d649d812.PDF": {
+    "https://cdn.zizzs.com/zixunzhan/202310/8c5a351d-9e9a-4120-9e37-4b03d649d812.PDF": "reprint"
+  },
+  "https://cdn.zizzs.com/zixunzhan/202310/bf438823-96aa-4ddb-811e-4822139b0d30.pdf": {
+    "https://cdn.zizzs.com/zixunzhan/202310/bf438823-96aa-4ddb-811e-4822139b0d30.pdf": "reprint"
+  },
+  "https://cdn.zizzs.com/zixunzhan/202310/da259e29-3987-4b99-a26d-00b704da09ec.pdf": {
+    "https://cdn.zizzs.com/zixunzhan/202310/da259e29-3987-4b99-a26d-00b704da09ec.pdf": "reprint"
+  },
+  "https://cdn.zizzs.com/zixunzhan/202310/de69f8c6-e835-4ad0-aa42-3e12c7ce8d9a.pdf": {
+    "https://cdn.zizzs.com/zixunzhan/202310/de69f8c6-e835-4ad0-aa42-3e12c7ce8d9a.pdf": "reprint"
+  },
+  "https://cdn.zizzs.com/zixunzhan/202310/ef190649-8b0c-4c6a-84eb-df7673913a70.pdf": {
+    "https://cdn.zizzs.com/zixunzhan/202310/ef190649-8b0c-4c6a-84eb-df7673913a70.pdf": "reprint"
+  },
+  "https://cdn.zizzs.com/zixunzhan/202310/f35b3628-0688-4a7d-931e-c9e34f99b3cf.pdf": {
+    "https://cdn.zizzs.com/zixunzhan/202310/f35b3628-0688-4a7d-931e-c9e34f99b3cf.pdf": "reprint"
   },
   "https://chem.nankai.edu.cn/2025/0514/c24592a570415/page.htm": {
     "https://chem.nankai.edu.cn/2025/0514/c24592a570415/page.htm": "primary"
@@ -479,9 +703,6 @@
   },
   "https://cpho.pku.edu.cn/info/1075/1222.htm#selection": {
     "https://cpho.pku.edu.cn/info/1075/1222.htm": "primary"
-  },
-  "https://cpho.pku.edu.cn/info/1075/1223.htm": {
-    "https://cpho.pku.edu.cn/info/1075/1223.htm": "primary"
   },
   "https://cpho.pku.edu.cn/info/1075/1230.htm": {
     "https://cpho.pku.edu.cn/virtual_attach_file.vsb?afc=vUzQ67nR9YUm78n_zNZLmvsnm-8M4CF8LzN4M878MRL8MR-0gihFp2hmCIa0UYhkLkhVLSyPMml4UlLbLz67M8CDozlZMzU8o7QVM47PnzTFMzCPMlr2UzTFLlWRLRUZgjfNQmOebbYfbg/LLmGYLzGPLz9xMzGxL1iNCYbaQ2CeosVj_jA46DP/vsv0qIbtpYyPLRvig47YL4GJqd9nx&oid=1654472262&tid=1075&nid=1230&e=.pdf": "primary"
@@ -723,8 +944,33 @@
   "https://jyj.huizhou.gov.cn/zwgk/jyxx/content/post_5631981.html": {
     "https://jyj.huizhou.gov.cn/zwgk/jyxx/content/post_5631981.html": "primary"
   },
+  "https://liaoning.xiaoxiaotong.org/AttachFile/2020/10/35050021/637391277529709201.rar": {
+    "https://liaoning.xiaoxiaotong.org/AttachFile/2020/10/35050021/637391277529709201.rar": "primary"
+  },
+  "https://liaoning.xiaoxiaotong.org/News/ArticleView.aspx?AID=218771": {
+    "https://liaoning.xiaoxiaotong.org/AttachFile/2017/10/35050021/636443675484628278.xlsx": "primary",
+    "https://liaoning.xiaoxiaotong.org/AttachFile/2017/10/35050021/636443675630946647.xlsx": "primary",
+    "https://liaoning.xiaoxiaotong.org/AttachFile/2017/10/35050021/636443675775034888.xlsx": "primary"
+  },
+  "https://liaoning.xiaoxiaotong.org/news/ArticleView.aspx?AID=244509&FrontColumnID=3504": {
+    "https://liaoning.xiaoxiaotong.org/AttachFile/2019/10/35050021/637072716976467944.xlsx": "primary"
+  },
   "https://m.sme-gov.cn/news/62811.html": {
     "https://img.chemsoc.org.cn/web/2024/11/2024%E5%B9%B4%E7%AC%AC38%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%86%B3%E8%B5%9B%EF%BC%89%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%281%29.pdf": "reprint_verified"
+  },
+  "https://math.ecnu.edu.cn/gg/20191024_2019nqggzhshxlsshhsqhjmdgsh.pdf": {
+    "https://math.ecnu.edu.cn/gg/20191024_2019nqggzhshxlsshhsqhjmdgsh.pdf": "primary"
+  },
+  "https://math.qhnu.edu.cn/info/1170/1899.htm": {
+    "https://math.qhnu.edu.cn/fj1.pdf": "primary"
+  },
+  "https://math.sysu.edu.cn/article/3781": {
+    "https://math.sysu.edu.cn/sites/default/files/2025-11/%E4%BA%8C%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95.pdf": "primary",
+    "https://math.sysu.edu.cn/sites/default/files/2025-11/%E4%B8%89%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95_2_0.pdf": "primary"
+  },
+  "https://math.sysu.edu.cn/article/3979": {
+    "https://math.sysu.edu.cn/sites/default/files/2026-10/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95.pdf": "primary",
+    "https://math.sysu.edu.cn/sites/default/files/2026-10/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95.pdf": "primary"
   },
   "https://news.nankai.edu.cn/ywsd/system/2026/04/27/030071652.shtml": {
     "https://news.nankai.edu.cn/ywsd/system/2026/04/27/030071652.shtml": "primary"
@@ -738,6 +984,10 @@
   },
   "https://physics.nankai.edu.cn/2022/0601/c571a455576/page.htm": {
     "https://physics.nankai.edu.cn/2022/0601/c571a455576/page.htm": "primary"
+  },
+  "https://sdmsmath.sdu.edu.cn/info/1042/1280.htm": {
+    "https://sdmsmath.sdu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=2032514100&wbfileid=16782792": "primary",
+    "https://sdmsmath.sdu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=2032514100&wbfileid=16782793": "primary"
   },
   "https://sky.nankai.edu.cn/_upload/article/files/3e/89/70d2dd574c1fba7e488fffcd85ec/f21e0b55-ad5b-4491-aac0-922621873dc1.pdf": {
     "https://sky.nankai.edu.cn/_upload/article/files/3e/89/70d2dd574c1fba7e488fffcd85ec/f21e0b55-ad5b-4491-aac0-922621873dc1.pdf": "primary"
@@ -856,14 +1106,92 @@
   "https://stats.ioinformatics.org/delegations/CHN/2026": {
     "https://stats.ioinformatics.org/results/CHN": "primary"
   },
+  "https://sxtj.nxu.edu.cn/__local/7/C4/6C/70BDDA734B59201881552345383_5A818516_17B14.pdf": {
+    "https://sxtj.nxu.edu.cn/__local/7/C4/6C/70BDDA734B59201881552345383_5A818516_17B14.pdf": "primary"
+  },
+  "https://sxtj.nxu.edu.cn/info/1114/1429.htm": {
+    "https://sxtj.nxu.edu.cn/info/1114/1429.htm": "primary"
+  },
+  "https://sxtj.nxu.edu.cn/info/1114/1437.htm": {
+    "https://sxtj.nxu.edu.cn/info/1114/1437.htm": "primary"
+  },
+  "https://sxtj.nxu.edu.cn/info/1114/5685.htm": {
+    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=7773238": "primary"
+  },
+  "https://sxtj.nxu.edu.cn/info/1114/7091.htm": {
+    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=11879286": "primary",
+    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=11879287": "primary"
+  },
+  "https://sxtj.nxu.edu.cn/info/1114/7706.htm": {
+    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=14666167": "primary",
+    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=14666168": "primary"
+  },
+  "https://sxtj.nxu.edu.cn/info/1114/8001.htm": {
+    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=15601509": "primary"
+  },
+  "https://sxtj.nxu.edu.cn/info/1114/8573.htm": {
+    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=18119747": "primary"
+  },
+  "https://sxtj.nxu.edu.cn/info/1127/7404.htm": {
+    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=14328440": "primary",
+    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=14328442": "primary"
+  },
   "https://tjphysics.nankai.edu.cn/2026/0924/c784a603370/page.htm": {
     "https://tjphysics.nankai.edu.cn/2026/0924/c784a603370/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2017/1013/c6856a75188/page.htm": {
+    "https://tms.nankai.edu.cn/2017/1013/c6856a75188/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2017/1016/c6856a75282/page.htm": {
+    "https://tms.nankai.edu.cn/2017/1016/c6856a75282/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2017/1016/c7351a75295/page.htm": {
+    "https://tms.nankai.edu.cn/2017/1016/c7351a75295/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2017/1023/c7351a76013/page.htm": {
+    "https://tms.nankai.edu.cn/2017/1023/c7351a76013/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2017/1023/c7351a76014/page.htm": {
+    "https://tms.nankai.edu.cn/2017/1023/c7351a76014/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2017/1023/c7351a76015/page.htm": {
+    "https://tms.nankai.edu.cn/2017/1023/c7351a76015/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2017/1023/c7351a76016/page.htm": {
+    "https://tms.nankai.edu.cn/2017/1023/c7351a76016/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2019/0404/c6856a124508/page.htm": {
+    "https://tms.nankai.edu.cn/2019/0404/c6856a124508/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2020/1031/c7351a314134/page.htm": {
+    "https://tms.nankai.edu.cn/2020/1031/c7351a314134/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2021/1018/c6856a408035/page.htm": {
+    "https://tms.nankai.edu.cn/2021/1018/c6856a408035/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2022/1220/c6856a502457/page.htm": {
+    "https://tms.nankai.edu.cn/2022/1220/c6856a502457/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2023/1106/c6856a527602/page.htm": {
+    "https://tms.nankai.edu.cn/2023/1106/c6856a527602/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2025/1110/c6856a583379/page.htm": {
+    "https://tms.nankai.edu.cn/2025/1110/c6856a583379/page.htm": "primary"
+  },
+  "https://tms.nankai.edu.cn/2026/1106/c6856a606184/page.htm": {
+    "https://tms.nankai.edu.cn/2026/1106/c6856a606184/page.htm": "primary"
   },
   "https://tzb.ustc.edu.cn/2012/0405/c7303a91064/page.psp": {
     "https://tzb.ustc.edu.cn/2012/0405/c7303a91064/page.psp": "reprint"
   },
+  "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzjTJlCHKK6PJJK8sA92cEBJv1P70WZi-InpMlo9FJ6PpejwuuQ06sWvHOMjZjRZojBnNix_e542AMLl4t-I1qereiCSKZjxVrfg0YfjKo6n1bAgPBl3Z96F_NK65BhmexFLJ-5GECSqxGNY2HswvI_fUVTt2Ou0ri5risZSyf-PkjpezgVcrKjTXuqjJIQicQkl9NBq3oj5R-lWE3oBzH2weCWCY=": {
+    "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzjTJlCHKK6PJJK8sA92cEBJv1P70WZi-InpMlo9FJ6PpejwuuQ06sWvHOMjZjRZojBnNix_e542AMLl4t-I1qereiCSKZjxVrfg0YfjKo6n1bAgPBl3Z96F_NK65BhmexFLJ-5GECSqxGNY2HswvI_fUVTt2Ou0ri5risZSyf-PkjpezgVcrKjTXuqjJIQicQkl9NBq3oj5R-lWE3oBzH2weCWCY=": "reprint"
+  },
   "https://wlxy.imu.edu.cn/wlxy/info/1332/6474.htm": {
     "https://wlxy.imu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1263062449&wbfileid=4CF90ED262CE6B4B6190307F1E3A24AA": "primary"
+  },
+  "https://www.163.com/dy/article/ERI3OQ6K0518VKQ8.html": {
+    "https://www.163.com/dy/article/ERI3OQ6K0518VKQ8.html": "reprint"
   },
   "https://www.aisixiang.com/data/127450.html": {
     "https://www.aisixiang.com/data/127450.html": "reprint"
@@ -1317,7 +1645,6 @@
     "https://img.chemsoc.org.cn/web/2024/10/14-%E6%B9%96%E5%8D%97%202024%E5%B9%B4%E7%AC%AC38%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95%281%29.pdf": "primary",
     "https://img.chemsoc.org.cn/web/2024/10/16-%E6%B1%9F%E8%8B%8F%202024%E5%B9%B4%E7%AC%AC38%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf": "primary",
     "https://img.chemsoc.org.cn/web/2024/10/17-%E6%B1%9F%E8%A5%BF%E7%9C%81%202024%E5%B9%B4%E7%AC%AC38%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf": "primary",
-    "https://img.chemsoc.org.cn/web/2024/10/18-%E8%BE%BD%E5%AE%81%E7%9C%81%202024%E5%B9%B4%E7%AC%AC38%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95%282%29.pdf": "primary",
     "https://img.chemsoc.org.cn/web/2024/10/19-%E5%86%85%E8%92%99%E5%8F%A4%202024%E5%B9%B4%E7%AC%AC38%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf": "primary",
     "https://img.chemsoc.org.cn/web/2024/10/20-%E5%AE%81%E5%A4%8F%202024%E5%B9%B4%E7%AC%AC38%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf": "primary",
     "https://img.chemsoc.org.cn/web/2024/10/21-%E5%B1%B1%E4%B8%9C%202024%E5%B9%B4%E7%AC%AC38%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf": "primary",
@@ -1856,9 +2183,6 @@
   "https://www.czs.org.cn/swjs/swjs/art/2015/art_123379bc8dbf49bf9cbb284a4482423e.html#selection": {
     "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5mq8YvlpVY3RFLEuQlpABWAdwRuxv%2FvH3a4JKACNPXqqVqSDNb3gFlq7cMD4hZT6uXqKhkAcLfJLKDMKOv3hBbW8IphNvn4OEyeSdTDB6UoyfqTBdg78NOjoivVGnrYrEg%3D&fileName=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E5%B1%8A%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.pdf": "primary"
   },
-  "https://www.czs.org.cn/swjs/swjs/art/2017/art_dd933fa4644e49f59e2c162f2d4490c7.html": {
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kvamepqZ18x1kduyHuQib4f9cW5rFupA23H%2FVPk%2BRFri%2B9gxXrNc2wHvhdHxoPjdQvo3af7P11QY6Dcl8fdFaTjirN%2FNigqnTj7ljBupd8Gl659OVYolOETfI8AVp2de0%3D&fileName=2017%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.pdf": "primary"
-  },
   "https://www.czs.org.cn/swjs/swjs/art/2021/art_8443936ded6f46d8924c0652c0119677.html": {
     "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kryXO3mqBn8jMvmO27dbFoo0%2FPQQVzoeoZK3u9BL62CuiwzVg2RZWLMpDMYcOqFRrQpZgwKCJvlOeuSWkWlh5xjPrGLszPULSosY3Xny8pFMW45jzM0PNQROxz%2BwE4qwI%3D&fileName=%E7%AC%AC%E4%B8%89%E5%8D%81%E5%B1%8A%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf": "primary"
   },
@@ -2005,48 +2329,14 @@
     "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5nwk0qqrWVAxlisdiH96qKLZ%2BMOgP2DSKBUVgJqdmKxZB6dfpTN22zeCfVnkhuIaHXpmt2tOLYU59KsCE8M11H%2BjmP1VD5upuIo%2FmNOQ102gzkJ593Q%2BsWEdyein7fhvZ8%3D&fileName=2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-10%E4%B8%8A%E6%B5%B7.xlsx": "primary",
     "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5nwk0qqrWVAxlisdiH96qKLrzUy2bju5ov5hEIneEZYa1R0ZoWq2KLK0famejBeGPXpmt2tOLYU59KsCE8M11H%2BjmP1VD5upuIo%2FmNOQ102gzkJ593Q%2BsWEdyein7fhvZ8%3D&fileName=2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-12%E6%B5%99%E6%B1%9F.xlsx": "primary"
   },
-  "https://www.czs.org.cn/swjs/swls/art/2026/art_527d82ad25204dd78dac05f71241882b.html": {
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5k0wAzCuz3%2F9Cg5WggVD8Gr%2BkeG6PFwyxYGLDJ%2FhT8zO4tgUgcQcqDVIKWHDUfTqv48Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=26+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E6%B5%B7%E5%8D%97%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5k0wAzCuz3%2F9Cg5WggVD8GrVpHWYXg3C196pr83QcjRz8AVfHduB1qYXqb%2BbMzHMa48Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=27+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E7%94%98%E8%82%83%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5k0wAzCuz3%2F9Cg5WggVD8GrZ4ASe4NHPd8atzVU%2Fv2NH4SxkuyTGCcPp7HJGoQYzVI8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=17+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E6%B2%B3%E5%8D%97%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kH3UlfTe9AI6fIt6kT9GVT3sn8bk7hV0mjVGjGbx8kBJ5hsLC91TIF3uUjenIHmfA8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=19+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E6%B9%96%E5%8D%97%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kH3UlfTe9AI6fIt6kT9GVTaYR6M8MhSYv44RyFe7Hy2cVqGAOlCizEttLekr%2BFoPQ8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=28+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E6%96%B0%E7%96%86%E7%BB%B4%E5%90%BE%E5%B0%94%E8%87%AA%E6%B2%BB%E5%8C%BA.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kH3UlfTe9AI6fIt6kT9GVTwLShTiPpNiRNL3GTOceXTRJP5SfUs97CVtpaKBXQgZY8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=08+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E5%B1%B1%E8%A5%BF%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kryXO3mqBn8jMvmO27dbFoukR3cHPYQkqsMmzQ2DgutLQOXPkzhFUk0jG1cPOVLHo8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=23+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E9%87%8D%E5%BA%86%E5%B8%82.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kstG%2FYdz0gV2Ryant%2Fvvl8JsF4fNfBZ%2Fy2JH7mhoBTeu1Vv3od4Y3AlPYj2ZSRkYY8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=25+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E4%BA%91%E5%8D%97%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kstG%2FYdz0gV2Ryant%2Fvvl8N0%2F0UtYkx88anVZCNFi3kl7edQ%2B7e8x2Fdr1X%2BqdSw88Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=16+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E5%B1%B1%E4%B8%9C%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kvamepqZ18x1kduyHuQib47O7lLlO%2BB2sVoP%2Fs0MLe1841SRsdcJXQDEyqvYjJw0o8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=10+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E4%B8%8A%E6%B5%B7%E5%B8%82.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kvamepqZ18x1kduyHuQib4TAFf903NZiAuq1%2FmdFpinL56rrxcWQFNUGeIXbdhwZE8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=14+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E7%A6%8F%E5%BB%BA%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5lBHkRNIehA4jVGtmwnvBARKuoMc7R2Xj7Aqqu1RaTXxEKO7T2Uucv%2BK2RKwMvmgvU8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=12+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E6%B5%99%E6%B1%9F%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5lFHEQh0ys7K1%2FaLQQe5G%2B7HHDPB0q6SQsxUSUE%2BvBmTxfPxwvvQo2Q6f4tgMpdfaY8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=11+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E6%B1%9F%E8%8B%8F%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5lFHEQh0ys7K1%2FaLQQe5G%2B7Qbj9yNrs6KLFzN7aR%2Br9YiVIokR%2FZDicqzyLMF4gY1M8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=03+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E6%B2%B3%E5%8C%97%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5lFHEQh0ys7K1%2FaLQQe5G%2B7gKcAzhAR2yQBdIp90ZDQ1p9GS2tYN1cyzLQEjFviXkI8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=05+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E8%BE%BD%E5%AE%81%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5lT4FY%2F7uK0zHvnbBzVqi2RY%2FNLxBysXIR11kIBgwlu9KNzvJyZrWwmDWWpT9akqZ88Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=02+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E5%A4%A9%E6%B4%A5%E5%B8%82.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5lax7K4gHqsijdwesnXuGHAkckJmZe6hOKyPoF0GtbKwRJ9yB3bIrbmrfjWKn%2BoPnc8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=24+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E8%B4%B5%E5%B7%9E%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5li1pL4hBSFIaZg33%2BUBwfpPoP8JrW7aZ2Sy0IFJcO07abYy3em2Lr0rojsTSlKtVQ8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=21+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E5%B9%BF%E8%A5%BF%E5%A3%AE%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8C%BA.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5li1pL4hBSFIaZg33%2BUBwfpd7%2FqeGbZ1JrznxD5%2F8NYk%2BtjR4qi%2FJQqyhMe5YDLjPs8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=20+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E5%B9%BF%E4%B8%9C%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5li1pL4hBSFIaZg33%2BUBwfpjeO3q3k1HYHjM33mzuQp%2FFi0e8t2mvSPvx7Ppuwr7Cw8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=04+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E5%86%85%E8%92%99%E5%8F%A4%E8%87%AA%E6%B2%BB%E5%8C%BA.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5mq8YvlpVY3RFLEuQlpABWAfL4wjTGSsA1sFXY2U7%2FT8Y%2BcjR6eBgBrZEid2DnFSQI8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=01+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E5%8C%97%E4%BA%AC%E5%B8%82.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5mr0PLyPj0xTGoGrZVKHxCg%2BurQ50HLhPvSvxrJ%2BH6lnA2FQ7zgWMeR5kOrA0aJJoM8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=06+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E5%90%89%E6%9E%97%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5mr0PLyPj0xTGoGrZVKHxCgYsKOhGHgFGwD571h%2FygoqrH6zaYsb0prW8QMLiAOIHA8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=09+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E9%99%95%E8%A5%BF%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5ms60zZ%2F5xQjzbIPYo%2FlmfC%2Bp837YpzmoP4CrM71Wo2Dtm3l22HeJLH5W8nur4%2Bv9Q8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=15+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E6%B1%9F%E8%A5%BF%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5ms60zZ%2F5xQjzbIPYo%2FlmfCpAOG23e%2FQmiOncoch%2Bhsmal2B%2F4R82aRKDW%2FA%2FEAWDE8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=13+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E5%AE%89%E5%BE%BD%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5n90PvdqlmYp148RfOaBp1Y%2FuC8Hv7TBrBNjqSYOEr45d5RXAqbo8fESlbhWcs49II8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=22+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E5%9B%9B%E5%B7%9D%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5nuViytDwxHpeAgLB0Rl9fjQmfK5pBgpnC1qKWBuPsSDlN40YlKfSEvMWJF9YojQbU8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=18+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E6%B9%96%E5%8C%97%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5nuViytDwxHpeAgLB0Rl9fja3erZ5VxbfIq006oNinoBjGeHMBO0I8%2BF5V91REwaDI8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=07+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E9%BB%91%E9%BE%99%E6%B1%9F%E7%9C%81.xls": "primary",
-    "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5nuViytDwxHpeAgLB0Rl9fjgg7YmVDj%2FqBRiN6b%2FTPutTxhbEEsL4qN8gqADxRgRZI8Pnk6gomobUpNtJzfAqDs9uodScUu0OcHU3WfjygMFO2TJa1WhMMf0RnCLF9eutA%3D&fileName=29+2017%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E8%81%94%E8%B5%9B%E7%9C%81%E7%BA%A7%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95-%E5%AE%81%E5%A4%8F%E5%9B%9E%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8C%BA.xls": "primary"
+  "https://www.czs.org.cn/swjs/tz/art/2013/art_16fb075d52ac43ebafd7b710f3741cac.html#chsbo": {
+    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/9631736FB4FB65866A22910A1FE612C2.xls": "primary"
   },
-  "https://www.czs.org.cn/swjs/tz/art/2013/art_16fb075d52ac43ebafd7b710f3741cac.html": {
+  "https://www.czs.org.cn/swjs/tz/art/2013/art_16fb075d52ac43ebafd7b710f3741cac.html#cnbo": {
     "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/9631736FB4FB65866A22910A1FE612C2.xls": "primary"
   },
   "https://www.czs.org.cn/swjs/tz/art/2015/art_4e4cbb6cf1924cd481840a70b6dbb15d.html": {
     "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/15E017052541B6216A9FDE397748433E.pdf": "primary"
-  },
-  "https://www.czs.org.cn/swjs/tz/art/2015/art_60bcd5ff2bb34ccab78519d47a22bc7a.html": {
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/506E6B193C3EEC079618FDE30BA6D468.pdf": "primary"
-  },
-  "https://www.czs.org.cn/swjs/tz/art/2016/art_a090a654dfe446d2a98326dbc0c59300.html": {
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/FF8493835E1B42880B22136568F96DB4.xls": "primary"
   },
   "https://www.czs.org.cn/swjs/tz/art/2017/art_4263644f04a040cc95472cd01544136e.html": {
     "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/F47B9E6CACBF4552F3D07383B3970ADE.zip": "primary"
@@ -2054,42 +2344,8 @@
   "https://www.czs.org.cn/swjs/tz/art/2017/art_4263644f04a040cc95472cd01544136e.html#selection": {
     "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/F47B9E6CACBF4552F3D07383B3970ADE.zip": "primary"
   },
-  "https://www.czs.org.cn/swjs/tz/art/2021/art_60bcaa63c2c845cdb3b8253977983224.html": {
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/013D30FF42AB26563A2CA47BDD25B44E.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/0A8DE31FB98A1413ECE413A08CF0124E.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/0BA91CAC7E81001A4E355D54D874B6E9.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/152E10A1420C113586037452B7F91465.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/1DB07DD8D5F14E5414B891EE25654871.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/1E11A38365953D611F6813B0FC5CB6CD.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/26C6DF0035C24C24D17950994C2766C6.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/4455CA600E293C1562F170840C86B019.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/45BD1D2181A350875839F4C3794F6197.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/46024D7CB4876D69F443A5ECCA4876F0.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/49192A13D7076507C9A50EE63335C773.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/5211F584804A100BF497E4A3EE538F56.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/6113AD6FF82484F8AEA04AFBDBC74EFF.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/7C34EA3D2E1E376C55D30489F50F19E7.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/81F694054BD4C47B99FFDCAEE83DA1B8.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/8A080137B1B39B8FD7DA09ABA5FF6BCD.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/8B37DA72BFA139D9F42BBBE5BB6E0EA2.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/96FE3C76ED4373BF2A094D52B38ECBA3.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/A3FB243B48640DE2FD602EC62F575C50.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/A95D7DFF53D32DEE7C632A31051596F6.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/ACF5A93314BDB5ADB3BE717A65535D62.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/D2401BF2FA9269B92507F0E66BB6206B.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/D287725E54A8DC53475197D1C5266413.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/D63A6807C4623F2115FA58AA9F92F30F.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/DD83933466AACD9C5AE58003A31C00AC.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/DE465B4D3621E64DD84BCD8C2E7D05BA.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/EB42ABE5251E3D27B8443C894208A9A7.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/EEBBDEC0386C20F3849EFEC1E5A81885.pdf": "primary",
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/F7E631E33E73887E4B612755D63379FE.pdf": "primary"
-  },
   "https://www.czs.org.cn/swjs/tz/art/2021/art_70750f4ad413476cb8261b100000c456.html": {
     "https://www.czs.org.cn/api-gateway/jpaas-web-server/front/document/download?fileUrl=YW5UzzlvCwcM%2FNHHX%2FtT6NPup3Fne89Qr9IBIrjOn5kryXO3mqBn8jMvmO27dbFoo0%2FPQQVzoeoZK3u9BL62CuiwzVg2RZWLMpDMYcOqFRrQpZgwKCJvlOeuSWkWlh5xjPrGLszPULSosY3Xny8pFMW45jzM0PNQROxz%2BwE4qwI%3D&fileName=%E7%AC%AC%E4%B8%89%E5%8D%81%E5%B1%8A%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E7%94%9F%E7%89%A9%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf": "primary"
-  },
-  "https://www.czs.org.cn/swjs/tz/art/2021/art_f770e8f03a29404998a59e779df061c6.html": {
-    "https://www.czs.org.cn/cms_files/filemanager/1418207089/attach/202610/3089A74D78C018C64CD3D04643C3C319.pdf": "primary"
   },
   "https://www.egmo.org/egmos/egmo12/countries/country84/": {
     "https://www.egmo.org/egmos/egmo12/countries/country84/": "primary"
@@ -2102,6 +2358,32 @@
   },
   "https://www.egmo.org/egmos/egmo15/countries/country84/": {
     "https://www.egmo.org/egmos/egmo15/countries/country84/": "primary"
+  },
+  "https://www.hast.net.cn/2025/11-07/119559.html": {
+    "https://www.hast.net.cn/2025/11-07/119559.html": "primary"
+  },
+  "https://www.hast.net.cn/2026/11-11/124938.html": {
+    "https://oss.dahe.cn/hnkx/2026/11/11/pdf/f35ce820-1794363067601.pdf?attname=2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%EF%BC%882026%E5%B9%B4%E5%85%A8%E5%9B%BD%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E8%81%94%E8%B5%9B%EF%BC%89%E6%B2%B3%E5%8D%97%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E3%80%90%E9%99%84%E5%B8%A6%E8%AF%81%E4%B9%A6%E7%BC%96%E5%8F%B7%E3%80%91.pdf": "primary"
+  },
+  "https://www.hnssxxh.org.cn/?p=370": {
+    "https://www.hnssxxh.org.cn/?p=370": "primary"
+  },
+  "https://www.hnssxxh.org.cn/?p=466": {
+    "http://www.hnssxxh.org.cn/wp-content/uploads/2022/12/关于2022年全国中学生数学奥林匹克（预赛）湖南赛区获奖结果的公布.pdf": "primary"
+  },
+  "https://www.hnssxxh.org.cn/?p=549": {
+    "https://www.hnssxxh.org.cn/wp-content/uploads/2023/11/关于2023年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf": "primary"
+  },
+  "https://www.hnssxxh.org.cn/?p=620": {
+    "https://www.hnssxxh.org.cn/wp-content/uploads/2024/11/关于2024年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf": "primary"
+  },
+  "https://www.hnssxxh.org.cn/?p=696": {
+    "http://www.hnssxxh.org.cn/wp-content/uploads/2025/10/%E9%99%84%E4%BB%B63-2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95%EF%BC%88%E6%B9%96%E5%8D%97%E8%B5%9B%E5%8C%BA%EF%BC%89.pdf": "primary",
+    "http://www.hnssxxh.org.cn/wp-content/uploads/2025/10/%E9%99%84%E4%BB%B64-2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95%EF%BC%88%E6%B9%96%E5%8D%97%E8%B5%9B%E5%8C%BA%EF%BC%89.pdf": "primary"
+  },
+  "https://www.hnssxxh.org.cn/?p=810": {
+    "http://www.hnssxxh.org.cn/wp-content/uploads/2026/11/%E9%99%84%E4%BB%B63-2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95%EF%BC%88%E6%B9%96%E5%8D%97%E8%B5%9B%E5%8C%BA%EF%BC%89.docx": "primary",
+    "http://www.hnssxxh.org.cn/wp-content/uploads/2026/11/%E9%99%84%E4%BB%B64-2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95%EF%BC%88%E6%B9%96%E5%8D%97%E8%B5%9B%E5%8C%BA%EF%BC%89.docx": "primary"
   },
   "https://www.ibo-info.org/files/downloads/results-reports/results/IBO%202020%20-%20IBO%20Challenge%20-%20Results.pdf": {
     "https://www.ibo-info.org/files/downloads/results-reports/results/IBO%202020%20-%20IBO%20Challenge%20-%20Results.pdf": "primary"
@@ -2637,17 +2919,17 @@
   "https://www.jsphys.org.cn/list_65/853.html": {
     "https://www.jsphys.org.cn/list_65/853.html": "primary"
   },
-  "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df#csp-s": {
-    "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df": "primary"
-  },
   "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df#csp-j": {
     "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df": "primary"
   },
-  "https://www.noi.cn/gs/xw/hn12/2026-10-02/936875.shtml?province=df#csp-s": {
-    "https://www.noi.cn/ccf/contentcore/resource/download?ID=633893B1AC2532339BEEE87EBE34ABDEA795AD4398C1CE5C067806368E9505C5": "primary"
+  "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df#csp-s": {
+    "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df": "primary"
   },
   "https://www.noi.cn/gs/xw/hn12/2026-10-02/936875.shtml?province=df#csp-j": {
     "https://www.noi.cn/ccf/contentcore/resource/download?ID=633893B1AC2532339BEEE87EBE34ABDEAD66DA9B8C5011D4067806368E9505C5": "primary"
+  },
+  "https://www.noi.cn/gs/xw/hn12/2026-10-02/936875.shtml?province=df#csp-s": {
+    "https://www.noi.cn/ccf/contentcore/resource/download?ID=633893B1AC2532339BEEE87EBE34ABDEA795AD4398C1CE5C067806368E9505C5": "primary"
   },
   "https://www.noi.cn/gs/xw/nx/2026-11-16/948798.shtml?province=df": {
     "https://www.noi.cn/ccf/contentcore/resource/download?ID=A78869FAD636002F3ED18C7C622E7688EE2D77DCA32E1595CF6C77E20DF874C4": "primary"
@@ -2830,10 +3112,12 @@
   "https://www.noi.cn/hjmd/mdgs/2013/2013-12-02/710353.shtml": {
     "https://www.noi.cn/ccf/file/do?fid=eD2LED36&attach=n": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2013/2013-12-17/710354.shtml": {
+  "https://www.noi.cn/hjmd/mdgs/2013/2013-12-17/710354.shtml#noip-j": {
     "https://www.noi.cn/ccf/file/do?fid=5T4TnDM5&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=9J5LdB4Q&attach=n": "primary",
     "https://www.noi.cn/ccf/file/do?fid=tEd6aqDb&attach=n": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2013/2013-12-17/710354.shtml#noip-s": {
+    "https://www.noi.cn/ccf/file/do?fid=9J5LdB4Q&attach=n": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2014/2014-05-07/710355.shtml": {
     "https://www.noi.cn/hjmd/mdgs/2014/2014-05-07/710355.shtml": "primary"
@@ -2852,13 +3136,14 @@
     "https://www.noi.cn/ccf/file/do?fid=7r544abN&attach=n": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2014/2014-12-01/710359.shtml": {
-    "https://www.noi.cn/ccf/file/do?fid=BjYn8rt7": "primary",
     "https://www.noi.cn/ccf/file/do?fid=BjYn8rt7&attach=n": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2014/2014-12-03/710360.shtml": {
-    "https://www.noi.cn/ccf/file/do?fid=AGtbF3YJ&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=G8hDM5yB&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=HqLBLGEg&attach=n": "primary"
+  "https://www.noi.cn/hjmd/mdgs/2014/2014-12-03/710360.shtml#noip-j": {
+    "https://www.noi.cn/ccf/file/do?fid=HqLBLGEg&attach=n": "primary",
+    "https://www.noi.cn/ccf/file/do?fid=G8hDM5yB&attach=n": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2014/2014-12-03/710360.shtml#noip-s": {
+    "https://www.noi.cn/ccf/file/do?fid=AGtbF3YJ&attach=n": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2015/2015-03-02/710361.shtml": {
     "https://www.noi.cn/ccf/file/do?fid=NGh7dA4F&attach=n": "primary"
@@ -2876,9 +3161,11 @@
   "https://www.noi.cn/hjmd/mdgs/2015/2015-07-23/710364.shtml#selection": {
     "https://www.noi.cn/ccf/file/do?fid=GDBMTjQT&attach=n": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2015/2015-11-27/710366.shtml": {
+  "https://www.noi.cn/hjmd/mdgs/2015/2015-11-27/710366.shtml#noip-j": {
     "https://www.noi.cn/ccf/file/do?fid=5m2ryGRm&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=6rmAjyFt&attach=n": "primary",
+    "https://www.noi.cn/ccf/file/do?fid=6rmAjyFt&attach=n": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2015/2015-11-27/710366.shtml#noip-s": {
     "https://www.noi.cn/ccf/file/do?fid=n6YAEErH&attach=n": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2015/2015-11-27/710367.shtml": {
@@ -2900,12 +3187,14 @@
   "https://www.noi.cn/hjmd/mdgs/2016/2016-08-01/710372.shtml#selection": {
     "https://www.noi.cn/ccf/file/do?fid=2jRRLmjF&attach=n": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2016/2016-12-08/710373.shtml": {
-    "https://www.noi.cn/ccf/file/do?fid=26rQnfQd&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=4B65TJQM&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=5M54QjGN&attach=n": "primary",
+  "https://www.noi.cn/hjmd/mdgs/2016/2016-12-08/710373.shtml#noip-j": {
+    "https://www.noi.cn/ccf/file/do?fid=y859JGJh&attach=n": "primary",
     "https://www.noi.cn/ccf/file/do?fid=J4hf3QNH&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=y859JGJh&attach=n": "primary"
+    "https://www.noi.cn/ccf/file/do?fid=4B65TJQM&attach=n": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2016/2016-12-08/710373.shtml#noip-s": {
+    "https://www.noi.cn/ccf/file/do?fid=26rQnfQd&attach=n": "primary",
+    "https://www.noi.cn/ccf/file/do?fid=5M54QjGN&attach=n": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2016/2016-12-08/710374.shtml": {
     "https://www.noi.cn/ccf/file/do?fid=2EB4Aa5M&attach=n": "primary"
@@ -2926,13 +3215,15 @@
   "https://www.noi.cn/hjmd/mdgs/2017/2017-07-25/710379.shtml#selection": {
     "https://www.noi.cn/ccf/file/do?fid=8Y7EFHHQ&attach=n": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2017/2017-11-30/710380.shtml": {
-    "https://www.noi.cn/ccf/file/do?fid=F9BnjqbB&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=LdeAL6Ag&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=Q72aafH7&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=aTDJGtb5&attach=n": "primary",
+  "https://www.noi.cn/hjmd/mdgs/2017/2017-11-30/710380.shtml#noip-j": {
+    "https://www.noi.cn/ccf/file/do?fid=njQeyabh&attach=n": "primary",
     "https://www.noi.cn/ccf/file/do?fid=gtEyrQyb&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=njQeyabh&attach=n": "primary"
+    "https://www.noi.cn/ccf/file/do?fid=F9BnjqbB&attach=n": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2017/2017-11-30/710380.shtml#noip-s": {
+    "https://www.noi.cn/ccf/file/do?fid=aTDJGtb5&attach=n": "primary",
+    "https://www.noi.cn/ccf/file/do?fid=Q72aafH7&attach=n": "primary",
+    "https://www.noi.cn/ccf/file/do?fid=LdeAL6Ag&attach=n": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2018/2018-02-27/710381.shtml": {
     "https://www.noi.cn/ccf/file/do?fid=7Lb4BbqY&attach=n": "primary"
@@ -2950,13 +3241,15 @@
   "https://www.noi.cn/hjmd/mdgs/2018/2018-07-23/710385.shtml#selection": {
     "https://www.noi.cn/ccf/file/do?fid=gmhqLRqj&attach=n": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2018/2018-12-04/710386.shtml": {
-    "https://web.archive.org/web/20240226072646id_/http://www.ccf.org.cn/ccf/preview/zgjsjxh/noi/noi2018/2.htm": "archived_primary",
-    "https://web.archive.org/web/20260815105610id_/https://www.ccf.org.cn/ccf/preview/zgjsjxh/noi/noi2018/t3.htm": "archived_primary",
+  "https://www.noi.cn/hjmd/mdgs/2018/2018-12-04/710386.shtml#noip-j": {
     "https://web.archive.org/web/20260815105625id_/https://www.ccf.org.cn/ccf/preview/zgjsjxh/noi/noi2018/1.htm": "archived_primary",
-    "https://web.archive.org/web/20260815105631id_/https://www.ccf.org.cn/ccf/preview/zgjsjxh/noi/noi2018/t2.htm": "archived_primary",
     "https://web.archive.org/web/20260815105644id_/https://www.ccf.org.cn/ccf/preview/zgjsjxh/noi/noi2018/p2.htm": "archived_primary",
     "https://web.archive.org/web/20260815105706id_/https://www.ccf.org.cn/ccf/preview/zgjsjxh/noi/noi2018/p3.htm": "archived_primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2018/2018-12-04/710386.shtml#noip-s": {
+    "https://web.archive.org/web/20240226072646id_/http://www.ccf.org.cn/ccf/preview/zgjsjxh/noi/noi2018/2.htm": "archived_primary",
+    "https://web.archive.org/web/20260815105631id_/https://www.ccf.org.cn/ccf/preview/zgjsjxh/noi/noi2018/t2.htm": "archived_primary",
+    "https://web.archive.org/web/20260815105610id_/https://www.ccf.org.cn/ccf/preview/zgjsjxh/noi/noi2018/t3.htm": "archived_primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2019/2019-02-13/710388.shtml": {
     "https://www.noi.cn/ccf/file/do?fid=LHmtdrNB&attach=n": "primary"
@@ -2974,35 +3267,41 @@
   "https://www.noi.cn/hjmd/mdgs/2019/2019-07-22/710400.shtml#selection": {
     "https://www.noi.cn/ccf/file/do?fid=mq6t95Q7&attach=n": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2019/2019-12-11/710402.shtml#csp-s": {
-    "https://www.noi.cn/ccf/file/do?fid=tTEH4Etf&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=FYq6T8g5&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=HjTeYfLd&attach=n": "primary"
-  },
   "https://www.noi.cn/hjmd/mdgs/2019/2019-12-11/710402.shtml#csp-j": {
     "https://www.noi.cn/ccf/file/do?fid=3DaqgQGR&attach=n": "primary",
     "https://www.noi.cn/ccf/file/do?fid=d5R35mMG&attach=n": "primary",
     "https://www.noi.cn/ccf/file/do?fid=GafMyBr2&attach=n": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2019/2019-12-11/710402.shtml#csp-s": {
+    "https://www.noi.cn/ccf/file/do?fid=tTEH4Etf&attach=n": "primary",
+    "https://www.noi.cn/ccf/file/do?fid=FYq6T8g5&attach=n": "primary",
+    "https://www.noi.cn/ccf/file/do?fid=HjTeYfLd&attach=n": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2020/2020-02-20/710403.shtml": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=247145": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=247146": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=346644": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2020/2020-03-19/710404.shtml": {
-    "https://www.noi.cn/ccf/file/do?fid=E6hdByY7&attach=n": "primary",
+  "https://www.noi.cn/hjmd/mdgs/2020/2020-03-19/710404.shtml#noi-online-j": {
     "https://www.noi.cn/ccf/file/do?fid=Ey24474N&attach=n": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2020/2020-04-29/710405.shtml": {
+  "https://www.noi.cn/hjmd/mdgs/2020/2020-03-19/710404.shtml#noi-online-s": {
+    "https://www.noi.cn/ccf/file/do?fid=E6hdByY7&attach=n": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2020/2020-04-29/710405.shtml#noi-online-j": {
     "https://www.noi.cn/ccf/file/do?fid=5eh8tH9L&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=G9b7dH43&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=dnJGYd2T&attach=n": "primary",
     "https://www.noi.cn/ccf/file/do?fid=tTd8Hmfy&attach=n": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2020/2020-05-27/710407.shtml": {
-    "https://www.noi.cn/ccf/file/do?fid=5MTArNGN&attach=n": "primary",
+  "https://www.noi.cn/hjmd/mdgs/2020/2020-04-29/710405.shtml#noi-online-s": {
+    "https://www.noi.cn/ccf/file/do?fid=G9b7dH43&attach=n": "primary",
+    "https://www.noi.cn/ccf/file/do?fid=dnJGYd2T&attach=n": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2020/2020-05-27/710407.shtml#noi-online-j": {
     "https://www.noi.cn/ccf/file/do?fid=JbbL4RMy&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=bdf5Hy5h&attach=n": "primary",
+    "https://www.noi.cn/ccf/file/do?fid=bdf5Hy5h&attach=n": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2020/2020-05-27/710407.shtml#noi-online-s": {
+    "https://www.noi.cn/ccf/file/do?fid=5MTArNGN&attach=n": "primary",
     "https://www.noi.cn/ccf/file/do?fid=n6bmj458&attach=n": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2020/2020-08-06/710408.shtml": {
@@ -3018,15 +3317,15 @@
   "https://www.noi.cn/hjmd/mdgs/2020/2020-08-31/710413.shtml": {
     "https://www.noi.cn/ccf/file/do?fid=NmYJghB3&attach=n": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2020/2020-12-01/717618.shtml#csp-s": {
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=144794": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=144797": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=144798": "primary"
-  },
   "https://www.noi.cn/hjmd/mdgs/2020/2020-12-01/717618.shtml#csp-j": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=144799": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=144800": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=144801": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2020/2020-12-01/717618.shtml#csp-s": {
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=144794": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=144797": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=144798": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2020/2020-12-15/718388.shtml": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=145821": "primary",
@@ -3036,10 +3335,12 @@
   "https://www.noi.cn/hjmd/mdgs/2021/2021-02-06/722157.shtml": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=151827": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2021/2021-03-31/724373.shtml": {
+  "https://www.noi.cn/hjmd/mdgs/2021/2021-03-31/724373.shtml#noi-online-j": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=151876": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=151880": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2021/2021-03-31/724373.shtml#noi-online-s": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=151877": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=151880": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=151881": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2021/2021-05-27/729347.shtml": {
@@ -3049,15 +3350,15 @@
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=165992": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=165993": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2021/2021-11-05/749733.shtml#csp-s": {
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=177182": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=177183": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=176822": "primary"
-  },
   "https://www.noi.cn/hjmd/mdgs/2021/2021-11-05/749733.shtml#csp-j": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=176986": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=176987": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=176988": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2021/2021-11-05/749733.shtml#csp-s": {
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=177182": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=177183": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=176822": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2021/2021-12-03/750910.shtml": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=178738": "primary",
@@ -3067,8 +3368,10 @@
   "https://www.noi.cn/hjmd/mdgs/2022/2022-01-28/754695.shtml": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=184514": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2022/2022-03-30/760082.shtml": {
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=188119": "primary",
+  "https://www.noi.cn/hjmd/mdgs/2022/2022-03-30/760082.shtml#noi-online-j": {
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=188119": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2022/2022-03-30/760082.shtml#noi-online-s": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=188120": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2022/2022-05-07/761676.shtml": {
@@ -3082,15 +3385,15 @@
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=204545": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=307872": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2022/2022-11-17/777484.shtml#csp-s": {
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=223713": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=223714": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=223715": "primary"
-  },
   "https://www.noi.cn/hjmd/mdgs/2022/2022-11-17/777484.shtml#csp-j": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=223716": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=223727": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=223728": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2022/2022-11-17/777484.shtml#csp-s": {
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=223713": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=223714": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=223715": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2022/2022-12-13/781313.shtml": {
     "https://www.noi.cn/upload/resources/file/2022/12/13/862a4c3978d08297ca2192f266701dce.htm": "primary",
@@ -3117,15 +3420,15 @@
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=259102": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=264282": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2023/2023-11-19/798228.shtml#csp-s": {
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=277802": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=277803": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=277804": "primary"
-  },
   "https://www.noi.cn/hjmd/mdgs/2023/2023-11-19/798228.shtml#csp-j": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=277805": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=277806": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=277807": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2023/2023-11-19/798228.shtml#csp-s": {
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=277802": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=277803": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=277804": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2023/2023-12-12/810464.shtml": {
     "https://www.noi.cn/upload/resources/file/2023/12/12/0064c351a0e6df1e287469f6cd9a6a68.htm": "primary",
@@ -3145,15 +3448,15 @@
     "https://www.noi.cn/upload/resources/file/2024/07/23/b087a86a93db0e6a4e68ac44c40051de.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2024/08/05/30e234fb0f89cd53967310fc0d47f811.htm": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2024/2024-11-19/834439.shtml#csp-s": {
-    "https://www.noi.cn/upload/resources/file/2024/11/19/76da71f2454fe88fba7a71dc198a7285.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2024/11/19/d757d0057d9632307750f965baf3fda9.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2024/11/19/39d1f2721dd7e4bce39d4abb8c37d219.htm": "primary"
-  },
   "https://www.noi.cn/hjmd/mdgs/2024/2024-11-19/834439.shtml#csp-j": {
     "https://www.noi.cn/upload/resources/file/2024/11/21/49c55047b2d08d8a4bc15e9ee0d310fd.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2024/11/21/0b8d61fd9bd49083c060a27422078bc6.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2024/11/21/df1e9e2d10265945745e40d594b9a88b.htm": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2024/2024-11-19/834439.shtml#csp-s": {
+    "https://www.noi.cn/upload/resources/file/2024/11/19/76da71f2454fe88fba7a71dc198a7285.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2024/11/19/d757d0057d9632307750f965baf3fda9.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2024/11/19/39d1f2721dd7e4bce39d4abb8c37d219.htm": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2024/2024-12-17/836103.shtml": {
     "https://www.noi.cn/upload/resources/file/2024/12/17/338b4c130773fef149e02d206bb1c269.htm": "primary",
@@ -3173,15 +3476,15 @@
     "https://www.noi.cn/upload/resources/file/2025/07/18/NOI2025%E5%A4%8F%E4%BB%A4%E8%90%A5%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2025/07/18/NOI2025%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.htm": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2025/2025-11-14/853130.shtml#csp-s": {
-    "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BA%A7%E4%B8%80%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BA%A7%E4%BA%8C%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2026/09/10/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BA%A7%E4%B8%89%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary"
-  },
   "https://www.noi.cn/hjmd/mdgs/2025/2025-11-14/853130.shtml#csp-j": {
     "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BA%A7%E4%B8%80%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BA%A7%E4%BA%8C%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BA%A7%E4%B8%89%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2025/2025-11-14/853130.shtml#csp-s": {
+    "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BA%A7%E4%B8%80%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BA%A7%E4%BA%8C%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2026/09/10/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BA%A7%E4%B8%89%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2025/2025-12-13/854072.shtml": {
     "https://www.noi.cn/upload/resources/file/2025/12/13/NOIP2025%E4%B8%80%E7%AD%89%E5%A5%96.htm": "primary",
@@ -3205,15 +3508,15 @@
   "https://www.noi.cn/hjmd/mdgs/2026/2026-07-23/917137.shtml#selection": {
     "https://www.noi.cn/upload/resources/file/2026/08/17/CCF%20NOI%202026%E6%AD%A3%E5%BC%8F%E9%80%89%E6%89%8B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%950817.htm": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2026/2026-11-13/948515.shtml#csp-s": {
-    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BB%84%E4%B8%80%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BB%84%E4%BA%8C%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BB%84%E4%B8%89%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary"
-  },
   "https://www.noi.cn/hjmd/mdgs/2026/2026-11-13/948515.shtml#csp-j": {
     "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BB%84%E4%B8%80%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BB%84%E4%BA%8C%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BB%84%E4%B8%89%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2026/2026-11-13/948515.shtml#csp-s": {
+    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BB%84%E4%B8%80%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BB%84%E4%BA%8C%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BB%84%E4%B8%89%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary"
   },
   "https://www.noi.cn/xw/2023-07-29/794492.shtml": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=264282": "primary"
@@ -3226,6 +3529,12 @@
   },
   "https://www.phys.tsinghua.edu.cn/info/1230/5762.htm": {
     "https://cpho.pku.edu.cn/info/1105/1300.htm": "primary"
+  },
+  "https://www.qinxue100.com/news/zzzs/201711/39961.html": {
+    "https://www.qinxue100.com/news/zzzs/201711/39961.html": "reprint"
+  },
+  "https://www.sohu.com/a/124661404_503492": {
+    "https://www.sohu.com/a/124661404_503492": "reprint"
   },
   "https://www.sohu.com/a/144612773_761761": {
     "https://www.sohu.com/a/144612773_761761": "reprint"
@@ -3330,6 +3639,15 @@
   "https://www.xiaoxiaotong.org/AttachFile/2017/1/47050021/636201810834522785.pdf": {
     "https://www.xiaoxiaotong.org/AttachFile/2017/1/47050021/636201810834522785.pdf": "primary"
   },
+  "https://www.xiaoxiaotong.org/AttachFile/2018/12/41190021/636794514120750002.pdf": {
+    "https://www.xiaoxiaotong.org/AttachFile/2018/12/41190021/636794514120750002.pdf": "primary"
+  },
+  "https://www.xiaoxiaotong.org/AttachFile/2019/10/31050021/637080496763136516.pdf": {
+    "https://www.xiaoxiaotong.org/AttachFile/2019/10/31050021/637080496763136516.pdf": "primary"
+  },
+  "https://www.xiaoxiaotong.org/AttachFile/2020/10/52050021/637382648237757883.pdf": {
+    "https://www.xiaoxiaotong.org/AttachFile/2020/10/52050021/637382648237757883.pdf": "primary"
+  },
   "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=1742": {
     "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=1742": "primary"
   },
@@ -3342,18 +3660,30 @@
   "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=220297": {
     "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=220297": "primary"
   },
-  "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=228372": {
-    "https://www.xiaoxiaotong.org/AttachFile/2018/11/40050021/636783433653006661.csv": "primary",
+  "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=228372#noip-j": {
+    "https://www.xiaoxiaotong.org/AttachFile/2018/11/40050021/636783433653006661.csv": "primary"
+  },
+  "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=228372#noip-s": {
     "https://www.xiaoxiaotong.org/AttachFile/2018/11/40050021/636783433709478760.csv": "primary"
   },
-  "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=228729": {
+  "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=228729#noip-j": {
     "https://www.xiaoxiaotong.org/AttachFile/2018/12/3905002101/636812658407384253.rar": "primary"
   },
-  "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=229027": {
+  "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=228729#noip-s": {
+    "https://www.xiaoxiaotong.org/AttachFile/2018/12/3905002101/636812658407384253.rar": "primary"
+  },
+  "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=229027#noip-j": {
+    "https://www.xiaoxiaotong.org/AttachFile/2019/2/40050021/636868812708041231.pdf": "primary"
+  },
+  "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=229027#noip-s": {
     "https://www.xiaoxiaotong.org/AttachFile/2019/2/40050021/636868812708041231.pdf": "primary"
   },
   "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=23010": {
     "https://www.xiaoxiaotong.org/AttachFile/2014/6/40050021/635374843815124453.pdf": "primary"
+  },
+  "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=239464": {
+    "https://www.xiaoxiaotong.org/AttachFile/2019/4/33050021/636899078958349736.pdf": "primary",
+    "https://www.xiaoxiaotong.org/AttachFile/2019/4/33050021/636899084947980256.pdf": "primary"
   },
   "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=239832": {
     "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=239832": "primary"
@@ -3366,6 +3696,9 @@
   },
   "https://www.xiaoxiaotong.org/News/noticleView.aspx?AID=17229": {
     "https://www.xiaoxiaotong.org/AttachFile/2012/6/54050021/634765020539833643.pdf": "primary"
+  },
+  "https://www.xiaoxiaotong.org/News/noticleView.aspx?AID=246951": {
+    "https://www.xiaoxiaotong.org/AttachFile/2020/10/57020021/637387143639127552.pdf": "primary"
   },
   "https://www.xiaoxiaotong.org/news/articleview.aspx?AID=14556": {
     "https://www.xiaoxiaotong.org/news/articleview.aspx?AID=14556": "primary"
@@ -3422,9 +3755,6 @@
   "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=3026": {
     "https://xiaoxiaotong.org/News/ArticleView.aspx?AID=3026": "primary"
   },
-  "https://zjps.zju.edu.cn/2016/1017/c88834a3153157/page.htm": {
-    "https://zjps.zju.edu.cn/_upload/article/files/66/ea/47812f264ec99b225fd365c1efbc/9be3a7ab-5da9-4715-91a7-1d89afd016fb.pdf": "primary"
-  },
   "https://zjps.zju.edu.cn/2016/1117/c88834a3153160/page.htm": {
     "https://zjps.zju.edu.cn/_upload/article/files/bd/35/68aa109a441ba055148f3a841489/0ad0965c-7d52-472c-b2d3-977880cc6efd.pdf": "primary"
   },
@@ -3439,384 +3769,5 @@
   },
   "https://zjps.zju.edu.cn/2026/1012/c88834a3213354/page.htm": {
     "https://zjps.zju.edu.cn/_upload/article/files/16/f7/6027ec144d809c27b3900d7bce85/d420dca7-3f77-4e8d-bfe9-76b395ae53b9.pdf": "primary"
-  },
-  "https://www.xiaoxiaotong.org/News/noticleView.aspx?AID=246951": {
-    "https://www.xiaoxiaotong.org/AttachFile/2020/10/57020021/637387143639127552.pdf": "primary"
-  },
-  "https://math.qhnu.edu.cn/info/1170/1899.htm": {
-    "https://math.qhnu.edu.cn/fj1.pdf": "primary"
-  },
-  "http://www.msln.org.cn/newsOne/1148.cshtml": {
-    "http://www.msln.org.cn/Upload/files/2025/11/2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E8%BE%BD%E5%AE%81%E8%B5%9B%E5%8C%BA%E4%BA%8C%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95-1.pdf": "primary",
-    "http://www.msln.org.cn/Upload/files/2025/11/2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E8%BE%BD%E5%AE%81%E8%B5%9B%E5%8C%BA%E4%B8%89%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95-1.pdf": "primary"
-  },
-  "https://sxtj.nxu.edu.cn/info/1114/8001.htm": {
-    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=15601509": "primary"
-  },
-  "https://tms.nankai.edu.cn/2025/1110/c6856a583379/page.htm": {
-    "https://tms.nankai.edu.cn/2025/1110/c6856a583379/page.htm": "primary"
-  },
-  "https://www.hast.net.cn/2025/11-07/119559.html": {
-    "https://www.hast.net.cn/2025/11-07/119559.html": "primary"
-  },
-  "http://139.155.71.72/News/7057": {
-    "http://139.155.71.72/upload/Attachments/files/20261112/6393011431861113196734989.pdf": "primary"
-  },
-  "https://app.gaokaozhitongche.com/news/h/0O751x42": {
-    "https://app.gaokaozhitongche.com/news/h/0O751x42": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/L2l85xn2": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/PwkZYoXO": {
-    "https://app.gaokaozhitongche.com/news/h/PwkZYoXO": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/rOA8lnRz": "reprint"
-  },
-  "https://math.sysu.edu.cn/article/3979": {
-    "https://math.sysu.edu.cn/sites/default/files/2026-10/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95.pdf": "primary",
-    "https://math.sysu.edu.cn/sites/default/files/2026-10/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95.pdf": "primary"
-  },
-  "https://app.gaokaozhitongche.com/news/h/r21k9BaO": {
-    "https://app.gaokaozhitongche.com/news/h/r21k9BaO": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/VwaqGk8w": {
-    "https://app.gaokaozhitongche.com/news/h/VwaqGk8w": "reprint"
-  },
-  "http://www.gsms.org.cn/xkjs.htm": {
-    "http://www.gsms.org.cn/20251128.pdf": "primary"
-  },
-  "http://139.155.71.72/News/7051": {
-    "http://139.155.71.72/upload/Attachments/files/20251108/6389822887066998317469453.pdf": "primary"
-  },
-  "https://sdmsmath.sdu.edu.cn/info/1042/1280.htm": {
-    "https://sdmsmath.sdu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=2032514100&wbfileid=16782792": "primary",
-    "https://sdmsmath.sdu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=2032514100&wbfileid=16782793": "primary"
-  },
-  "https://math.sysu.edu.cn/article/3781": {
-    "https://math.sysu.edu.cn/sites/default/files/2025-11/%E4%BA%8C%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95.pdf": "primary",
-    "https://math.sysu.edu.cn/sites/default/files/2025-11/%E4%B8%89%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95_2_0.pdf": "primary"
-  },
-  "https://app.gaokaozhitongche.com/news/h/eOGY0RL2": {
-    "https://app.gaokaozhitongche.com/news/h/eOGY0RL2": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/kzLkrVy2": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/bOKq1eA2": {
-    "https://app.gaokaozhitongche.com/news/h/bOKq1eA2": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/gzQen08z": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/MOm3X382": {
-    "https://app.gaokaozhitongche.com/news/h/MOm3X382": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/3zZpgpXw": "reprint"
-  },
-  "http://www.msln.org.cn/newsOne/1160.cshtml": {
-    "http://www.msln.org.cn/Upload/files/2026/11/04/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E8%B5%9B%EF%BC%88%E8%BE%BD%E5%AE%81%E8%B5%9B%E5%8C%BA%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95.pdf": "primary",
-    "http://www.msln.org.cn/Upload/files/2026/11/04/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E8%B5%9B%EF%BC%88%E8%BE%BD%E5%AE%81%E8%B5%9B%E5%8C%BA%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95.pdf": "primary"
-  },
-  "https://tms.nankai.edu.cn/2026/1106/c6856a606184/page.htm": {
-    "https://tms.nankai.edu.cn/2026/1106/c6856a606184/page.htm": "primary"
-  },
-  "https://www.hnssxxh.org.cn/?p=696": {
-    "http://www.hnssxxh.org.cn/wp-content/uploads/2025/10/%E9%99%84%E4%BB%B63-2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95%EF%BC%88%E6%B9%96%E5%8D%97%E8%B5%9B%E5%8C%BA%EF%BC%89.pdf": "primary",
-    "http://www.hnssxxh.org.cn/wp-content/uploads/2025/10/%E9%99%84%E4%BB%B64-2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E5%85%AC%E7%A4%BA%E5%90%8D%E5%8D%95%EF%BC%88%E6%B9%96%E5%8D%97%E8%B5%9B%E5%8C%BA%EF%BC%89.pdf": "primary"
-  },
-  "https://app.gaokaozhitongche.com/news/h/qO054qRw": {
-    "https://app.gaokaozhitongche.com/news/h/qO054qRw": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/bzqgYR6w": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/E2Jb1bb2": {
-    "https://app.gaokaozhitongche.com/news/h/E2Jb1bb2": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/QzeB0BoO": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/bzqgpgmw": {
-    "https://app.gaokaozhitongche.com/news/h/bzqgpgmw": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/kzLk1kx2": "reprint"
-  },
-  "https://www.hast.net.cn/2026/11-11/124938.html": {
-    "https://oss.dahe.cn/hnkx/2026/11/11/pdf/f35ce820-1794363067601.pdf?attname=2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%EF%BC%882026%E5%B9%B4%E5%85%A8%E5%9B%BD%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E8%81%94%E8%B5%9B%EF%BC%89%E6%B2%B3%E5%8D%97%E8%B5%9B%E5%8C%BA%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E3%80%90%E9%99%84%E5%B8%A6%E8%AF%81%E4%B9%A6%E7%BC%96%E5%8F%B7%E3%80%91.pdf": "primary"
-  },
-  "http://www.gsms.org.cn/20261118.pdf": {
-    "http://www.gsms.org.cn/20261118.pdf": "primary"
-  },
-  "https://www.hnssxxh.org.cn/?p=810": {
-    "http://www.hnssxxh.org.cn/wp-content/uploads/2026/11/%E9%99%84%E4%BB%B63-2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95%EF%BC%88%E6%B9%96%E5%8D%97%E8%B5%9B%E5%8C%BA%EF%BC%89.docx": "primary",
-    "http://www.hnssxxh.org.cn/wp-content/uploads/2026/11/%E9%99%84%E4%BB%B64-2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E4%B8%AD%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E7%AB%9E%E8%B5%9B%EF%BC%88%E9%A2%84%E8%B5%9B%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E5%90%8D%E5%8D%95%EF%BC%88%E6%B9%96%E5%8D%97%E8%B5%9B%E5%8C%BA%EF%BC%89.docx": "primary"
-  },
-  "https://app.gaokaozhitongche.com/news/h/p2NM5PGw": {
-    "https://app.gaokaozhitongche.com/news/h/p2NM5PGw": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/VOYqY3bO": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/ROEJ1JAw": {
-    "https://app.gaokaozhitongche.com/news/h/ROEJ1JAw": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/qO0515mw": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/VOYqkbKO": {
-    "https://app.gaokaozhitongche.com/news/h/VOYqkbKO": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/XwyZvVp2": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/L2l8kJ02": {
-    "https://app.gaokaozhitongche.com/news/h/L2l8kJ02": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/MOm3kJ92": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/bOKqdJl2": {
-    "https://app.gaokaozhitongche.com/news/h/bOKqdJl2": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/gzQekJqz": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/ROEJxYkw": {
-    "https://app.gaokaozhitongche.com/news/h/ROEJxYkw": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/qO05R8yw": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/BOx5M5Bw": {
-    "https://app.gaokaozhitongche.com/news/h/BOx5M5Bw": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/YzrEnEW2": "reprint"
-  },
-  "https://sxtj.nxu.edu.cn/info/1127/7404.htm": {
-    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=14328440": "primary",
-    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=14328442": "primary"
-  },
-  "https://tms.nankai.edu.cn/2023/1106/c6856a527602/page.htm": {
-    "https://tms.nankai.edu.cn/2023/1106/c6856a527602/page.htm": "primary"
-  },
-  "https://app.gaokaozhitongche.com/news/h/bzqg71Bw": {
-    "https://app.gaokaozhitongche.com/news/h/bzqg71Bw": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/eOGYdBo2": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/1zp58qLO": {
-    "https://app.gaokaozhitongche.com/news/h/1zp58qLO": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/72n6Wg62": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/xO3EMAR2": {
-    "https://app.gaokaozhitongche.com/news/h/xO3EMAR2": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/pzMmNGQz": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/BOx5DBaw": {
-    "https://app.gaokaozhitongche.com/news/h/BOx5DBaw": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/YzrEk7e2": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/eOGYPnE2": {
-    "https://app.gaokaozhitongche.com/news/h/eOGYPnE2": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/bzqgkqAw": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/ROEJx74w": {
-    "https://app.gaokaozhitongche.com/news/h/ROEJx74w": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/qO05RXMw": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/0O751Ya2": {
-    "https://app.gaokaozhitongche.com/news/h/0O751Ya2": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/L2l85Ky2": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/12dKY5Ww": {
-    "https://app.gaokaozhitongche.com/news/h/12dKY5Ww": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/yw6JRGYw": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/bzqgkmWw": {
-    "https://app.gaokaozhitongche.com/news/h/bzqgkmWw": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/YzrEkL92": {
-    "https://app.gaokaozhitongche.com/news/h/YzrEkL92": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/v2PPYqj2": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/v2PP48d2": {
-    "https://app.gaokaozhitongche.com/news/h/v2PP48d2": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/AO5kvEo2": "reprint"
-  },
-  "https://tms.nankai.edu.cn/2022/1220/c6856a502457/page.htm": {
-    "https://tms.nankai.edu.cn/2022/1220/c6856a502457/page.htm": "primary"
-  },
-  "http://www.gsms.org.cn/pdf/2023-01-10.pdf": {
-    "http://www.gsms.org.cn/pdf/2023-01-10.pdf": "primary"
-  },
-  "https://sxtj.nxu.edu.cn/info/1114/7091.htm": {
-    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=11879286": "primary",
-    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=11879287": "primary"
-  },
-  "https://www.hnssxxh.org.cn/?p=466": {
-    "http://www.hnssxxh.org.cn/wp-content/uploads/2022/12/关于2022年全国中学生数学奥林匹克（预赛）湖南赛区获奖结果的公布.pdf": "primary"
-  },
-  "https://sxtj.nxu.edu.cn/info/1114/7706.htm": {
-    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=14666167": "primary",
-    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=14666168": "primary"
-  },
-  "https://app.gaokaozhitongche.com/news/h/0O75a3X2": {
-    "https://app.gaokaozhitongche.com/news/h/0O75a3X2": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/bzqg4MAw": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/E2Jb4Ry2": {
-    "https://app.gaokaozhitongche.com/news/h/E2Jb4Ry2": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/3zZpkDEw": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/Pw4ljEJw": {
-    "https://app.gaokaozhitongche.com/news/h/Pw4ljEJw": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/12dKkgAw": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/9OXJ19j2": {
-    "https://app.gaokaozhitongche.com/news/h/9OXJ19j2": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/Pw4laMew": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/bOKq9lA2": {
-    "https://app.gaokaozhitongche.com/news/h/bOKq9lA2": "reprint",
-    "https://app.gaokaozhitongche.com/news/h/r21kabaO": "reprint"
-  },
-  "https://tms.nankai.edu.cn/2021/1018/c6856a408035/page.htm": {
-    "https://tms.nankai.edu.cn/2021/1018/c6856a408035/page.htm": "primary"
-  },
-  "http://www.gsms.org.cn/xkjs/1.htm#2021": {
-    "http://www.gsms.org.cn/pdf/7.pdf": "primary"
-  },
-  "https://www.hnssxxh.org.cn/?p=370": {
-    "https://www.hnssxxh.org.cn/?p=370": "primary"
-  },
-  "https://sxtj.nxu.edu.cn/info/1114/5685.htm": {
-    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=7773238": "primary"
-  },
-  "https://app.gaokaozhitongche.com/news/h/bO9xrGKz": {
-    "https://app.gaokaozhitongche.com/news/h/bO9xrGKz": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/p2NMLgjw": {
-    "https://app.gaokaozhitongche.com/news/h/p2NMLgjw": "reprint"
-  },
-  "https://tms.nankai.edu.cn/2017/1023/c7351a76013/page.htm": {
-    "https://tms.nankai.edu.cn/2017/1023/c7351a76013/page.htm": "primary"
-  },
-  "https://tms.nankai.edu.cn/2017/1023/c7351a76014/page.htm": {
-    "https://tms.nankai.edu.cn/2017/1023/c7351a76014/page.htm": "primary"
-  },
-  "https://tms.nankai.edu.cn/2017/1023/c7351a76015/page.htm": {
-    "https://tms.nankai.edu.cn/2017/1023/c7351a76015/page.htm": "primary"
-  },
-  "https://tms.nankai.edu.cn/2017/1023/c7351a76016/page.htm": {
-    "https://tms.nankai.edu.cn/2017/1023/c7351a76016/page.htm": "primary"
-  },
-  "https://app.gaokaozhitongche.com/news/h/72ngW9zy": {
-    "https://app.gaokaozhitongche.com/news/h/72ngW9zy": "reprint"
-  },
-  "https://www.sohu.com/a/124661404_503492": {
-    "https://www.sohu.com/a/124661404_503492": "reprint"
-  },
-  "https://sxtj.nxu.edu.cn/info/1114/1429.htm": {
-    "https://sxtj.nxu.edu.cn/info/1114/1429.htm": "primary"
-  },
-  "https://sxtj.nxu.edu.cn/info/1114/1437.htm": {
-    "https://sxtj.nxu.edu.cn/info/1114/1437.htm": "primary"
-  },
-  "https://tms.nankai.edu.cn/2017/1013/c6856a75188/page.htm": {
-    "https://tms.nankai.edu.cn/2017/1013/c6856a75188/page.htm": "primary"
-  },
-  "https://tms.nankai.edu.cn/2017/1016/c7351a75295/page.htm": {
-    "https://tms.nankai.edu.cn/2017/1016/c7351a75295/page.htm": "primary"
-  },
-  "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzjTJlCHKK6PJJK8sA92cEBJv1P70WZi-InpMlo9FJ6PpejwuuQ06sWvHOMjZjRZojBnNix_e542AMLl4t-I1qereiCSKZjxVrfg0YfjKo6n1bAgPBl3Z96F_NK65BhmexFLJ-5GECSqxGNY2HswvI_fUVTt2Ou0ri5risZSyf-PkjpezgVcrKjTXuqjJIQicQkl9NBq3oj5R-lWE3oBzH2weCWCY=": {
-    "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzjTJlCHKK6PJJK8sA92cEBJv1P70WZi-InpMlo9FJ6PpejwuuQ06sWvHOMjZjRZojBnNix_e542AMLl4t-I1qereiCSKZjxVrfg0YfjKo6n1bAgPBl3Z96F_NK65BhmexFLJ-5GECSqxGNY2HswvI_fUVTt2Ou0ri5risZSyf-PkjpezgVcrKjTXuqjJIQicQkl9NBq3oj5R-lWE3oBzH2weCWCY=": "reprint"
-  },
-  "https://tms.nankai.edu.cn/2020/1031/c7351a314134/page.htm": {
-    "https://tms.nankai.edu.cn/2020/1031/c7351a314134/page.htm": "primary"
-  },
-  "https://www.xiaoxiaotong.org/AttachFile/2020/10/52050021/637382648237757883.pdf": {
-    "https://www.xiaoxiaotong.org/AttachFile/2020/10/52050021/637382648237757883.pdf": "primary"
-  },
-  "https://math.ecnu.edu.cn/gg/20191024_2019nqggzhshxlsshhsqhjmdgsh.pdf": {
-    "https://math.ecnu.edu.cn/gg/20191024_2019nqggzhshxlsshhsqhjmdgsh.pdf": "primary"
-  },
-  "https://cdn.zizzs.com/zixunzhan/202310/86b0ea33-a4f9-4406-9ecc-2387afddae0f.pdf": {
-    "https://cdn.zizzs.com/zixunzhan/202310/86b0ea33-a4f9-4406-9ecc-2387afddae0f.pdf": "reprint"
-  },
-  "https://cdn.gaokzx.com/zixunzhan/202403/eec986fb-5350-4607-9ab3-7b9a99c15d57.pdf": {
-    "https://cdn.gaokzx.com/zixunzhan/202403/eec986fb-5350-4607-9ab3-7b9a99c15d57.pdf": "primary"
-  },
-  "https://liaoning.xiaoxiaotong.org/AttachFile/2020/10/35050021/637391277529709201.rar": {
-    "https://liaoning.xiaoxiaotong.org/AttachFile/2020/10/35050021/637391277529709201.rar": "primary"
-  },
-  "https://app.gaokaozhitongche.com/news/h/VwaqKKWw": {
-    "https://app.gaokaozhitongche.com/news/h/VwaqKKWw": "reprint"
-  },
-  "https://tms.nankai.edu.cn/2017/1016/c6856a75282/page.htm": {
-    "https://tms.nankai.edu.cn/2017/1016/c6856a75282/page.htm": "primary"
-  },
-  "https://tms.nankai.edu.cn/2019/0404/c6856a124508/page.htm": {
-    "https://tms.nankai.edu.cn/2019/0404/c6856a124508/page.htm": "primary"
-  },
-  "https://sxtj.nxu.edu.cn/__local/7/C4/6C/70BDDA734B59201881552345383_5A818516_17B14.pdf": {
-    "https://sxtj.nxu.edu.cn/__local/7/C4/6C/70BDDA734B59201881552345383_5A818516_17B14.pdf": "primary"
-  },
-  "https://cdn.zizzs.com/zixunzhan/202310/25943942-4336-4d13-82f2-8ca4a7905476.pdf": {
-    "https://cdn.zizzs.com/zixunzhan/202310/25943942-4336-4d13-82f2-8ca4a7905476.pdf": "reprint"
-  },
-  "https://cdn.zizzs.com/zixunzhan/202310/f35b3628-0688-4a7d-931e-c9e34f99b3cf.pdf": {
-    "https://cdn.zizzs.com/zixunzhan/202310/f35b3628-0688-4a7d-931e-c9e34f99b3cf.pdf": "reprint"
-  },
-  "https://cdn.zizzs.com/zixunzhan/202310/da259e29-3987-4b99-a26d-00b704da09ec.pdf": {
-    "https://cdn.zizzs.com/zixunzhan/202310/da259e29-3987-4b99-a26d-00b704da09ec.pdf": "reprint"
-  },
-  "https://cdn.zizzs.com/zixunzhan/202310/ef190649-8b0c-4c6a-84eb-df7673913a70.pdf": {
-    "https://cdn.zizzs.com/zixunzhan/202310/ef190649-8b0c-4c6a-84eb-df7673913a70.pdf": "reprint"
-  },
-  "https://cdn.zizzs.com/zixunzhan/202310/7fbf7897-e290-4b5f-807b-177520fc7d5b.pdf": {
-    "https://cdn.zizzs.com/zixunzhan/202310/7fbf7897-e290-4b5f-807b-177520fc7d5b.pdf": "reprint"
-  },
-  "https://cdn.zizzs.com/zixunzhan/202310/de69f8c6-e835-4ad0-aa42-3e12c7ce8d9a.pdf": {
-    "https://cdn.zizzs.com/zixunzhan/202310/de69f8c6-e835-4ad0-aa42-3e12c7ce8d9a.pdf": "reprint"
-  },
-  "https://cdn.zizzs.com/zixunzhan/202310/bf438823-96aa-4ddb-811e-4822139b0d30.pdf": {
-    "https://cdn.zizzs.com/zixunzhan/202310/bf438823-96aa-4ddb-811e-4822139b0d30.pdf": "reprint"
-  },
-  "https://cdn.zizzs.com/zixunzhan/202310/4301cd47-ed62-4551-ab5f-3e703c9ef482.pdf": {
-    "https://cdn.zizzs.com/zixunzhan/202310/4301cd47-ed62-4551-ab5f-3e703c9ef482.pdf": "reprint"
-  },
-  "https://www.xiaoxiaotong.org/AttachFile/2018/12/41190021/636794514120750002.pdf": {
-    "https://www.xiaoxiaotong.org/AttachFile/2018/12/41190021/636794514120750002.pdf": "primary"
-  },
-  "https://cdn.zizzs.com/zixunzhan/202310/08dd9586-db4b-464e-9d2b-d21d1e0d7b53.pdf": {
-    "https://cdn.zizzs.com/zixunzhan/202310/08dd9586-db4b-464e-9d2b-d21d1e0d7b53.pdf": "reprint"
-  },
-  "https://cdn.gaokzx.com/zixunzhan/202403/c45a1afe-77f5-479c-9911-85ee7035bac2.pdf": {
-    "https://cdn.gaokzx.com/zixunzhan/202403/c45a1afe-77f5-479c-9911-85ee7035bac2.pdf": "reprint"
-  },
-  "https://www.qinxue100.com/news/zzzs/201711/39961.html": {
-    "https://www.qinxue100.com/news/zzzs/201711/39961.html": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/QzeKyxw1": {
-    "https://app.gaokaozhitongche.com/news/h/QzeKyxw1": "reprint"
-  },
-  "https://sxtj.nxu.edu.cn/info/1114/8573.htm": {
-    "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=18119747": "primary"
-  },
-  "https://www.hnssxxh.org.cn/?p=549": {
-    "https://www.hnssxxh.org.cn/wp-content/uploads/2023/11/关于2023年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf": "primary"
-  },
-  "https://www.hnssxxh.org.cn/?p=620": {
-    "https://www.hnssxxh.org.cn/wp-content/uploads/2024/11/关于2024年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf": "primary"
-  },
-  "https://liaoning.xiaoxiaotong.org/news/ArticleView.aspx?AID=244509&FrontColumnID=3504": {
-    "https://liaoning.xiaoxiaotong.org/AttachFile/2019/10/35050021/637072716976467944.xlsx": "primary"
-  },
-  "https://cdn.zizzs.com/zixunzhan/202310/8c5a351d-9e9a-4120-9e37-4b03d649d812.PDF": {
-    "https://cdn.zizzs.com/zixunzhan/202310/8c5a351d-9e9a-4120-9e37-4b03d649d812.PDF": "reprint"
-  },
-  "https://cdn.zizzs.com/zixunzhan/202310/2fededfe-1167-4548-bf1f-00dbba4a4429.pdf": {
-    "https://cdn.zizzs.com/zixunzhan/202310/2fededfe-1167-4548-bf1f-00dbba4a4429.pdf": "reprint"
-  },
-  "https://www.xiaoxiaotong.org/AttachFile/2019/10/31050021/637080496763136516.pdf": {
-    "https://www.xiaoxiaotong.org/AttachFile/2019/10/31050021/637080496763136516.pdf": "primary"
-  },
-  "https://blog.sina.com.cn/s/blog_4ee63ce90102dvms.html": {
-    "http://s7.sinaimg.cn/orignal/4ee63ce9tb0fcaa8b16a6": "reprint"
-  },
-  "https://www.163.com/dy/article/ERI3OQ6K0518VKQ8.html": {
-    "https://www.163.com/dy/article/ERI3OQ6K0518VKQ8.html": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/jOvMe0zV": {
-    "https://app.gaokaozhitongche.com/news/h/jOvMe0zV": "reprint"
-  },
-  "https://app.gaokaozhitongche.com/news/h/PwRmdEOd": {
-    "https://app.gaokaozhitongche.com/news/h/PwRmdEOd": "reprint"
-  },
-  "http://61.48.81.194:81/jcms/dh/web48/site/attach/0/9794db02ca51400090b1c7850d5ebd5f.pdf": {
-    "http://61.48.81.194:81/jcms/dh/web48/site/attach/0/9794db02ca51400090b1c7850d5ebd5f.pdf": "primary"
-  },
-  "https://liaoning.xiaoxiaotong.org/News/ArticleView.aspx?AID=218771": {
-    "https://liaoning.xiaoxiaotong.org/AttachFile/2017/10/35050021/636443675484628278.xlsx": "primary",
-    "https://liaoning.xiaoxiaotong.org/AttachFile/2017/10/35050021/636443675630946647.xlsx": "primary",
-    "https://liaoning.xiaoxiaotong.org/AttachFile/2017/10/35050021/636443675775034888.xlsx": "primary"
-  },
-  "https://www.xiaoxiaotong.org/News/ArticleView.aspx?AID=239464": {
-    "https://www.xiaoxiaotong.org/AttachFile/2019/4/33050021/636899078958349736.pdf": "primary",
-    "https://www.xiaoxiaotong.org/AttachFile/2019/4/33050021/636899084947980256.pdf": "primary"
   }
 }

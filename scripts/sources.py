@@ -341,7 +341,7 @@ def competition_edition(title):
 def classify(notice):
     title = notice.title
     series = competition_series(notice)
-    if notice.region or series in {"chsbo", "math-league", "noip", "csp-j-s", "csp-j", "csp-s", "csmo", "cwmc"}:
+    if notice.region or series in {"chsbo", "math-league", "noip", "noip-junior", "csp-j-s", "csp-j", "csp-s", "csmo", "cwmc"}:
         stage = "regional"
     elif re.search(r"国家集训队|选拔|入选|入围", title):
         stage = "selection"

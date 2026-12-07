@@ -10,8 +10,8 @@
     "region": null,
     "publisher": "赛事报道",
     "stage": "selection",
-    "series": "cmo",
-    "edition": null,
+    "series": "imo",
+    "edition": 64,
     "publication_status": "published",
     "record_type": "selection"
   },

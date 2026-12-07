@@ -10,8 +10,8 @@
     "region": null,
     "publisher": "自主选拔在线",
     "stage": "selection",
-    "series": "cmo",
-    "edition": null,
+    "series": "imo",
+    "edition": 63,
     "publication_status": "published",
     "record_type": "selection"
   },

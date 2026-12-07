@@ -218,9 +218,9 @@
   {
     "url": "http://www.botany.org.cn/swxjs/swxjs_56644/202010/P020250623506715717596.pdf",
     "file_name": "第二十九届全国中学生生物学竞赛获奖名单",
-    "method": "derived_selection",
+    "method": "pdf_text",
     "method_basis": "recorded",
-    "processing_note": "依据官方全国决赛名单（2021年国际生物学奥林匹克国家集训队（据第29届全国竞赛名单））按选拔规则提取前50名。"
+    "processing_note": "使用 pdftotext -layout 提取文字层，按排名逐一核对 239 名获奖选手并补全一/二/三等奖（72/72/95 名）及 award_level。"
   },
   {
     "url": "https://www.noi.cn/ccf/file/do?fid=mq6t95Q7&attach=n",
@@ -1624,12 +1624,30 @@
     "url": "https://www.xiaoxiaotong.org/AttachFile/2019/4/33050021/636899078958349736.pdf",
     "file_name": "2018年全国高中数学联赛（山西赛区）二等奖名单.pdf",
     "method": "pdf_text",
-    "processing_note": "从全国青少年科技创新活动服务平台官方附件提取（440条）。"
+    "processing_note": "使用 pdftotext 提取文字层重新解析，修复原表格跨列错位，共 462 行。"
   },
   {
     "url": "https://www.xiaoxiaotong.org/AttachFile/2019/4/33050021/636899084947980256.pdf",
     "file_name": "2018年全国高中数学联赛（山西赛区）三等奖名单.pdf",
     "method": "pdf_text",
-    "processing_note": "从全国青少年科技创新活动服务平台官方附件提取（769条）。"
+    "processing_note": "使用 pdftotext 提取文字层重新解析，修复原表格跨列错位，共 799 行。"
+  },
+  {
+    "url": "https://img.chemsoc.org.cn/web/2020/01/%E7%AC%AC33%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%B8%80%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95%281%29.pdf",
+    "file_name": "第33届中国化学奥林匹克（初赛）一等奖获奖学生名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 重解析，过滤全部页眉表头，拼接跨行校名与长姓名，并按证书编号省代码补齐省份，共 1503 行。"
+  },
+  {
+    "url": "https://img.chemsoc.org.cn/web/2020/01/%E7%AC%AC33%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%BA%8C%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf",
+    "file_name": "第33届中国化学奥林匹克（初赛）二等奖获奖学生名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 重解析，过滤全部页眉表头，拼接跨行校名与长姓名，并按证书编号省代码补齐省份，共 5416 行。"
+  },
+  {
+    "url": "https://img.chemsoc.org.cn/web/2020/01/%E7%AC%AC33%E5%B1%8A%E4%B8%AD%E5%9B%BD%E5%8C%96%E5%AD%A6%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%EF%BC%88%E5%88%9D%E8%B5%9B%EF%BC%89%E4%B8%89%E7%AD%89%E5%A5%96%E8%8E%B7%E5%A5%96%E5%AD%A6%E7%94%9F%E5%90%8D%E5%8D%95.pdf",
+    "file_name": "第33届中国化学奥林匹克（初赛）三等奖获奖学生名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 重解析，过滤全部页眉表头，拼接跨行校名与长姓名，并按证书编号省代码补齐省份，共 6134 行。"
   }
 ]

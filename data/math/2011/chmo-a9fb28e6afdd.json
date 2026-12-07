@@ -13,7 +13,7 @@
     "series": "math-league",
     "edition": null,
     "publication_status": "published",
-    "record_type": "award"
+    "record_type": "awards"
   },
   "sources": [
     {
@@ -43,7 +43,8 @@
       "exam_no": null,
       "raw_line": "崔彦博 南开中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "崔越今",
@@ -60,7 +61,8 @@
       "exam_no": null,
       "raw_line": "崔越今 南开中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "董青青",
@@ -77,7 +79,8 @@
       "exam_no": null,
       "raw_line": "董青青 天津实验中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "高瑞琦",
@@ -94,7 +97,8 @@
       "exam_no": null,
       "raw_line": "高瑞琦 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "韩松奇",
@@ -111,7 +115,8 @@
       "exam_no": null,
       "raw_line": "韩松奇 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "何璠",
@@ -128,7 +133,8 @@
       "exam_no": null,
       "raw_line": "何璠 天津实验中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "贺心蕊",
@@ -145,7 +151,8 @@
       "exam_no": null,
       "raw_line": "贺心蕊 南开中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "荆一凡",
@@ -162,7 +169,8 @@
       "exam_no": null,
       "raw_line": "荆一凡 天津一中 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "李柏杨",
@@ -179,7 +187,8 @@
       "exam_no": null,
       "raw_line": "李柏杨 天津实验中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "李昊",
@@ -196,7 +205,8 @@
       "exam_no": null,
       "raw_line": "李昊 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "李理",
@@ -213,7 +223,8 @@
       "exam_no": null,
       "raw_line": "李理 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "李享",
@@ -230,7 +241,8 @@
       "exam_no": null,
       "raw_line": "李享 新华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "李想",
@@ -247,7 +259,8 @@
       "exam_no": null,
       "raw_line": "李想 南开中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "李旭鹏",
@@ -264,7 +277,8 @@
       "exam_no": null,
       "raw_line": "李旭鹏 天津一中 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "李艺轩",
@@ -281,7 +295,8 @@
       "exam_no": null,
       "raw_line": "李艺轩 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "李赞",
@@ -298,7 +313,8 @@
       "exam_no": null,
       "raw_line": "李赞 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "李政",
@@ -315,7 +331,8 @@
       "exam_no": null,
       "raw_line": "李政 天津实验中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "刘浩然",
@@ -332,7 +349,8 @@
       "exam_no": null,
       "raw_line": "刘浩然 天津一中 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "刘孟绅",
@@ -349,7 +367,8 @@
       "exam_no": null,
       "raw_line": "刘孟绅 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "卢奇",
@@ -366,7 +385,8 @@
       "exam_no": null,
       "raw_line": "卢奇 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "马力天",
@@ -383,7 +403,8 @@
       "exam_no": null,
       "raw_line": "马力天 南开中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "马一翔",
@@ -400,7 +421,8 @@
       "exam_no": null,
       "raw_line": "马一翔 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "毛奥",
@@ -417,7 +439,8 @@
       "exam_no": null,
       "raw_line": "毛奥 天津实验中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "缪逸卓",
@@ -434,7 +457,8 @@
       "exam_no": null,
       "raw_line": "缪逸卓 新华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "莫凯淳",
@@ -451,7 +475,8 @@
       "exam_no": null,
       "raw_line": "莫凯淳 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "欧阳惠雨",
@@ -468,7 +493,8 @@
       "exam_no": null,
       "raw_line": "欧阳惠雨 天津实验中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "蒲秋实",
@@ -485,7 +511,8 @@
       "exam_no": null,
       "raw_line": "蒲秋实 天津实验中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "桑闯",
@@ -502,7 +529,8 @@
       "exam_no": null,
       "raw_line": "桑闯 天津实验中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "邵春霖",
@@ -519,7 +547,8 @@
       "exam_no": null,
       "raw_line": "邵春霖 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "石鑫",
@@ -536,7 +565,8 @@
       "exam_no": null,
       "raw_line": "石鑫 天津实验中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "宋旭东",
@@ -553,7 +583,8 @@
       "exam_no": null,
       "raw_line": "宋旭东 南开中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "孙浩",
@@ -570,7 +601,8 @@
       "exam_no": null,
       "raw_line": "孙浩 新华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "孙仲谋",
@@ -587,7 +619,8 @@
       "exam_no": null,
       "raw_line": "孙仲谋 宝坻一中 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "王权",
@@ -604,7 +637,8 @@
       "exam_no": null,
       "raw_line": "王权 天津实验中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "王昭",
@@ -621,7 +655,8 @@
       "exam_no": null,
       "raw_line": "王昭 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "夏英凡",
@@ -638,7 +673,8 @@
       "exam_no": null,
       "raw_line": "夏英凡 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "辛未",
@@ -655,7 +691,8 @@
       "exam_no": null,
       "raw_line": "辛未 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "徐海宁",
@@ -672,7 +709,8 @@
       "exam_no": null,
       "raw_line": "徐海宁 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "徐梓桐",
@@ -689,7 +727,8 @@
       "exam_no": null,
       "raw_line": "徐梓桐 天津一中 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "薛博儒",
@@ -706,7 +745,8 @@
       "exam_no": null,
       "raw_line": "薛博儒 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "于博洋",
@@ -723,7 +763,8 @@
       "exam_no": null,
       "raw_line": "于博洋 南开中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "于科屹",
@@ -740,7 +781,8 @@
       "exam_no": null,
       "raw_line": "于科屹 耀华中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "袁晓璠",
@@ -757,7 +799,8 @@
       "exam_no": null,
       "raw_line": "袁晓璠 天津实验中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "张晨翀",
@@ -774,7 +817,8 @@
       "exam_no": null,
       "raw_line": "张晨翀 南开中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "张涵瑞",
@@ -791,7 +835,8 @@
       "exam_no": null,
       "raw_line": "张涵瑞 天津一中 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "诸兆轩",
@@ -808,7 +853,8 @@
       "exam_no": null,
       "raw_line": "诸兆轩 南开中学 1",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "一等奖"
     },
     {
       "name": "艾玥祺",
@@ -825,7 +871,8 @@
       "exam_no": null,
       "raw_line": "艾玥祺 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "安然",
@@ -842,7 +889,8 @@
       "exam_no": null,
       "raw_line": "安然 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "巴傲森",
@@ -859,7 +907,8 @@
       "exam_no": null,
       "raw_line": "巴傲森 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "白璐",
@@ -876,7 +925,8 @@
       "exam_no": null,
       "raw_line": "白璐 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "曹圣",
@@ -893,7 +943,8 @@
       "exam_no": null,
       "raw_line": "曹圣 外大附校 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "曹宇",
@@ -910,7 +961,8 @@
       "exam_no": null,
       "raw_line": "曹宇 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "常昕",
@@ -927,7 +979,8 @@
       "exam_no": null,
       "raw_line": "常昕 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "陈晨",
@@ -944,7 +997,8 @@
       "exam_no": null,
       "raw_line": "陈晨 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "陈宏歌",
@@ -961,7 +1015,8 @@
       "exam_no": null,
       "raw_line": "陈宏歌 油田实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "陈金友",
@@ -978,7 +1033,8 @@
       "exam_no": null,
       "raw_line": "陈金友 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "陈筠臻",
@@ -995,7 +1051,8 @@
       "exam_no": null,
       "raw_line": "陈筠臻 开发区第一中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "陈凯歌",
@@ -1012,7 +1069,8 @@
       "exam_no": null,
       "raw_line": "陈凯歌 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "陈可歆",
@@ -1029,7 +1087,8 @@
       "exam_no": null,
       "raw_line": "陈可歆 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "陈威志",
@@ -1046,7 +1105,8 @@
       "exam_no": null,
       "raw_line": "陈威志 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "陈嫣然",
@@ -1063,7 +1123,8 @@
       "exam_no": null,
       "raw_line": "陈嫣然 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "陈阳",
@@ -1080,7 +1141,8 @@
       "exam_no": null,
       "raw_line": "陈阳 塘沽一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "陈钰",
@@ -1097,7 +1159,8 @@
       "exam_no": null,
       "raw_line": "陈钰 天津七中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "陈云峰",
@@ -1114,7 +1177,8 @@
       "exam_no": null,
       "raw_line": "陈云峰 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "陈泽昊",
@@ -1131,7 +1195,8 @@
       "exam_no": null,
       "raw_line": "陈泽昊 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "程冠华",
@@ -1148,7 +1213,8 @@
       "exam_no": null,
       "raw_line": "程冠华 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "崔敬泽",
@@ -1165,7 +1231,8 @@
       "exam_no": null,
       "raw_line": "崔敬泽 大港一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "崔朔杨",
@@ -1182,7 +1249,8 @@
       "exam_no": null,
       "raw_line": "崔朔杨 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "代志雄",
@@ -1199,7 +1267,8 @@
       "exam_no": null,
       "raw_line": "代志雄 芦台一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "戴锴",
@@ -1216,7 +1285,8 @@
       "exam_no": null,
       "raw_line": "戴锴 四十七中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "单君翌",
@@ -1233,7 +1303,8 @@
       "exam_no": null,
       "raw_line": "单君翌 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "董宇阳",
@@ -1250,7 +1321,8 @@
       "exam_no": null,
       "raw_line": "董宇阳 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "董玥",
@@ -1267,7 +1339,8 @@
       "exam_no": null,
       "raw_line": "董玥 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "杜宝祥",
@@ -1284,7 +1357,8 @@
       "exam_no": null,
       "raw_line": "杜宝祥 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "杜丛洋",
@@ -1301,7 +1375,8 @@
       "exam_no": null,
       "raw_line": "杜丛洋 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "段宇",
@@ -1318,7 +1393,8 @@
       "exam_no": null,
       "raw_line": "段宇 蓟县一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "鄂川根",
@@ -1335,7 +1411,8 @@
       "exam_no": null,
       "raw_line": "鄂川根 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "范瑶瑶",
@@ -1352,7 +1429,8 @@
       "exam_no": null,
       "raw_line": "范瑶瑶 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "房广源",
@@ -1369,7 +1447,8 @@
       "exam_no": null,
       "raw_line": "房广源 宝坻一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "冯志军",
@@ -1386,7 +1465,8 @@
       "exam_no": null,
       "raw_line": "冯志军 宝坻一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "高屾",
@@ -1403,7 +1483,8 @@
       "exam_no": null,
       "raw_line": "高屾 四中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "高鸿澎",
@@ -1420,7 +1501,8 @@
       "exam_no": null,
       "raw_line": "高鸿澎 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "高天航",
@@ -1437,7 +1519,8 @@
       "exam_no": null,
       "raw_line": "高天航 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "高鑫鹏",
@@ -1454,7 +1537,8 @@
       "exam_no": null,
       "raw_line": "高鑫鹏 油田实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "高月洁",
@@ -1471,7 +1555,8 @@
       "exam_no": null,
       "raw_line": "高月洁 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "耿润中",
@@ -1488,7 +1573,8 @@
       "exam_no": null,
       "raw_line": "耿润中 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "郭佳",
@@ -1505,7 +1591,8 @@
       "exam_no": null,
       "raw_line": "郭佳 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "郭明皓",
@@ -1522,7 +1609,8 @@
       "exam_no": null,
       "raw_line": "郭明皓 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "郭星岩",
@@ -1539,7 +1627,8 @@
       "exam_no": null,
       "raw_line": "郭星岩 塘沽一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "郭艳城",
@@ -1556,7 +1645,8 @@
       "exam_no": null,
       "raw_line": "郭艳城 大港一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "郝传统",
@@ -1573,7 +1663,8 @@
       "exam_no": null,
       "raw_line": "郝传统 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "郝禹齐",
@@ -1590,7 +1681,8 @@
       "exam_no": null,
       "raw_line": "郝禹齐 天津七中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "何倩",
@@ -1607,7 +1699,8 @@
       "exam_no": null,
       "raw_line": "何倩 天津三中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "侯羽翀",
@@ -1624,7 +1717,8 @@
       "exam_no": null,
       "raw_line": "侯羽翀 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "胡博",
@@ -1641,7 +1735,8 @@
       "exam_no": null,
       "raw_line": "胡博 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "胡嘉哲",
@@ -1658,7 +1753,8 @@
       "exam_no": null,
       "raw_line": "胡嘉哲 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "胡朔宾",
@@ -1675,7 +1771,8 @@
       "exam_no": null,
       "raw_line": "胡朔宾 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "胡耀伟",
@@ -1692,7 +1789,8 @@
       "exam_no": null,
       "raw_line": "胡耀伟 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "胡盈帆",
@@ -1709,7 +1807,8 @@
       "exam_no": null,
       "raw_line": "胡盈帆 武清英华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "华心如",
@@ -1726,7 +1825,8 @@
       "exam_no": null,
       "raw_line": "华心如 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "黄金",
@@ -1743,7 +1843,8 @@
       "exam_no": null,
       "raw_line": "黄金 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "季全然",
@@ -1760,7 +1861,8 @@
       "exam_no": null,
       "raw_line": "季全然 四十七中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "贾世垚",
@@ -1777,7 +1879,8 @@
       "exam_no": null,
       "raw_line": "贾世垚 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "贾依然",
@@ -1794,7 +1897,8 @@
       "exam_no": null,
       "raw_line": "贾依然 芦台一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "贾永泽",
@@ -1811,7 +1915,8 @@
       "exam_no": null,
       "raw_line": "贾永泽 杨村一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "姜晓佳",
@@ -1828,7 +1933,8 @@
       "exam_no": null,
       "raw_line": "姜晓佳 102中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "姜志远",
@@ -1845,7 +1951,8 @@
       "exam_no": null,
       "raw_line": "姜志远 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "蒋捷",
@@ -1862,7 +1969,8 @@
       "exam_no": null,
       "raw_line": "蒋捷 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "焦越",
@@ -1879,7 +1987,8 @@
       "exam_no": null,
       "raw_line": "焦越 宝坻一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "金起明",
@@ -1896,7 +2005,8 @@
       "exam_no": null,
       "raw_line": "金起明 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "金悦祺",
@@ -1913,7 +2023,8 @@
       "exam_no": null,
       "raw_line": "金悦祺 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "靳兴隆",
@@ -1930,7 +2041,8 @@
       "exam_no": null,
       "raw_line": "靳兴隆 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "靳玉吉",
@@ -1947,7 +2059,8 @@
       "exam_no": null,
       "raw_line": "靳玉吉 外大附校 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "康遵禹",
@@ -1964,7 +2077,8 @@
       "exam_no": null,
       "raw_line": "康遵禹 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "孔广宾",
@@ -1981,7 +2095,8 @@
       "exam_no": null,
       "raw_line": "孔广宾 蓟县一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "黎丛瑞",
@@ -1998,7 +2113,8 @@
       "exam_no": null,
       "raw_line": "黎丛瑞 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李浩宇",
@@ -2015,7 +2131,8 @@
       "exam_no": null,
       "raw_line": "李浩宇 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李恒煜",
@@ -2032,7 +2149,8 @@
       "exam_no": null,
       "raw_line": "李恒煜 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李金泽",
@@ -2049,7 +2167,8 @@
       "exam_no": null,
       "raw_line": "李金泽 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李硕森",
@@ -2066,7 +2185,8 @@
       "exam_no": null,
       "raw_line": "李硕森 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李思韦",
@@ -2083,7 +2203,8 @@
       "exam_no": null,
       "raw_line": "李思韦 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李熹",
@@ -2100,7 +2221,8 @@
       "exam_no": null,
       "raw_line": "李熹 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李鑫焱",
@@ -2117,7 +2239,8 @@
       "exam_no": null,
       "raw_line": "李鑫焱 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李阳",
@@ -2134,7 +2257,8 @@
       "exam_no": null,
       "raw_line": "李阳 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李韫",
@@ -2151,7 +2275,8 @@
       "exam_no": null,
       "raw_line": "李韫 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李志彬",
@@ -2168,7 +2293,8 @@
       "exam_no": null,
       "raw_line": "李志彬 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李忠信",
@@ -2185,7 +2311,8 @@
       "exam_no": null,
       "raw_line": "李忠信 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李子旭",
@@ -2202,7 +2329,8 @@
       "exam_no": null,
       "raw_line": "李子旭 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "李子圆",
@@ -2219,7 +2347,8 @@
       "exam_no": null,
       "raw_line": "李子圆 天津七中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "林博文",
@@ -2236,7 +2365,8 @@
       "exam_no": null,
       "raw_line": "林博文 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘彬",
@@ -2253,7 +2383,8 @@
       "exam_no": null,
       "raw_line": "刘彬 天津三中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘畅",
@@ -2270,7 +2401,8 @@
       "exam_no": null,
       "raw_line": "刘畅 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘承骁",
@@ -2287,7 +2419,8 @@
       "exam_no": null,
       "raw_line": "刘承骁 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘冲",
@@ -2304,7 +2437,8 @@
       "exam_no": null,
       "raw_line": "刘冲 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘丁友",
@@ -2321,7 +2455,8 @@
       "exam_no": null,
       "raw_line": "刘丁友 塘沽一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘芳",
@@ -2338,7 +2473,8 @@
       "exam_no": null,
       "raw_line": "刘芳 咸一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘海毅",
@@ -2355,7 +2491,8 @@
       "exam_no": null,
       "raw_line": "刘海毅 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘涵",
@@ -2372,7 +2509,8 @@
       "exam_no": null,
       "raw_line": "刘涵 四中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘健",
@@ -2389,7 +2527,8 @@
       "exam_no": null,
       "raw_line": "刘健 宝坻一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘金忠",
@@ -2406,7 +2545,8 @@
       "exam_no": null,
       "raw_line": "刘金忠 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘林飞",
@@ -2423,7 +2563,8 @@
       "exam_no": null,
       "raw_line": "刘林飞 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘梦辰",
@@ -2440,7 +2581,8 @@
       "exam_no": null,
       "raw_line": "刘梦辰 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘梦溦",
@@ -2457,7 +2599,8 @@
       "exam_no": null,
       "raw_line": "刘梦溦 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘清达",
@@ -2474,7 +2617,8 @@
       "exam_no": null,
       "raw_line": "刘清达 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘思雨",
@@ -2491,7 +2635,8 @@
       "exam_no": null,
       "raw_line": "刘思雨 天津七中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘天",
@@ -2508,7 +2653,8 @@
       "exam_no": null,
       "raw_line": "刘天 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘彤",
@@ -2525,7 +2671,8 @@
       "exam_no": null,
       "raw_line": "刘彤 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘威",
@@ -2542,7 +2689,8 @@
       "exam_no": null,
       "raw_line": "刘威 河北区二中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘逊",
@@ -2559,7 +2707,8 @@
       "exam_no": null,
       "raw_line": "刘逊 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘雅弟",
@@ -2576,7 +2725,8 @@
       "exam_no": null,
       "raw_line": "刘雅弟 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘洋",
@@ -2593,7 +2743,8 @@
       "exam_no": null,
       "raw_line": "刘洋 河北区二中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘洋",
@@ -2610,7 +2761,8 @@
       "exam_no": null,
       "raw_line": "刘洋 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘伊凡",
@@ -2627,7 +2779,8 @@
       "exam_no": null,
       "raw_line": "刘伊凡 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘裔",
@@ -2644,7 +2797,8 @@
       "exam_no": null,
       "raw_line": "刘裔 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘熠",
@@ -2661,7 +2815,8 @@
       "exam_no": null,
       "raw_line": "刘熠 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘宇昂",
@@ -2678,7 +2833,8 @@
       "exam_no": null,
       "raw_line": "刘宇昂 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘昱恺",
@@ -2695,7 +2851,8 @@
       "exam_no": null,
       "raw_line": "刘昱恺 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "刘志昊",
@@ -2712,7 +2869,8 @@
       "exam_no": null,
       "raw_line": "刘志昊 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "路絮",
@@ -2729,7 +2887,8 @@
       "exam_no": null,
       "raw_line": "路絮 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "马艺博",
@@ -2746,7 +2905,8 @@
       "exam_no": null,
       "raw_line": "马艺博 油田一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "马艺玮",
@@ -2763,7 +2923,8 @@
       "exam_no": null,
       "raw_line": "马艺玮 大港一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "马越",
@@ -2780,7 +2941,8 @@
       "exam_no": null,
       "raw_line": "马越 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "梅林",
@@ -2797,7 +2959,8 @@
       "exam_no": null,
       "raw_line": "梅林 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "潘长在",
@@ -2814,7 +2977,8 @@
       "exam_no": null,
       "raw_line": "潘长在 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "潘昕宇",
@@ -2831,7 +2995,8 @@
       "exam_no": null,
       "raw_line": "潘昕宇 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "庞博文",
@@ -2848,7 +3013,8 @@
       "exam_no": null,
       "raw_line": "庞博文 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "齐天杰",
@@ -2865,7 +3031,8 @@
       "exam_no": null,
       "raw_line": "齐天杰 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "乔智",
@@ -2882,7 +3049,8 @@
       "exam_no": null,
       "raw_line": "乔智 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "秦贯宇",
@@ -2899,7 +3067,8 @@
       "exam_no": null,
       "raw_line": "秦贯宇 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "秦蓁臻",
@@ -2916,7 +3085,8 @@
       "exam_no": null,
       "raw_line": "秦蓁臻 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "任桐正",
@@ -2933,7 +3103,8 @@
       "exam_no": null,
       "raw_line": "任桐正 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "商遨",
@@ -2950,7 +3121,8 @@
       "exam_no": null,
       "raw_line": "商遨 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "尚优",
@@ -2967,7 +3139,8 @@
       "exam_no": null,
       "raw_line": "尚优 西青区杨柳青一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "邵明旭",
@@ -2984,7 +3157,8 @@
       "exam_no": null,
       "raw_line": "邵明旭 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "沈邵之",
@@ -3001,7 +3175,8 @@
       "exam_no": null,
       "raw_line": "沈邵之 塘沽一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "石欢",
@@ -3018,7 +3193,8 @@
       "exam_no": null,
       "raw_line": "石欢 杨村一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "史博昊",
@@ -3035,7 +3211,8 @@
       "exam_no": null,
       "raw_line": "史博昊 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "史长泰",
@@ -3052,7 +3229,8 @@
       "exam_no": null,
       "raw_line": "史长泰 杨村一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "史嘉骏",
@@ -3069,7 +3247,8 @@
       "exam_no": null,
       "raw_line": "史嘉骏 汉沽一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "宋宇辰",
@@ -3086,7 +3265,8 @@
       "exam_no": null,
       "raw_line": "宋宇辰 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "苏瑞",
@@ -3103,7 +3283,8 @@
       "exam_no": null,
       "raw_line": "苏瑞 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "苏鑫",
@@ -3120,7 +3301,8 @@
       "exam_no": null,
       "raw_line": "苏鑫 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "苏志新",
@@ -3137,7 +3319,8 @@
       "exam_no": null,
       "raw_line": "苏志新 宝坻一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "苏志勇",
@@ -3154,7 +3337,8 @@
       "exam_no": null,
       "raw_line": "苏志勇 微山路中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "孙红宇",
@@ -3171,7 +3355,8 @@
       "exam_no": null,
       "raw_line": "孙红宇 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "孙江枫",
@@ -3188,7 +3373,8 @@
       "exam_no": null,
       "raw_line": "孙江枫 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "孙朔",
@@ -3205,7 +3391,8 @@
       "exam_no": null,
       "raw_line": "孙朔 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "孙司博",
@@ -3222,7 +3409,8 @@
       "exam_no": null,
       "raw_line": "孙司博 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "孙韬玮",
@@ -3239,7 +3427,8 @@
       "exam_no": null,
       "raw_line": "孙韬玮 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "孙垚磊",
@@ -3256,7 +3445,8 @@
       "exam_no": null,
       "raw_line": "孙垚磊 宝坻一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "孙宇超",
@@ -3273,7 +3463,8 @@
       "exam_no": null,
       "raw_line": "孙宇超 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "孙岳",
@@ -3290,7 +3481,8 @@
       "exam_no": null,
       "raw_line": "孙岳 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "谭政",
@@ -3307,7 +3499,8 @@
       "exam_no": null,
       "raw_line": "谭政 102中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "唐博涵",
@@ -3324,7 +3517,8 @@
       "exam_no": null,
       "raw_line": "唐博涵 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "田嘉禾",
@@ -3341,7 +3535,8 @@
       "exam_no": null,
       "raw_line": "田嘉禾 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "田斯琪",
@@ -3358,7 +3553,8 @@
       "exam_no": null,
       "raw_line": "田斯琪 四中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "田宇轩",
@@ -3375,7 +3571,8 @@
       "exam_no": null,
       "raw_line": "田宇轩 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王凯",
@@ -3392,7 +3589,8 @@
       "exam_no": null,
       "raw_line": "王凯 大港一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王腾",
@@ -3409,7 +3607,8 @@
       "exam_no": null,
       "raw_line": "王腾 大港一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王安邦",
@@ -3426,7 +3625,8 @@
       "exam_no": null,
       "raw_line": "王安邦 西青区杨柳青一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王长顼",
@@ -3443,7 +3643,8 @@
       "exam_no": null,
       "raw_line": "王长顼 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王超",
@@ -3460,7 +3661,8 @@
       "exam_no": null,
       "raw_line": "王超 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王辰光",
@@ -3477,7 +3679,8 @@
       "exam_no": null,
       "raw_line": "王辰光 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王城",
@@ -3494,7 +3697,8 @@
       "exam_no": null,
       "raw_line": "王城 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王聪",
@@ -3511,7 +3715,8 @@
       "exam_no": null,
       "raw_line": "王聪 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王东岳",
@@ -3528,7 +3733,8 @@
       "exam_no": null,
       "raw_line": "王东岳 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王光鑫",
@@ -3545,7 +3751,8 @@
       "exam_no": null,
       "raw_line": "王光鑫 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王浩旭",
@@ -3562,7 +3769,8 @@
       "exam_no": null,
       "raw_line": "王浩旭 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王可",
@@ -3579,7 +3787,8 @@
       "exam_no": null,
       "raw_line": "王可 塘沽一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王琨",
@@ -3596,7 +3805,8 @@
       "exam_no": null,
       "raw_line": "王琨 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王立意",
@@ -3613,7 +3823,8 @@
       "exam_no": null,
       "raw_line": "王立意 天津七中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王令飞",
@@ -3630,7 +3841,8 @@
       "exam_no": null,
       "raw_line": "王令飞 芦台一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王鹏宇",
@@ -3647,7 +3859,8 @@
       "exam_no": null,
       "raw_line": "王鹏宇 武清英华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王乔偎",
@@ -3664,7 +3877,8 @@
       "exam_no": null,
       "raw_line": "王乔偎 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王秋亮",
@@ -3681,7 +3895,8 @@
       "exam_no": null,
       "raw_line": "王秋亮 芦台一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王烁辰",
@@ -3698,7 +3913,8 @@
       "exam_no": null,
       "raw_line": "王烁辰 蓟县一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王思宇",
@@ -3715,7 +3931,8 @@
       "exam_no": null,
       "raw_line": "王思宇 开发区第一中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王万鑫",
@@ -3732,7 +3949,8 @@
       "exam_no": null,
       "raw_line": "王万鑫 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王暐倞",
@@ -3749,7 +3967,8 @@
       "exam_no": null,
       "raw_line": "王暐倞 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王肖宇",
@@ -3766,7 +3985,8 @@
       "exam_no": null,
       "raw_line": "王肖宇 塘沽一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王心然",
@@ -3783,7 +4003,8 @@
       "exam_no": null,
       "raw_line": "王心然 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王新晨",
@@ -3800,7 +4021,8 @@
       "exam_no": null,
       "raw_line": "王新晨 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王兴岳",
@@ -3817,7 +4039,8 @@
       "exam_no": null,
       "raw_line": "王兴岳 102中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王叙萌",
@@ -3834,7 +4057,8 @@
       "exam_no": null,
       "raw_line": "王叙萌 天津七中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王轶堃",
@@ -3851,7 +4075,8 @@
       "exam_no": null,
       "raw_line": "王轶堃 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王禹苏",
@@ -3868,7 +4093,8 @@
       "exam_no": null,
       "raw_line": "王禹苏 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王玉颖",
@@ -3885,7 +4111,8 @@
       "exam_no": null,
       "raw_line": "王玉颖 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王玥",
@@ -3902,7 +4129,8 @@
       "exam_no": null,
       "raw_line": "王玥 西青区杨柳青一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王昭宇",
@@ -3919,7 +4147,8 @@
       "exam_no": null,
       "raw_line": "王昭宇 四十五中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "王洲",
@@ -3936,7 +4165,8 @@
       "exam_no": null,
       "raw_line": "王洲 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "魏铭阳",
@@ -3953,7 +4183,8 @@
       "exam_no": null,
       "raw_line": "魏铭阳 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "吴灿灿",
@@ -3970,7 +4201,8 @@
       "exam_no": null,
       "raw_line": "吴灿灿 西青区杨柳青一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "吴天利",
@@ -3987,7 +4219,8 @@
       "exam_no": null,
       "raw_line": "吴天利 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "吴铮",
@@ -4004,7 +4237,8 @@
       "exam_no": null,
       "raw_line": "吴铮 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "项天",
@@ -4021,7 +4255,8 @@
       "exam_no": null,
       "raw_line": "项天 武清英华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "谢昊男",
@@ -4038,7 +4273,8 @@
       "exam_no": null,
       "raw_line": "谢昊男 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "辛昉",
@@ -4055,7 +4291,8 @@
       "exam_no": null,
       "raw_line": "辛昉 宝坻一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "辛宇",
@@ -4072,7 +4309,8 @@
       "exam_no": null,
       "raw_line": "辛宇 塘沽一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "邢阡陌",
@@ -4089,7 +4327,8 @@
       "exam_no": null,
       "raw_line": "邢阡陌 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "邢阳",
@@ -4106,7 +4345,8 @@
       "exam_no": null,
       "raw_line": "邢阳 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "徐林霄",
@@ -4123,7 +4363,8 @@
       "exam_no": null,
       "raw_line": "徐林霄 外大附校 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "徐琳",
@@ -4140,7 +4381,8 @@
       "exam_no": null,
       "raw_line": "徐琳 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "徐乾桐",
@@ -4157,7 +4399,8 @@
       "exam_no": null,
       "raw_line": "徐乾桐 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "徐通博",
@@ -4174,7 +4417,8 @@
       "exam_no": null,
       "raw_line": "徐通博 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "徐哲",
@@ -4191,7 +4435,8 @@
       "exam_no": null,
       "raw_line": "徐哲 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "许聪",
@@ -4208,7 +4453,8 @@
       "exam_no": null,
       "raw_line": "许聪 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "薛志鹏",
@@ -4225,7 +4471,8 @@
       "exam_no": null,
       "raw_line": "薛志鹏 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "闫谨",
@@ -4242,7 +4489,8 @@
       "exam_no": null,
       "raw_line": "闫谨 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "阎旭",
@@ -4259,7 +4507,8 @@
       "exam_no": null,
       "raw_line": "阎旭 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "杨彪",
@@ -4276,7 +4525,8 @@
       "exam_no": null,
       "raw_line": "杨彪 宝坻一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "杨砾婧",
@@ -4293,7 +4543,8 @@
       "exam_no": null,
       "raw_line": "杨砾婧 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "杨连昕",
@@ -4310,7 +4561,8 @@
       "exam_no": null,
       "raw_line": "杨连昕 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "杨潞",
@@ -4327,7 +4579,8 @@
       "exam_no": null,
       "raw_line": "杨潞 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "杨蕊",
@@ -4344,7 +4597,8 @@
       "exam_no": null,
       "raw_line": "杨蕊 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "杨雅迪",
@@ -4361,7 +4615,8 @@
       "exam_no": null,
       "raw_line": "杨雅迪 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "杨宇涵",
@@ -4378,7 +4633,8 @@
       "exam_no": null,
       "raw_line": "杨宇涵 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "杨喆",
@@ -4395,7 +4651,8 @@
       "exam_no": null,
       "raw_line": "杨喆 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "杨卓",
@@ -4412,7 +4669,8 @@
       "exam_no": null,
       "raw_line": "杨卓 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "姚琦",
@@ -4429,7 +4687,8 @@
       "exam_no": null,
       "raw_line": "姚琦 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "姚越文",
@@ -4446,7 +4705,8 @@
       "exam_no": null,
       "raw_line": "姚越文 天津七中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "叶天",
@@ -4463,7 +4723,8 @@
       "exam_no": null,
       "raw_line": "叶天 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "叶宇行",
@@ -4480,7 +4741,8 @@
       "exam_no": null,
       "raw_line": "叶宇行 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "于今",
@@ -4497,7 +4759,8 @@
       "exam_no": null,
       "raw_line": "于今 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "俞宥彬",
@@ -4514,7 +4777,8 @@
       "exam_no": null,
       "raw_line": "俞宥彬 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "虞天龙",
@@ -4531,7 +4795,8 @@
       "exam_no": null,
       "raw_line": "虞天龙 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "元梦琪",
@@ -4548,7 +4813,8 @@
       "exam_no": null,
       "raw_line": "元梦琪 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "元绍烨",
@@ -4565,7 +4831,8 @@
       "exam_no": null,
       "raw_line": "元绍烨 咸一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "原宗喆",
@@ -4582,7 +4849,8 @@
       "exam_no": null,
       "raw_line": "原宗喆 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "袁堃",
@@ -4599,7 +4867,8 @@
       "exam_no": null,
       "raw_line": "袁堃 大港一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "袁玮良",
@@ -4616,7 +4885,8 @@
       "exam_no": null,
       "raw_line": "袁玮良 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "袁梓铖",
@@ -4633,7 +4903,8 @@
       "exam_no": null,
       "raw_line": "袁梓铖 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张磊",
@@ -4650,7 +4921,8 @@
       "exam_no": null,
       "raw_line": "张磊 杨村一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张涛",
@@ -4667,7 +4939,8 @@
       "exam_no": null,
       "raw_line": "张涛 大港一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张宝昌",
@@ -4684,7 +4957,8 @@
       "exam_no": null,
       "raw_line": "张宝昌 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张博",
@@ -4701,7 +4975,8 @@
       "exam_no": null,
       "raw_line": "张博 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张博纶",
@@ -4718,7 +4993,8 @@
       "exam_no": null,
       "raw_line": "张博纶 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张冠宇",
@@ -4735,7 +5011,8 @@
       "exam_no": null,
       "raw_line": "张冠宇 四十二中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张瀚夫",
@@ -4752,7 +5029,8 @@
       "exam_no": null,
       "raw_line": "张瀚夫 咸一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张浩白",
@@ -4769,7 +5047,8 @@
       "exam_no": null,
       "raw_line": "张浩白 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张鹤鹏",
@@ -4786,7 +5065,8 @@
       "exam_no": null,
       "raw_line": "张鹤鹏 宝坻一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张寰宇",
@@ -4803,7 +5083,8 @@
       "exam_no": null,
       "raw_line": "张寰宇 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张佳琛",
@@ -4820,7 +5101,8 @@
       "exam_no": null,
       "raw_line": "张佳琛 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张君宇",
@@ -4837,7 +5119,8 @@
       "exam_no": null,
       "raw_line": "张君宇 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张俊志",
@@ -4854,7 +5137,8 @@
       "exam_no": null,
       "raw_line": "张俊志 宝坻一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张峻侨",
@@ -4871,7 +5155,8 @@
       "exam_no": null,
       "raw_line": "张峻侨 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张凌宇",
@@ -4888,7 +5173,8 @@
       "exam_no": null,
       "raw_line": "张凌宇 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张琦",
@@ -4905,7 +5191,8 @@
       "exam_no": null,
       "raw_line": "张琦 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张润泽",
@@ -4922,7 +5209,8 @@
       "exam_no": null,
       "raw_line": "张润泽 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张诗阳",
@@ -4939,7 +5227,8 @@
       "exam_no": null,
       "raw_line": "张诗阳 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张思萌",
@@ -4956,7 +5245,8 @@
       "exam_no": null,
       "raw_line": "张思萌 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张涛",
@@ -4973,7 +5263,8 @@
       "exam_no": null,
       "raw_line": "张涛 蓟县一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张桐",
@@ -4990,7 +5281,8 @@
       "exam_no": null,
       "raw_line": "张桐 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张文皓",
@@ -5007,7 +5299,8 @@
       "exam_no": null,
       "raw_line": "张文皓 塘沽一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张晓薇",
@@ -5024,7 +5317,8 @@
       "exam_no": null,
       "raw_line": "张晓薇 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张欣悦",
@@ -5041,7 +5335,8 @@
       "exam_no": null,
       "raw_line": "张欣悦 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张欣悦",
@@ -5058,7 +5353,8 @@
       "exam_no": null,
       "raw_line": "张欣悦 汉沽一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张馨元",
@@ -5075,7 +5371,8 @@
       "exam_no": null,
       "raw_line": "张馨元 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张岩",
@@ -5092,7 +5389,8 @@
       "exam_no": null,
       "raw_line": "张岩 咸一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张熠",
@@ -5109,7 +5407,8 @@
       "exam_no": null,
       "raw_line": "张熠 宝坻一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张宇滨",
@@ -5126,7 +5425,8 @@
       "exam_no": null,
       "raw_line": "张宇滨 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张宇琦",
@@ -5143,7 +5443,8 @@
       "exam_no": null,
       "raw_line": "张宇琦 天津三中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张云昊",
@@ -5160,7 +5461,8 @@
       "exam_no": null,
       "raw_line": "张云昊 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "张治宇",
@@ -5177,7 +5479,8 @@
       "exam_no": null,
       "raw_line": "张治宇 天津一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "赵翰阳",
@@ -5194,7 +5497,8 @@
       "exam_no": null,
       "raw_line": "赵翰阳 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "赵健淙",
@@ -5211,7 +5515,8 @@
       "exam_no": null,
       "raw_line": "赵健淙 耀华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "赵敬文",
@@ -5228,7 +5533,8 @@
       "exam_no": null,
       "raw_line": "赵敬文 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "赵铭鑫",
@@ -5245,7 +5551,8 @@
       "exam_no": null,
       "raw_line": "赵铭鑫 蓟县一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "赵世旭",
@@ -5262,7 +5569,8 @@
       "exam_no": null,
       "raw_line": "赵世旭 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "赵鑫",
@@ -5279,7 +5587,8 @@
       "exam_no": null,
       "raw_line": "赵鑫 新华中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "赵一超",
@@ -5296,7 +5605,8 @@
       "exam_no": null,
       "raw_line": "赵一超 宝坻一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "郑瑞驹",
@@ -5313,7 +5623,8 @@
       "exam_no": null,
       "raw_line": "郑瑞驹 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "郑文杰",
@@ -5330,7 +5641,8 @@
       "exam_no": null,
       "raw_line": "郑文杰 外大附校 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "郑重",
@@ -5347,7 +5659,8 @@
       "exam_no": null,
       "raw_line": "郑重 咸一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "周驰",
@@ -5364,7 +5677,8 @@
       "exam_no": null,
       "raw_line": "周驰 四十五中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "周明利",
@@ -5381,7 +5695,8 @@
       "exam_no": null,
       "raw_line": "周明利 蓟县一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "周宇",
@@ -5398,7 +5713,8 @@
       "exam_no": null,
       "raw_line": "周宇 天津实验中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "朱炳聿",
@@ -5415,7 +5731,8 @@
       "exam_no": null,
       "raw_line": "朱炳聿 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "朱家才",
@@ -5432,7 +5749,8 @@
       "exam_no": null,
       "raw_line": "朱家才 塘沽一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "朱维宇",
@@ -5449,7 +5767,8 @@
       "exam_no": null,
       "raw_line": "朱维宇 南开中学 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "朱旭春",
@@ -5466,7 +5785,8 @@
       "exam_no": null,
       "raw_line": "朱旭春 静海一中 2",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "二等奖"
     },
     {
       "name": "安琪",
@@ -5483,7 +5803,8 @@
       "exam_no": null,
       "raw_line": "安琪 南开中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "安书兵",
@@ -5500,7 +5821,8 @@
       "exam_no": null,
       "raw_line": "安书兵 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "薄权",
@@ -5517,7 +5839,8 @@
       "exam_no": null,
       "raw_line": "薄权 外大附校 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "曹润泽",
@@ -5534,7 +5857,8 @@
       "exam_no": null,
       "raw_line": "曹润泽 河北区二中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "常福莹",
@@ -5551,7 +5875,8 @@
       "exam_no": null,
       "raw_line": "常福莹 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "车治宇",
@@ -5568,7 +5893,8 @@
       "exam_no": null,
       "raw_line": "车治宇 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "陈旺",
@@ -5585,7 +5911,8 @@
       "exam_no": null,
       "raw_line": "陈旺 杨村一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "陈国良",
@@ -5602,7 +5929,8 @@
       "exam_no": null,
       "raw_line": "陈国良 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "陈华岳",
@@ -5619,7 +5947,8 @@
       "exam_no": null,
       "raw_line": "陈华岳 四十七中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "陈琨",
@@ -5636,7 +5965,8 @@
       "exam_no": null,
       "raw_line": "陈琨 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "陈连雨",
@@ -5653,7 +5983,8 @@
       "exam_no": null,
       "raw_line": "陈连雨 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "陈宁",
@@ -5670,7 +6001,8 @@
       "exam_no": null,
       "raw_line": "陈宁 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "陈芃",
@@ -5687,7 +6019,8 @@
       "exam_no": null,
       "raw_line": "陈芃 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "陈柔",
@@ -5704,7 +6037,8 @@
       "exam_no": null,
       "raw_line": "陈柔 铁厂第二中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "陈炤屹",
@@ -5721,7 +6055,8 @@
       "exam_no": null,
       "raw_line": "陈炤屹 汉沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "陈兆琪",
@@ -5738,7 +6073,8 @@
       "exam_no": null,
       "raw_line": "陈兆琪 开发区第一中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "崔华兴",
@@ -5755,7 +6091,8 @@
       "exam_no": null,
       "raw_line": "崔华兴 宝坻大口屯高中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "崔树坤",
@@ -5772,7 +6109,8 @@
       "exam_no": null,
       "raw_line": "崔树坤 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "崔思阳",
@@ -5789,7 +6127,8 @@
       "exam_no": null,
       "raw_line": "崔思阳 四十七中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "邓晖",
@@ -5806,7 +6145,8 @@
       "exam_no": null,
       "raw_line": "邓晖 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刁子鹏",
@@ -5823,7 +6163,8 @@
       "exam_no": null,
       "raw_line": "刁子鹏 铁厂第二中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "丁洁莹",
@@ -5840,7 +6181,8 @@
       "exam_no": null,
       "raw_line": "丁洁莹 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "董嘉翔",
@@ -5857,7 +6199,8 @@
       "exam_no": null,
       "raw_line": "董嘉翔 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "董龙禹",
@@ -5874,7 +6217,8 @@
       "exam_no": null,
       "raw_line": "董龙禹 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "窦瑞",
@@ -5891,7 +6235,8 @@
       "exam_no": null,
       "raw_line": "窦瑞 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "杜宏堃",
@@ -5908,7 +6253,8 @@
       "exam_no": null,
       "raw_line": "杜宏堃 102中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "段舒桁",
@@ -5925,7 +6271,8 @@
       "exam_no": null,
       "raw_line": "段舒桁 河北区二中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "费凡",
@@ -5942,7 +6289,8 @@
       "exam_no": null,
       "raw_line": "费凡 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "冯帆",
@@ -5959,7 +6307,8 @@
       "exam_no": null,
       "raw_line": "冯帆 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "冯婧",
@@ -5976,7 +6325,8 @@
       "exam_no": null,
       "raw_line": "冯婧 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "冯泽林",
@@ -5993,7 +6343,8 @@
       "exam_no": null,
       "raw_line": "冯泽林 杨村一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "高帅",
@@ -6010,7 +6361,8 @@
       "exam_no": null,
       "raw_line": "高帅 大港一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "高晨峰",
@@ -6027,7 +6379,8 @@
       "exam_no": null,
       "raw_line": "高晨峰 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "高见",
@@ -6044,7 +6397,8 @@
       "exam_no": null,
       "raw_line": "高见 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "高健",
@@ -6061,7 +6415,8 @@
       "exam_no": null,
       "raw_line": "高健 蓟县一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "高翔",
@@ -6078,7 +6433,8 @@
       "exam_no": null,
       "raw_line": "高翔 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "高益谦",
@@ -6095,7 +6451,8 @@
       "exam_no": null,
       "raw_line": "高益谦 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "高宇",
@@ -6112,7 +6469,8 @@
       "exam_no": null,
       "raw_line": "高宇 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "高雨",
@@ -6129,7 +6487,8 @@
       "exam_no": null,
       "raw_line": "高雨 102中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "郭佳伟",
@@ -6146,7 +6505,8 @@
       "exam_no": null,
       "raw_line": "郭佳伟 钢管公司中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "郭琦",
@@ -6163,7 +6523,8 @@
       "exam_no": null,
       "raw_line": "郭琦 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "郭逸飞",
@@ -6180,7 +6541,8 @@
       "exam_no": null,
       "raw_line": "郭逸飞 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "韩超",
@@ -6197,7 +6559,8 @@
       "exam_no": null,
       "raw_line": "韩超 杨村一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "韩宇",
@@ -6214,7 +6577,8 @@
       "exam_no": null,
       "raw_line": "韩宇 四十七中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "韩冰峰",
@@ -6231,7 +6595,8 @@
       "exam_no": null,
       "raw_line": "韩冰峰 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "韩树焘",
@@ -6248,7 +6613,8 @@
       "exam_no": null,
       "raw_line": "韩树焘 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "郝永勇",
@@ -6265,7 +6631,8 @@
       "exam_no": null,
       "raw_line": "郝永勇 一百中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "何英男",
@@ -6282,7 +6649,8 @@
       "exam_no": null,
       "raw_line": "何英男 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "侯羽佳",
@@ -6299,7 +6667,8 @@
       "exam_no": null,
       "raw_line": "侯羽佳 杨村一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "侯雨濛",
@@ -6316,7 +6685,8 @@
       "exam_no": null,
       "raw_line": "侯雨濛 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "黄蕊",
@@ -6333,7 +6703,8 @@
       "exam_no": null,
       "raw_line": "黄蕊 杨村一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "霍然",
@@ -6350,7 +6721,8 @@
       "exam_no": null,
       "raw_line": "霍然 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "贾晨旭",
@@ -6367,7 +6739,8 @@
       "exam_no": null,
       "raw_line": "贾晨旭 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "姜伟",
@@ -6384,7 +6757,8 @@
       "exam_no": null,
       "raw_line": "姜伟 油田二中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "姜跃",
@@ -6401,7 +6775,8 @@
       "exam_no": null,
       "raw_line": "姜跃 蓟县一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "金晨",
@@ -6418,7 +6793,8 @@
       "exam_no": null,
       "raw_line": "金晨 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "井佩玉",
@@ -6435,7 +6811,8 @@
       "exam_no": null,
       "raw_line": "井佩玉 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "康跃馨",
@@ -6452,7 +6829,8 @@
       "exam_no": null,
       "raw_line": "康跃馨 四十五中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "郎路广",
@@ -6469,7 +6847,8 @@
       "exam_no": null,
       "raw_line": "郎路广 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李斌",
@@ -6486,7 +6865,8 @@
       "exam_no": null,
       "raw_line": "李斌 四十五中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李东",
@@ -6503,7 +6883,8 @@
       "exam_no": null,
       "raw_line": "李东 南开中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李栋",
@@ -6520,7 +6901,8 @@
       "exam_no": null,
       "raw_line": "李栋 海河中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李汉鹏",
@@ -6537,7 +6919,8 @@
       "exam_no": null,
       "raw_line": "李汉鹏 芦台一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李津",
@@ -6554,7 +6937,8 @@
       "exam_no": null,
       "raw_line": "李津 静海瀛海学校 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李婧",
@@ -6571,7 +6955,8 @@
       "exam_no": null,
       "raw_line": "李婧 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李立东",
@@ -6588,7 +6973,8 @@
       "exam_no": null,
       "raw_line": "李立东 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李梦达",
@@ -6605,7 +6991,8 @@
       "exam_no": null,
       "raw_line": "李梦达 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李若琦",
@@ -6622,7 +7009,8 @@
       "exam_no": null,
       "raw_line": "李若琦 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李天垚",
@@ -6639,7 +7027,8 @@
       "exam_no": null,
       "raw_line": "李天垚 武清英华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李晓晗",
@@ -6656,7 +7045,8 @@
       "exam_no": null,
       "raw_line": "李晓晗 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李馨",
@@ -6673,7 +7063,8 @@
       "exam_no": null,
       "raw_line": "李馨 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李岩",
@@ -6690,7 +7081,8 @@
       "exam_no": null,
       "raw_line": "李岩 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李耀宇",
@@ -6707,7 +7099,8 @@
       "exam_no": null,
       "raw_line": "李耀宇 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李依晨",
@@ -6724,7 +7117,8 @@
       "exam_no": null,
       "raw_line": "李依晨 大港一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李宜芳",
@@ -6741,7 +7135,8 @@
       "exam_no": null,
       "raw_line": "李宜芳 四中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李莹",
@@ -6758,7 +7153,8 @@
       "exam_no": null,
       "raw_line": "李莹 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李昱琪",
@@ -6775,7 +7171,8 @@
       "exam_no": null,
       "raw_line": "李昱琪 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李远洲",
@@ -6792,7 +7189,8 @@
       "exam_no": null,
       "raw_line": "李远洲 油田实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李振东",
@@ -6809,7 +7207,8 @@
       "exam_no": null,
       "raw_line": "李振东 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李志鹏",
@@ -6826,7 +7225,8 @@
       "exam_no": null,
       "raw_line": "李志鹏 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "李子木",
@@ -6843,7 +7243,8 @@
       "exam_no": null,
       "raw_line": "李子木 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "廉正",
@@ -6860,7 +7261,8 @@
       "exam_no": null,
       "raw_line": "廉正 芦台一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "梁健睿",
@@ -6877,7 +7279,8 @@
       "exam_no": null,
       "raw_line": "梁健睿 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘冰倩",
@@ -6894,7 +7297,8 @@
       "exam_no": null,
       "raw_line": "刘冰倩 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘博",
@@ -6911,7 +7315,8 @@
       "exam_no": null,
       "raw_line": "刘博 四十五中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘春辰",
@@ -6928,7 +7333,8 @@
       "exam_no": null,
       "raw_line": "刘春辰 大港一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘冠麟",
@@ -6945,7 +7351,8 @@
       "exam_no": null,
       "raw_line": "刘冠麟 开发区第一中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘宏斌",
@@ -6962,7 +7369,8 @@
       "exam_no": null,
       "raw_line": "刘宏斌 蓟县一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘洪轩",
@@ -6979,7 +7387,8 @@
       "exam_no": null,
       "raw_line": "刘洪轩 南开中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘洛言",
@@ -6996,7 +7405,8 @@
       "exam_no": null,
       "raw_line": "刘洛言 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘猛",
@@ -7013,7 +7423,8 @@
       "exam_no": null,
       "raw_line": "刘猛 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘瑞琦",
@@ -7030,7 +7441,8 @@
       "exam_no": null,
       "raw_line": "刘瑞琦 南大附中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘顺杰",
@@ -7047,7 +7459,8 @@
       "exam_no": null,
       "raw_line": "刘顺杰 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘湋晨",
@@ -7064,7 +7477,8 @@
       "exam_no": null,
       "raw_line": "刘湋晨 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘煦",
@@ -7081,7 +7495,8 @@
       "exam_no": null,
       "raw_line": "刘煦 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘雅璇",
@@ -7098,7 +7513,8 @@
       "exam_no": null,
       "raw_line": "刘雅璇 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘扬扬",
@@ -7115,7 +7531,8 @@
       "exam_no": null,
       "raw_line": "刘扬扬 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘洋",
@@ -7132,7 +7549,8 @@
       "exam_no": null,
       "raw_line": "刘洋 紫云学校 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘翊峰",
@@ -7149,7 +7567,8 @@
       "exam_no": null,
       "raw_line": "刘翊峰 天津中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘昱昊",
@@ -7166,7 +7585,8 @@
       "exam_no": null,
       "raw_line": "刘昱昊 一百中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "刘越峰",
@@ -7183,7 +7603,8 @@
       "exam_no": null,
       "raw_line": "刘越峰 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "楼慕南",
@@ -7200,7 +7621,8 @@
       "exam_no": null,
       "raw_line": "楼慕南 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "卢东坡",
@@ -7217,7 +7639,8 @@
       "exam_no": null,
       "raw_line": "卢东坡 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "吕存帅",
@@ -7234,7 +7657,8 @@
       "exam_no": null,
       "raw_line": "吕存帅 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "吕一凡",
@@ -7251,7 +7675,8 @@
       "exam_no": null,
       "raw_line": "吕一凡 油田实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "马全",
@@ -7268,7 +7693,8 @@
       "exam_no": null,
       "raw_line": "马全 武清崔黄口中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "马连韬",
@@ -7285,7 +7711,8 @@
       "exam_no": null,
       "raw_line": "马连韬 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "孟璐",
@@ -7302,7 +7729,8 @@
       "exam_no": null,
       "raw_line": "孟璐 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "孟子瑜",
@@ -7319,7 +7747,8 @@
       "exam_no": null,
       "raw_line": "孟子瑜 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "苗浩",
@@ -7336,7 +7765,8 @@
       "exam_no": null,
       "raw_line": "苗浩 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "牛福芊",
@@ -7353,7 +7783,8 @@
       "exam_no": null,
       "raw_line": "牛福芊 天津三中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "庞浩然",
@@ -7370,7 +7801,8 @@
       "exam_no": null,
       "raw_line": "庞浩然 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "庞力源",
@@ -7387,7 +7819,8 @@
       "exam_no": null,
       "raw_line": "庞力源 外大附校 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "裴鸣岐",
@@ -7404,7 +7837,8 @@
       "exam_no": null,
       "raw_line": "裴鸣岐 杨村一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "綦金玮",
@@ -7421,7 +7855,8 @@
       "exam_no": null,
       "raw_line": "綦金玮 四十七中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "邱俊杉",
@@ -7438,7 +7873,8 @@
       "exam_no": null,
       "raw_line": "邱俊杉 杨村一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "屈景尧",
@@ -7455,7 +7891,8 @@
       "exam_no": null,
       "raw_line": "屈景尧 大港一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "商钦涵",
@@ -7472,7 +7909,8 @@
       "exam_no": null,
       "raw_line": "商钦涵 大港实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "师纬东",
@@ -7489,7 +7927,8 @@
       "exam_no": null,
       "raw_line": "师纬东 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "宋瑞春",
@@ -7506,7 +7945,8 @@
       "exam_no": null,
       "raw_line": "宋瑞春 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "苏天宇",
@@ -7523,7 +7963,8 @@
       "exam_no": null,
       "raw_line": "苏天宇 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "孙晨尧",
@@ -7540,7 +7981,8 @@
       "exam_no": null,
       "raw_line": "孙晨尧 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "孙国仲",
@@ -7557,7 +7999,8 @@
       "exam_no": null,
       "raw_line": "孙国仲 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "孙杰",
@@ -7574,7 +8017,8 @@
       "exam_no": null,
       "raw_line": "孙杰 静海瀛海学校 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "孙磊",
@@ -7591,7 +8035,8 @@
       "exam_no": null,
       "raw_line": "孙磊 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "孙美霞",
@@ -7608,7 +8053,8 @@
       "exam_no": null,
       "raw_line": "孙美霞 河东区八中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "孙伟昊",
@@ -7625,7 +8071,8 @@
       "exam_no": null,
       "raw_line": "孙伟昊 武清英华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "孙志蕊",
@@ -7642,7 +8089,8 @@
       "exam_no": null,
       "raw_line": "孙志蕊 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王柏征",
@@ -7659,7 +8107,8 @@
       "exam_no": null,
       "raw_line": "王柏征 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王超",
@@ -7676,7 +8125,8 @@
       "exam_no": null,
       "raw_line": "王超 静海六中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王呈宝",
@@ -7693,7 +8143,8 @@
       "exam_no": null,
       "raw_line": "王呈宝 蓟县一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王迪运",
@@ -7710,7 +8161,8 @@
       "exam_no": null,
       "raw_line": "王迪运 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王惠添",
@@ -7727,7 +8179,8 @@
       "exam_no": null,
       "raw_line": "王惠添 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王嘉伟",
@@ -7744,7 +8197,8 @@
       "exam_no": null,
       "raw_line": "王嘉伟 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王建松",
@@ -7761,7 +8215,8 @@
       "exam_no": null,
       "raw_line": "王建松 武清黄花店中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王健斐",
@@ -7778,7 +8233,8 @@
       "exam_no": null,
       "raw_line": "王健斐 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王清影",
@@ -7795,7 +8251,8 @@
       "exam_no": null,
       "raw_line": "王清影 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王硕",
@@ -7812,7 +8269,8 @@
       "exam_no": null,
       "raw_line": "王硕 汉沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王松南",
@@ -7829,7 +8287,8 @@
       "exam_no": null,
       "raw_line": "王松南 四中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王笑予",
@@ -7846,7 +8305,8 @@
       "exam_no": null,
       "raw_line": "王笑予 天津三中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王兴杰",
@@ -7863,7 +8323,8 @@
       "exam_no": null,
       "raw_line": "王兴杰 武清英华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王续",
@@ -7880,7 +8341,8 @@
       "exam_no": null,
       "raw_line": "王续 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王亚震",
@@ -7897,7 +8359,8 @@
       "exam_no": null,
       "raw_line": "王亚震 河北区二中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王依宁",
@@ -7914,7 +8377,8 @@
       "exam_no": null,
       "raw_line": "王依宁 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王义成",
@@ -7931,7 +8395,8 @@
       "exam_no": null,
       "raw_line": "王义成 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王英杰",
@@ -7948,7 +8413,8 @@
       "exam_no": null,
       "raw_line": "王英杰 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王永强",
@@ -7965,7 +8431,8 @@
       "exam_no": null,
       "raw_line": "王永强 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王育硕",
@@ -7982,7 +8449,8 @@
       "exam_no": null,
       "raw_line": "王育硕 大港一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王喆",
@@ -7999,7 +8467,8 @@
       "exam_no": null,
       "raw_line": "王喆 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王子健",
@@ -8016,7 +8485,8 @@
       "exam_no": null,
       "raw_line": "王子健 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "王子煜",
@@ -8033,7 +8503,8 @@
       "exam_no": null,
       "raw_line": "王子煜 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "蔚春晖",
@@ -8050,7 +8521,8 @@
       "exam_no": null,
       "raw_line": "蔚春晖 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "魏盛杰",
@@ -8067,7 +8539,8 @@
       "exam_no": null,
       "raw_line": "魏盛杰 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "魏伊冉",
@@ -8084,7 +8557,8 @@
       "exam_no": null,
       "raw_line": "魏伊冉 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "温融冰",
@@ -8101,7 +8575,8 @@
       "exam_no": null,
       "raw_line": "温融冰 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "吴婧",
@@ -8118,7 +8593,8 @@
       "exam_no": null,
       "raw_line": "吴婧 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "吴楠",
@@ -8135,7 +8611,8 @@
       "exam_no": null,
       "raw_line": "吴楠 蓟县一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "吴晓楠",
@@ -8152,7 +8629,8 @@
       "exam_no": null,
       "raw_line": "吴晓楠 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "肖璇",
@@ -8169,7 +8647,8 @@
       "exam_no": null,
       "raw_line": "肖璇 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "谢弈峥",
@@ -8186,7 +8665,8 @@
       "exam_no": null,
       "raw_line": "谢弈峥 南开中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "邢起国",
@@ -8203,7 +8683,8 @@
       "exam_no": null,
       "raw_line": "邢起国 四十七中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "邢雨菲",
@@ -8220,7 +8701,8 @@
       "exam_no": null,
       "raw_line": "邢雨菲 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "徐建鑫",
@@ -8237,7 +8719,8 @@
       "exam_no": null,
       "raw_line": "徐建鑫 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "徐硕",
@@ -8254,7 +8737,8 @@
       "exam_no": null,
       "raw_line": "徐硕 静海六中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "徐一方",
@@ -8271,7 +8755,8 @@
       "exam_no": null,
       "raw_line": "徐一方 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "许睿恺",
@@ -8288,7 +8773,8 @@
       "exam_no": null,
       "raw_line": "许睿恺 开发区第一中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "薛然",
@@ -8305,7 +8791,8 @@
       "exam_no": null,
       "raw_line": "薛然 河北区二中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "闫馨蕊",
@@ -8322,7 +8809,8 @@
       "exam_no": null,
       "raw_line": "闫馨蕊 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "闫鑫",
@@ -8339,7 +8827,8 @@
       "exam_no": null,
       "raw_line": "闫鑫 外大附校 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "杨开宇",
@@ -8356,7 +8845,8 @@
       "exam_no": null,
       "raw_line": "杨开宇 开发区第一中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "杨萍",
@@ -8373,7 +8863,8 @@
       "exam_no": null,
       "raw_line": "杨萍 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "杨陶政",
@@ -8390,7 +8881,8 @@
       "exam_no": null,
       "raw_line": "杨陶政 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "杨晓彤",
@@ -8407,7 +8899,8 @@
       "exam_no": null,
       "raw_line": "杨晓彤 102中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "杨欣朋",
@@ -8424,7 +8917,8 @@
       "exam_no": null,
       "raw_line": "杨欣朋 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "杨绣嘉",
@@ -8441,7 +8935,8 @@
       "exam_no": null,
       "raw_line": "杨绣嘉 油田一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "姚建宇",
@@ -8458,7 +8953,8 @@
       "exam_no": null,
       "raw_line": "姚建宇 四十二中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "尤景先",
@@ -8475,7 +8971,8 @@
       "exam_no": null,
       "raw_line": "尤景先 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "于昕仪",
@@ -8492,7 +8989,8 @@
       "exam_no": null,
       "raw_line": "于昕仪 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "于奕旋",
@@ -8509,7 +9007,8 @@
       "exam_no": null,
       "raw_line": "于奕旋 天津三中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "于智",
@@ -8526,7 +9025,8 @@
       "exam_no": null,
       "raw_line": "于智 咸一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "喻建瑜",
@@ -8543,7 +9043,8 @@
       "exam_no": null,
       "raw_line": "喻建瑜 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "袁理",
@@ -8560,7 +9061,8 @@
       "exam_no": null,
       "raw_line": "袁理 杨村一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "袁梦",
@@ -8577,7 +9079,8 @@
       "exam_no": null,
       "raw_line": "袁梦 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "岳尚武",
@@ -8594,7 +9097,8 @@
       "exam_no": null,
       "raw_line": "岳尚武 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "岳世峰",
@@ -8611,7 +9115,8 @@
       "exam_no": null,
       "raw_line": "岳世峰 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张传钰",
@@ -8628,7 +9133,8 @@
       "exam_no": null,
       "raw_line": "张传钰 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张春宜",
@@ -8645,7 +9151,8 @@
       "exam_no": null,
       "raw_line": "张春宜 大港一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张凤飙",
@@ -8662,7 +9169,8 @@
       "exam_no": null,
       "raw_line": "张凤飙 咸一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张海歌",
@@ -8679,7 +9187,8 @@
       "exam_no": null,
       "raw_line": "张海歌 大港一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张家燊",
@@ -8696,7 +9205,8 @@
       "exam_no": null,
       "raw_line": "张家燊 杨村一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张嘉琦",
@@ -8713,7 +9223,8 @@
       "exam_no": null,
       "raw_line": "张嘉琦 大港一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张建星",
@@ -8730,7 +9241,8 @@
       "exam_no": null,
       "raw_line": "张建星 宝坻林亭口高中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张梦昕",
@@ -8747,7 +9259,8 @@
       "exam_no": null,
       "raw_line": "张梦昕 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张沁雪",
@@ -8764,7 +9277,8 @@
       "exam_no": null,
       "raw_line": "张沁雪 油田实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张晴",
@@ -8781,7 +9295,8 @@
       "exam_no": null,
       "raw_line": "张晴 静海独流中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张秋隆",
@@ -8798,7 +9313,8 @@
       "exam_no": null,
       "raw_line": "张秋隆 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张如琪",
@@ -8815,7 +9331,8 @@
       "exam_no": null,
       "raw_line": "张如琪 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张珊",
@@ -8832,7 +9349,8 @@
       "exam_no": null,
       "raw_line": "张珊 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张天泽",
@@ -8849,7 +9367,8 @@
       "exam_no": null,
       "raw_line": "张天泽 河北区二中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张小雪",
@@ -8866,7 +9385,8 @@
       "exam_no": null,
       "raw_line": "张小雪 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张啸",
@@ -8883,7 +9403,8 @@
       "exam_no": null,
       "raw_line": "张啸 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张煊",
@@ -8900,7 +9421,8 @@
       "exam_no": null,
       "raw_line": "张煊 静海一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张毅凡",
@@ -8917,7 +9439,8 @@
       "exam_no": null,
       "raw_line": "张毅凡 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张宇晴",
@@ -8934,7 +9457,8 @@
       "exam_no": null,
       "raw_line": "张宇晴 静海六中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "张雨彤",
@@ -8951,7 +9475,8 @@
       "exam_no": null,
       "raw_line": "张雨彤 油田实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "赵海宇",
@@ -8968,7 +9493,8 @@
       "exam_no": null,
       "raw_line": "赵海宇 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "赵津雯",
@@ -8985,7 +9511,8 @@
       "exam_no": null,
       "raw_line": "赵津雯 天津一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "赵静",
@@ -9002,7 +9529,8 @@
       "exam_no": null,
       "raw_line": "赵静 汉沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "赵亮",
@@ -9019,7 +9547,8 @@
       "exam_no": null,
       "raw_line": "赵亮 蓟县一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "赵桐",
@@ -9036,7 +9565,8 @@
       "exam_no": null,
       "raw_line": "赵桐 天津三中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "赵伟",
@@ -9053,7 +9583,8 @@
       "exam_no": null,
       "raw_line": "赵伟 新华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "赵馨頔",
@@ -9070,7 +9601,8 @@
       "exam_no": null,
       "raw_line": "赵馨頔 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "赵旭",
@@ -9087,7 +9619,8 @@
       "exam_no": null,
       "raw_line": "赵旭 油田实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "赵宇昕",
@@ -9104,7 +9637,8 @@
       "exam_no": null,
       "raw_line": "赵宇昕 天津实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "赵卓洵",
@@ -9121,7 +9655,8 @@
       "exam_no": null,
       "raw_line": "赵卓洵 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "郑梦佳",
@@ -9138,7 +9673,8 @@
       "exam_no": null,
       "raw_line": "郑梦佳 塘沽一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "郑旭东",
@@ -9155,7 +9691,8 @@
       "exam_no": null,
       "raw_line": "郑旭东 宝坻一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "周丹",
@@ -9172,7 +9709,8 @@
       "exam_no": null,
       "raw_line": "周丹 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "周嘉诚",
@@ -9189,7 +9727,8 @@
       "exam_no": null,
       "raw_line": "周嘉诚 南开中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "周天宇",
@@ -9206,7 +9745,8 @@
       "exam_no": null,
       "raw_line": "周天宇 西青区杨柳青一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "周艺",
@@ -9223,7 +9763,8 @@
       "exam_no": null,
       "raw_line": "周艺 天津七中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "朱丹蕾",
@@ -9240,7 +9781,8 @@
       "exam_no": null,
       "raw_line": "朱丹蕾 油田实验中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "朱洪磊",
@@ -9257,7 +9799,8 @@
       "exam_no": null,
       "raw_line": "朱洪磊 芦台一中 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     },
     {
       "name": "訾蕙菁",
@@ -9274,7 +9817,8 @@
       "exam_no": null,
       "raw_line": "訾蕙菁 耀华中学 3",
       "note": null,
-      "source_index": 0
+      "source_index": 0,
+      "result": "三等奖"
     }
   ]
 }
