@@ -78,7 +78,91 @@ class EntityResolutionTests(unittest.TestCase):
 
     def test_helpers(self):
         self.assertEqual(normalize_school("人大附中"), "中国人民大学附属中学")
+        self.assertEqual(normalize_school("成都外国语学校（高二）"), "成都外国语学校")
+        self.assertEqual(normalize_school("成都外国语学校 高二"), "成都外国语学校")
+        self.assertEqual(normalize_school("德阳市成都外国语学校"), "德阳成都外国语学校")
+        self.assertEqual(normalize_school("攀枝花市成都外国语学校"), "攀枝花成都外国语学校")
+        self.assertEqual(normalize_school("成都外国语学校(德阳校区)"), "德阳成都外国语学校")
+        self.assertEqual(normalize_school("南开(融侨)中学"), "南开融侨中学")
+        self.assertEqual(normalize_school("德阳成外高级中学有限公司"), "德阳成都外国语高级中学")
         self.assertEqual(estimate_cohort(2024, "高二"), 2026)
+
+    def test_cross_city_branch_schools_stay_separate(self):
+        db = self._make_db()
+        self._add_notice(db, 40, 2025, "informatics")
+        rows = [
+            (40, 1, "张三", "四川", "成都外国语学校"),
+            (40, 2, "李四", "四川", "成都外国语学校（高二）"),
+            (40, 3, "王五", "四川", "成都外国语学校 高二"),
+            (40, 4, "赵六", "四川", "德阳成都外国语学校"),
+            (40, 5, "钱七", "四川", "德阳市成都外国语学校"),
+            (40, 6, "孙八", "四川", "成都外国语学校(德阳校区)"),
+            (40, 7, "周九", "四川", "德阳成外高级中学有限公司"),
+            (40, 8, "吴十", "四川", "攀枝花市成都外国语学校"),
+            (40, 9, "郑一", "四川", "成都市新津区成实外高级中学有限公司"),
+            (40, 10, "王二", "四川", "成都市新津区成实外高级中学"),
+            (40, 11, "陈三", "四川", "成都市新津区成外学校"),
+            (40, 12, "林四", "四川", "新津成外高级中学"),
+        ]
+        for nid, rn, name, reg, sch in rows:
+            db.execute(
+                "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (?, ?, 0, 1, ?, ?, ?)",
+                (nid, rn, name, reg, sch),
+            )
+        s_cnt, _ = resolve_entities(db)
+        # Expect 4 distinct schools:
+        # 1. 成都外国语学校 (rows 1, 2, 3)
+        # 2. 德阳成都外国语学校 (rows 4, 5, 6, 7)
+        # 3. 攀枝花市成都外国语学校 (row 8)
+        # 4. 成都市新津区成外学校 / 成实外高级中学 (rows 9, 10, 11, 12)
+        self.assertEqual(s_cnt, 4)
+        ids = dict(db.execute("SELECT row_number, school_id FROM records").fetchall())
+        self.assertEqual(len({ids[1], ids[2], ids[3]}), 1)
+        self.assertEqual(len({ids[4], ids[5], ids[6], ids[7]}), 1)
+        self.assertEqual(len({ids[9], ids[10], ids[11], ids[12]}), 1)
+        self.assertEqual(len({ids[1], ids[4], ids[8], ids[9]}), 4)
+
+    def test_same_province_multi_city_homonymous_schools_stay_separate(self):
+        db = self._make_db()
+        self._add_notice(db, 50, 2025, "physics")
+        rows = [
+            (50, 1, "甲", "广东", "汕头市金山中学"),
+            (50, 2, "乙", "广东", "汕头市金山中学"),
+            (50, 3, "丙", "广东", "潮州市金山中学"),
+            (50, 4, "丁", "广东", "潮州市金山中学"),
+            (50, 5, "戊", "广东", "金山中学"),
+            # Single-city unique school in Zhejiang should still merge
+            (50, 6, "己", "浙江", "宁波市镇海中学"),
+            (50, 7, "庚", "浙江", "宁波镇海中学"),
+            (50, 8, "辛", "浙江", "浙江省镇海中学"),
+            (50, 9, "壬", "浙江", "镇海中学"),
+            (50, 10, "癸", "浙江", "浙江省宁波市镇海中学"),
+        ]
+        for nid, rn, name, reg, sch in rows:
+            db.execute(
+                "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (?, ?, 0, 1, ?, ?, ?)",
+                (nid, rn, name, reg, sch),
+            )
+        resolve_entities(db)
+        ids = dict(db.execute("SELECT row_number, school_id FROM records").fetchall())
+        # 汕头市金山中学 != 潮州市金山中学
+        self.assertNotEqual(ids[1], ids[3])
+        # 宁波市镇海中学 == 宁波镇海中学 == 浙江省镇海中学 == 镇海中学 == 浙江省宁波市镇海中学
+        self.assertEqual(len({ids[6], ids[7], ids[8], ids[9], ids[10]}), 1)
+
+    def test_cross_province_prefixed_school_not_absorbed(self):
+        db = self._make_db()
+        self._add_notice(db, 60, 2025, "math")
+        for i in range(1, 25):
+            db.execute(
+                "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (60, ?, 0, 1, ?, '江苏', '江苏省天一中学')",
+                (i, f"苏{i}"),
+            )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (60, 25, 0, 1, '皖1', '安徽', '淮北市天一中学')"
+        )
+        s_cnt, _ = resolve_entities(db)
+        self.assertEqual(s_cnt, 2)
 
 
 if __name__ == "__main__":

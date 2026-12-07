@@ -12,6 +12,7 @@ import hashlib
 import json
 import re
 import sqlite3
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -26,6 +27,47 @@ PROVINCE_PREFIXES = (
     "福建", "江西", "山东", "河南", "湖北", "湖南", "广东", "海南", "四川", "贵州", "云南",
     "陕西", "甘肃", "青海", "香港", "澳门",
 )
+
+PROVINCE_SHORT = (
+    "黑龙江", "内蒙古", "新疆", "广西", "宁夏", "西藏",
+    "北京", "天津", "上海", "重庆", "河北", "山西", "辽宁", "吉林", "江苏", "浙江", "安徽",
+    "福建", "江西", "山东", "河南", "湖北", "湖南", "广东", "海南", "四川", "贵州", "云南",
+    "陕西", "甘肃", "青海", "台湾", "香港", "澳门",
+)
+
+# Provinces, municipalities, and prefecture-level cities used to prevent stripping
+# city A when a school name actually starts with another city B (e.g. 攀枝花市成都外国语学校).
+MAJOR_PLACES = frozenset({
+    *PROVINCE_SHORT,
+    "石家庄", "唐山", "秦皇岛", "邯郸", "邢台", "保定", "张家口", "承德", "沧州", "廊坊", "衡水",
+    "太原", "大同", "阳泉", "长治", "晋城", "朔州", "晋中", "运城", "忻州", "临汾", "吕梁",
+    "呼和浩特", "包头", "赤峰", "鄂尔多斯", "通辽", "呼伦贝尔",
+    "沈阳", "大连", "鞍山", "抚顺", "本溪", "丹东", "锦州", "营口", "阜新", "辽阳", "盘锦", "铁岭", "朝阳", "葫芦岛",
+    "长春", "吉林", "四平", "辽源", "通化", "白山", "松原", "白城", "延边",
+    "哈尔滨", "齐齐哈尔", "鸡西", "鹤岗", "双鸭山", "大庆", "伊春", "佳木斯", "牡丹江", "黑河", "绥化",
+    "南京", "无锡", "徐州", "常州", "苏州", "南通", "连云港", "淮安", "盐城", "扬州", "镇江", "泰州", "宿迁",
+    "杭州", "宁波", "温州", "嘉兴", "湖州", "绍兴", "金华", "衢州", "舟山", "台州", "丽水",
+    "合肥", "芜湖", "蚌埠", "淮南", "马鞍山", "淮北", "铜陵", "安庆", "黄山", "滁州", "阜阳", "宿州", "六安", "亳州", "池州", "宣城",
+    "福州", "厦门", "莆田", "三明", "泉州", "漳州", "南平", "龙岩", "宁德",
+    "南昌", "景德镇", "萍乡", "九江", "新余", "鹰潭", "赣州", "吉安", "宜春", "抚州", "上饶",
+    "济南", "青岛", "淄博", "枣庄", "东营", "烟台", "潍坊", "济宁", "泰安", "威海", "日照", "临沂", "德州", "聊城", "滨州", "菏泽",
+    "郑州", "开封", "洛阳", "平顶山", "安阳", "鹤壁", "新乡", "焦作", "濮阳", "许昌", "漯河", "三门峡", "南阳", "商丘", "信阳", "周口", "驻马店", "济源",
+    "武汉", "黄石", "十堰", "宜昌", "襄阳", "鄂州", "荆门", "孝感", "荆州", "黄冈", "咸宁", "随州", "恩施", "仙桃", "潜江", "天门",
+    "长沙", "株洲", "湘潭", "衡阳", "邵阳", "岳阳", "常德", "张家界", "益阳", "郴州", "永州", "怀化", "娄底", "湘西",
+    "广州", "韶关", "深圳", "珠海", "汕头", "佛山", "江门", "湛江", "茂名", "肇庆", "惠州", "梅州", "汕尾", "河源", "阳江", "清远", "东莞", "中山", "潮州", "揭阳", "云浮",
+    "南宁", "柳州", "桂林", "梧州", "北海", "防城港", "钦州", "贵港", "玉林", "百色", "贺州", "河池", "来宾", "崇左",
+    "海口", "三亚", "三沙", "儋州",
+    "成都", "自贡", "攀枝花", "泸州", "德阳", "绵阳", "广元", "遂宁", "内江", "乐山", "南充", "眉山", "宜宾", "广安", "达州", "雅安", "巴中", "资阳",
+    "贵阳", "六盘水", "遵义", "安顺", "毕节", "铜仁",
+    "昆明", "曲靖", "玉溪", "保山", "昭通", "丽江", "普洱", "临沧", "大理",
+    "拉萨", "日喀则", "昌都", "林芝",
+    "西安", "铜川", "宝鸡", "咸阳", "渭南", "延安", "汉中", "榆林", "安康", "商洛",
+    "兰州", "嘉峪关", "金昌", "白银", "天水", "武威", "张掖", "平凉", "酒泉", "庆阳", "定西", "陇南",
+    "西宁", "海东",
+    "银川", "石嘴山", "吴忠", "固原", "中卫",
+    "乌鲁木齐", "克拉玛依", "吐鲁番", "哈密", "昌吉", "喀什", "伊犁", "库尔勒", "石河子",
+})
+_MAJOR_PLACES_SORTED = tuple(sorted(MAJOR_PLACES, key=len, reverse=True))
 
 SCHOOL_ALIAS_MAP = {
     "人大附中": "中国人民大学附属中学",
@@ -52,36 +94,151 @@ SCHOOL_ALIAS_MAP = {
     "镇海中学": "镇海中学",
 }
 
-_CITY_PREFIX_RE = re.compile(r"^[\u4e00-\u9fa5]{2,3}[市区县]")
-_PARENS_RE = re.compile(r"\([^)]*\)")
-_GENERIC_SCHOOL_RE = re.compile(
-    r"^(第?[一二三四五六七八九十百0-9]+(中|中学|中学校|高级中学|完全中学|初级中学|实验中学|外国语学校)"
-    r"|实验中学|实验高级中学|高级中学|外国语学校|外国语中学|示范性高中|中学|附属中学|附中"
-    r"|师范大学附属中学|师范大学附中|师范大学第一附属中学|师范大学第二附属中学|大学附属中学|大学附中|师大附中)$"
+_CITY_PREFIX_RE = re.compile(r"^([\u4e00-\u9fa5]{2,3}[市区县])(.{3,})$")
+# Match "成都外国语学校 高二" / "镇海中学 高二" before whitespace removal
+_TRAILING_GRADE_RE = re.compile(
+    r"\s+(?:高[一二三123]|初[一二三123]|[七八九十12][012]?年级|高\d{2,4}级?|初\d{2,4}级?)$"
 )
+# Only strip non-distinguishing parenthetical tags (grades, stages, generic labels, 简称).
+# Preserve distinguishing tags like (德阳校区), (融侨), (珠海), (紫竹校区), etc.
+_NOISE_PAREN_RE = re.compile(
+    r"\((?:"
+    r"高[一二三123]|初[一二三123]|[七八九十12][012]?年级|高\d{2,4}级?|初\d{2,4}级?"
+    r"|高中部?|初中部?|小学部?|少年部?|国际部?|竞赛部?"
+    r"|本部|校本部|总校|集团|教育集团|公办|民办"
+    r"|简称[:：][^)]*"
+    r")\)"
+)
+_PAIRED_PAREN_RE = re.compile(r"\(([^()]+)\)")
+_SCHOOL_LTD_RE = re.compile(r"(中学|中学校|学校|书院)(?:有限|有限责任)公司$")
+_CITY_DISTRICT_PREFIX_RE = re.compile(r"^([\u4e00-\u9fa5]{2,3})市([\u4e00-\u9fa5]{2,3}[区县])(.{3,})$")
+_CAMPUS_SUFFIX_RE = re.compile(r"^(.{4,}?)(?:校区|分校)$")
+_GENERIC_STEM_ENDINGS = (
+    "实验", "附小", "小学", "初中", "职业", "师范", "附属", "国际", "双语",
+)
+# High-confidence education-group abbreviations when followed by school-type nouns
+_GROUP_ABBR_RE = re.compile(r"(?:成实外|成外)(?=(?:高级中学|中学|学校))")
+_GENERIC_SCHOOL_RE = re.compile(
+    r"^(?:第?[一二三四五六七八九十百0-9]+(?:中|中学|中学校|高中|高级中学|高级中学校|完全中学|初级中学|实验中学|外国语学校)"
+    r"|实验中学|实验中学校|实验学校|实验高级中学|实验初级中学|实验外国语学校|外国语实验学校"
+    r"|高级中学|初级中学|完全中学|外国语学校|外国语中学|外国语高级中学|示范性高中|中学|中学校|一高中|二高中|三高中"
+    r"|民族中学|民族高级中学|华侨中学|城关中学|职业中学|田家炳中学|田家炳实验中学"
+    r"|附属中学|附中|师范大学附属中学|师范大学附中|师范大学第一附属中学|师范大学第二附属中学|大学附属中学|大学附中|师大附中"
+    r"|个人报名|社会报名|外省市|其他)"
+    r"(?:分校|校区|[东西南北中]校区?|[东西南北]校|初中部|高中部|新校区|老校区|国际部)?$"
+)
+
+
+def _normalize_province(region: str | None) -> str:
+    if not region:
+        return ""
+    r = unicodedata.normalize("NFKC", region).strip()
+    if r in ("中国", "全国", "海外"):
+        return ""
+    for p in PROVINCE_SHORT:
+        if r.startswith(p) or (len(r) >= len(p) + 1 and p in r[: len(p) + 2]):
+            return p
+    return r
+
+
+def _starts_with_other_province(rem: str, stem: str) -> bool:
+    for p in PROVINCE_SHORT:
+        if rem.startswith(p) and p != stem and not stem.startswith(p):
+            return True
+    return False
+
+
+def _starts_with_other_place(rem: str, stem: str) -> bool:
+    for p in _MAJOR_PLACES_SORTED:
+        if rem.startswith(p) and p != stem and not stem.startswith(p):
+            return True
+    return False
+
+
+def _split_city_prefix(s: str) -> tuple[str, str] | None:
+    """Split a leading city/district prefix when the remainder is safe to consider for merging."""
+    m = _CITY_PREFIX_RE.match(s)
+    if m:
+        pref, rem = m.group(1), m.group(2)
+        stem = pref[:-1]
+        if not _GENERIC_SCHOOL_RE.match(rem) and not _starts_with_other_place(rem, stem):
+            return (stem, rem)
+        return None
+    for p in _MAJOR_PLACES_SORTED:
+        if s.startswith(p) and len(s) - len(p) >= 3:
+            rem = s[len(p):]
+            if rem[0] in "市区县省":
+                return None
+            if not _GENERIC_SCHOOL_RE.match(rem) and not _starts_with_other_place(rem, p):
+                return (p, rem)
+    return None
+
+
+def _has_city_prefix(s: str) -> bool:
+    return bool(_CITY_PREFIX_RE.match(s)) or any(
+        s.startswith(p) and len(s) - len(p) >= 3 for p in _MAJOR_PLACES_SORTED
+    )
 
 
 def normalize_school(raw: str | None) -> str:
     if not raw:
         return ""
-    s = re.sub(r"\s+", "", raw.strip())
-    s = s.replace("（", "(").replace("）", ")")
-    s = _PARENS_RE.sub("", s)
+    s = unicodedata.normalize("NFKC", raw).strip()
+    # Strip trailing whitespace-separated grade annotations before removing spaces
+    # e.g. "成都外国语学校 高二" -> "成都外国语学校", "人大附中 高二" -> "人大附中"
+    s = _TRAILING_GRADE_RE.sub("", s)
+    s = re.sub(r"\s+", "", s)
+    s = _NOISE_PAREN_RE.sub("", s)
+    # Unwrap remaining paired parentheses while preserving their distinguishing content
+    # e.g. "成都市实验外国语学校(西区)" -> "成都市实验外国语学校西区"
+    s = _PAIRED_PAREN_RE.sub(r"\1", s)
+    # Strip for-profit private high-school company suffix (e.g. "德阳成外高级中学有限公司" -> "德阳成外高级中学")
+    s = _SCHOOL_LTD_RE.sub(r"\1", s)
     if s in SCHOOL_ALIAS_MAP:
         return SCHOOL_ALIAS_MAP[s]
-    for p in PROVINCE_PREFIXES:
-        if s.startswith(p) and len(s) - len(p) >= 3:
-            rem = s[len(p):]
-            if not _GENERIC_SCHOOL_RE.match(rem):
-                s = rem
+    # Strip province prefix (up to twice for repeated prefixes like 北京北京市...)
+    for _ in range(2):
+        stripped = False
+        for p in PROVINCE_PREFIXES:
+            if s.startswith(p) and len(s) - len(p) >= 3:
+                rem = s[len(p):]
+                p_stem = p.rstrip("省市自治区")
+                if not _GENERIC_SCHOOL_RE.match(rem) and not _starts_with_other_province(rem, p_stem):
+                    s = rem
+                    stripped = True
+                break
+        if not stripped:
             break
     if s in SCHOOL_ALIAS_MAP:
         return SCHOOL_ALIAS_MAP[s]
+    # Normalize "中学校" -> "中学" when non-generic (e.g. 宜宾市成外高级中学校 -> 宜宾市成外高级中学)
+    if s.endswith("中学校") and len(s) >= 5 and not _GENERIC_SCHOOL_RE.match(s):
+        s = s[:-1]
+    # Expand unambiguous education-group abbreviations (e.g. 德阳成外高级中学 -> 德阳成都外国语高级中学)
+    s = _GROUP_ABBR_RE.sub("成都外国语", s)
+    # Normalize cross-city campus/branch suffix to leading city form:
+    # e.g. "成都外国语学校德阳校区" -> "德阳成都外国语学校"
+    cm = _CAMPUS_SUFFIX_RE.match(s)
+    if cm:
+        body = cm.group(1)
+        for p in _MAJOR_PLACES_SORTED:
+            if body.endswith(p) and len(body) - len(p) >= 4 and not body.startswith(p):
+                base = body[: -len(p)]
+                if not _GENERIC_SCHOOL_RE.match(base):
+                    s = p + base
+                break
+    # Only strip a city/district prefix statically when it is redundant with the school name itself
+    # (e.g. 成都市成都外国语学校 -> 成都外国语学校, 监利县监利中学 -> 监利中学).
+    # For cross-city branches (e.g. 德阳市成都外国语学校), keep the city stem and drop only "市".
     m = _CITY_PREFIX_RE.match(s)
-    if m and len(s) - len(m.group(0)) >= 3:
-        rem = s[len(m.group(0)):]
-        if not _GENERIC_SCHOOL_RE.match(rem):
+    if m:
+        pref, rem = m.group(1), m.group(2)
+        stem = pref[:-1]
+        if rem.startswith(stem) and not _GENERIC_SCHOOL_RE.match(rem):
             s = rem
+        elif _starts_with_other_place(rem, stem) and pref.endswith("市"):
+            s = stem + rem
+    # Normalize "市第" -> "第" while preserving the city name (e.g. 成都市第七中学 -> 成都第七中学)
     s = re.sub(r"^([\u4e00-\u9fa5]{2,3})市(第?[一二三四五六七八九十]|实验|外国语|高级)", r"\1\2", s)
     return SCHOOL_ALIAS_MAP.get(s, s)
 
@@ -154,49 +311,161 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
     # ------------------------------------------------------------------
     # Phase 1: School entity resolution
     # ------------------------------------------------------------------
-    # First pass: determine dominant region for each normalized school name
-    norm_region_counts: dict[str, Counter[str]] = defaultdict(Counter)
+    # Pass 1a: compute base normalized name & normalized province for every record,
+    # and gather per-(province, remainder) city-prefix distributions.
+    base_norms: list[str] = []
+    norm_provs: list[str] = []
+    bare_counts: Counter[tuple[str, str]] = Counter()
+    rem_stem_counts: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
+
     for _, _, _, region, school, _, _, _, _ in rows:
-        ns = normalize_school(school)
-        if not ns:
+        bn = normalize_school(school)
+        prov = _normalize_province(region)
+        base_norms.append(bn)
+        norm_provs.append(prov)
+        if not bn:
             continue
-        reg = (region or "").strip()
-        if reg:
-            norm_region_counts[ns][reg] += 1
+        bare_counts[(prov, bn)] += 1
+        sp = _split_city_prefix(bn)
+        if sp is not None:
+            stem, rem = sp
+            rem_stem_counts[(prov, rem)][stem] += 1
+
+    # Pass 1b: data-driven safe city-prefix collapse within the same province.
+    # Only strip a city/district prefix when:
+    #   1) the bare school name itself actually occurs in the same province, AND
+    #   2) all significant prefixed occurrences in that province come from a SINGLE city/district.
+    # This merges e.g. 宁波市镇海中学/宁波镇海中学/镇海中学 and 长沙市长郡中学/长郡中学,
+    # while keeping 汕头市金山中学 vs 潮州市金山中学, 安平县志臻学校 vs 清河县志臻学校,
+    # 攀枝花市成都外国语学校 vs 成都外国语学校, and 安徽淮北市天一中学 vs 江苏天一中学 separate.
+    safe_collapse: set[tuple[str, str]] = set()
+    for (prov, rem), stem_cnts in rem_stem_counts.items():
+        if not prov or bare_counts[(prov, rem)] == 0:
+            continue
+        total = sum(stem_cnts.values())
+        sig_stems = [st for st, c in stem_cnts.items() if c >= 2 or c / total >= 0.05]
+        if len(sig_stems) == 1:
+            safe_collapse.add((prov, rem))
+
+    # Also build a fallback map for records with missing province whose prefixed name
+    # uniquely maps to a single (prov, rem) in safe_collapse.
+    collapsed_norms: list[str] = []
+    norm_region_counts: dict[str, Counter[str]] = defaultdict(Counter)
+    for bn, prov in zip(base_norms, norm_provs):
+        if not bn:
+            collapsed_norms.append("")
+            continue
+        ns = bn
+        sp = _split_city_prefix(bn)
+        if sp is not None and prov and (prov, sp[1]) in safe_collapse:
+            ns = SCHOOL_ALIAS_MAP.get(sp[1], sp[1])
+        collapsed_norms.append(ns)
+        if prov:
+            norm_region_counts[ns][prov] += 1
+
+    # Handle missing-province prefixed records (e.g. IMO/national team with "宁波市镇海中学" and empty region)
+    # when that exact (stem, rem) unambiguously collapses in a single province.
+    unique_rem_prov: dict[tuple[str, str], str] = {}
+    ambiguous_rem: set[tuple[str, str]] = set()
+    for (prov, rem) in safe_collapse:
+        for st in rem_stem_counts[(prov, rem)]:
+            key = (st, rem)
+            if key in unique_rem_prov and unique_rem_prov[key] != prov:
+                ambiguous_rem.add(key)
+            else:
+                unique_rem_prov[key] = prov
+    for key in ambiguous_rem:
+        unique_rem_prov.pop(key, None)
+
+    for i, (ns, prov) in enumerate(zip(collapsed_norms, norm_provs)):
+        if ns and not prov:
+            sp = _split_city_prefix(ns)
+            if sp is not None and sp in unique_rem_prov:
+                collapsed_norms[i] = SCHOOL_ALIAS_MAP.get(sp[1], sp[1])
+
+    # Pass 1c: two data-driven intra-province normalizations:
+    #   (i)  Within a province, county/district names are unique: strip redundant parent city
+    #        from "XX市YY区/县Z" -> "YY区/县Z", and drop the trailing "区"/"县" when the same
+    #        province also uses "YYZ" (matching on school stem so 高级中学/学校 variants align).
+    #   (ii) "<stem>高级中学" -> "<stem>学校" when both exist in the same province for the same
+    #        non-generic school stem (unifying private K-12 schools whose high-school division is
+    #        registered as 高级中学(有限公司)).
+    for i, (ns, prov) in enumerate(zip(collapsed_norms, norm_provs)):
+        if not ns or not prov:
+            continue
+        m_cd = _CITY_DISTRICT_PREFIX_RE.match(ns)
+        if m_cd:
+            dist_form = m_cd.group(2) + m_cd.group(3)
+            if not _is_generic_school(dist_form):
+                collapsed_norms[i] = dist_form
+
+    def _school_stem(name: str) -> str:
+        if name.endswith("高级中学") and len(name) > 6:
+            return name[:-4]
+        if name.endswith("学校") and len(name) > 4:
+            return name[:-2]
+        return name
+
+    prov_stem_set: set[tuple[str, str]] = {
+        (prov, _school_stem(ns)) for prov, ns in zip(norm_provs, collapsed_norms) if prov and ns
+    }
+    for i, (ns, prov) in enumerate(zip(collapsed_norms, norm_provs)):
+        if not ns or not prov:
+            continue
+        m_c = _CITY_PREFIX_RE.match(ns)
+        if m_c and m_c.group(1).endswith(("区", "县")):
+            bare_dist_form = m_c.group(1)[:-1] + m_c.group(2)
+            if (prov, _school_stem(bare_dist_form)) in prov_stem_set and not _is_generic_school(bare_dist_form):
+                collapsed_norms[i] = bare_dist_form
+
+    prov_norm_set: set[tuple[str, str]] = {
+        (prov, ns) for prov, ns in zip(norm_provs, collapsed_norms) if prov and ns
+    }
+    for i, (ns, prov) in enumerate(zip(collapsed_norms, norm_provs)):
+        if not ns or not prov or not ns.endswith("高级中学"):
+            continue
+        stem = ns[:-4]
+        if len(stem) < 3 or stem.endswith(_GENERIC_STEM_ENDINGS):
+            continue
+        school_form = stem + "学校"
+        if (prov, school_form) in prov_norm_set and not _is_generic_school(school_form):
+            collapsed_norms[i] = school_form
+
+    # Recompute norm_region_counts after Pass 1c
+    norm_region_counts = defaultdict(Counter)
+    for ns, prov in zip(collapsed_norms, norm_provs):
+        if ns and prov:
+            norm_region_counts[ns][prov] += 1
 
     # Decide school entity key for each record:
-    # - Generic names (e.g. "第一中学", "实验中学") MUST be keyed by (region, norm_school)
+    # - Generic names (e.g. "第一中学", "实验中学") MUST be keyed by (prov, norm_school)
     #   so different provinces don't collide.
-    # - Non-generic names (e.g. "中国人民大学附属中学", "镇海中学") merge across missing region
-    #   and unify onto their dominant region unless they genuinely exist with high volume in 2+ provinces.
-    def school_key_for(raw_school: str | None, raw_region: str | None) -> tuple[str, str] | None:
-        ns = normalize_school(raw_school)
+    # - Non-generic names merge across missing province onto their dominant province.
+    # - Cross-province tiny-typo unification only applies when the school name does NOT
+    #   carry an explicit city/place prefix (so e.g. 安徽 淮北市天一中学 is never absorbed).
+    def school_key_for(ns: str, prov: str) -> tuple[str, str] | None:
         if not ns:
             return None
-        reg = (raw_region or "").strip()
         reg_counts = norm_region_counts.get(ns)
         if _is_generic_school(ns):
-            return (reg, ns)
-        if not reg:
-            # Attach missing-region record (e.g. IMO/national team) to dominant province
+            return (prov, ns)
+        if not prov:
             dom = reg_counts.most_common(1)[0][0] if reg_counts else ""
             return (dom, ns)
         if reg_counts and len(reg_counts) == 1:
-            return (reg, ns)
-        # Non-generic school appearing in multiple provinces: keep (reg, ns) distinct
-        # unless the other province is a tiny typo (< 5% and <= 2 records)
-        if reg_counts:
+            return (prov, ns)
+        if reg_counts and not _has_city_prefix(ns):
             top_reg, top_cnt = reg_counts.most_common(1)[0]
-            if reg != top_reg and reg_counts[reg] <= 2 and top_cnt >= 20:
+            if prov != top_reg and reg_counts[prov] <= 2 and top_cnt >= 20:
                 return (top_reg, ns)
-        return (reg, ns)
+        return (prov, ns)
 
     school_raw_counts: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
     school_record_counts: Counter[tuple[str, str]] = Counter()
     record_school_keys: list[tuple[str, str] | None] = []
 
-    for _, _, _, region, school, _, _, _, _ in rows:
-        sk = school_key_for(school, region)
+    for (_, _, _, _, school, _, _, _, _), ns, prov in zip(rows, collapsed_norms, norm_provs):
+        sk = school_key_for(ns, prov)
         record_school_keys.append(sk)
         if sk is not None:
             school_raw_counts[sk][(school or "").strip()] += 1
