@@ -46,6 +46,12 @@ export function computeBasePoints(
   if (SPECIAL_SERIES.has(ser) || stg === "special") {
     return lvl === 1 ? 45 : lvl === 2 ? 28 : lvl === 3 ? 16 : 8;
   }
+  if (ser === "csp-s") {
+    return lvl === 1 ? 12 : lvl === 2 ? 5 : lvl === 3 ? 2 : 0.8;
+  }
+  if (ser === "csp-j") {
+    return lvl === 1 ? 6 : lvl === 2 ? 2.5 : lvl === 3 ? 1 : 0.3;
+  }
   if (ser === "csp-j-s") {
     return lvl === 1 ? 10 : lvl === 2 ? 4 : lvl === 3 ? 1.5 : 0.5;
   }
@@ -177,7 +183,8 @@ export const SCORING_TIERS: { tier: string; examples: string; points: string }[]
   { tier: "全国决赛", examples: "CMO / CPhO / CChO / CNBO / NOI", points: "金 100 · 银 65 · 铜 40 · 其他 20" },
   { tier: "全国专项赛", examples: "APIO / NOI 冬令营 / CTS / 女子赛", points: "一等 45 · 二等 28 · 三等 16" },
   { tier: "省级联赛 / 复赛", examples: "高中数学联赛 / 物理复赛 / 化学初赛 / 生物联赛 / NOIP", points: "省一 25 · 省二 10 · 省三 4" },
-  { tier: "CSP-J/S 第二轮", examples: "CCF CSP-J/S 认证评级", points: "一级 10 · 二级 4 · 三级 1.5" },
+  { tier: "CSP-S 第二轮（提高组）", examples: "CCF CSP-S 提高组认证评级", points: "一级 12 · 二级 5 · 三级 2" },
+  { tier: "CSP-J 第二轮（入门组）", examples: "CCF CSP-J 入门组认证评级", points: "一级 6 · 二级 2.5 · 三级 1" },
 ];
 
 // ============================================================================

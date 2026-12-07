@@ -2637,11 +2637,16 @@
   "https://www.jsphys.org.cn/list_65/853.html": {
     "https://www.jsphys.org.cn/list_65/853.html": "primary"
   },
-  "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df": {
+  "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df#csp-s": {
     "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df": "primary"
   },
-  "https://www.noi.cn/gs/xw/hn12/2026-10-02/936875.shtml?province=df": {
-    "https://www.noi.cn/ccf/contentcore/resource/download?ID=633893B1AC2532339BEEE87EBE34ABDEA795AD4398C1CE5C067806368E9505C5": "primary",
+  "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df#csp-j": {
+    "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df": "primary"
+  },
+  "https://www.noi.cn/gs/xw/hn12/2026-10-02/936875.shtml?province=df#csp-s": {
+    "https://www.noi.cn/ccf/contentcore/resource/download?ID=633893B1AC2532339BEEE87EBE34ABDEA795AD4398C1CE5C067806368E9505C5": "primary"
+  },
+  "https://www.noi.cn/gs/xw/hn12/2026-10-02/936875.shtml?province=df#csp-j": {
     "https://www.noi.cn/ccf/contentcore/resource/download?ID=633893B1AC2532339BEEE87EBE34ABDEAD66DA9B8C5011D4067806368E9505C5": "primary"
   },
   "https://www.noi.cn/gs/xw/nx/2026-11-16/948798.shtml?province=df": {
@@ -2969,13 +2974,15 @@
   "https://www.noi.cn/hjmd/mdgs/2019/2019-07-22/710400.shtml#selection": {
     "https://www.noi.cn/ccf/file/do?fid=mq6t95Q7&attach=n": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2019/2019-12-11/710402.shtml": {
-    "https://www.noi.cn/ccf/file/do?fid=3DaqgQGR&attach=n": "primary",
+  "https://www.noi.cn/hjmd/mdgs/2019/2019-12-11/710402.shtml#csp-s": {
+    "https://www.noi.cn/ccf/file/do?fid=tTEH4Etf&attach=n": "primary",
     "https://www.noi.cn/ccf/file/do?fid=FYq6T8g5&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=GafMyBr2&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=HjTeYfLd&attach=n": "primary",
+    "https://www.noi.cn/ccf/file/do?fid=HjTeYfLd&attach=n": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2019/2019-12-11/710402.shtml#csp-j": {
+    "https://www.noi.cn/ccf/file/do?fid=3DaqgQGR&attach=n": "primary",
     "https://www.noi.cn/ccf/file/do?fid=d5R35mMG&attach=n": "primary",
-    "https://www.noi.cn/ccf/file/do?fid=tTEH4Etf&attach=n": "primary"
+    "https://www.noi.cn/ccf/file/do?fid=GafMyBr2&attach=n": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2020/2020-02-20/710403.shtml": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=247145": "primary",
@@ -3011,10 +3018,12 @@
   "https://www.noi.cn/hjmd/mdgs/2020/2020-08-31/710413.shtml": {
     "https://www.noi.cn/ccf/file/do?fid=NmYJghB3&attach=n": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2020/2020-12-01/717618.shtml": {
+  "https://www.noi.cn/hjmd/mdgs/2020/2020-12-01/717618.shtml#csp-s": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=144794": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=144797": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=144798": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=144798": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2020/2020-12-01/717618.shtml#csp-j": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=144799": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=144800": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=144801": "primary"
@@ -3040,13 +3049,15 @@
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=165992": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=165993": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2021/2021-11-05/749733.shtml": {
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=176822": "primary",
+  "https://www.noi.cn/hjmd/mdgs/2021/2021-11-05/749733.shtml#csp-s": {
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=177182": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=177183": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=176822": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2021/2021-11-05/749733.shtml#csp-j": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=176986": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=176987": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=176988": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=177182": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=177183": "primary"
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=176988": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2021/2021-12-03/750910.shtml": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=178738": "primary",
@@ -3071,10 +3082,12 @@
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=204545": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=307872": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2022/2022-11-17/777484.shtml": {
+  "https://www.noi.cn/hjmd/mdgs/2022/2022-11-17/777484.shtml#csp-s": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=223713": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=223714": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=223715": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=223715": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2022/2022-11-17/777484.shtml#csp-j": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=223716": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=223727": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=223728": "primary"
@@ -3104,10 +3117,12 @@
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=259102": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=264282": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2023/2023-11-19/798228.shtml": {
+  "https://www.noi.cn/hjmd/mdgs/2023/2023-11-19/798228.shtml#csp-s": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=277802": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=277803": "primary",
-    "https://www.noi.cn/ccf/contentcore/resource/show?ID=277804": "primary",
+    "https://www.noi.cn/ccf/contentcore/resource/show?ID=277804": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2023/2023-11-19/798228.shtml#csp-j": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=277805": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=277806": "primary",
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=277807": "primary"
@@ -3130,12 +3145,14 @@
     "https://www.noi.cn/upload/resources/file/2024/07/23/b087a86a93db0e6a4e68ac44c40051de.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2024/08/05/30e234fb0f89cd53967310fc0d47f811.htm": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2024/2024-11-19/834439.shtml": {
-    "https://www.noi.cn/upload/resources/file/2024/11/19/39d1f2721dd7e4bce39d4abb8c37d219.htm": "primary",
+  "https://www.noi.cn/hjmd/mdgs/2024/2024-11-19/834439.shtml#csp-s": {
     "https://www.noi.cn/upload/resources/file/2024/11/19/76da71f2454fe88fba7a71dc198a7285.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2024/11/19/d757d0057d9632307750f965baf3fda9.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2024/11/21/0b8d61fd9bd49083c060a27422078bc6.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2024/11/19/39d1f2721dd7e4bce39d4abb8c37d219.htm": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2024/2024-11-19/834439.shtml#csp-j": {
     "https://www.noi.cn/upload/resources/file/2024/11/21/49c55047b2d08d8a4bc15e9ee0d310fd.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2024/11/21/0b8d61fd9bd49083c060a27422078bc6.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2024/11/21/df1e9e2d10265945745e40d594b9a88b.htm": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2024/2024-12-17/836103.shtml": {
@@ -3156,13 +3173,15 @@
     "https://www.noi.cn/upload/resources/file/2025/07/18/NOI2025%E5%A4%8F%E4%BB%A4%E8%90%A5%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2025/07/18/NOI2025%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%E5%85%AC%E7%A4%BA.htm": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2025/2025-11-14/853130.shtml": {
-    "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BA%A7%E4%B8%80%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BA%A7%E4%B8%89%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BA%A7%E4%BA%8C%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
+  "https://www.noi.cn/hjmd/mdgs/2025/2025-11-14/853130.shtml#csp-s": {
     "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BA%A7%E4%B8%80%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BA%A7%E4%BA%8C%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
     "https://www.noi.cn/upload/resources/file/2026/09/10/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BA%A7%E4%B8%89%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2025/2025-11-14/853130.shtml#csp-j": {
+    "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BA%A7%E4%B8%80%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BA%A7%E4%BA%8C%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2025/11/14/CSP-JS2025%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BA%A7%E4%B8%89%E7%AD%89%E8%AF%84%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary"
   },
   "https://www.noi.cn/hjmd/mdgs/2025/2025-12-13/854072.shtml": {
     "https://www.noi.cn/upload/resources/file/2025/12/13/NOIP2025%E4%B8%80%E7%AD%89%E5%A5%96.htm": "primary",
@@ -3186,13 +3205,15 @@
   "https://www.noi.cn/hjmd/mdgs/2026/2026-07-23/917137.shtml#selection": {
     "https://www.noi.cn/upload/resources/file/2026/08/17/CCF%20NOI%202026%E6%AD%A3%E5%BC%8F%E9%80%89%E6%89%8B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%950817.htm": "primary"
   },
-  "https://www.noi.cn/hjmd/mdgs/2026/2026-11-13/948515.shtml": {
-    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BB%84%E4%B8%80%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BB%84%E4%B8%89%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BB%84%E4%BA%8C%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
+  "https://www.noi.cn/hjmd/mdgs/2026/2026-11-13/948515.shtml#csp-s": {
     "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BB%84%E4%B8%80%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BB%84%E4%B8%89%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
-    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BB%84%E4%BA%8C%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary"
+    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BB%84%E4%BA%8C%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E6%8F%90%E9%AB%98%E7%BB%84%E4%B8%89%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary"
+  },
+  "https://www.noi.cn/hjmd/mdgs/2026/2026-11-13/948515.shtml#csp-j": {
+    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BB%84%E4%B8%80%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BB%84%E4%BA%8C%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary",
+    "https://www.noi.cn/upload/resources/file/2026/11/13/CCF%20CSP-JS%202026%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%85%A5%E9%97%A8%E7%BB%84%E4%B8%89%E7%BA%A7%E5%90%8D%E5%8D%95.htm": "primary"
   },
   "https://www.noi.cn/xw/2023-07-29/794492.shtml": {
     "https://www.noi.cn/ccf/contentcore/resource/show?ID=264282": "primary"
