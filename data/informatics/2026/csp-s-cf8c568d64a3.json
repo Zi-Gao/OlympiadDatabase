@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "informatics",
+    "title": "黑龙江CSP-J/S 2026第二轮BC类晋级名单公示（提高组）",
+    "url": "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df#csp-s",
+    "catalog_url": "https://noi.ccf.org.cn/gs/xw/hlj/",
+    "year": 2026,
+    "published_at": "2026-10-09",
+    "region": "黑龙江",
+    "publisher": "中国计算机学会",
+    "stage": "regional",
+    "series": "csp-s",
+    "edition": null,
+    "publication_status": "provisional",
+    "record_type": "selection"
+  },
+  "sources": [
+    {
+      "url": "https://www.noi.cn/gs/xw/hlj/2026-10-09/938362.shtml?province=df",
+      "member": null,
+      "file_type": "html",
+      "method": "html_table",
+      "label": "黑龙江CSP-J/S 2026第二轮BC类晋级名单公示",
+      "rows": 6,
+      "processing_note": "从官方公告正文提取 B、C 类晋级名单，保留所公布的准考证号、分数和类别，共 37 条。"
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": null,
+      "region": "黑龙江",
+      "school": null,
+      "grade": null,
+      "result": "B",
+      "award_level": null,
+      "score": 35,
+      "rank": null,
+      "province_award": null,
+      "participant_code": "HL-S00381",
+      "source_index": 0
+    },
+    {
+      "name": null,
+      "region": "黑龙江",
+      "school": null,
+      "grade": null,
+      "result": "B",
+      "award_level": null,
+      "score": 34.5,
+      "rank": null,
+      "province_award": null,
+      "participant_code": "HL-S00481",
+      "source_index": 0
+    },
+    {
+      "name": null,
+      "region": "黑龙江",
+      "school": null,
+      "grade": null,
+      "result": "B",
+      "award_level": null,
+      "score": 36.5,
+      "rank": null,
+      "province_award": null,
+      "participant_code": "HL-S00365",
+      "source_index": 0
+    },
+    {
+      "name": null,
+      "region": "黑龙江",
+      "school": null,
+      "grade": null,
+      "result": "B",
+      "award_level": null,
+      "score": 33.5,
+      "rank": null,
+      "province_award": null,
+      "participant_code": "HL-S00840",
+      "source_index": 0
+    },
+    {
+      "name": null,
+      "region": "黑龙江",
+      "school": null,
+      "grade": null,
+      "result": "B",
+      "award_level": null,
+      "score": 35,
+      "rank": null,
+      "province_award": null,
+      "participant_code": "HL-S00623",
+      "source_index": 0
+    },
+    {
+      "name": null,
+      "region": "黑龙江",
+      "school": null,
+      "grade": null,
+      "result": "B",
+      "award_level": null,
+      "score": 33,
+      "rank": null,
+      "province_award": null,
+      "participant_code": "HL-S00628",
+      "source_index": 0
+    }
+  ]
+}

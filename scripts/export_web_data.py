@@ -746,6 +746,10 @@ def compute_base_points(series: str | None, stage: str | None, award_level: int 
         return {1: 100.0, 2: 65.0, 3: 40.0}.get(award_level, 20.0)
     if ser in SPECIAL_SERIES or stg == "special":
         return {1: 45.0, 2: 28.0, 3: 16.0}.get(award_level, 8.0)
+    if ser == "csp-s":
+        return {1: 12.0, 2: 5.0, 3: 2.0}.get(award_level, 0.8)
+    if ser == "csp-j":
+        return {1: 6.0, 2: 2.5, 3: 1.0}.get(award_level, 0.3)
     if ser == "csp-j-s":
         return {1: 10.0, 2: 4.0, 3: 1.5}.get(award_level, 0.5)
     if stg in ("regional", "league"):
@@ -770,7 +774,7 @@ def award_priority_label(series: str | None, stage: str | None, award_level: int
     if (series or "").lower() in SPECIAL_SERIES or stg == "special":
         lvl = {1: "一等/金", 2: "二等/银", 3: "三等/铜"}.get(award_level, "专项赛")
         return (400 + (4 - (award_level or 4)) * 10, f"{ser or '专项赛'} {lvl}")
-    if stg in ("regional", "league") and (series or "").lower() != "csp-j-s":
+    if stg in ("regional", "league") and (series or "").lower() not in ("csp-j-s", "csp-j", "csp-s"):
         lvl = {1: "省一", 2: "省二", 3: "省三"}.get(award_level, "省级")
         return (200 + (4 - (award_level or 4)) * 10, f"{ser or '联赛'} {lvl}")
     return (100, ser or "认证")
@@ -893,7 +897,7 @@ def export_rankings(db_path: Path, meta_dir: Path) -> None:
                 selection_cnt += 1
             if stg in ("national", "national_final") and award_level == 1:
                 nat_gold += 1
-            if stg in ("regional", "league") and ser != "csp-j-s" and award_level == 1:
+            if stg in ("regional", "league") and ser not in ("csp-j-s", "csp-j", "csp-s") and award_level == 1:
                 reg_first += 1
 
             prio = award_priority_label(series, stage, award_level)
@@ -918,7 +922,7 @@ def export_rankings(db_path: Path, meta_dir: Path) -> None:
                     se["selectionCount"] += 1
                 if stg in ("national", "national_final") and award_level == 1:
                     se["nationalGold"] += 1
-                if stg in ("regional", "league") and ser != "csp-j-s" and award_level == 1:
+                if stg in ("regional", "league") and ser not in ("csp-j-s", "csp-j", "csp-s") and award_level == 1:
                     se["regionalFirst"] += 1
                 person_schools_credited.add(sid)
 
