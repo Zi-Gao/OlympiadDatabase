@@ -1529,5 +1529,107 @@
     "file_name": "guangdong_2019_p1.png",
     "method": "image_transcription",
     "processing_note": "从高考直通车转载的2019广东数学联赛公示截图多模态识读提取84名一等奖，核对序号1-84完全一致"
+  },
+  {
+    "url": "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=18119747",
+    "file_name": "2026年全国中学生奥林匹克数学竞赛（预赛）宁夏赛区获奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取官方 PDF 文本；原表含一等奖42人、二等奖151人、三等奖177人，已过滤一等奖（全国省一名单已入库）避免重复，仅录入二、三等奖共328人。"
+  },
+  {
+    "url": "https://www.hnssxxh.org.cn/wp-content/uploads/2023/11/关于2023年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf",
+    "file_name": "关于2023年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取官方 PDF 文本；原件含附件1-4（决赛、一、二、三等奖），已过滤附件1决赛与附件2一等奖（全国省一名单已入库）避免重复，仅录入附件3二等奖（380人）与附件4三等奖（254人）共634人。"
+  },
+  {
+    "url": "https://www.hnssxxh.org.cn/wp-content/uploads/2024/11/关于2024年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf",
+    "file_name": "关于2024年全国中学生数学奥林匹克（预赛）湖南赛区最终获奖结果的公布（上网）.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取官方 PDF 文本；原件含附件1-4（决赛、一、二、三等奖），已过滤附件1决赛与附件2一等奖（全国省一名单已入库）避免重复，仅录入附件3二等奖（378人）与附件4三等奖（261人）共639人。"
+  },
+  {
+    "url": "https://liaoning.xiaoxiaotong.org/AttachFile/2019/10/35050021/637072716976467944.xlsx",
+    "file_name": "637072716976467944.xlsx",
+    "method": "xlsx_xml",
+    "processing_note": "Parsed 64 first-prize records for 2019 Liaoning math league from official xlsx attachment."
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/8c5a351d-9e9a-4120-9e37-4b03d649d812.PDF",
+    "file_name": "8c5a351d-9e9a-4120-9e37-4b03d649d812.PDF",
+    "method": "pdf_text",
+    "processing_note": "pdftotext -layout 提取安徽省2016年全国高中数学联赛一等奖63名、二等奖500名、三等奖841名，共1404条，人数与正文统计完全一致。"
+  },
+  {
+    "url": "https://cdn.zizzs.com/zixunzhan/202310/2fededfe-1167-4548-bf1f-00dbba4a4429.pdf",
+    "file_name": "2fededfe-1167-4548-bf1f-00dbba4a4429.pdf",
+    "method": "pdf_text",
+    "processing_note": "pdftotext -layout 提取福建省2016年全国高中数学联赛一等奖44名、二等奖108名、三等奖149名，共301条，人数与正文统计完全一致。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/2019/10/31050021/637080496763136516.pdf",
+    "file_name": "637080496763136516.pdf",
+    "method": "pdf_text",
+    "processing_note": "Extracted 63 first-prize records for 2019 Tianjin math league from official xiaoxiaotong.org PDF."
+  },
+  {
+    "url": "http://s7.sinaimg.cn/orignal/4ee63ce9tb0fcaa8b16a6",
+    "file_name": "4ee63ce9tb0fcaa8b16a6.jpg",
+    "method": "image_transcription",
+    "processing_note": "新浪博客《第28届全国物理竞赛决赛获奖名单和省市统计（2011年）》所附4张原件扫描图（一等奖50人、二等奖96人、三等奖134人，共280人），经多模态识读逐行核对。"
+  },
+  {
+    "url": "https://www.163.com/dy/article/ERI3OQ6K0518VKQ8.html",
+    "file_name": "ERI3OQ6K0518VKQ8.html",
+    "method": "html_text",
+    "processing_note": "Extracted 57 first-prize records for 2019 Jiangxi math league from 163.com reprint."
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/jOvMe0zV",
+    "file_name": "jOvMe0zV.html",
+    "method": "html_table",
+    "processing_note": "从高考直通车HTML表格提取2016年全国高中数学联赛山东赛区一等奖66名（含总分与年级），与省队9人去重。"
+  },
+  {
+    "url": "https://app.gaokaozhitongche.com/news/h/PwRmdEOd",
+    "file_name": "PwRmdEOd.html",
+    "method": "html_table",
+    "processing_note": "从高考直通车HTML表格提取2016年全国高中数学联赛山西赛区一等奖46名（含名次与年级）。"
+  },
+  {
+    "url": "http://61.48.81.194:81/jcms/dh/web48/site/attach/0/9794db02ca51400090b1c7850d5ebd5f.pdf",
+    "file_name": "2022年全国高中数学联赛北京赛区获奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "使用 pdftotext -layout 提取官方双栏 PDF 文本；原件含一等奖77人、二等奖263人、三等奖211人，已过滤一等奖（全国省一名单已入库）避免重复，仅录入二、三等奖共474人。"
+  },
+  {
+    "url": "https://liaoning.xiaoxiaotong.org/AttachFile/2017/10/35050021/636443675484628278.xlsx",
+    "file_name": "2.省一等奖公示名单.xlsx",
+    "method": "xlsx_xml",
+    "processing_note": "从全国青少年科技创新活动服务平台官方附件提取（60条）。"
+  },
+  {
+    "url": "https://liaoning.xiaoxiaotong.org/AttachFile/2017/10/35050021/636443675630946647.xlsx",
+    "file_name": "3.省二等奖公示名单.xlsx",
+    "method": "xlsx_xml",
+    "processing_note": "从全国青少年科技创新活动服务平台官方附件提取（372条）。"
+  },
+  {
+    "url": "https://liaoning.xiaoxiaotong.org/AttachFile/2017/10/35050021/636443675775034888.xlsx",
+    "file_name": "4.省三等奖公示名单.xlsx",
+    "method": "xlsx_xml",
+    "processing_note": "从全国青少年科技创新活动服务平台官方附件提取（578条）。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/2019/4/33050021/636899078958349736.pdf",
+    "file_name": "2018年全国高中数学联赛（山西赛区）二等奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "从全国青少年科技创新活动服务平台官方附件提取（440条）。"
+  },
+  {
+    "url": "https://www.xiaoxiaotong.org/AttachFile/2019/4/33050021/636899084947980256.pdf",
+    "file_name": "2018年全国高中数学联赛（山西赛区）三等奖名单.pdf",
+    "method": "pdf_text",
+    "processing_note": "从全国青少年科技创新活动服务平台官方附件提取（769条）。"
   }
 ]

@@ -1,0 +1,3309 @@
+{
+  "schema_version": 1,
+  "event": {
+    "subject": "math",
+    "title": "关于公布2026年全国中学生数学奥林匹克（预赛）宁夏赛区获奖名单的通知",
+    "url": "https://sxtj.nxu.edu.cn/info/1114/8573.htm",
+    "catalog_url": "https://sxtj.nxu.edu.cn/shfw/xh/nxsxh.htm",
+    "year": 2026,
+    "published_at": "2026-11-16",
+    "region": "宁夏",
+    "publisher": "宁夏数学会",
+    "stage": "regional",
+    "series": "math-league",
+    "edition": null,
+    "publication_status": "published",
+    "record_type": "awards"
+  },
+  "sources": [
+    {
+      "url": "https://sxtj.nxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1708652121&wbfileid=18119747",
+      "label": "2026年全国中学生奥林匹克数学竞赛（预赛）宁夏赛区获奖名单.pdf",
+      "member": null,
+      "rows": 328
+    }
+  ],
+  "issues": [],
+  "records": [
+    {
+      "name": "李松智",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘子聪",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "尹正泽",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "俞皓轩",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张溥博",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴沛玲",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卢佳昊",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马航",
+      "region": "宁夏",
+      "school": "银川九中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马晓迪",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曲靖航",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张驰",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张煦泽",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李明泽",
+      "region": "宁夏",
+      "school": "青铜峡市宁朔中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "宋文聪",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈翔宇",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李雨航",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李广鑫",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王嘉巍",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "丁诗尧",
+      "region": "宁夏",
+      "school": "银川九中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马啊社",
+      "region": "宁夏",
+      "school": "17",
+      "grade": null,
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "崔紫轩",
+      "region": "宁夏",
+      "school": "银川市唐徕中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "侯麟",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周海洋",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "文汇阳",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "铁俊杰",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王钰淇",
+      "region": "宁夏",
+      "school": "灵武六中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "惠志远",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "毛振宇",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈博",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘洪瑞",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周千雅",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马康泉",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王思统",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "江志伟",
+      "region": "宁夏",
+      "school": "中宁县中宁中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马思远",
+      "region": "宁夏",
+      "school": "18",
+      "grade": null,
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵康易",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "顾嘉瑞",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周立江",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张博禹",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "牛煦程",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "魏星帆",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王博宇",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨昕宇",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "殷一萱",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王一鸣",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩铠阳",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "田航宇",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "庄子航",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈祖晖",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "景世博",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩朝阳",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "田昕果",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王奕权",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "颜宗皓",
+      "region": "宁夏",
+      "school": "银川六中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马启睿",
+      "region": "宁夏",
+      "school": "灵武市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "金熙皓",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "宋承泽",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩文勃",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张宇轩",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨李灿",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曹鼎基",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张兆南",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邵佳辉",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李瑞星",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王梓仪",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曹家和",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩松霖",
+      "region": "宁夏",
+      "school": "银川一中",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "高瑞",
+      "region": "宁夏",
+      "school": "贺兰县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "柏皓文",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "雷杨旭",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马福强",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨宇轩",
+      "region": "宁夏",
+      "school": "灵武六中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李钟铭",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴鑫",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王慧",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨晰睿",
+      "region": "宁夏",
+      "school": "银川九中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郭泽元",
+      "region": "宁夏",
+      "school": "银川市唐徕中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "常晋川",
+      "region": "宁夏",
+      "school": "石嘴山市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周福临",
+      "region": "宁夏",
+      "school": "平罗中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何亚平",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "项敏",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马睿智",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "康佳鑫",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王梓雯",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "丁振宁",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黑丽婷",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "程兴华",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马敏优",
+      "region": "宁夏",
+      "school": "永宁上游高级中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "高苏琪",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "荆博煜",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "侯宗昊",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马文智",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "朱梓文",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑斌",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "史馨钰",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卢俊伯",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙晨博",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何文轩",
+      "region": "宁夏",
+      "school": "永宁中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汪文昊",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "贾明石",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "安浩博",
+      "region": "宁夏",
+      "school": "银川市唐徕中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王择从",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩雨辰",
+      "region": "宁夏",
+      "school": "平罗中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马祥",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "单玛燕",
+      "region": "宁夏",
+      "school": "西吉中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李泽睿",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张可馨",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘家喆",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "二年",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈嘉乐",
+      "region": "宁夏",
+      "school": "中宁县第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "康雨泽",
+      "region": "宁夏",
+      "school": "石嘴山市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马梓恒",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨嘉豪",
+      "region": "宁夏",
+      "school": "灵武六中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "任东旭",
+      "region": "宁夏",
+      "school": "银川九中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴佳宇",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "宋启正",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张克强",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马文博",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "冯鑫",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王小鲁",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "熊晟安",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨俊杰",
+      "region": "宁夏",
+      "school": "石嘴山市第一中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王辰",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孟越",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "高原野",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨景怡",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "丁启宽",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘睿",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙宇辰",
+      "region": "宁夏",
+      "school": "中宁县中宁中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李欣航",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "任浩宇",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "牛卓",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "韩子淳",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐可为",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐乐汉",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "唐子皓",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李瑞",
+      "region": "宁夏",
+      "school": "石嘴山市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙懿皓",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵梓涵",
+      "region": "宁夏",
+      "school": "银川市唐徕中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "付一铭",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李启睿",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘志博",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王子硕",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张琪",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨磊",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李进鑫",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "于弘轩",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "袁恺辰",
+      "region": "宁夏",
+      "school": "银川二中",
+      "grade": "高一",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "董柏言",
+      "region": "宁夏",
+      "school": "银川九中",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "魏子浩",
+      "region": "宁夏",
+      "school": "贺兰县第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王稼祥",
+      "region": "宁夏",
+      "school": "灵武市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "詹林翮",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "二等奖",
+      "award_level": 2,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "许凯忆",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "苏宇泽",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马一涵",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘紫涵",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "丁艳茹",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张博涵",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张昊睿",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王金玛",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马雪峰",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "惠树畅",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马铭昊",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈尧",
+      "region": "宁夏",
+      "school": "银川市唐徕中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "边安娜",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马卓",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王珞尔",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "肖遥",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王振宇",
+      "region": "宁夏",
+      "school": "灵武六中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "白翊凡",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "庄元",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张耀扬",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何晨",
+      "region": "宁夏",
+      "school": "银川市唐徕中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "任鹏宇",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "檀俊萧",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "安珅",
+      "region": "宁夏",
+      "school": "中宁县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李文娜",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "范钟文",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王浩羽",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张磊",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈天祺",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "勉璟钰",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "尹建伟",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李佳鹏",
+      "region": "宁夏",
+      "school": "中宁县中宁中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郝家辉",
+      "region": "宁夏",
+      "school": "灵武市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张刘宣孜",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈蕊鑫",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡佳月",
+      "region": "宁夏",
+      "school": "银川市景博中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈思恺",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "申子蕾",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陶泽东",
+      "region": "宁夏",
+      "school": "银川九中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马旭东",
+      "region": "宁夏",
+      "school": "宁夏育才中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙浩翔",
+      "region": "宁夏",
+      "school": "贺兰县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨子轩",
+      "region": "宁夏",
+      "school": "贺兰县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘嘉禹",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郝仁玮",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周岚",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "高浚瑜",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "田怡宁",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "闫楚涵",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张晨宇",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王家兴",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "牛一凡",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张家宁",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡启睿",
+      "region": "宁夏",
+      "school": "中宁县中宁中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张永盛",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "丁博睿",
+      "region": "宁夏",
+      "school": "银川九中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "撒雪莲",
+      "region": "宁夏",
+      "school": "西吉中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐嘉涵",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "路禹宸",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王艺诺",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨景尧",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴雅辛",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王权烨",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马瑞祥",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张玉",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "芮嘉宁",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王艺霖",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "党晨瑜",
+      "region": "宁夏",
+      "school": "银川市景博中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李沛航",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈辛灵",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "余博洋",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李俊杰",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴浩桐",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蒋文博",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张靖瀚",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李峥",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王嘉玮",
+      "region": "宁夏",
+      "school": "平罗中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "黄桢",
+      "region": "宁夏",
+      "school": "青铜峡市宁朔中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "穆金龙",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈景辉",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "罗建国",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李硕",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨瑞宏",
+      "region": "宁夏",
+      "school": "西吉中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王家友",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "汪宇曦",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "墨子煜",
+      "region": "宁夏",
+      "school": "中宁县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "苟剑",
+      "region": "宁夏",
+      "school": "中宁县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "常梓暄",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马浩宇",
+      "region": "宁夏",
+      "school": "平罗中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马跃",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "崔文杰",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "余荣哲",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张颢宸",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "夏栩",
+      "region": "宁夏",
+      "school": "平罗中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "魏佳瑞",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈钰婕",
+      "region": "宁夏",
+      "school": "中宁县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周怡宁",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵聪健",
+      "region": "宁夏",
+      "school": "银川高级中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "喻海昕",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王博",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "冉佳慧",
+      "region": "宁夏",
+      "school": "西吉中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "牟宸昊",
+      "region": "宁夏",
+      "school": "宁夏六盘山高级中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡俊明",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐旌岳",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马海林",
+      "region": "宁夏",
+      "school": "灵武六中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "康焱豪",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "康家源",
+      "region": "宁夏",
+      "school": "银川市第二十四中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王星智",
+      "region": "宁夏",
+      "school": "银川市第二十四中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "胡芮铭",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张子悦",
+      "region": "宁夏",
+      "school": "宁夏长庆高级中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马佩琦",
+      "region": "宁夏",
+      "school": "永宁上游高级中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郭景涵",
+      "region": "宁夏",
+      "school": "永宁上游高级中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "丁晨宇",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陆韬",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "梁歆妍",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李鑫烁",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "崔浩然",
+      "region": "宁夏",
+      "school": "银川九中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "邱硕",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郭梓玥",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张宇琛",
+      "region": "宁夏",
+      "school": "宁夏育才中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "卢雨馨",
+      "region": "宁夏",
+      "school": "贺兰县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐雯馨",
+      "region": "宁夏",
+      "school": "贺兰县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马敏雄",
+      "region": "宁夏",
+      "school": "贺兰县第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王子尤",
+      "region": "宁夏",
+      "school": "银川市唐徕中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张翊宸",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "金碧瑶",
+      "region": "宁夏",
+      "school": "平罗中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马元泽",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张振阳",
+      "region": "宁夏",
+      "school": "固原市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘昊",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王振博",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "栾浩鹏",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孟建宇",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "万书晓",
+      "region": "宁夏",
+      "school": "中宁县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马飞",
+      "region": "宁夏",
+      "school": "中宁县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王炜凯",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈静",
+      "region": "宁夏",
+      "school": "中宁县中宁中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马凯",
+      "region": "宁夏",
+      "school": "18",
+      "grade": null,
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘健康",
+      "region": "宁夏",
+      "school": "西吉中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王瑾淏",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王晓桐",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马彤彤",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "严景耀",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "徐东浩",
+      "region": "宁夏",
+      "school": "银川市唐徕中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "金向园",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "苏涵戈",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "丁依莎",
+      "region": "宁夏",
+      "school": "银川二中",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "曾滢滢",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马成宝",
+      "region": "宁夏",
+      "school": "宁夏育才中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李松宸",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马小朋",
+      "region": "宁夏",
+      "school": "平罗中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王紫涵",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "二年",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "陈雅彬",
+      "region": "宁夏",
+      "school": "宁夏中卫中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "周家磊",
+      "region": "宁夏",
+      "school": "中宁县第一中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘凯旗",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "石家玮",
+      "region": "宁夏",
+      "school": "17",
+      "grade": null,
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴祎晨",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "李梓睿",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "王浩",
+      "region": "宁夏",
+      "school": "灵武六中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马翔",
+      "region": "宁夏",
+      "school": "灵武六中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "杨子轩",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "刘阿依莎",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "何慕雷",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "郑景文",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "蔡文皓",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "高士尧",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张慧怡",
+      "region": "宁夏",
+      "school": "宁夏银川一中",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "侯梦瑶",
+      "region": "宁夏",
+      "school": "银川二中",
+      "grade": "高一",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "马海军",
+      "region": "宁夏",
+      "school": "17",
+      "grade": null,
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "钟茹健",
+      "region": "宁夏",
+      "school": "银川市唐徕中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "申家睿",
+      "region": "宁夏",
+      "school": "灵武市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴俊翰",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "苗春源",
+      "region": "宁夏",
+      "school": "银川市第二中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "赵宇翔",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "吴梓涵",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "范一涵",
+      "region": "宁夏",
+      "school": "石嘴山市第三中学",
+      "grade": "高二",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "张欣怡",
+      "region": "宁夏",
+      "school": "吴忠市吴忠中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "俞翔",
+      "region": "宁夏",
+      "school": "中卫市第一中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    },
+    {
+      "name": "孙昊泽",
+      "region": "宁夏",
+      "school": "中宁县中宁中学",
+      "grade": "高三",
+      "result": "三等奖",
+      "award_level": 3,
+      "score": null,
+      "source_index": 0
+    }
+  ]
+}
