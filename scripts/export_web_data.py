@@ -21,7 +21,7 @@ DEFAULT_OUT = ROOT / "web" / "public" / "data"
 SUBJECTS = ("math", "physics", "chemistry", "biology", "informatics")
 MAX_PAGES_FILE_BYTES = 25 * 1024 * 1024  # Cloudflare Pages 25 MiB single-file limit
 ODB_MAGIC = b"ODB1"
-ODB_VERSION = 3
+ODB_VERSION = 4
 
 
 def sha256_files(paths: list[Path]) -> str:
@@ -218,6 +218,30 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
             f"Invariant violated: {name_mismatch} records have non-null name != persons.name"
         )
 
+    # Verify (school, region) -> school_id functional dependency invariant
+    school_fd_conflicts = sq.execute(
+        """
+        SELECT COUNT(*) FROM (
+            SELECT school, COALESCE(region, '')
+            FROM records
+            WHERE school IS NOT NULL
+            GROUP BY school, COALESCE(region, '')
+            HAVING COUNT(DISTINCT school_id) > 1
+        )
+        """
+    ).fetchone()[0]
+    if school_fd_conflicts != 0:
+        raise RuntimeError(
+            f"Invariant violated: {school_fd_conflicts} (school, region) pairs map to multiple school_ids"
+        )
+    null_school_entity = sq.execute(
+        "SELECT COUNT(*) FROM records WHERE school IS NULL AND school_id IS NOT NULL"
+    ).fetchone()[0]
+    if null_school_entity != 0:
+        raise RuntimeError(
+            f"Invariant violated: {null_school_entity} records have NULL school but non-null school_id"
+        )
+
     # 2. Build global string dictionaries (1-based index, 0 = NULL)
     def build_dict(col: str, sort_utf16: bool) -> tuple[list[str], dict[str, int]]:
         vals = [
@@ -245,14 +269,43 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
         "SELECT id, uid, uid_int, canonical_name, norm_name, region, aliases_json, record_count FROM schools ORDER BY id"
     ).fetchall()
     school_uid_ints = [int(r[2]) for r in schools_table_rows]
-    school_entities = sorted(
-        [[r[3], int(r[7]), r[5] or ""] for r in schools_table_rows],
-        key=lambda x: (-x[1], x[0]),
-    )
-    schools_meta = [
-        [int(r[0]), r[1], r[3], r[4], r[5], r[6], int(r[7])]
-        for r in schools_table_rows
-    ]
+    # Compact schoolsMeta: [canonical_dict_id_or_str, norm_name, region_id, record_count, alias_dict_ids_or_strs]
+    # (id = 1-based index, uid = derived from school_uid_ints, schoolEntities = derived in JS)
+    schools_meta = []
+    for r in schools_table_rows:
+        canon = r[3]
+        canon_ref = school_map.get(canon, canon)
+        reg_ref = region_map.get(r[5], r[5]) if r[5] is not None else 0
+        aliases_raw = json.loads(r[6])
+        alias_refs = [school_map.get(a, a) for a in aliases_raw]
+        schools_meta.append([canon_ref, r[4], reg_ref, int(r[7]), alias_refs])
+
+    # Build (school_dict_id, region_id) -> school_entity_id lossless lookup
+    # Eliminates redundant school_entity_ids column from all 5 subject partitions!
+    school_pair_counts: dict[int, Counter[int]] = defaultdict(Counter)
+    school_pair_map: dict[tuple[int, int], int] = {}
+    for sch_str, reg_str, sid, cnt in sq.execute(
+        """
+        SELECT school, region, school_id, COUNT(*) AS cnt
+        FROM records
+        WHERE school IS NOT NULL AND school_id IS NOT NULL
+        GROUP BY school, region, school_id
+        """
+    ).fetchall():
+        s_dict_id = school_map[sch_str]
+        r_dict_id = region_map[reg_str] if reg_str is not None else 0
+        sid_int = int(sid)
+        school_pair_counts[s_dict_id][sid_int] += int(cnt)
+        school_pair_map[(s_dict_id, r_dict_id)] = sid_int
+
+    school_dict_to_entity_id = [0] * len(schools)
+    for s_dict_id, ctr in school_pair_counts.items():
+        school_dict_to_entity_id[s_dict_id - 1] = ctr.most_common(1)[0][0]
+
+    school_region_overrides: list[list[int]] = []
+    for (s_dict_id, r_dict_id), sid_int in sorted(school_pair_map.items()):
+        if sid_int != school_dict_to_entity_id[s_dict_id - 1]:
+            school_region_overrides.append([s_dict_id, r_dict_id, sid_int])
 
     named_person_ids = {
         int(r[0])
@@ -262,23 +315,17 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
     }
     person_uid_ints: list[int] = []
     person_name_ids: list[int] = []
-    person_region_ids: list[int] = []
-    person_primary_school_ids: list[int] = []
-    person_cohorts: list[int] = []
-    person_min_years: list[int] = []
-    person_max_years: list[int] = []
-    person_record_counts: list[int] = []
-    for pid, uid_int, pname, preg, psid, pcohort, pmin, pmax, pcnt in sq.execute(
-        "SELECT id, uid_int, name, region, primary_school_id, cohort, min_year, max_year, record_count FROM persons ORDER BY id"
+    person_cohort_offsets = bytearray()
+    for pid, uid_int, pname, pcohort in sq.execute(
+        "SELECT id, uid_int, name, cohort FROM persons ORDER BY id"
     ).fetchall():
         person_uid_ints.append(int(uid_int))
         person_name_ids.append(name_map[pname] if pid in named_person_ids else 0)
-        person_region_ids.append(region_map[preg] if preg and preg in region_map else 0)
-        person_primary_school_ids.append(int(psid) if psid is not None else 0)
-        person_cohorts.append(int(pcohort) if pcohort is not None else 0)
-        person_min_years.append(int(pmin) if pmin is not None else 0)
-        person_max_years.append(int(pmax) if pmax is not None else 0)
-        person_record_counts.append(int(pcnt))
+        if pcohort is None:
+            person_cohort_offsets.append(0)
+        else:
+            off = int(pcohort) - 1900
+            person_cohort_offsets.append(max(1, min(255, off)))
 
     rankings_payload = compute_rankings(sq)
 
@@ -297,7 +344,7 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
             "sourceFileMirrors": sfm_rows,
             "catalogErrors": ce_rows,
             "schoolsMeta": schools_meta,
-            "schoolEntities": school_entities,
+            "schoolRegionOverrides": school_region_overrides,
             "rankings": rankings_payload,
             "scoringRules": {
                 "refYear": REF_YEAR,
@@ -334,18 +381,11 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
     if person_uid_ints:
         dict_payload.extend(struct.pack(f"<{len(person_uid_ints)}I", *person_uid_ints))
 
-    # ODB v3: person_id -> name_id lookup + compact persons columns for SQL parity
+    # ODB v4: person_name_ids + 1-byte cohort offsets (cohort - 1900) + school_dict_to_entity_id
+    # (other persons columns are derived losslessly from records in sqlWorker.ts)
     dict_payload.extend(_pack_byte_planes(person_name_ids, name_width))
-    for encoded in (
-        _delta_zigzag_uvarint_encode(person_region_ids),
-        _delta_zigzag_uvarint_encode(person_primary_school_ids),
-        _delta_zigzag_uvarint_encode(person_cohorts),
-        _delta_zigzag_uvarint_encode(person_min_years),
-        _delta_zigzag_uvarint_encode(person_max_years),
-        _delta_zigzag_uvarint_encode(person_record_counts),
-    ):
-        dict_payload.extend(struct.pack("<I", len(encoded)))
-        dict_payload.extend(encoded)
+    dict_payload.extend(person_cohort_offsets)
+    dict_payload.extend(_pack_byte_planes(school_dict_to_entity_id, school_entity_width))
 
     dicts_file = bin_dir / "dicts.odb.gz"
     dicts_bytes = _write_odb_gz(dicts_file, bytes(dict_payload))
@@ -468,8 +508,8 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
         part.extend(pc_idx_enc)
         part.extend(pc_str_enc)
 
-        # ODB v2: entity foreign keys (school_entity_id, person_entity_id)
-        part.extend(_pack_byte_planes(school_entity_ids, school_entity_width))
+        # ODB v4: school_entity_ids omitted (derived losslessly from (school_id, region_id));
+        # only person_entity_ids is stored per record
         part.extend(_pack_byte_planes(person_entity_ids, person_entity_width))
 
         out_file = bin_dir / f"records_{subject}.odb.gz"

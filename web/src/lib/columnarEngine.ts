@@ -435,14 +435,11 @@ export interface DictsAndDims {
   personEntityUids: Uint32Array;
   schoolUidToEntityId: Map<string, number>;
   personUidToEntityId: Map<string, number>;
-  /** ODB v3: 1-based person columns, resolved schools, rankings & scoring rules */
+  /** ODB v3/v4: 1-based person columns, school lookup, resolved schools, rankings & scoring rules */
   personNameIds: Uint32Array;
-  personRegionIds: Uint16Array;
-  personPrimarySchoolIds: Uint32Array;
   personCohorts: Uint16Array;
-  personMinYears: Uint16Array;
-  personMaxYears: Uint16Array;
-  personRecordCounts: Uint16Array;
+  schoolDictToEntityId: Uint16Array | Uint32Array;
+  schoolRegionOverrideMap: Map<number, number>;
   schoolEntities: SchoolTuple[];
   rankings: RankingsData | null;
   scoringRules: ScoringRulesConfig | null;
@@ -497,6 +494,7 @@ function parseDictsPayload(buf: Uint8Array): DictsAndDims {
     sourceFileMirrors?: [number, number][];
     catalogErrors?: [number, string, string, string][];
     schoolsMeta?: unknown[][];
+    schoolRegionOverrides?: [number, number, number][];
     schoolEntities?: SchoolTuple[];
     rankings?: RankingsData | null;
     scoringRules?: ScoringRulesConfig | null;
@@ -591,14 +589,14 @@ function parseDictsPayload(buf: Uint8Array): DictsAndDims {
   let schoolEntityUids = new Uint32Array(1);
   let personEntityUids = new Uint32Array(1);
   let personNameIds = new Uint32Array(1);
-  let personRegionIds = new Uint16Array(1);
-  let personPrimarySchoolIds = new Uint32Array(1);
   let personCohorts = new Uint16Array(1);
-  let personMinYears = new Uint16Array(1);
-  let personMaxYears = new Uint16Array(1);
-  let personRecordCounts = new Uint16Array(1);
+  let schoolDictToEntityId: Uint16Array | Uint32Array = new Uint16Array(1);
   const schoolUidToEntityId = new Map<string, number>();
   const personUidToEntityId = new Map<string, number>();
+  const schoolRegionOverrideMap = new Map<number, number>();
+  for (const [sDictId, rDictId, sid] of dimsObj.schoolRegionOverrides ?? []) {
+    schoolRegionOverrideMap.set(sDictId * 65536 + rDictId, sid);
+  }
 
   if (version >= 2 && pos + 8 <= buf.byteLength) {
     const sCount = readU32(buf, pos);
@@ -623,52 +621,83 @@ function parseDictsPayload(buf: Uint8Array): DictsAndDims {
         personUidToEntityId.set(formatEntityUid("p", personEntityUids[i]), i);
       }
     }
-    if (version >= 3 && pCount > 0 && pos < buf.byteLength) {
+    if (version >= 4 && pCount > 0 && pos < buf.byteLength) {
       const pnDec = decodeBytePlanesU32(buf, pos, pCount);
       personNameIds = new Uint32Array(pCount + 1);
       personNameIds.set(pnDec.arr, 1);
       pos = pnDec.nextPos;
 
-      const readPersonU16 = (): Uint16Array => {
-        const len = readU32(buf, pos);
-        pos += 4;
-        const tmp = new Uint16Array(pCount);
-        decodeDeltaZigzagUvarint(buf, pos, len, pCount, tmp);
-        pos += len;
-        const out = new Uint16Array(pCount + 1);
-        out.set(tmp, 1);
-        return out;
-      };
-      const readPersonU32 = (): Uint32Array => {
-        const len = readU32(buf, pos);
-        pos += 4;
-        const tmp = new Uint32Array(pCount);
-        decodeDeltaZigzagUvarint(buf, pos, len, pCount, tmp);
-        pos += len;
-        const out = new Uint32Array(pCount + 1);
-        out.set(tmp, 1);
-        return out;
-      };
-      if (pos + 4 <= buf.byteLength) {
-        personRegionIds = readPersonU16();
-        personPrimarySchoolIds = readPersonU32();
-        personCohorts = readPersonU16();
-        personMinYears = readPersonU16();
-        personMaxYears = readPersonU16();
-        personRecordCounts = readPersonU16();
+      personCohorts = new Uint16Array(pCount + 1);
+      for (let i = 0; i < pCount; i++) {
+        const off = buf[pos + i];
+        personCohorts[i + 1] = off > 0 ? 1900 + off : 0;
       }
+      pos += pCount;
+
+      const sDictCount = schoolsRes.values.length - 1;
+      if (sDictCount > 0 && pos < buf.byteLength) {
+        const sdDec = decodeBytePlanesU16(buf, pos, sDictCount);
+        const out =
+          sdDec.arr instanceof Uint32Array
+            ? new Uint32Array(sDictCount + 1)
+            : new Uint16Array(sDictCount + 1);
+        out.set(sdDec.arr, 1);
+        schoolDictToEntityId = out;
+        pos = sdDec.nextPos;
+      }
+    } else if (version === 3 && pCount > 0 && pos < buf.byteLength) {
+      const pnDec = decodeBytePlanesU32(buf, pos, pCount);
+      personNameIds = new Uint32Array(pCount + 1);
+      personNameIds.set(pnDec.arr, 1);
+      pos = pnDec.nextPos;
     }
   }
 
-  const schoolsMeta: RawSchoolMetaRow[] = (dimsObj.schoolsMeta ?? []).map((r) => ({
-    id: r[0] as number,
-    uid: r[1] as string,
-    canonical_name: r[2] as string,
-    norm_name: r[3] as string,
-    region: (r[4] as string | null) ?? null,
-    aliases_json: r[5] as string,
-    record_count: r[6] as number,
-  }));
+  const schoolsMeta: RawSchoolMetaRow[] = (dimsObj.schoolsMeta ?? []).map((r, idx) => {
+    if (version >= 4) {
+      const id = idx + 1;
+      const canonRef = r[0] as number | string;
+      const canonical_name =
+        typeof canonRef === "number" ? schoolsRes.values[canonRef] ?? "" : canonRef;
+      const norm_name = r[1] as string;
+      const regRef = r[2] as number | string;
+      const region =
+        typeof regRef === "number"
+          ? regRef > 0
+            ? regions[regRef] ?? null
+            : null
+          : regRef;
+      const record_count = r[3] as number;
+      const aliasRefs = (r[4] as (number | string)[]) ?? [];
+      const aliases = aliasRefs.map((a) =>
+        typeof a === "number" ? schoolsRes.values[a] ?? "" : a
+      );
+      return {
+        id,
+        uid: formatEntityUid("s", schoolEntityUids[id] ?? 0),
+        canonical_name,
+        norm_name,
+        region,
+        aliases_json: JSON.stringify(aliases),
+        record_count,
+      };
+    }
+    return {
+      id: r[0] as number,
+      uid: r[1] as string,
+      canonical_name: r[2] as string,
+      norm_name: r[3] as string,
+      region: (r[4] as string | null) ?? null,
+      aliases_json: r[5] as string,
+      record_count: r[6] as number,
+    };
+  });
+
+  const schoolEntities: SchoolTuple[] =
+    dimsObj.schoolEntities ??
+    schoolsMeta
+      .map((s): SchoolTuple => [s.canonical_name, s.record_count, s.region ?? ""])
+      .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
 
   return {
     notices,
@@ -691,13 +720,10 @@ function parseDictsPayload(buf: Uint8Array): DictsAndDims {
     schoolUidToEntityId,
     personUidToEntityId,
     personNameIds,
-    personRegionIds,
-    personPrimarySchoolIds,
     personCohorts,
-    personMinYears,
-    personMaxYears,
-    personRecordCounts,
-    schoolEntities: dimsObj.schoolEntities ?? [],
+    schoolDictToEntityId,
+    schoolRegionOverrideMap,
+    schoolEntities,
     rankings: dimsObj.rankings ?? null,
     scoringRules: dimsObj.scoringRules ?? null,
   };
@@ -832,10 +858,14 @@ function parseRecordsPayload(
     pos += pcIdxLen + pcStrLen;
   }
 
-  // ODB v2+: entity foreign keys (school_entity_id, person_entity_id)
+  // ODB v2/v3/v4: entity foreign keys (v4 derives schoolEntityId from (schoolId, regionId))
   let schoolEntityId: Uint16Array | Uint32Array = new Uint16Array(n);
   let personEntityId = new Uint32Array(n);
-  if (version >= 2 && pos < buf.byteLength) {
+  if (version >= 4 && pos < buf.byteLength) {
+    const peDec = decodeBytePlanesU32(buf, pos, n);
+    personEntityId = peDec.arr;
+    pos = peDec.nextPos;
+  } else if (version >= 2 && pos < buf.byteLength) {
     const seDec = decodeBytePlanesU16(buf, pos, n);
     schoolEntityId = seDec.arr;
     pos = seDec.nextPos;
@@ -1402,14 +1432,44 @@ class ColumnarEngine {
       })
     );
 
-    // ODB v3: hydrate partition.nameId from dicts.personNameIds[personEntityId[i]]
-    if (this.dicts && this.dicts.personNameIds.length > 1) {
+    // ODB v3/v4: hydrate partition.nameId and partition.schoolEntityId from dicts
+    if (this.dicts) {
       const pNameIds = this.dicts.personNameIds;
+      const sDictToEnt = this.dicts.schoolDictToEntityId;
+      const sOverrides = this.dicts.schoolRegionOverrideMap;
+      const hydrateNames = pNameIds.length > 1;
+      const hydrateSchools = sDictToEnt.length > 1;
+      const needU32Schools = this.dicts.schoolEntityUids.length > 0x10000;
       for (const p of this.partitions.values()) {
-        const peIds = p.personEntityId;
-        const nIds = p.nameId;
-        for (let i = 0; i < p.count; i++) {
-          nIds[i] = pNameIds[peIds[i]];
+        if (hydrateNames) {
+          const peIds = p.personEntityId;
+          const nIds = p.nameId;
+          for (let i = 0; i < p.count; i++) {
+            nIds[i] = pNameIds[peIds[i]];
+          }
+        }
+        if (hydrateSchools) {
+          if (needU32Schools && p.schoolEntityId instanceof Uint16Array) {
+            p.schoolEntityId = new Uint32Array(p.count);
+          }
+          const sIds = p.schoolId;
+          const rIds = p.regionId;
+          const seIds = p.schoolEntityId;
+          if (sOverrides.size > 0) {
+            for (let i = 0; i < p.count; i++) {
+              const sd = sIds[i];
+              if (sd === 0) {
+                seIds[i] = 0;
+              } else {
+                const ov = sOverrides.get(sd * 65536 + rIds[i]);
+                seIds[i] = ov !== undefined ? ov : sDictToEnt[sd];
+              }
+            }
+          } else {
+            for (let i = 0; i < p.count; i++) {
+              seIds[i] = sDictToEnt[sIds[i]];
+            }
+          }
         }
       }
     }

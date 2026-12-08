@@ -38,12 +38,7 @@ export interface SqlWorkerInitPayload {
   schoolEntityUids: Uint32Array;
   personEntityUids: Uint32Array;
   personNameIds: Uint32Array;
-  personRegionIds: Uint16Array;
-  personPrimarySchoolIds: Uint32Array;
   personCohorts: Uint16Array;
-  personMinYears: Uint16Array;
-  personMaxYears: Uint16Array;
-  personRecordCounts: Uint16Array;
   regions: string[];
   grades: string[];
   results: string[];
@@ -285,20 +280,43 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
     stmt.free();
   }
 
-  // Insert persons
+  // Insert persons (derive min_year, max_year, record_count, region, primary_school_id from partitions)
   {
     const pCount = Math.max(0, payload.personEntityUids.length - 1);
+    const pMinY = new Uint16Array(pCount + 1);
+    const pMaxY = new Uint16Array(pCount + 1);
+    const pCnt = new Uint16Array(pCount + 1);
+    const pRegion = new Uint16Array(pCount + 1);
+    const pSchool = new Uint32Array(pCount + 1);
+    for (const part of payload.partitions) {
+      for (let i = 0; i < part.count; i++) {
+        const pid = part.personEntityId[i];
+        if (pid === 0 || pid > pCount) continue;
+        pCnt[pid]++;
+        const y = payload.notices[part.noticeIdx[i]]?.year ?? 0;
+        if (y > 0) {
+          if (pMinY[pid] === 0 || y < pMinY[pid]) pMinY[pid] = y;
+          if (y > pMaxY[pid]) pMaxY[pid] = y;
+        }
+        if (pRegion[pid] === 0 && part.regionId[i] > 0) {
+          pRegion[pid] = part.regionId[i];
+        }
+        if (pSchool[pid] === 0 && part.schoolEntityId[i] > 0) {
+          pSchool[pid] = part.schoolEntityId[i];
+        }
+      }
+    }
     const stmt = db.prepare("INSERT INTO persons VALUES (?,?,?,?,?,?,?,?,?,?)");
     for (let pid = 1; pid <= pCount; pid++) {
       const uidInt = payload.personEntityUids[pid];
       const uid = `p_${(uidInt >>> 0).toString(16).padStart(8, "0")}`;
       const nId = payload.personNameIds[pid] ?? 0;
-      const rId = payload.personRegionIds[pid] ?? 0;
-      const psId = payload.personPrimarySchoolIds[pid] ?? 0;
+      const rId = pRegion[pid];
+      const psId = pSchool[pid];
       const cohort = payload.personCohorts[pid] ?? 0;
-      const minY = payload.personMinYears[pid] ?? 0;
-      const maxY = payload.personMaxYears[pid] ?? 0;
-      const cnt = payload.personRecordCounts[pid] ?? 0;
+      const minY = pMinY[pid];
+      const maxY = pMaxY[pid];
+      const cnt = pCnt[pid];
       stmt.run([
         pid,
         uid,
