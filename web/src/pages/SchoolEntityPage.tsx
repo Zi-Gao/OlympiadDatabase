@@ -115,16 +115,65 @@ export function SchoolEntityPage({
     [school, resolvedRegion, schools]
   );
 
+  // Resolve authoritative school_uid from prop, rankings, or exact school lookup in columnar engine
+  const authoritativeSchoolUid = useMemo(() => {
+    if (schoolUid) return schoolUid;
+    if (rankingEntry?.schoolUid) return rankingEntry.schoolUid;
+    if (engineStatus.phase === "ready" && school) {
+      const sample = columnarEngine.getSchoolRecords([school], 1);
+      if (sample.length > 0 && sample[0].school_uid) {
+        return sample[0].school_uid;
+      }
+    }
+    return undefined;
+  }, [schoolUid, rankingEntry?.schoolUid, engineStatus.phase, school]);
+
+  // Fetch records from columnar engine:
+  // When includeAliases is on, prefer authoritative school_uid (resolved by backend SQLite)
+  // so cross-city branches are never merged by frontend heuristics.
+  const records = useMemo(() => {
+    if (engineStatus.phase !== "ready") return [];
+    if (includeAliases && authoritativeSchoolUid) {
+      const byUid = columnarEngine.getSchoolRecordsByUid(authoritativeSchoolUid, 20000);
+      if (byUid.length > 0) return byUid;
+    }
+    if (!includeAliases) {
+      return columnarEngine.getSchoolRecords([school], 20000);
+    }
+    const fallbackNames = new Set<string>([school]);
+    if (rankingEntry) {
+      for (const a of rankingEntry.aliases) fallbackNames.add(a);
+    }
+    for (const r of relatedSchools) {
+      if (r.kind === "alias") fallbackNames.add(r.school);
+    }
+    return columnarEngine.getSchoolRecords(Array.from(fallbackNames), 20000);
+  }, [engineStatus.phase, includeAliases, authoritativeSchoolUid, school, rankingEntry, relatedSchools]);
+
+  // Derive actual merged alias names from authoritative UID records (or rankingEntry)
   const aliasNames = useMemo(() => {
+    const counts = new Map<string, number>();
+    if (includeAliases && authoritativeSchoolUid && records.length > 0) {
+      for (const r of records) {
+        if (r.school) counts.set(r.school, (counts.get(r.school) ?? 0) + 1);
+      }
+      if (counts.size > 0) {
+        return Array.from(counts.entries())
+          .sort((a, b) => b[1] - a[1])
+          .map(([name]) => name);
+      }
+    }
     const set = new Set<string>([school]);
     if (rankingEntry) {
       for (const a of rankingEntry.aliases) set.add(a);
     }
-    for (const r of relatedSchools) {
-      if (r.kind === "alias") set.add(r.school);
+    if (!authoritativeSchoolUid) {
+      for (const r of relatedSchools) {
+        if (r.kind === "alias") set.add(r.school);
+      }
     }
     return Array.from(set);
-  }, [school, rankingEntry, relatedSchools]);
+  }, [includeAliases, authoritativeSchoolUid, records, school, rankingEntry, relatedSchools]);
 
   const activeSchoolNames = useMemo(
     () => (includeAliases ? aliasNames : [school]),
@@ -145,18 +194,8 @@ export function SchoolEntityPage({
     };
   }, [school, resolvedRegion, engineStatus.phase]);
 
-  // Fetch records from columnar engine (prefer exact schoolUid when includeAliases is on)
-  const records = useMemo(() => {
-    if (engineStatus.phase !== "ready") return [];
-    if (schoolUid && includeAliases) {
-      const byUid = columnarEngine.getSchoolRecordsByUid(schoolUid, 20000);
-      if (byUid.length > 0) return byUid;
-    }
-    return columnarEngine.getSchoolRecords(activeSchoolNames, 20000);
-  }, [engineStatus.phase, schoolUid, includeAliases, activeSchoolNames]);
-
   const resolvedSchoolUid =
-    schoolUid || rankingEntry?.schoolUid || records.find((r) => r.school_uid)?.school_uid || undefined;
+    authoritativeSchoolUid || records.find((r) => r.school_uid)?.school_uid || undefined;
 
   // Compute full school profile live from records
   const profile = useMemo(() => {
