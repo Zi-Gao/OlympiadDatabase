@@ -373,6 +373,7 @@ def build_database(root, destination=None):
                 overrides_path = root / "sources" / "entity_overrides.json"
                 resolve_entities(db, overrides_path if overrides_path.is_file() else None)
             db.executescript(INDEXES)
+            db.execute("VACUUM")
             if db.execute("PRAGMA foreign_key_check").fetchone():
                 raise ValueError("database contains a broken source or announcement link")
             if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
