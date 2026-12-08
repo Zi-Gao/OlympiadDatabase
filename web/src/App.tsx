@@ -127,13 +127,17 @@ export default function App() {
       setManifest(m);
       columnarEngine.markManifestLoaded(m);
 
-      // Load ultra-compact columnar binary partitions in parallel with schools autocomplete
-      columnarEngine.init(m).catch(() => {});
-
-      const sResp = await fetch(
-        `${base}data/meta/schools.json?v=${encodeURIComponent(m.version)}`
-      );
-      if (!cancelled && sResp.ok) setSchools(await sResp.json());
+      // Load ultra-compact columnar binary partitions (dicts.odb.gz includes schools, notices & rankings)
+      try {
+        await columnarEngine.init(m);
+        if (!cancelled) {
+          setSchools(columnarEngine.getSchools());
+          setNotices(columnarEngine.getNotices());
+          setRankings(columnarEngine.getRankings());
+        }
+      } catch {
+        // Error state is already reported via engineStatus
+      }
     }
     boot().catch((err) => {
       console.error("Failed to load metadata:", err);
@@ -142,32 +146,6 @@ export default function App() {
       cancelled = true;
     };
   }, [bootNonce]);
-
-  // Lazy-load notices.json & rankings.json when needed (rankings also useful on entity pages)
-  useEffect(() => {
-    if (!manifest) return;
-    let cancelled = false;
-    const base = import.meta.env.BASE_URL;
-    if (activeTab === "notices" && notices.length === 0) {
-      fetch(`${base}data/meta/notices.json?v=${encodeURIComponent(manifest.version)}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data) => {
-          if (!cancelled && data) setNotices(data);
-        })
-        .catch(() => {});
-    }
-    if ((activeTab === "rankings" || entityTarget !== null) && !rankings) {
-      fetch(`${base}data/meta/rankings.json?v=${encodeURIComponent(manifest.version)}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data) => {
-          if (!cancelled && data) setRankings(data);
-        })
-        .catch(() => {});
-    }
-    return () => {
-      cancelled = true;
-    };
-  }, [activeTab, entityTarget, manifest, notices.length, rankings]);
 
   const handleRetryBoot = useCallback(() => {
     sqlEngine.reset();

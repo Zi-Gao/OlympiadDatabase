@@ -4,6 +4,7 @@ import type {
   RawNoticeIssueRow,
   RawNoticeRow,
   RawNoticeSourceRow,
+  RawSchoolMetaRow,
   RawSourceFileRow,
 } from "./columnarEngine";
 
@@ -19,6 +20,8 @@ export interface SerializedPartition {
   provinceAwardId: Uint8Array;
   schoolId: Uint16Array | Uint32Array;
   nameId: Uint32Array;
+  schoolEntityId: Uint16Array | Uint32Array;
+  personEntityId: Uint32Array;
   score: Float32Array;
   rank: Uint16Array;
   participantCodeEntries: [number, string][];
@@ -29,6 +32,18 @@ export interface SqlWorkerInitPayload {
   sourceFiles: RawSourceFileRow[];
   noticeSources: RawNoticeSourceRow[];
   noticeIssues: RawNoticeIssueRow[];
+  sourceFileMirrors: [number, number][];
+  catalogErrors: [number, string, string, string][];
+  schoolsMeta: RawSchoolMetaRow[];
+  schoolEntityUids: Uint32Array;
+  personEntityUids: Uint32Array;
+  personNameIds: Uint32Array;
+  personRegionIds: Uint16Array;
+  personPrimarySchoolIds: Uint32Array;
+  personCohorts: Uint16Array;
+  personMinYears: Uint16Array;
+  personMaxYears: Uint16Array;
+  personRecordCounts: Uint16Array;
   regions: string[];
   grades: string[];
   results: string[];
@@ -116,6 +131,39 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
       category TEXT,
       reason TEXT
     );
+    CREATE TABLE source_file_mirrors (
+      source_file_id INTEGER NOT NULL,
+      mirror_file_id INTEGER NOT NULL,
+      PRIMARY KEY (source_file_id, mirror_file_id)
+    );
+    CREATE TABLE catalog_errors (
+      id INTEGER PRIMARY KEY,
+      subject TEXT NOT NULL,
+      source TEXT NOT NULL,
+      reason TEXT NOT NULL
+    );
+    CREATE TABLE schools (
+      id INTEGER PRIMARY KEY,
+      uid TEXT NOT NULL,
+      uid_int INTEGER NOT NULL,
+      canonical_name TEXT NOT NULL,
+      norm_name TEXT NOT NULL,
+      region TEXT,
+      aliases_json TEXT NOT NULL,
+      record_count INTEGER NOT NULL
+    );
+    CREATE TABLE persons (
+      id INTEGER PRIMARY KEY,
+      uid TEXT NOT NULL,
+      uid_int INTEGER NOT NULL,
+      name TEXT NOT NULL,
+      region TEXT,
+      primary_school_id INTEGER,
+      cohort INTEGER,
+      min_year INTEGER,
+      max_year INTEGER,
+      record_count INTEGER NOT NULL
+    );
     CREATE TABLE _d_region (id INTEGER PRIMARY KEY, v TEXT NOT NULL);
     CREATE TABLE _d_grade (id INTEGER PRIMARY KEY, v TEXT NOT NULL);
     CREATE TABLE _d_result (id INTEGER PRIMARY KEY, v TEXT NOT NULL);
@@ -129,14 +177,16 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
       source_file_id INTEGER NOT NULL,
       name_id INTEGER,
       region_id INTEGER,
-      school_id INTEGER,
+      school_dict_id INTEGER,
       grade_id INTEGER,
       result_id INTEGER,
       award_level INTEGER,
       score REAL,
       rank INTEGER,
       province_award_id INTEGER,
-      participant_code TEXT
+      participant_code TEXT,
+      school_id INTEGER,
+      person_id INTEGER
     );
   `);
 
@@ -199,6 +249,72 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
     stmt.free();
   }
 
+  // Insert source_file_mirrors
+  {
+    const stmt = db.prepare("INSERT INTO source_file_mirrors VALUES (?,?)");
+    for (const [sfId, mId] of payload.sourceFileMirrors) {
+      stmt.run([sfId, mId]);
+    }
+    stmt.free();
+  }
+
+  // Insert catalog_errors
+  {
+    const stmt = db.prepare("INSERT INTO catalog_errors VALUES (?,?,?,?)");
+    for (const [id, subj, src, reason] of payload.catalogErrors) {
+      stmt.run([id, subj, src, reason]);
+    }
+    stmt.free();
+  }
+
+  // Insert schools
+  {
+    const stmt = db.prepare("INSERT INTO schools VALUES (?,?,?,?,?,?,?,?)");
+    for (const s of payload.schoolsMeta) {
+      stmt.run([
+        s.id,
+        s.uid,
+        payload.schoolEntityUids[s.id] ?? 0,
+        s.canonical_name,
+        s.norm_name,
+        s.region,
+        s.aliases_json,
+        s.record_count,
+      ]);
+    }
+    stmt.free();
+  }
+
+  // Insert persons
+  {
+    const pCount = Math.max(0, payload.personEntityUids.length - 1);
+    const stmt = db.prepare("INSERT INTO persons VALUES (?,?,?,?,?,?,?,?,?,?)");
+    for (let pid = 1; pid <= pCount; pid++) {
+      const uidInt = payload.personEntityUids[pid];
+      const uid = `p_${(uidInt >>> 0).toString(16).padStart(8, "0")}`;
+      const nId = payload.personNameIds[pid] ?? 0;
+      const rId = payload.personRegionIds[pid] ?? 0;
+      const psId = payload.personPrimarySchoolIds[pid] ?? 0;
+      const cohort = payload.personCohorts[pid] ?? 0;
+      const minY = payload.personMinYears[pid] ?? 0;
+      const maxY = payload.personMaxYears[pid] ?? 0;
+      const cnt = payload.personRecordCounts[pid] ?? 0;
+      stmt.run([
+        pid,
+        uid,
+        uidInt,
+        nId > 0 ? payload.names[nId] : "",
+        rId > 0 ? payload.regions[rId] : null,
+        psId > 0 ? psId : null,
+        cohort > 0 ? cohort : null,
+        minY > 0 ? minY : null,
+        maxY > 0 ? maxY : null,
+        cnt,
+      ]);
+    }
+    stmt.free();
+  }
+
   // Insert dictionaries
   postProgress("正在写入字符串词典…", 32);
   const insertDict = (table: string, arr: string[]) => {
@@ -220,7 +336,7 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
   let inserted = 0;
   const noticeIds = payload.notices.map((n) => n.id);
   const recStmt = db.prepare(
-    "INSERT INTO _records VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+    "INSERT INTO _records VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
   );
 
   for (const p of payload.partitions) {
@@ -255,6 +371,8 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
         rk > 0 ? rk : null,
         pa > 0 ? pa : null,
         pcMap.get(i) ?? null,
+        p.schoolEntityId[i] > 0 ? p.schoolEntityId[i] : null,
+        p.personEntityId[i] > 0 ? p.personEntityId[i] : null,
       ]);
 
       inserted++;
@@ -274,7 +392,11 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
   db.run(`
     CREATE INDEX idx_rec_notice ON _records(notice_id);
     CREATE INDEX idx_rec_name ON _records(name_id);
-    CREATE INDEX idx_rec_school ON _records(school_id);
+    CREATE INDEX idx_rec_school ON _records(school_dict_id);
+    CREATE INDEX idx_rec_school_entity ON _records(school_id);
+    CREATE INDEX idx_rec_person_entity ON _records(person_id);
+    CREATE INDEX idx_persons_name ON persons(name);
+    CREATE INDEX idx_schools_norm ON schools(norm_name);
     CREATE VIEW records AS
       SELECT
         r.notice_id,
@@ -290,11 +412,13 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
         r.score,
         r.rank,
         dpa.v AS province_award,
-        r.participant_code
+        r.participant_code,
+        r.school_id,
+        r.person_id
       FROM _records AS r
       LEFT JOIN _d_name AS dn ON dn.id = r.name_id
       LEFT JOIN _d_region AS dr ON dr.id = r.region_id
-      LEFT JOIN _d_school AS ds ON ds.id = r.school_id
+      LEFT JOIN _d_school AS ds ON ds.id = r.school_dict_id
       LEFT JOIN _d_grade AS dg ON dg.id = r.grade_id
       LEFT JOIN _d_result AS dres ON dres.id = r.result_id
       LEFT JOIN _d_province_award AS dpa ON dpa.id = r.province_award_id;
@@ -314,6 +438,10 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
         r.rank,
         r.province_award,
         r.participant_code,
+        r.school_id,
+        r.person_id,
+        sc.uid AS school_uid,
+        pe.uid AS person_uid,
         n.subject,
         n.series,
         n.year,
@@ -330,6 +458,8 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
         f.processing_method,
         f.processing_note
       FROM records AS r
+      LEFT JOIN schools AS sc ON sc.id = r.school_id
+      LEFT JOIN persons AS pe ON pe.id = r.person_id
       JOIN notices AS n ON n.id = r.notice_id
       JOIN notice_sources AS s ON s.notice_id = r.notice_id AND s.source_index = r.source_index
       JOIN source_files AS f ON f.id = r.source_file_id;
