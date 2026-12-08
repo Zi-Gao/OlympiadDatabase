@@ -13,32 +13,115 @@ const PROVINCE_PREFIXES = [
   "陕西", "甘肃", "青海", "香港", "澳门",
 ];
 
+const PROVINCE_SHORT = [
+  "黑龙江", "内蒙古", "新疆", "广西", "宁夏", "西藏",
+  "北京", "天津", "上海", "重庆", "河北", "山西", "辽宁", "吉林", "江苏", "浙江", "安徽",
+  "福建", "江西", "山东", "河南", "湖北", "湖南", "广东", "海南", "四川", "贵州", "云南",
+  "陕西", "甘肃", "青海", "台湾", "香港", "澳门",
+];
+
+const MAJOR_PLACES = [
+  ...PROVINCE_SHORT,
+  "石家庄", "唐山", "秦皇岛", "邯郸", "邢台", "保定", "张家口", "承德", "沧州", "廊坊", "衡水",
+  "太原", "大同", "阳泉", "长治", "晋城", "朔州", "晋中", "运城", "忻州", "临汾", "吕梁",
+  "呼和浩特", "包头", "赤峰", "鄂尔多斯", "通辽", "呼伦贝尔",
+  "沈阳", "大连", "鞍山", "抚顺", "本溪", "丹东", "锦州", "营口", "阜新", "辽阳", "盘锦", "铁岭", "朝阳", "葫芦岛",
+  "长春", "吉林", "四平", "辽源", "通化", "白山", "松原", "白城", "延边",
+  "哈尔滨", "齐齐哈尔", "鸡西", "鹤岗", "双鸭山", "大庆", "伊春", "佳木斯", "牡丹江", "黑河", "绥化",
+  "南京", "无锡", "徐州", "常州", "苏州", "南通", "连云港", "淮安", "盐城", "扬州", "镇江", "泰州", "宿迁",
+  "杭州", "宁波", "温州", "嘉兴", "湖州", "绍兴", "金华", "衢州", "舟山", "台州", "丽水",
+  "合肥", "芜湖", "蚌埠", "淮南", "马鞍山", "淮北", "铜陵", "安庆", "黄山", "滁州", "阜阳", "宿州", "六安", "亳州", "池州", "宣城",
+  "福州", "厦门", "莆田", "三明", "泉州", "漳州", "南平", "龙岩", "宁德",
+  "南昌", "景德镇", "萍乡", "九江", "新余", "鹰潭", "赣州", "吉安", "宜春", "抚州", "上饶",
+  "济南", "青岛", "淄博", "枣庄", "东营", "烟台", "潍坊", "济宁", "泰安", "威海", "日照", "临沂", "德州", "聊城", "滨州", "菏泽",
+  "郑州", "开封", "洛阳", "平顶山", "安阳", "鹤壁", "新乡", "焦作", "濮阳", "许昌", "漯河", "三门峡", "南阳", "商丘", "信阳", "周口", "驻马店", "济源",
+  "武汉", "黄石", "十堰", "宜昌", "襄阳", "鄂州", "荆门", "孝感", "荆州", "黄冈", "咸宁", "随州", "恩施", "仙桃", "潜江", "天门",
+  "长沙", "株洲", "湘潭", "衡阳", "邵阳", "岳阳", "常德", "张家界", "益阳", "郴州", "永州", "怀化", "娄底", "湘西",
+  "广州", "韶关", "深圳", "珠海", "汕头", "佛山", "江门", "湛江", "茂名", "肇庆", "惠州", "梅州", "汕尾", "河源", "阳江", "清远", "东莞", "中山", "潮州", "揭阳", "云浮",
+  "南宁", "柳州", "桂林", "梧州", "北海", "防城港", "钦州", "贵港", "玉林", "百色", "贺州", "河池", "来宾", "崇左",
+  "海口", "三亚", "三沙", "儋州",
+  "成都", "自贡", "攀枝花", "泸州", "德阳", "绵阳", "广元", "遂宁", "内江", "乐山", "南充", "眉山", "宜宾", "广安", "达州", "雅安", "巴中", "资阳",
+  "贵阳", "六盘水", "遵义", "安顺", "毕节", "铜仁",
+  "昆明", "曲靖", "玉溪", "保山", "昭通", "丽江", "普洱", "临沧", "大理",
+  "拉萨", "日喀则", "昌都", "林芝",
+  "西安", "铜川", "宝鸡", "咸阳", "渭南", "延安", "汉中", "榆林", "安康", "商洛",
+  "兰州", "嘉峪关", "金昌", "白银", "天水", "武威", "张掖", "平凉", "酒泉", "庆阳", "定西", "陇南",
+  "西宁", "海东",
+  "银川", "石嘴山", "吴忠", "固原", "中卫",
+  "乌鲁木齐", "克拉玛依", "吐鲁番", "哈密", "昌吉", "喀什", "伊犁", "库尔勒", "石河子",
+].sort((a, b) => b.length - a.length);
+
 const BRANCH_KEYWORDS = [
-  "分校", "校区", "实验学校", "外国语学校", "附属学校", "教育集团", "书院",
+  "分校", "校区", "附属小学", "附小", "实验学校", "外国语学校", "附属学校", "教育集团", "书院",
   "国际部", "国际学校", "朝阳", "通州", "翠微", "航天城", "三亚", "白马湖", "钱江", "树兰", "台州",
 ];
 
+const TRAILING_GRADE_RE =
+  /\s+(?:高[一二三123]|初[一二三123]|[七八九十12][012]?年级|高\d{2,4}级?|初\d{2,4}级?)$/;
+
+const NOISE_PAREN_RE =
+  /\((?:高[一二三123]|初[一二三123]|[七八九十12][012]?年级|高\d{2,4}级?|初\d{2,4}级?|高中部?|初中部?|小学部?|少年部?|国际部?|竞赛部?|本部|校本部|总校|集团|教育集团|公办|民办|简称[:：][^)]*)\)/g;
+
+const SCHOOL_LTD_RE = /(中学|中学校|学校|书院)(?:有限|有限责任)公司$/;
+
 const GENERIC_SCHOOL_RE =
-  /^(第?[一二三四五六七八九十百0-9]+(中|中学|中学校|高级中学|完全中学|初级中学|实验中学|外国语学校)|实验中学|实验高级中学|高级中学|外国语学校|外国语中学|示范性高中|中学|附属中学|附中|师范大学附属中学|师范大学附中|师范大学第一附属中学|师范大学第二附属中学|大学附属中学|大学附中|师大附中)$/;
+  /^(?:第?[一二三四五六七八九十百0-9]+(?:中|中学|中学校|高中|高级中学|高级中学校|完全中学|初级中学|实验中学|外国语学校)|实验中学|实验中学校|实验学校|实验高级中学|实验初级中学|实验外国语学校|外国语实验学校|高级中学|初级中学|完全中学|外国语学校|外国语中学|外国语高级中学|示范性高中|中学|中学校|一高中|二高中|三高中|民族中学|民族高级中学|华侨中学|城关中学|职业中学|田家炳中学|田家炳实验中学|附属中学|附中|师范大学附属中学|师范大学附中|师范大学第一附属中学|师范大学第二附属中学|大学附属中学|大学附中|师大附中|个人报名|社会报名|外省市|其他)(?:分校|校区|[东西南北中]校区?|[东西南北]校|初中部|高中部|新校区|老校区|国际部)?$/;
+
+function startsWithOtherProvince(rem: string, stem: string): boolean {
+  return PROVINCE_SHORT.some((p) => rem.startsWith(p) && p !== stem && !stem.startsWith(p));
+}
+
+function startsWithOtherPlace(rem: string, stem: string): boolean {
+  return MAJOR_PLACES.some((p) => rem.startsWith(p) && p !== stem && !stem.startsWith(p));
+}
 
 export function normalizeSchoolName(raw: string): string {
-  let s = raw.trim().replace(/\s+/g, "");
-  s = s.replace(/（/g, "(").replace(/）/g, ")");
-  s = s.replace(/\([^)]*\)/g, "");
-  for (const p of PROVINCE_PREFIXES) {
-    if (s.startsWith(p) && s.length - p.length >= 3) {
-      const rem = s.slice(p.length);
-      if (!GENERIC_SCHOOL_RE.test(rem)) {
-        s = rem;
+  let s = raw.normalize("NFKC").trim();
+  s = s.replace(TRAILING_GRADE_RE, "");
+  s = s.replace(/\s+/g, "");
+  s = s.replace(NOISE_PAREN_RE, "");
+  s = s.replace(/\(([^()]+)\)/g, "$1");
+  s = s.replace(SCHOOL_LTD_RE, "$1");
+  for (let pass = 0; pass < 2; pass++) {
+    let stripped = false;
+    for (const p of PROVINCE_PREFIXES) {
+      if (s.startsWith(p) && s.length - p.length >= 3) {
+        const rem = s.slice(p.length);
+        const pStem = p.replace(/[省市自治区]+$/, "");
+        if (!GENERIC_SCHOOL_RE.test(rem) && !startsWithOtherProvince(rem, pStem)) {
+          s = rem;
+          stripped = true;
+        }
+        break;
       }
-      break;
+    }
+    if (!stripped) break;
+  }
+  if (s.endsWith("中学校") && s.length >= 5 && !GENERIC_SCHOOL_RE.test(s)) {
+    s = s.slice(0, -1);
+  }
+  s = s.replace(/(?:成实外|成外)(?=(?:高级中学|中学|学校))/g, "成都外国语");
+  const cm = s.match(/^(.{4,}?)(?:校区|分校)$/);
+  if (cm) {
+    const body = cm[1];
+    for (const p of MAJOR_PLACES) {
+      if (body.endsWith(p) && body.length - p.length >= 4 && !body.startsWith(p)) {
+        const base = body.slice(0, -p.length);
+        if (!GENERIC_SCHOOL_RE.test(base)) {
+          s = p + base;
+        }
+        break;
+      }
     }
   }
-  const m = s.match(/^[\u4e00-\u9fa5]{2,3}[市区县]/);
-  if (m && s.length - m[0].length >= 3) {
-    const rem = s.slice(m[0].length);
-    if (!GENERIC_SCHOOL_RE.test(rem)) {
+  const m = s.match(/^([\u4e00-\u9fa5]{2,3}[市区县])(.{3,})$/);
+  if (m) {
+    const [, pref, rem] = m;
+    const stem = pref.slice(0, -1);
+    if (rem.startsWith(stem) && !GENERIC_SCHOOL_RE.test(rem)) {
       s = rem;
+    } else if (startsWithOtherPlace(rem, stem) && pref.endsWith("市")) {
+      s = stem + rem;
     }
   }
   s = s.replace(/^([\u4e00-\u9fa5]{2,3})市(第?[一二三四五六七八九十]|实验|外国语|高级)/, "$1$2");
@@ -112,32 +195,23 @@ export function findRelatedSchools(
       continue;
     }
 
-    // 2. Prefix/suffix containment (e.g., 宁波镇海中学 vs 镇海中学, 人大附中 vs 中国人民大学附属中学)
+    // 2. Prefix/suffix containment (e.g., 德阳成都外国语学校 vs 成都外国语学校, 成都外国语学校附属小学 vs 成都外国语学校)
+    // Treat containment with non-equal normalized names as branch/group schools rather than aliases,
+    // so cross-city branches and affiliated schools are never merged into the main school.
     const contains =
       (norm.length >= 3 && targetNorm.includes(norm)) ||
       (targetNorm.length >= 3 && norm.includes(targetNorm));
 
     if (contains) {
       const diffHasBranch = hasBranch !== targetHasBranch;
-      if (sameRegion && !diffHasBranch && Math.abs(norm.length - targetNorm.length) <= 4) {
-        results.push({
-          school,
-          region,
-          count,
-          kind: "alias",
-          score: 0.92,
-          label: "同省简称/全称",
-        });
-      } else {
-        results.push({
-          school,
-          region,
-          count,
-          kind: "branch",
-          score: sameRegion ? 0.76 : 0.55,
-          label: diffHasBranch ? "分校 / 集团校" : "高度相似",
-        });
-      }
+      results.push({
+        school,
+        region,
+        count,
+        kind: "branch",
+        score: sameRegion ? 0.78 : 0.55,
+        label: diffHasBranch ? "分校 / 集团校" : sameRegion ? "关联校 / 分校" : "高度相似",
+      });
       continue;
     }
 
