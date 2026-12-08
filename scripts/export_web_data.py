@@ -21,7 +21,7 @@ DEFAULT_OUT = ROOT / "web" / "public" / "data"
 SUBJECTS = ("math", "physics", "chemistry", "biology", "informatics")
 MAX_PAGES_FILE_BYTES = 25 * 1024 * 1024  # Cloudflare Pages 25 MiB single-file limit
 ODB_MAGIC = b"ODB1"
-ODB_VERSION = 2
+ODB_VERSION = 3
 
 
 def sha256_files(paths: list[Path]) -> str:
@@ -177,6 +177,20 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
         ).fetchall()
     ]
 
+    sfm_rows = [
+        list(r)
+        for r in sq.execute(
+            "SELECT source_file_id, mirror_file_id FROM source_file_mirrors ORDER BY source_file_id, mirror_file_id"
+        ).fetchall()
+    ]
+
+    ce_rows = [
+        list(r)
+        for r in sq.execute(
+            "SELECT id, subject, source, reason FROM catalog_errors ORDER BY id"
+        ).fetchall()
+    ]
+
     # Verify source_file_id redundancy invariant
     sf_mismatch = sq.execute(
         """
@@ -189,6 +203,19 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
     if sf_mismatch != 0:
         raise RuntimeError(
             f"Invariant violated: {sf_mismatch} records have source_file_id != notice_sources.source_file_id"
+        )
+
+    # Verify records.name == persons.name invariant (when name is non-null)
+    name_mismatch = sq.execute(
+        """
+        SELECT COUNT(*) FROM records r
+        LEFT JOIN persons p ON p.id = r.person_id
+        WHERE r.name IS NOT NULL AND (p.id IS NULL OR r.name <> p.name)
+        """
+    ).fetchone()[0]
+    if name_mismatch != 0:
+        raise RuntimeError(
+            f"Invariant violated: {name_mismatch} records have non-null name != persons.name"
         )
 
     # 2. Build global string dictionaries (1-based index, 0 = NULL)
@@ -213,13 +240,47 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
     schools, school_map = build_dict("school", True)
     names, name_map = build_dict("name", True)
 
-    # Load deterministic entity UID tables (1-based index matching schools.id / persons.id)
-    school_uid_ints = [
-        int(r[0]) for r in sq.execute("SELECT uid_int FROM schools ORDER BY id").fetchall()
+    # Load deterministic entity tables (1-based index matching schools.id / persons.id)
+    schools_table_rows = sq.execute(
+        "SELECT id, uid, uid_int, canonical_name, norm_name, region, aliases_json, record_count FROM schools ORDER BY id"
+    ).fetchall()
+    school_uid_ints = [int(r[2]) for r in schools_table_rows]
+    school_entities = sorted(
+        [[r[3], int(r[7]), r[5] or ""] for r in schools_table_rows],
+        key=lambda x: (-x[1], x[0]),
+    )
+    schools_meta = [
+        [int(r[0]), r[1], r[3], r[4], r[5], r[6], int(r[7])]
+        for r in schools_table_rows
     ]
-    person_uid_ints = [
-        int(r[0]) for r in sq.execute("SELECT uid_int FROM persons ORDER BY id").fetchall()
-    ]
+
+    named_person_ids = {
+        int(r[0])
+        for r in sq.execute(
+            "SELECT DISTINCT person_id FROM records WHERE name IS NOT NULL AND person_id IS NOT NULL"
+        ).fetchall()
+    }
+    person_uid_ints: list[int] = []
+    person_name_ids: list[int] = []
+    person_region_ids: list[int] = []
+    person_primary_school_ids: list[int] = []
+    person_cohorts: list[int] = []
+    person_min_years: list[int] = []
+    person_max_years: list[int] = []
+    person_record_counts: list[int] = []
+    for pid, uid_int, pname, preg, psid, pcohort, pmin, pmax, pcnt in sq.execute(
+        "SELECT id, uid_int, name, region, primary_school_id, cohort, min_year, max_year, record_count FROM persons ORDER BY id"
+    ).fetchall():
+        person_uid_ints.append(int(uid_int))
+        person_name_ids.append(name_map[pname] if pid in named_person_ids else 0)
+        person_region_ids.append(region_map[preg] if preg and preg in region_map else 0)
+        person_primary_school_ids.append(int(psid) if psid is not None else 0)
+        person_cohorts.append(int(pcohort) if pcohort is not None else 0)
+        person_min_years.append(int(pmin) if pmin is not None else 0)
+        person_max_years.append(int(pmax) if pmax is not None else 0)
+        person_record_counts.append(int(pcnt))
+
+    rankings_payload = compute_rankings(sq)
 
     school_width = 2 if len(schools) <= 0xFFFF else 3
     name_width = 2 if len(names) <= 0xFFFF else 3
@@ -233,6 +294,18 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
             "sourceFiles": [list(r) for r in sf_rows],
             "noticeSources": ns_rows,
             "noticeIssues": ni_rows,
+            "sourceFileMirrors": sfm_rows,
+            "catalogErrors": ce_rows,
+            "schoolsMeta": schools_meta,
+            "schoolEntities": school_entities,
+            "rankings": rankings_payload,
+            "scoringRules": {
+                "refYear": REF_YEAR,
+                "defaultDecay": DEFAULT_DECAY,
+                "worldOlympiads": sorted(WORLD_OLYMPIADS),
+                "continentalOlympiads": sorted(CONTINENTAL_OLYMPIADS),
+                "specialSeries": sorted(SPECIAL_SERIES),
+            },
         },
         ensure_ascii=False,
         separators=(",", ":"),
@@ -253,13 +326,26 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
     dict_payload.extend(_front_code_strings(schools))
     dict_payload.extend(_front_code_strings(names))
 
-    # ODB v2: entity UID tables (u32 count + packed little-endian u32 uid_ints)
+    # ODB v2+: entity UID tables (u32 count + packed little-endian u32 uid_ints)
     dict_payload.extend(struct.pack("<I", len(school_uid_ints)))
     if school_uid_ints:
         dict_payload.extend(struct.pack(f"<{len(school_uid_ints)}I", *school_uid_ints))
     dict_payload.extend(struct.pack("<I", len(person_uid_ints)))
     if person_uid_ints:
         dict_payload.extend(struct.pack(f"<{len(person_uid_ints)}I", *person_uid_ints))
+
+    # ODB v3: person_id -> name_id lookup + compact persons columns for SQL parity
+    dict_payload.extend(_pack_byte_planes(person_name_ids, name_width))
+    for encoded in (
+        _delta_zigzag_uvarint_encode(person_region_ids),
+        _delta_zigzag_uvarint_encode(person_primary_school_ids),
+        _delta_zigzag_uvarint_encode(person_cohorts),
+        _delta_zigzag_uvarint_encode(person_min_years),
+        _delta_zigzag_uvarint_encode(person_max_years),
+        _delta_zigzag_uvarint_encode(person_record_counts),
+    ):
+        dict_payload.extend(struct.pack("<I", len(encoded)))
+        dict_payload.extend(encoded)
 
     dicts_file = bin_dir / "dicts.odb.gz"
     dicts_bytes = _write_odb_gz(dicts_file, bytes(dict_payload))
@@ -359,7 +445,7 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
 
         part.extend(pa_ids)
         part.extend(_pack_byte_planes(school_ids, school_width))
-        part.extend(_pack_byte_planes(name_ids, name_width))
+        # ODB v3: name_ids omitted here; derived from person_entity_ids -> person_name_ids in dicts.odb.gz
 
         # Sparse score
         sc_idx_enc = _delta_uvarint_encode(sc_idx)
@@ -413,94 +499,16 @@ def export_meta(
     dicts_meta: dict[str, int | str],
 ) -> None:
     meta_dir.mkdir(parents=True, exist_ok=True)
+    # Remove legacy redundant JSON files now bundled inside dicts.odb.gz
+    for stale in ("notices.json", "schools.json", "rankings.json"):
+        stale_path = meta_dir / stale
+        if stale_path.exists():
+            stale_path.unlink()
+
     con = sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
 
-    # 1. notices.json (all 736 notices with provenance & issue counts)
-    notices_rows = con.execute(
-        """
-        SELECT
-            n.id, n.url, n.title, n.subject, n.series, n.year, n.edition,
-            n.stage, n.record_type, n.publisher, n.region, n.published_at,
-            n.publication_status, n.status, n.row_count,
-            COALESCE(
-                (SELECT GROUP_CONCAT(DISTINCT ns.provenance)
-                 FROM notice_sources ns WHERE ns.notice_id = n.id),
-                ''
-            ) AS provenances,
-            (SELECT COUNT(*) FROM notice_sources ns WHERE ns.notice_id = n.id) AS source_count,
-            (SELECT COUNT(*) FROM notice_issues ni WHERE ni.notice_id = n.id) AS issue_count
-        FROM notices n
-        ORDER BY n.year DESC NULLS LAST, n.subject, n.id DESC
-        """
-    ).fetchall()
-
-    notices_list = [
-        {
-            "id": r["id"],
-            "url": r["url"],
-            "title": r["title"],
-            "subject": r["subject"],
-            "series": r["series"],
-            "year": r["year"],
-            "edition": r["edition"],
-            "stage": r["stage"],
-            "recordType": r["record_type"],
-            "publisher": r["publisher"],
-            "region": r["region"],
-            "publishedAt": r["published_at"],
-            "publicationStatus": r["publication_status"],
-            "status": r["status"],
-            "rowCount": r["row_count"],
-            "provenances": [p for p in (r["provenances"] or "").split(",") if p],
-            "sourceCount": r["source_count"],
-            "issueCount": r["issue_count"],
-        }
-        for r in notices_rows
-    ]
-    (meta_dir / "notices.json").write_text(
-        json.dumps(notices_list, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
-
-    # 2. schools.json (compact [[name, count, primary_region], ...])
-    schools_rows = con.execute(
-        """
-        WITH school_region AS (
-            SELECT school, region, COUNT(*) AS cnt
-            FROM records
-            WHERE school IS NOT NULL AND TRIM(school) <> ''
-            GROUP BY school, region
-        ),
-        school_totals AS (
-            SELECT school, SUM(cnt) AS total
-            FROM school_region
-            GROUP BY school
-        ),
-        primary_region AS (
-            SELECT school, region
-            FROM (
-                SELECT school, region,
-                       ROW_NUMBER() OVER (PARTITION BY school ORDER BY cnt DESC, region) AS rn
-                FROM school_region
-                WHERE region IS NOT NULL AND TRIM(region) <> ''
-            )
-            WHERE rn = 1
-        )
-        SELECT st.school, st.total, COALESCE(pr.region, '') AS region
-        FROM school_totals st
-        LEFT JOIN primary_region pr ON pr.school = st.school
-        ORDER BY st.total DESC, st.school
-        """
-    ).fetchall()
-
-    schools_list = [[r["school"], r["total"], r["region"]] for r in schools_rows]
-    (meta_dir / "schools.json").write_text(
-        json.dumps(schools_list, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
-
-    # 3. manifest.json (totals, facets, pre-aggregated stats, version hash)
+    # manifest.json (totals, facets, pre-aggregated stats, version hash)
     totals_row = con.execute(
         """
         SELECT
@@ -509,7 +517,7 @@ def export_meta(
             (SELECT COUNT(*) FROM source_files) AS source_files,
             (SELECT COUNT(*) FROM notice_issues) AS issues,
             (SELECT COUNT(DISTINCT name) FROM records WHERE name IS NOT NULL AND TRIM(name) <> '') AS distinct_names,
-            (SELECT COUNT(DISTINCT school) FROM records WHERE school IS NOT NULL AND TRIM(school) <> '') AS distinct_schools,
+            (SELECT COUNT(*) FROM schools) AS distinct_schools,
             (SELECT MIN(year) FROM notices WHERE year IS NOT NULL) AS min_year,
             (SELECT MAX(year) FROM notices WHERE year IS NOT NULL) AS max_year
         """
@@ -654,15 +662,15 @@ def export_meta(
         for r in con.execute(
             """
             SELECT
-                r.school,
-                MAX(r.region) AS region,
+                s.canonical_name,
+                COALESCE(s.region, '') AS region,
                 COUNT(*) AS total,
                 SUM(CASE WHEN r.award_level = 1 THEN 1 ELSE 0 END) AS award1,
                 COUNT(DISTINCT n.subject) AS subjects
             FROM records r
+            JOIN schools s ON s.id = r.school_id
             JOIN notices n ON n.id = r.notice_id
-            WHERE r.school IS NOT NULL AND TRIM(r.school) <> ''
-            GROUP BY r.school
+            GROUP BY s.id
             ORDER BY total DESC
             LIMIT 50
             """
@@ -782,11 +790,8 @@ def award_priority_label(series: str | None, stage: str | None, award_level: int
     return (100, ser or "认证")
 
 
-def export_rankings(db_path: Path, meta_dir: Path) -> None:
+def compute_rankings(con: sqlite3.Connection) -> dict:
     """Compute historical total & post-retirement decayed scores using resolved SQLite entities."""
-    meta_dir.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True)
-
     # Load resolved schools dimension table
     schools_dim: dict[int, dict] = {}
     for sid, uid, canonical, norm_name, reg, aliases_json in con.execute(
@@ -825,7 +830,6 @@ def export_rankings(db_path: Path, meta_dir: Path) -> None:
         by_person[pid].append(
             (year, subject, series, stage, award_level, grade, (school or "").strip(), sid, (region or "").strip())
         )
-    con.close()
 
     school_stats: dict[int, dict] = {}
     person_entries: list[dict] = []
@@ -1028,14 +1032,11 @@ def export_rankings(db_path: Path, meta_dir: Path) -> None:
         "schools": schools_out,
         "persons": persons_out,
     }
-    (meta_dir / "rankings.json").write_text(
-        json.dumps(rankings_payload, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
     print(
         f"Rankings computed: {len(schools_out)} schools, {len(persons_out)} persons "
         f"(refYear={REF_YEAR}, defaultDecay={DEFAULT_DECAY})"
     )
+    return rankings_payload
 
 
 def verify_output(out_dir: Path) -> None:
@@ -1072,10 +1073,8 @@ def main() -> None:
     bin_dir = out_dir / "bin"
     meta_dir = out_dir / "meta"
 
-    if not args.rankings_only:
-        subject_meta, dicts_meta = export_columnar_bin(args.db, bin_dir)
-        export_meta(args.db, meta_dir, bin_dir, subject_meta, dicts_meta)
-    export_rankings(args.db, meta_dir)
+    subject_meta, dicts_meta = export_columnar_bin(args.db, bin_dir)
+    export_meta(args.db, meta_dir, bin_dir, subject_meta, dicts_meta)
     verify_output(out_dir)
 
 

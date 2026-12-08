@@ -4,15 +4,18 @@ import type {
   BootStepId,
   EngineStatus,
   ManifestData,
+  NoticeItem,
   ParquetFileProgress,
+  RankingsData,
   RecordRow,
+  SchoolTuple,
   SearchFilters,
   SortKey,
   SubjectId,
 } from "../types/data";
 import { formatBytes, formatDuration } from "./labels";
 import { buildNameMatchMask } from "./nameMatch";
-import { computeBasePoints } from "./scoring";
+import { applyScoringRules, computeBasePoints } from "./scoring";
 
 const SUBJECTS: readonly SubjectId[] = [
   "math",
@@ -392,6 +395,24 @@ export interface RawNoticeIssueRow {
   reason: string;
 }
 
+export interface RawSchoolMetaRow {
+  id: number;
+  uid: string;
+  canonical_name: string;
+  norm_name: string;
+  region: string | null;
+  aliases_json: string;
+  record_count: number;
+}
+
+export interface ScoringRulesConfig {
+  refYear: number;
+  defaultDecay: number;
+  worldOlympiads: string[];
+  continentalOlympiads: string[];
+  specialSeries: string[];
+}
+
 export interface DictsAndDims {
   notices: RawNoticeRow[];
   noticeIdToIdx: Map<number, number>;
@@ -400,17 +421,31 @@ export interface DictsAndDims {
   /** Key: (noticeIdx << 8) | sourceIndex -> RawNoticeSourceRow */
   noticeSourceMap: Map<number, RawNoticeSourceRow>;
   noticeIssues: RawNoticeIssueRow[];
+  sourceFileMirrors: [number, number][];
+  catalogErrors: [number, string, string, string][];
+  schoolsMeta: RawSchoolMetaRow[];
   regions: string[];
   grades: string[];
   results: string[];
   provinceAwards: string[];
   schools: string[];
   names: string[];
-  /** ODB v2: 1-based entity UID tables (0 = NULL) */
+  /** ODB v2+: 1-based entity UID tables (0 = NULL) */
   schoolEntityUids: Uint32Array;
   personEntityUids: Uint32Array;
   schoolUidToEntityId: Map<string, number>;
   personUidToEntityId: Map<string, number>;
+  /** ODB v3: 1-based person columns, resolved schools, rankings & scoring rules */
+  personNameIds: Uint32Array;
+  personRegionIds: Uint16Array;
+  personPrimarySchoolIds: Uint32Array;
+  personCohorts: Uint16Array;
+  personMinYears: Uint16Array;
+  personMaxYears: Uint16Array;
+  personRecordCounts: Uint16Array;
+  schoolEntities: SchoolTuple[];
+  rankings: RankingsData | null;
+  scoringRules: ScoringRulesConfig | null;
 }
 
 export interface SubjectPartition {
@@ -459,6 +494,12 @@ function parseDictsPayload(buf: Uint8Array): DictsAndDims {
     sourceFiles: unknown[][];
     noticeSources: unknown[][];
     noticeIssues: unknown[][];
+    sourceFileMirrors?: [number, number][];
+    catalogErrors?: [number, string, string, string][];
+    schoolsMeta?: unknown[][];
+    schoolEntities?: SchoolTuple[];
+    rankings?: RankingsData | null;
+    scoringRules?: ScoringRulesConfig | null;
   };
   pos += dimsLen;
 
@@ -549,6 +590,13 @@ function parseDictsPayload(buf: Uint8Array): DictsAndDims {
   const version = buf[4];
   let schoolEntityUids = new Uint32Array(1);
   let personEntityUids = new Uint32Array(1);
+  let personNameIds = new Uint32Array(1);
+  let personRegionIds = new Uint16Array(1);
+  let personPrimarySchoolIds = new Uint32Array(1);
+  let personCohorts = new Uint16Array(1);
+  let personMinYears = new Uint16Array(1);
+  let personMaxYears = new Uint16Array(1);
+  let personRecordCounts = new Uint16Array(1);
   const schoolUidToEntityId = new Map<string, number>();
   const personUidToEntityId = new Map<string, number>();
 
@@ -575,7 +623,52 @@ function parseDictsPayload(buf: Uint8Array): DictsAndDims {
         personUidToEntityId.set(formatEntityUid("p", personEntityUids[i]), i);
       }
     }
+    if (version >= 3 && pCount > 0 && pos < buf.byteLength) {
+      const pnDec = decodeBytePlanesU32(buf, pos, pCount);
+      personNameIds = new Uint32Array(pCount + 1);
+      personNameIds.set(pnDec.arr, 1);
+      pos = pnDec.nextPos;
+
+      const readPersonU16 = (): Uint16Array => {
+        const len = readU32(buf, pos);
+        pos += 4;
+        const tmp = new Uint16Array(pCount);
+        decodeDeltaZigzagUvarint(buf, pos, len, pCount, tmp);
+        pos += len;
+        const out = new Uint16Array(pCount + 1);
+        out.set(tmp, 1);
+        return out;
+      };
+      const readPersonU32 = (): Uint32Array => {
+        const len = readU32(buf, pos);
+        pos += 4;
+        const tmp = new Uint32Array(pCount);
+        decodeDeltaZigzagUvarint(buf, pos, len, pCount, tmp);
+        pos += len;
+        const out = new Uint32Array(pCount + 1);
+        out.set(tmp, 1);
+        return out;
+      };
+      if (pos + 4 <= buf.byteLength) {
+        personRegionIds = readPersonU16();
+        personPrimarySchoolIds = readPersonU32();
+        personCohorts = readPersonU16();
+        personMinYears = readPersonU16();
+        personMaxYears = readPersonU16();
+        personRecordCounts = readPersonU16();
+      }
+    }
   }
+
+  const schoolsMeta: RawSchoolMetaRow[] = (dimsObj.schoolsMeta ?? []).map((r) => ({
+    id: r[0] as number,
+    uid: r[1] as string,
+    canonical_name: r[2] as string,
+    norm_name: r[3] as string,
+    region: (r[4] as string | null) ?? null,
+    aliases_json: r[5] as string,
+    record_count: r[6] as number,
+  }));
 
   return {
     notices,
@@ -584,6 +677,9 @@ function parseDictsPayload(buf: Uint8Array): DictsAndDims {
     noticeSources,
     noticeSourceMap,
     noticeIssues,
+    sourceFileMirrors: dimsObj.sourceFileMirrors ?? [],
+    catalogErrors: dimsObj.catalogErrors ?? [],
+    schoolsMeta,
     regions,
     grades,
     results,
@@ -594,6 +690,16 @@ function parseDictsPayload(buf: Uint8Array): DictsAndDims {
     personEntityUids,
     schoolUidToEntityId,
     personUidToEntityId,
+    personNameIds,
+    personRegionIds,
+    personPrimarySchoolIds,
+    personCohorts,
+    personMinYears,
+    personMaxYears,
+    personRecordCounts,
+    schoolEntities: dimsObj.schoolEntities ?? [],
+    rankings: dimsObj.rankings ?? null,
+    scoringRules: dimsObj.scoringRules ?? null,
   };
 }
 
@@ -610,6 +716,7 @@ function parseRecordsPayload(
   ) {
     throw new Error(`无效的 records_${subject}.odb.gz 文件头`);
   }
+  const version = buf[4];
   const n = readU32(buf, 6);
   let pos = 10;
 
@@ -656,9 +763,15 @@ function parseRecordsPayload(
   const schoolId = schDec.arr;
   pos = schDec.nextPos;
 
-  const nameDec = decodeBytePlanesU32(buf, pos, n);
-  const nameId = nameDec.arr;
-  pos = nameDec.nextPos;
+  let nameId: Uint32Array;
+  if (version < 3) {
+    const nameDec = decodeBytePlanesU32(buf, pos, n);
+    nameId = nameDec.arr;
+    pos = nameDec.nextPos;
+  } else {
+    // ODB v3: derived from dicts.personNameIds[personEntityId[i]] after dicts load
+    nameId = new Uint32Array(n);
+  }
 
   // Sparse score
   const score = new Float32Array(n);
@@ -719,8 +832,7 @@ function parseRecordsPayload(
     pos += pcIdxLen + pcStrLen;
   }
 
-  // ODB v2: entity foreign keys (school_entity_id, person_entity_id)
-  const version = buf[4];
+  // ODB v2+: entity foreign keys (school_entity_id, person_entity_id)
   let schoolEntityId: Uint16Array | Uint32Array = new Uint16Array(n);
   let personEntityId = new Uint32Array(n);
   if (version >= 2 && pos < buf.byteLength) {
@@ -880,6 +992,64 @@ class ColumnarEngine {
 
   isReady(): boolean {
     return this.status.phase === "ready" && this.dicts !== null;
+  }
+
+  getSchools(): SchoolTuple[] {
+    return this.dicts ? this.dicts.schoolEntities : [];
+  }
+
+  getRankings(): RankingsData | null {
+    return this.dicts ? this.dicts.rankings : null;
+  }
+
+  getNotices(): NoticeItem[] {
+    if (!this.dicts) return [];
+    const { notices, noticeSources, noticeIssues } = this.dicts;
+    const provByIdx = new Map<number, Set<string>>();
+    const srcCountByIdx = new Map<number, number>();
+    for (const ns of noticeSources) {
+      srcCountByIdx.set(ns.noticeIdx, (srcCountByIdx.get(ns.noticeIdx) ?? 0) + 1);
+      if (ns.provenance) {
+        let set = provByIdx.get(ns.noticeIdx);
+        if (!set) {
+          set = new Set<string>();
+          provByIdx.set(ns.noticeIdx, set);
+        }
+        set.add(ns.provenance);
+      }
+    }
+    const issueCountById = new Map<number, number>();
+    for (const ni of noticeIssues) {
+      issueCountById.set(ni.notice_id, (issueCountById.get(ni.notice_id) ?? 0) + 1);
+    }
+    const list: NoticeItem[] = notices.map((n, idx) => ({
+      id: n.id,
+      url: n.url,
+      title: n.title,
+      subject: n.subject,
+      series: n.series,
+      year: n.year,
+      edition: n.edition,
+      stage: n.stage,
+      recordType: n.record_type,
+      publisher: n.publisher,
+      region: n.region,
+      publishedAt: n.published_at,
+      publicationStatus: n.publication_status,
+      status: n.status,
+      rowCount: n.row_count,
+      provenances: Array.from(provByIdx.get(idx) ?? []),
+      sourceCount: srcCountByIdx.get(idx) ?? 0,
+      issueCount: issueCountById.get(n.id) ?? 0,
+    }));
+    list.sort((a, b) => {
+      const ya = a.year ?? -1;
+      const yb = b.year ?? -1;
+      if (yb !== ya) return yb - ya;
+      if (a.subject !== b.subject) return a.subject < b.subject ? -1 : 1;
+      return b.id - a.id;
+    });
+    return list;
   }
 
   getRawData(): {
@@ -1201,6 +1371,9 @@ class ColumnarEngine {
           const raw = await gunzip(compressed);
           if (subject === null) {
             this.dicts = parseDictsPayload(raw);
+            if (this.dicts.scoringRules) {
+              applyScoringRules(this.dicts.scoringRules);
+            }
           } else {
             this.partitions.set(subject, parseRecordsPayload(subject, raw));
           }
@@ -1228,6 +1401,18 @@ class ColumnarEngine {
         }
       })
     );
+
+    // ODB v3: hydrate partition.nameId from dicts.personNameIds[personEntityId[i]]
+    if (this.dicts && this.dicts.personNameIds.length > 1) {
+      const pNameIds = this.dicts.personNameIds;
+      for (const p of this.partitions.values()) {
+        const peIds = p.personEntityId;
+        const nIds = p.nameId;
+        for (let i = 0; i < p.count; i++) {
+          nIds[i] = pNameIds[peIds[i]];
+        }
+      }
+    }
 
     const totalCompressedBytes = this.status.files.reduce(
       (acc, f) => acc + f.bytesLoaded,

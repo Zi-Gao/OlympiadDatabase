@@ -15,12 +15,27 @@ export const ALL_SUBJECTS: readonly SubjectId[] = [
   "informatics",
 ];
 
-export const REF_YEAR = 2026;
-export const DEFAULT_DECAY = 0.8;
+export let REF_YEAR = 2026;
+export let DEFAULT_DECAY = 0.8;
 
-const WORLD_OLYMPIADS = new Set(["imo", "ipho", "icho", "ibo", "ioi"]);
-const CONTINENTAL_OLYMPIADS = new Set(["apho", "egmo", "imcho", "idpho"]);
-const SPECIAL_SERIES = new Set(["apio", "noi-winter-camp", "cts", "noi-girls"]);
+let WORLD_OLYMPIADS = new Set(["imo", "ipho", "icho", "ibo", "ioi"]);
+let CONTINENTAL_OLYMPIADS = new Set(["apho", "egmo", "imcho", "idpho"]);
+let SPECIAL_SERIES = new Set(["apio", "noi-winter-camp", "cts", "noi-girls"]);
+
+/** Synchronize frontend scoring constants with backend-exported dicts.odb.gz rules. */
+export function applyScoringRules(rules: {
+  refYear: number;
+  defaultDecay: number;
+  worldOlympiads: string[];
+  continentalOlympiads: string[];
+  specialSeries: string[];
+}): void {
+  REF_YEAR = rules.refYear;
+  DEFAULT_DECAY = rules.defaultDecay;
+  WORLD_OLYMPIADS = new Set(rules.worldOlympiads);
+  CONTINENTAL_OLYMPIADS = new Set(rules.continentalOlympiads);
+  SPECIAL_SERIES = new Set(rules.specialSeries);
+}
 
 export function computeBasePoints(
   series: string | null | undefined,
