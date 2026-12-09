@@ -227,7 +227,7 @@ export function StatsPage({
           {
             label: "高压缩列存体积",
             value: formatBytes(manifest.totals.parquetBytes),
-            sub: `版本 ${manifest.version} · 列存分区`,
+            sub: `版本 ${manifest.version}${manifest.gitCommit ? ` (${manifest.gitCommit})` : ""} · 列存分区`,
           },
         ].map((kpi) => (
           <div

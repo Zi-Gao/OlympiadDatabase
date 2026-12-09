@@ -9,6 +9,7 @@ import json
 import re
 import sqlite3
 import struct
+import subprocess
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,6 +23,21 @@ SUBJECTS = ("math", "physics", "chemistry", "biology", "informatics")
 MAX_PAGES_FILE_BYTES = 25 * 1024 * 1024  # Cloudflare Pages 25 MiB single-file limit
 ODB_MAGIC = b"ODB1"
 ODB_VERSION = 2
+
+
+def get_git_commit() -> str | None:
+    """Return the short Git commit hash for ROOT, or None if unavailable."""
+    try:
+        out = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=ROOT,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+        commit = out.strip()
+        return commit or None
+    except (OSError, subprocess.CalledProcessError):
+        return None
 
 
 def sha256_files(paths: list[Path]) -> str:
@@ -698,6 +714,7 @@ def export_meta(
 
     manifest = {
         "version": version,
+        "gitCommit": get_git_commit(),
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "totals": {
             "records": totals_row["records"],
