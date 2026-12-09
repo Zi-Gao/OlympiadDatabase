@@ -62,6 +62,7 @@ export interface NoticeIssueItem {
 
 export interface ManifestData {
   version: string;
+  gitCommit?: string | null;
   generatedAt: string;
   totals: {
     records: number;

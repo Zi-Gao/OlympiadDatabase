@@ -205,7 +205,9 @@ export function Layout({
           <span>OlympiadDatabase · 中国五大学科竞赛公开记录检索平台（纯浏览器列存引擎）</span>
           {manifest && (
             <span className="font-mono tabular-nums">
-              版本 {manifest.version} · {formatNumber(manifest.totals.records)} 条记录 ·{" "}
+              版本 {manifest.version}
+              {manifest.gitCommit ? ` (${manifest.gitCommit})` : ""} ·{" "}
+              {formatNumber(manifest.totals.records)} 条记录 ·{" "}
               {formatNumber(manifest.totals.notices)} 份公告
             </span>
           )}
