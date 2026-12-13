@@ -21,10 +21,18 @@ class EntityResolutionTests(unittest.TestCase):
         )
         return db
 
-    def _add_notice(self, db: sqlite3.Connection, nid: int, year: int, subject: str = "math"):
+    def _add_notice(
+        self,
+        db: sqlite3.Connection,
+        nid: int,
+        year: int,
+        subject: str = "math",
+        stage: str = "national",
+        series: str = "cmo",
+    ):
         db.execute(
-            "INSERT INTO notices VALUES (?, ?, 't', ?, 'cmo', ?, NULL, 'national', 'award', 'pub', '北京', NULL, 'published', NULL, 'ok', NULL, 0, 0)",
-            (nid, f"https://example.org/n/{nid}", subject, year),
+            "INSERT INTO notices VALUES (?, ?, 't', ?, ?, ?, NULL, ?, 'award', 'pub', '北京', NULL, 'published', NULL, 'ok', NULL, 0, 0)",
+            (nid, f"https://example.org/n/{nid}", subject, series, year, stage),
         )
         db.execute(
             "INSERT INTO notice_sources VALUES (?, 0, 1, NULL, 0, NULL, 'primary', NULL, NULL)",
@@ -214,6 +222,86 @@ class EntityResolutionTests(unittest.TestCase):
         )
         _, p_cnt3 = resolve_entities(db3)
         self.assertEqual(p_cnt3, 2)
+
+    def test_international_no_school_merges_with_domestic_same_subject(self):
+        db = self._make_db()
+        self._add_notice(db, 100, 2025, "physics", stage="national", series="cpho")
+        self._add_notice(db, 101, 2026, "physics", stage="selection", series="ipho")
+        self._add_notice(db, 102, 2026, "physics", stage="international", series="ipho")
+        self._add_notice(db, 103, 2026, "informatics", stage="regional", series="csp-j")
+
+        # Same person: CPhO 2025 + IPhO selection 2026 + IPhO international 2026 (no school, region='中国')
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (100, 1, 0, 1, '胡可为', '辽宁', '大连市第二十四中学', '高三')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (101, 1, 0, 1, '胡可为', '辽宁', '大连市第二十四中学', NULL)"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (102, 1, 0, 1, '胡可为', '中国', NULL, NULL)"
+        )
+        # Distinct homonym in informatics
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (103, 1, 0, 1, '胡可为', '广东', '清远市博爱学校', '七年级')"
+        )
+        _, p_cnt = resolve_entities(db)
+        self.assertEqual(p_cnt, 2)
+        pids = dict(db.execute("SELECT notice_id, person_id FROM records").fetchall())
+        self.assertEqual(pids[100], pids[101])
+        self.assertEqual(pids[100], pids[102])
+        self.assertNotEqual(pids[100], pids[103])
+
+    def test_international_stage_tier_disambiguation_and_ambiguity_guard(self):
+        # Case 1: National/selection candidate wins over regional homonym
+        db = self._make_db()
+        self._add_notice(db, 110, 2024, "math", stage="national", series="cmo")
+        self._add_notice(db, 111, 2024, "math", stage="regional", series="math-league")
+        self._add_notice(db, 112, 2025, "math", stage="international", series="imo")
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (110, 1, 0, 1, '李嘉伦', '浙江省', '杭州学军中学')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (111, 1, 0, 1, '李嘉伦', '江苏', '南京外国语学校')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (112, 1, 0, 1, '李嘉伦', '中国', NULL)"
+        )
+        _, p_cnt = resolve_entities(db)
+        self.assertEqual(p_cnt, 2)
+        pids = dict(db.execute("SELECT notice_id, person_id FROM records").fetchall())
+        self.assertEqual(pids[112], pids[110])
+        self.assertNotEqual(pids[112], pids[111])
+
+        # Case 2: Two regional homonyms in different provinces -> stays unmerged (3 entities)
+        db2 = self._make_db()
+        self._add_notice(db2, 120, 2008, "math", stage="regional", series="math-league")
+        self._add_notice(db2, 121, 2008, "math", stage="regional", series="math-league")
+        self._add_notice(db2, 122, 2008, "math", stage="international", series="imo")
+        db2.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (120, 1, 0, 1, '陈卓', '天津', '南开中学')"
+        )
+        db2.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (121, 1, 0, 1, '陈卓', '湖北', '华师一附中')"
+        )
+        db2.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (122, 1, 0, 1, '陈卓', '中国', NULL)"
+        )
+        _, p_cnt2 = resolve_entities(db2)
+        self.assertEqual(p_cnt2, 3)
+
+    def test_province_nfkc_and_suffix_normalization_in_person_merge(self):
+        db = self._make_db()
+        self._add_notice(db, 130, 2024, "math", stage="national", series="cmo")
+        self._add_notice(db, 131, 2024, "math", stage="regional", series="math-league")
+        # U+2EC6 Kangxi Radical ⻄ vs normal 西
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (130, 1, 0, 1, '蒋名仪', '广\u2ec6', '南宁三中')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (131, 1, 0, 1, '蒋名仪', '广西壮族自治区', '南宁市第三中学')"
+        )
+        _, p_cnt = resolve_entities(db)
+        self.assertEqual(p_cnt, 1)
 
 
 if __name__ == "__main__":

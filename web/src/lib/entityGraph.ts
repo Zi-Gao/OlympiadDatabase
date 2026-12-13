@@ -331,22 +331,43 @@ const COHORT_GRADE_NAMES: Record<number, string> = {
   6: "初一",
 };
 
+const GRADE_ORDER_PATTERNS: [RegExp, number][] = [
+  [/高三|12年级|十二年级/, 12],
+  [/高二|11年级|十一年级/, 11],
+  [/高一|10年级|十年级/, 10],
+  [/初三|九年级|9年级/, 9],
+  [/初二|八年级|8年级/, 8],
+  [/初一|七年级|7年级/, 7],
+  [/六年级|6年级/, 6],
+  [/五年级|5年级/, 5],
+];
+
+function gradeRank(grade: string): number {
+  for (const [re, rank] of GRADE_ORDER_PATTERNS) {
+    if (re.test(grade)) return rank;
+  }
+  return 0;
+}
+
 export function getPersonLatestGrade(
   person: PersonCluster,
   fallbackCohort?: number | null,
   refYear = 2026
 ): PersonGradeInfo | null {
-  let best: { grade: string; year: number | null } | null = null;
+  let best: { grade: string; year: number | null; rank: number } | null = null;
   for (const r of person.records) {
     const g = r.grade?.trim();
     if (!g) continue;
-    if (!best || (r.year ?? -1) > (best.year ?? -1)) {
-      best = { grade: g, year: r.year };
+    const yr = r.year ?? -1;
+    const rk = gradeRank(g);
+    if (!best || yr > (best.year ?? -1) || (yr === (best.year ?? -1) && rk > best.rank)) {
+      best = { grade: g, year: r.year, rank: rk };
     }
   }
   // If the current page's records (e.g. IMO/IOI) lack a grade column, look up the person's full history
   if (!best && person.personUid) {
-    best = columnarEngine.getPersonLatestRecordedGrade(person.personUid);
+    const rec = columnarEngine.getPersonLatestRecordedGrade(person.personUid);
+    if (rec) best = { ...rec, rank: gradeRank(rec.grade) };
   }
   const dbCohort = columnarEngine.getPersonCohort(person.personUid);
   const cohort = person.cohort ?? dbCohort ?? fallbackCohort ?? null;
@@ -401,8 +422,14 @@ function buildClusterFromRecords(
 ): PersonCluster {
   const sortedDesc = [...recs].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
   const name = (sortedDesc[0].name || sortedDesc[0].participant_code || "未知").trim();
+  const isNonProvinceRegion = (r: string | null | undefined): boolean => {
+    const s = (r || "").trim();
+    return !s || s === "中国" || s === "全国" || s === "海外";
+  };
   const region =
-    sortedDesc.find((x) => x.region && x.region.trim())?.region?.trim() || "未知地区";
+    sortedDesc.find((x) => !isNonProvinceRegion(x.region))?.region?.trim() ||
+    sortedDesc.find((x) => x.region && x.region.trim())?.region?.trim() ||
+    "未知地区";
   const primarySchool =
     sortedDesc.find((x) => x.school && x.school.trim())?.school?.trim() || "未注明学校";
   const normSchool =

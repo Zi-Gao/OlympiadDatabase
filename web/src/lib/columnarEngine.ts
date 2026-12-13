@@ -982,6 +982,7 @@ function computeOverallPercent(
 
 export interface SearchResult {
   total: number;
+  personTotal: number;
   rows: RecordRow[];
   elapsedMs: number;
 }
@@ -1586,8 +1587,10 @@ class ColumnarEngine {
   // High-Speed Structured Search (Replaces DuckDB SearchPage Queries)
   // ==========================================================================
 
-  search(f: SearchFilters): SearchResult {
-    const t0 = performance.now();
+  private scanMatches(f: SearchFilters): {
+    partList: SubjectPartition[];
+    matches: number[];
+  } {
     const d = this.dicts;
     if (!d) {
       throw new Error("列存引擎尚未初始化完成，请稍候重试。");
@@ -1634,14 +1637,10 @@ class ColumnarEngine {
     if (nameQ) {
       if (f.nameMode === "exact") {
         nameExactId = binarySearchExact(d.names, nameQ);
-        if (nameExactId === -1) {
-          return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
-        }
+        if (nameExactId === -1) return { partList: [], matches: [] };
       } else if (f.nameMode === "prefix") {
         const [s, e] = binarySearchPrefixRange(d.names, nameQ);
-        if (s >= e) {
-          return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
-        }
+        if (s >= e) return { partList: [], matches: [] };
         nameRangeStart = s;
         nameRangeEnd = e;
       } else if (
@@ -1651,9 +1650,7 @@ class ColumnarEngine {
         f.nameMode === "fuzzy"
       ) {
         const res = buildNameMatchMask(d.names, nameQ, f.nameMode);
-        if (res.hits === 0) {
-          return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
-        }
+        if (res.hits === 0) return { partList: [], matches: [] };
         nameMask = res.mask;
       } else {
         const needle = nameQ.toLowerCase();
@@ -1665,9 +1662,7 @@ class ColumnarEngine {
             hits++;
           }
         }
-        if (hits === 0) {
-          return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
-        }
+        if (hits === 0) return { partList: [], matches: [] };
       }
     }
 
@@ -1684,17 +1679,13 @@ class ColumnarEngine {
           hits++;
         }
       }
-      if (hits === 0) {
-        return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
-      }
+      if (hits === 0) return { partList: [], matches: [] };
     } else {
       const schoolQ = f.school.trim();
       if (schoolQ) {
         if (f.schoolExact) {
           schoolExactId = binarySearchExact(d.schools, schoolQ);
-          if (schoolExactId === -1) {
-            return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
-          }
+          if (schoolExactId === -1) return { partList: [], matches: [] };
         } else {
           const needle = schoolQ.toLowerCase();
           schoolMask = new Uint8Array(d.schools.length);
@@ -1705,9 +1696,7 @@ class ColumnarEngine {
               hits++;
             }
           }
-          if (hits === 0) {
-            return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
-          }
+          if (hits === 0) return { partList: [], matches: [] };
         }
       }
     }
@@ -1724,9 +1713,7 @@ class ColumnarEngine {
           hits++;
         }
       }
-      if (hits === 0) {
-        return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
-      }
+      if (hits === 0) return { partList: [], matches: [] };
     }
 
     // 6. Award level filter
@@ -1762,9 +1749,7 @@ class ColumnarEngine {
           hits++;
         }
       }
-      if (hits === 0) {
-        return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
-      }
+      if (hits === 0) return { partList: [], matches: [] };
     }
 
     // 8. Grade keyword
@@ -1779,9 +1764,7 @@ class ColumnarEngine {
           hits++;
         }
       }
-      if (hits === 0) {
-        return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
-      }
+      if (hits === 0) return { partList: [], matches: [] };
     }
 
     // 9. Score, rank, participant_code
@@ -1794,7 +1777,6 @@ class ColumnarEngine {
     const codePrefix = f.participantCode.trim().toLowerCase();
 
     // 10. Scan selected subject partitions
-    // Encode matched reference as (partIdx * 2^21 + rowIdx) in a flat number[]
     const partList: SubjectPartition[] = [];
     for (const s of activeSubjects) {
       const p = this.partitions.get(s);
@@ -1802,7 +1784,6 @@ class ColumnarEngine {
     }
 
     const matches: number[] = [];
-    const notices = d.notices;
     const nsMap = d.noticeSourceMap;
 
     for (let pIdx = 0; pIdx < partList.length; pIdx++) {
@@ -1864,10 +1845,51 @@ class ColumnarEngine {
       }
     }
 
+    return { partList, matches };
+  }
+
+  search(f: SearchFilters): SearchResult {
+    const t0 = performance.now();
+    const d = this.dicts;
+    if (!d) {
+      throw new Error("列存引擎尚未初始化完成，请稍候重试。");
+    }
+
+    const { partList, matches } = this.scanMatches(f);
     const total = matches.length;
     if (total === 0) {
-      return { total: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+      return { total: 0, personTotal: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
     }
+
+    // Count distinct resolved persons in matched rows
+    let personTotal = 0;
+    const maxPeId = d.personEntityUids.length;
+    if (total < 20000) {
+      const seenPe = new Set<number>();
+      for (let k = 0; k < total; k++) {
+        const ref = matches[k];
+        const peId = partList[Math.floor(ref / 2097152)].personEntityId[ref & 2097151];
+        if (peId > 0) seenPe.add(peId);
+        else personTotal++;
+      }
+      personTotal += seenPe.size;
+    } else {
+      const seenMask = new Uint8Array(maxPeId);
+      for (let k = 0; k < total; k++) {
+        const ref = matches[k];
+        const peId = partList[Math.floor(ref / 2097152)].personEntityId[ref & 2097151];
+        if (peId > 0) {
+          if (seenMask[peId] === 0) {
+            seenMask[peId] = 1;
+            personTotal++;
+          }
+        } else {
+          personTotal++;
+        }
+      }
+    }
+
+    const notices = d.notices;
 
     // 11. Sort matches (matching SQL NULLS LAST semantics exactly)
     const offset = Math.max(0, (f.page - 1) * f.pageSize);
@@ -1950,7 +1972,6 @@ class ColumnarEngine {
     // Fast top-K partial selection when matches is huge and limit is small (e.g. default unfiltered page 1)
     let pageRefs: number[];
     if (matches.length > 5000 && limit <= 1000) {
-      // Partial quickselect / bounded sort via maintaining top-K heap? Even simpler: quickselect top `limit`
       pageRefs = selectTopK(matches, limit, cmp).slice(offset, limit);
     } else {
       matches.sort(cmp);
@@ -1964,6 +1985,167 @@ class ColumnarEngine {
 
     return {
       total,
+      personTotal,
+      rows,
+      elapsedMs: Math.round(performance.now() - t0),
+    };
+  }
+
+  /**
+   * Person-centric search: aggregates matched records by resolved person_id,
+   * paginates by person (`peoplePerPage` people per page), and returns ALL
+   * matched records for the people on the current page so each person's
+   * timeline card is complete rather than truncated by record pagination.
+   */
+  searchPeople(f: SearchFilters, peoplePerPage = 25): SearchResult {
+    const t0 = performance.now();
+    const d = this.dicts;
+    if (!d) {
+      throw new Error("列存引擎尚未初始化完成，请稍候重试。");
+    }
+
+    const { partList, matches } = this.scanMatches(f);
+    const total = matches.length;
+    if (total === 0) {
+      return { total: 0, personTotal: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+    }
+
+    const notices = d.notices;
+    const nNotices = notices.length;
+    // Precompute base points lookup table: noticeIdx * 5 + awardLevel (0..4)
+    const ptsTable = new Float32Array(nNotices * 5);
+    for (let ni = 0; ni < nNotices; ni++) {
+      const n = notices[ni];
+      const base = ni * 5;
+      for (let aw = 0; aw <= 4; aw++) {
+        ptsTable[base + aw] = computeBasePoints(n.series, n.stage, aw || null, n.subject);
+      }
+    }
+
+    const maxPeId = d.personEntityUids.length;
+    const pCount = new Uint32Array(maxPeId);
+    const pSumPts = new Float32Array(maxPeId);
+    const pMaxPts = new Float32Array(maxPeId);
+    const pMaxYear = new Int16Array(maxPeId);
+    const pMinYear = new Int16Array(maxPeId);
+    const pMinRank = new Uint32Array(maxPeId);
+    const pMaxScore = new Float32Array(maxPeId);
+    const pNameId = new Uint32Array(maxPeId);
+
+    const matchedPeIds: number[] = [];
+
+    for (let k = 0; k < total; k++) {
+      const ref = matches[k];
+      const p = partList[Math.floor(ref / 2097152)];
+      const i = ref & 2097151;
+      const peId = p.personEntityId[i];
+      if (peId <= 0) continue;
+
+      const nIdx = p.noticeIdx[i];
+      const aw = p.awardLevel[i] <= 4 ? p.awardLevel[i] : 0;
+      const pts = ptsTable[nIdx * 5 + aw];
+      const yr = notices[nIdx].year ?? 0;
+      const rk = p.rank[i];
+      const sc = p.score[i];
+
+      if (pCount[peId] === 0) {
+        matchedPeIds.push(peId);
+        pMaxYear[peId] = yr;
+        pMinYear[peId] = yr > 0 ? yr : 32767;
+        pMinRank[peId] = rk > 0 ? rk : 0xffffffff;
+        pMaxScore[peId] = Number.isNaN(sc) ? -1e9 : sc;
+        pNameId[peId] = p.nameId[i];
+      } else {
+        if (yr > pMaxYear[peId]) pMaxYear[peId] = yr;
+        if (yr > 0 && yr < pMinYear[peId]) pMinYear[peId] = yr;
+        if (rk > 0 && rk < pMinRank[peId]) pMinRank[peId] = rk;
+        if (!Number.isNaN(sc) && sc > pMaxScore[peId]) pMaxScore[peId] = sc;
+      }
+      pCount[peId]++;
+      pSumPts[peId] += pts;
+      if (pts > pMaxPts[peId]) pMaxPts[peId] = pts;
+    }
+
+    const personTotal = matchedPeIds.length;
+    if (personTotal === 0) {
+      return { total, personTotal: 0, rows: [], elapsedMs: Math.round(performance.now() - t0) };
+    }
+
+    const sort: SortKey = f.sort;
+    const cmpPerson = (a: number, b: number): number => {
+      switch (sort) {
+        case "points_desc": {
+          if (pSumPts[a] !== pSumPts[b]) return pSumPts[b] - pSumPts[a];
+          if (pMaxPts[a] !== pMaxPts[b]) return pMaxPts[b] - pMaxPts[a];
+          if (pMaxYear[a] !== pMaxYear[b]) return pMaxYear[b] - pMaxYear[a];
+          return a - b;
+        }
+        case "year_asc": {
+          if (pMinYear[a] !== pMinYear[b]) return pMinYear[a] - pMinYear[b];
+          if (pSumPts[a] !== pSumPts[b]) return pSumPts[b] - pSumPts[a];
+          return a - b;
+        }
+        case "rank_asc": {
+          if (pMinRank[a] !== pMinRank[b]) return pMinRank[a] - pMinRank[b];
+          if (pMaxYear[a] !== pMaxYear[b]) return pMaxYear[b] - pMaxYear[a];
+          return pSumPts[b] - pSumPts[a];
+        }
+        case "score_desc": {
+          if (pMaxScore[a] !== pMaxScore[b]) return pMaxScore[b] - pMaxScore[a];
+          if (pMaxYear[a] !== pMaxYear[b]) return pMaxYear[b] - pMaxYear[a];
+          return pSumPts[b] - pSumPts[a];
+        }
+        case "name_asc": {
+          const an = pNameId[a] || 0x7fffffff;
+          const bn = pNameId[b] || 0x7fffffff;
+          if (an !== bn) return an - bn;
+          return pMaxYear[b] - pMaxYear[a];
+        }
+        case "year_desc":
+        default: {
+          if (pMaxYear[a] !== pMaxYear[b]) return pMaxYear[b] - pMaxYear[a];
+          if (pSumPts[a] !== pSumPts[b]) return pSumPts[b] - pSumPts[a];
+          return a - b;
+        }
+      }
+    };
+
+    const offset = Math.max(0, (f.page - 1) * peoplePerPage);
+    const limit = offset + peoplePerPage;
+
+    let pagePeIds: number[];
+    if (matchedPeIds.length > 5000 && limit <= 1000) {
+      pagePeIds = selectTopK(matchedPeIds, limit, cmpPerson).slice(offset, limit);
+    } else {
+      matchedPeIds.sort(cmpPerson);
+      pagePeIds = matchedPeIds.slice(offset, limit);
+    }
+
+    const pagePeRank = new Map<number, number>();
+    for (let idx = 0; idx < pagePeIds.length; idx++) {
+      pagePeRank.set(pagePeIds[idx], idx);
+    }
+
+    // Collect all matched records belonging to the selected people on this page
+    const buckets: RecordRow[][] = pagePeIds.map(() => []);
+    for (let k = 0; k < total; k++) {
+      const ref = matches[k];
+      const p = partList[Math.floor(ref / 2097152)];
+      const i = ref & 2097151;
+      const rankIdx = pagePeRank.get(p.personEntityId[i]);
+      if (rankIdx !== undefined) {
+        buckets[rankIdx].push(this.materializeRow(p, i));
+      }
+    }
+
+    const rows: RecordRow[] = [];
+    for (const b of buckets) {
+      for (const r of b) rows.push(r);
+    }
+
+    return {
+      total,
+      personTotal,
       rows,
       elapsedMs: Math.round(performance.now() - t0),
     };

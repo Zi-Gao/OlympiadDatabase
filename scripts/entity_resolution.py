@@ -128,10 +128,18 @@ _GENERIC_SCHOOL_RE = re.compile(
 )
 
 
+_CJK_RADICAL_FIX = str.maketrans({
+    "\u2ec4": "西",
+    "\u2ec6": "西",
+    "\u2ef0": "龙",
+    "\u2ed8": "青",
+})
+
+
 def _normalize_province(region: str | None) -> str:
     if not region:
         return ""
-    r = unicodedata.normalize("NFKC", region).strip()
+    r = unicodedata.normalize("NFKC", region).translate(_CJK_RADICAL_FIX).strip()
     if r in ("中国", "全国", "海外"):
         return ""
     for p in PROVINCE_SHORT:
@@ -297,7 +305,7 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
         """
         SELECT
             r.notice_id, r.row_number, r.name, r.region, r.school,
-            r.grade, r.participant_code, n.subject, n.year
+            r.grade, r.participant_code, n.subject, n.year, n.stage
         FROM records AS r
         JOIN notices AS n ON n.id = r.notice_id
         ORDER BY r.notice_id, r.row_number
@@ -314,7 +322,7 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
     bare_counts: Counter[tuple[str, str]] = Counter()
     rem_stem_counts: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
 
-    for _, _, _, region, school, _, _, _, _ in rows:
+    for _, _, _, region, school, _, _, _, _, _ in rows:
         bn = normalize_school(school)
         prov = _normalize_province(region)
         base_norms.append(bn)
@@ -460,7 +468,7 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
     school_record_counts: Counter[tuple[str, str]] = Counter()
     record_school_keys: list[tuple[str, str] | None] = []
 
-    for (_, _, _, _, school, _, _, _, _), ns, prov in zip(rows, collapsed_norms, norm_provs):
+    for (_, _, _, _, school, _, _, _, _, _), ns, prov in zip(rows, collapsed_norms, norm_provs):
         sk = school_key_for(ns, prov)
         record_school_keys.append(sk)
         if sk is not None:
@@ -501,10 +509,12 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
 
     for nm in sorted(by_name.keys()):
         idxs = by_name[nm]
-        # Step 1: bucket by (region, school_id_or_0)
+        # Step 1: bucket by (normalized_province, school_id_or_0)
+        # Using norm_provs[i] ensures NFKC normalization ("广⻄"=="广西"), strips
+        # redundant suffixes ("浙江省"=="浙江"), and treats country-level tags ("中国") as "".
         buckets: dict[tuple[str, int], list[int]] = defaultdict(list)
         for i in idxs:
-            reg = (rows[i][3] or "").strip()
+            reg = norm_provs[i]
             sk = record_school_keys[i]
             sid = school_key_to_id[sk] if sk is not None else 0
             buckets[(reg, sid)].append(i)
@@ -525,6 +535,7 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
                 grade = rows[i][5]
                 cohort = estimate_cohort(year, grade)
                 subj = rows[i][7]
+                stage = (rows[i][9] or "").strip().lower()
 
                 # Find best compatible sub-cluster in this bucket
                 placed = False
@@ -545,6 +556,8 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
                     sc["idxs"].append(i)
                     sc["notices"].add(notice_id)
                     sc["subjects"].add(subj)
+                    if stage:
+                        sc["stages"].add(stage)
                     if year is not None:
                         sc["min_y"] = year if sc["min_y"] is None else min(sc["min_y"], year)
                         sc["max_y"] = year if sc["max_y"] is None else max(sc["max_y"], year)
@@ -561,6 +574,7 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
                             "idxs": [i],
                             "notices": {notice_id},
                             "subjects": {subj},
+                            "stages": {stage} if stage else set(),
                             "min_y": year,
                             "max_y": year,
                             "cohorts": [cohort] if cohort is not None else [],
@@ -581,6 +595,9 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
             comp_min_y: list[int | None] = [bc["min_y"] for bc in base_clusters]
             comp_max_y: list[int | None] = [bc["max_y"] for bc in base_clusters]
             comp_cohorts: list[list[int]] = [list(bc["cohorts"]) for bc in base_clusters]
+            comp_subjects: list[set[str]] = [set(bc["subjects"]) for bc in base_clusters]
+            comp_stages: list[set[str]] = [set(bc["stages"]) for bc in base_clusters]
+            comp_anchored: list[bool] = [bool(bc["sid"] > 0 or bc["reg"]) for bc in base_clusters]
 
             def find(x: int) -> int:
                 while parent[x] != x:
@@ -588,30 +605,51 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
                     x = parent[x]
                 return x
 
+            def can_union(ri: int, rj: int) -> bool:
+                if ri == rj:
+                    return False
+                # Component-level hard rule 1: never merge if components share any notice_id
+                if comp_notices[ri] & comp_notices[rj]:
+                    return False
+                # Component-level hard rule 2: combined year span <= 6
+                if comp_min_y[ri] is not None and comp_min_y[rj] is not None:
+                    comb_min = min(comp_min_y[ri], comp_min_y[rj])
+                    comb_max = max(comp_max_y[ri], comp_max_y[rj])
+                    if comb_max - comb_min > 6:
+                        return False
+                # Component-level hard rule 3: combined cohort conflict < 2
+                if comp_cohorts[ri] and comp_cohorts[rj]:
+                    avg_ci = round(sum(comp_cohorts[ri]) / len(comp_cohorts[ri]))
+                    avg_cj = round(sum(comp_cohorts[rj]) / len(comp_cohorts[rj]))
+                    if abs(avg_ci - avg_cj) >= 2:
+                        return False
+                return True
+
+            def do_union(ri: int, rj: int) -> None:
+                parent[ri] = rj
+                comp_notices[rj] |= comp_notices[ri]
+                comp_subjects[rj] |= comp_subjects[ri]
+                comp_stages[rj] |= comp_stages[ri]
+                comp_anchored[rj] = comp_anchored[rj] or comp_anchored[ri]
+                if comp_min_y[ri] is not None:
+                    comp_min_y[rj] = (
+                        comp_min_y[ri]
+                        if comp_min_y[rj] is None
+                        else min(comp_min_y[rj], comp_min_y[ri])
+                    )
+                    comp_max_y[rj] = (
+                        comp_max_y[ri]
+                        if comp_max_y[rj] is None
+                        else max(comp_max_y[rj], comp_max_y[ri])
+                    )
+                comp_cohorts[rj].extend(comp_cohorts[ri])
+
             for i in range(n_c):
                 for j in range(i + 1, n_c):
                     ri, rj = find(i), find(j)
-                    if ri == rj:
+                    if not can_union(ri, rj):
                         continue
                     a, b = base_clusters[i], base_clusters[j]
-
-                    # Component-level hard rule 1: never merge if components share any notice_id
-                    if comp_notices[ri] & comp_notices[rj]:
-                        continue
-
-                    # Component-level hard rule 2: combined year span <= 6
-                    if comp_min_y[ri] is not None and comp_min_y[rj] is not None:
-                        comb_min = min(comp_min_y[ri], comp_min_y[rj])
-                        comb_max = max(comp_max_y[ri], comp_max_y[rj])
-                        if comb_max - comb_min > 6:
-                            continue
-
-                    # Component-level hard rule 3: combined cohort conflict < 2
-                    if comp_cohorts[ri] and comp_cohorts[rj]:
-                        avg_ci = round(sum(comp_cohorts[ri]) / len(comp_cohorts[ri]))
-                        avg_cj = round(sum(comp_cohorts[rj]) / len(comp_cohorts[rj]))
-                        if abs(avg_ci - avg_cj) >= 2:
-                            continue
 
                     same_sid = a["sid"] > 0 and a["sid"] == b["sid"]
                     same_reg = bool(a["reg"] and b["reg"] and a["reg"] == b["reg"])
@@ -629,20 +667,63 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
                                 merge = True
 
                     if merge:
-                        parent[ri] = rj
-                        comp_notices[rj] |= comp_notices[ri]
-                        if comp_min_y[ri] is not None:
-                            comp_min_y[rj] = (
-                                comp_min_y[ri]
-                                if comp_min_y[rj] is None
-                                else min(comp_min_y[rj], comp_min_y[ri])
-                            )
-                            comp_max_y[rj] = (
-                                comp_max_y[ri]
-                                if comp_max_y[rj] is None
-                                else max(comp_max_y[rj], comp_max_y[ri])
-                            )
-                        comp_cohorts[rj].extend(comp_cohorts[ri])
+                        do_union(ri, rj)
+
+            # Step 3b: attach unanchored high-stage components (e.g. IMO/IPhO/IChO/IBO/IOI
+            # records whose official notices omit both school and province) to their unique
+            # compatible domestic component of the same name & subject.
+            _HIGH_STAGES = {"international", "selection", "national", "national_final", "special"}
+            roots = sorted({find(i) for i in range(n_c)})
+            unanchored_high = [
+                r for r in roots
+                if not comp_anchored[r] and (comp_stages[r] & _HIGH_STAGES)
+            ]
+            for u in unanchored_high:
+                ru = find(u)
+                if comp_anchored[ru]:
+                    continue
+                u_min, u_max = comp_min_y[ru], comp_max_y[ru]
+                if u_min is None or u_max is None:
+                    continue
+                is_intl = "international" in comp_stages[ru]
+                max_gap = 2 if is_intl else 1
+
+                cands: list[int] = []
+                for t in roots:
+                    rt = find(t)
+                    if rt == ru or not comp_anchored[rt]:
+                        continue
+                    if not (comp_subjects[ru] & comp_subjects[rt]):
+                        continue
+                    if not can_union(ru, rt):
+                        continue
+                    t_min, t_max = comp_min_y[rt], comp_max_y[rt]
+                    if t_min is None or t_max is None:
+                        continue
+                    gap = max(0, max(u_min, t_min) - min(u_max, t_max))
+                    if gap <= max_gap:
+                        cands.append(rt)
+
+                # Deduplicate candidate roots
+                cands = sorted(set(cands))
+                target: int | None = None
+                if len(cands) == 1:
+                    target = cands[0]
+                elif len(cands) > 1 and is_intl:
+                    # International team members come from selection (国家集训队/国家队) or national finals
+                    tier_sel = [rt for rt in cands if "selection" in comp_stages[rt]]
+                    if len(tier_sel) == 1:
+                        target = tier_sel[0]
+                    elif len(tier_sel) == 0:
+                        tier_nat = [
+                            rt for rt in cands
+                            if "national" in comp_stages[rt] or "national_final" in comp_stages[rt]
+                        ]
+                        if len(tier_nat) == 1:
+                            target = tier_nat[0]
+
+                if target is not None and can_union(ru, target):
+                    do_union(ru, target)
 
             grouped: dict[int, list[dict]] = defaultdict(list)
             for idx_c, bc in enumerate(base_clusters):

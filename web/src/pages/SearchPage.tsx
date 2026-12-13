@@ -76,6 +76,9 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "name_asc", label: "姓名排序" },
 ];
 
+const PEOPLE_PER_PAGE = 25;
+const DEFAULT_VISIBLE_RECORDS = 5;
+
 export function SearchPage({
   manifest,
   schools,
@@ -94,6 +97,8 @@ export function SearchPage({
   const [viewMode, setViewMode] = useState<"timeline" | "table">("timeline");
   const [rows, setRows] = useState<RecordRow[]>([]);
   const [totalCount, setTotalCount] = useState<number | null>(null);
+  const [personTotal, setPersonTotal] = useState<number | null>(null);
+  const [expandedPeople, setExpandedPeople] = useState<Set<string>>(() => new Set());
   const [elapsedMs, setElapsedMs] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -144,7 +149,7 @@ export function SearchPage({
 
   const { readableSql } = useMemo(() => buildSearchQueries(filters), [filters]);
 
-  // Execute query whenever filters change and engine is ready
+  // Execute query whenever filters or viewMode change and engine is ready
   useEffect(() => {
     if (engineStatus.phase !== "ready") return;
     const seq = ++querySeq.current;
@@ -152,10 +157,15 @@ export function SearchPage({
       setLoading(true);
       setError(null);
       try {
-        const res = columnarEngine.search(filters);
+        const res =
+          viewMode === "timeline"
+            ? columnarEngine.searchPeople(filters, PEOPLE_PER_PAGE)
+            : columnarEngine.search(filters);
         if (seq !== querySeq.current) return;
         setTotalCount(res.total);
+        setPersonTotal(res.personTotal);
         setRows(res.rows);
+        setExpandedPeople(new Set());
         setElapsedMs(res.elapsedMs);
       } catch (err) {
         if (seq !== querySeq.current) return;
@@ -166,7 +176,7 @@ export function SearchPage({
     }, 60);
 
     return () => clearTimeout(timer);
-  }, [engineStatus.phase, filters]);
+  }, [engineStatus.phase, filters, viewMode]);
 
   const personGroups = useMemo(() => {
     if (viewMode !== "timeline") return [];
@@ -235,7 +245,27 @@ export function SearchPage({
 
   const advCount = countAdvancedFilters(filters);
   const active = hasActiveFilters(filters);
-  const totalPages = totalCount !== null ? Math.max(1, Math.ceil(totalCount / filters.pageSize)) : 1;
+  const effectiveTotal = viewMode === "timeline" ? personTotal : totalCount;
+  const effectivePageSize = viewMode === "timeline" ? PEOPLE_PER_PAGE : filters.pageSize;
+  const totalPages =
+    effectiveTotal !== null ? Math.max(1, Math.ceil(effectiveTotal / effectivePageSize)) : 1;
+
+  const switchViewMode = (next: "timeline" | "table") => {
+    if (next === viewMode) return;
+    setViewMode(next);
+    if (filters.page > 1) {
+      update({ page: 1 }, false);
+    }
+  };
+
+  const toggleExpandPerson = (key: string) => {
+    setExpandedPeople((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
 
   const handleExportCsv = () => {
     if (rows.length === 0) return;
@@ -584,13 +614,49 @@ export function SearchPage({
             <span className="font-mono">{engineStatus.message}</span>
           ) : loading ? (
             <span className="font-mono">查询中…</span>
+          ) : !active ? (
+            <span className="tabular-nums">
+              共收录{" "}
+              <strong className="font-mono font-semibold text-[#09090b] dark:text-[#e6edf3]">
+                {formatNumber(personTotal)}
+              </strong>{" "}
+              位选手 ·{" "}
+              <span className="font-mono text-[#3f3f46] dark:text-[#b1bac4]">
+                {formatNumber(totalCount)}
+              </span>{" "}
+              条记录
+              {elapsedMs !== null && (
+                <span className="ml-2 font-mono text-[11px] text-[#71717a]">
+                  ({elapsedMs} ms)
+                </span>
+              )}
+            </span>
+          ) : viewMode === "timeline" ? (
+            <span className="tabular-nums">
+              找到{" "}
+              <strong className="font-mono font-semibold text-[#09090b] dark:text-[#e6edf3]">
+                {formatNumber(personTotal)}
+              </strong>{" "}
+              位选手
+              <span className="ml-1.5 text-[11px] text-[#71717a]">
+                （共 {formatNumber(totalCount)} 条记录）
+              </span>
+              {elapsedMs !== null && (
+                <span className="ml-2 font-mono text-[11px] text-[#71717a]">
+                  ({elapsedMs} ms)
+                </span>
+              )}
+            </span>
           ) : (
             <span className="tabular-nums">
-              命中{" "}
+              找到{" "}
               <strong className="font-mono font-semibold text-[#09090b] dark:text-[#e6edf3]">
                 {formatNumber(totalCount)}
               </strong>{" "}
               条记录
+              <span className="ml-1.5 text-[11px] text-[#71717a]">
+                （涉及 {formatNumber(personTotal)} 位选手）
+              </span>
               {elapsedMs !== null && (
                 <span className="ml-2 font-mono text-[11px] text-[#71717a]">
                   ({elapsedMs} ms)
@@ -605,7 +671,7 @@ export function SearchPage({
           <div className="inline-flex rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] p-0.5">
             <button
               type="button"
-              onClick={() => setViewMode("timeline")}
+              onClick={() => switchViewMode("timeline")}
               className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium transition-colors ${
                 viewMode === "timeline"
                   ? "bg-[#18181b] text-[#fafafa] dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
@@ -617,7 +683,7 @@ export function SearchPage({
             </button>
             <button
               type="button"
-              onClick={() => setViewMode("table")}
+              onClick={() => switchViewMode("table")}
               className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium transition-colors ${
                 viewMode === "table"
                   ? "bg-[#18181b] text-[#fafafa] dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
@@ -819,7 +885,10 @@ export function SearchPage({
                   </div>
                 </div>
                 <div className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
-                  {group.records.map((r) => (
+                  {(expandedPeople.has(group.key)
+                    ? group.records
+                    : group.records.slice(0, DEFAULT_VISIBLE_RECORDS)
+                  ).map((r) => (
                     <button
                       key={`${r.notice_id}-${r.row_number}`}
                       type="button"
@@ -856,6 +925,17 @@ export function SearchPage({
                       </div>
                     </button>
                   ))}
+                  {group.records.length > DEFAULT_VISIBLE_RECORDS && (
+                    <button
+                      type="button"
+                      onClick={() => toggleExpandPerson(group.key)}
+                      className="w-full bg-[#fafafa]/60 dark:bg-[#0d1117]/40 px-4 py-1.5 text-center text-[11px] font-medium text-[#52525b] dark:text-[#8b949e] hover:text-[#09090b] dark:hover:text-[#79c0ff] transition-colors"
+                    >
+                      {expandedPeople.has(group.key)
+                        ? "收起部分记录"
+                        : `展开其余 ${group.records.length - DEFAULT_VISIBLE_RECORDS} 条记录（共 ${group.records.length} 条）`}
+                    </button>
+                  )}
                 </div>
               </div>
               );
@@ -1007,20 +1087,17 @@ export function SearchPage({
         </div>
       )}
 
-      {/* Shared Pagination (both timeline and table views) */}
+      {/* Shared Pagination (person-based in timeline view, record-based in table view) */}
       {engineStatus.phase === "ready" &&
-        totalCount !== null &&
-        totalCount > filters.pageSize && (
+        effectiveTotal !== null &&
+        effectiveTotal > effectivePageSize && (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-4 py-2.5 text-xs">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-[#71717a] tabular-nums">
-                第 {filters.page} / {formatNumber(totalPages)} 页（每页 {filters.pageSize} 条，共 {formatNumber(totalCount)} 条）
+                {viewMode === "timeline"
+                  ? `第 ${filters.page} / ${formatNumber(totalPages)} 页（每页 ${PEOPLE_PER_PAGE} 位选手，共 ${formatNumber(effectiveTotal)} 位）`
+                  : `第 ${filters.page} / ${formatNumber(totalPages)} 页（每页 ${filters.pageSize} 条，共 ${formatNumber(effectiveTotal)} 条）`}
               </span>
-              {viewMode === "timeline" && (
-                <span className="text-[11px] text-[#71717a] dark:text-[#8b949e]">
-                  · 本页聚类展示，点击选手姓名可看完整全量履历
-                </span>
-              )}
             </div>
             <div className="flex items-center gap-1.5">
               <button
