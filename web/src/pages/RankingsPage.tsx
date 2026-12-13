@@ -20,8 +20,6 @@ import { AwardBadge, SubjectTag } from "../components/AwardBadge";
 interface Props {
   rankings: RankingsData | null;
   engineStatus: EngineStatus;
-  onJumpSchool: (school: string) => void;
-  onJumpPerson: (name: string, schools?: string[]) => void;
   onOpenGraph: (target: GraphTarget) => void;
   onOpenEntity: (target: EntityTarget) => void;
 }

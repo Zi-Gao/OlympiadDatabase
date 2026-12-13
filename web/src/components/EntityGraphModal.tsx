@@ -475,6 +475,7 @@ export function EntityGraphModal({
     } else if (activePerson) {
       onOpenEntity({
         type: "person",
+        personUid: activePerson.personUid,
         name: activePerson.name,
         focusSchool: activePerson.school,
         focusRegion: activePerson.region,

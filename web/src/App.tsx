@@ -307,8 +307,6 @@ export default function App() {
             <RankingsPage
               rankings={rankings}
               engineStatus={engineStatus}
-              onJumpSchool={handleFilterBySchool}
-              onJumpPerson={handleSearchPersonFromGraph}
               onOpenGraph={setGraphTarget}
               onOpenEntity={handleOpenEntity}
             />

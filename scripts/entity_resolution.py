@@ -91,7 +91,6 @@ SCHOOL_ALIAS_MAP = {
     "上中": "上海中学",
     "杭二中": "杭州第二中学",
     "学军中学": "杭州学军中学",
-    "镇海中学": "镇海中学",
 }
 
 _CITY_PREFIX_RE = re.compile(r"^([\u4e00-\u9fa5]{2,3}[市区县])(.{3,})$")
@@ -292,10 +291,7 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
 
     Returns (school_count, person_count).
     """
-    # Optional manual overrides (reserved for future curated splits/merges)
-    _overrides = {}
-    if overrides_path and overrides_path.is_file():
-        _overrides = json.loads(overrides_path.read_bytes())
+    _ = overrides_path  # Reserved for future curated overrides
 
     rows = db.execute(
         """
@@ -579,6 +575,12 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
         n_c = len(base_clusters)
         if n_c > 1:
             parent = list(range(n_c))
+            # Track aggregate constraints per connected component so transitive unions
+            # can never violate hard rules (same-notice, year span <= 6, cohort conflict < 2).
+            comp_notices: list[set[int]] = [set(bc["notices"]) for bc in base_clusters]
+            comp_min_y: list[int | None] = [bc["min_y"] for bc in base_clusters]
+            comp_max_y: list[int | None] = [bc["max_y"] for bc in base_clusters]
+            comp_cohorts: list[list[int]] = [list(bc["cohorts"]) for bc in base_clusters]
 
             def find(x: int) -> int:
                 while parent[x] != x:
@@ -593,18 +595,22 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
                         continue
                     a, b = base_clusters[i], base_clusters[j]
 
-                    # Never merge if they share a notice_id (two people in the same notice)
-                    if a["notices"] & b["notices"]:
+                    # Component-level hard rule 1: never merge if components share any notice_id
+                    if comp_notices[ri] & comp_notices[rj]:
                         continue
 
-                    # Year span check
-                    if a["min_y"] is not None and b["min_y"] is not None:
-                        if max(a["max_y"], b["max_y"]) - min(a["min_y"], b["min_y"]) > 6:
+                    # Component-level hard rule 2: combined year span <= 6
+                    if comp_min_y[ri] is not None and comp_min_y[rj] is not None:
+                        comb_min = min(comp_min_y[ri], comp_min_y[rj])
+                        comb_max = max(comp_max_y[ri], comp_max_y[rj])
+                        if comb_max - comb_min > 6:
                             continue
 
-                    # Cohort conflict check
-                    if a["cohort"] is not None and b["cohort"] is not None:
-                        if abs(a["cohort"] - b["cohort"]) >= 2:
+                    # Component-level hard rule 3: combined cohort conflict < 2
+                    if comp_cohorts[ri] and comp_cohorts[rj]:
+                        avg_ci = round(sum(comp_cohorts[ri]) / len(comp_cohorts[ri]))
+                        avg_cj = round(sum(comp_cohorts[rj]) / len(comp_cohorts[rj]))
+                        if abs(avg_ci - avg_cj) >= 2:
                             continue
 
                     same_sid = a["sid"] > 0 and a["sid"] == b["sid"]
@@ -624,6 +630,19 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
 
                     if merge:
                         parent[ri] = rj
+                        comp_notices[rj] |= comp_notices[ri]
+                        if comp_min_y[ri] is not None:
+                            comp_min_y[rj] = (
+                                comp_min_y[ri]
+                                if comp_min_y[rj] is None
+                                else min(comp_min_y[rj], comp_min_y[ri])
+                            )
+                            comp_max_y[rj] = (
+                                comp_max_y[ri]
+                                if comp_max_y[rj] is None
+                                else max(comp_max_y[rj], comp_max_y[ri])
+                            )
+                        comp_cohorts[rj].extend(comp_cohorts[ri])
 
             grouped: dict[int, list[dict]] = defaultdict(list)
             for idx_c, bc in enumerate(base_clusters):

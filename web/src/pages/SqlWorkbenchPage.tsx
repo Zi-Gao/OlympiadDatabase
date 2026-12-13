@@ -120,7 +120,7 @@ const SCHEMA_TABLES: { name: string; desc: string; cols: string[] }[] = [
   },
   {
     name: "records",
-    desc: "逐条获奖结果（1,193,565 行）",
+    desc: "逐条获奖结果",
     cols: [
       "notice_id",
       "row_number",
@@ -140,7 +140,7 @@ const SCHEMA_TABLES: { name: string; desc: string; cols: string[] }[] = [
   },
   {
     name: "notices",
-    desc: "官方公告元数据（736 行）",
+    desc: "官方公告元数据",
     cols: [
       "id",
       "url",
@@ -160,7 +160,7 @@ const SCHEMA_TABLES: { name: string; desc: string; cols: string[] }[] = [
   },
   {
     name: "notice_sources",
-    desc: "公告与来源文件映射（2,219 行）",
+    desc: "公告与来源文件映射",
     cols: [
       "notice_id",
       "source_index",
@@ -174,7 +174,7 @@ const SCHEMA_TABLES: { name: string; desc: string; cols: string[] }[] = [
   },
   {
     name: "source_files",
-    desc: "原始附件与处理方式（2,101 行）",
+    desc: "原始附件与处理方式",
     cols: [
       "id",
       "url",
@@ -188,8 +188,38 @@ const SCHEMA_TABLES: { name: string; desc: string; cols: string[] }[] = [
     ],
   },
   {
+    name: "persons",
+    desc: "消歧后的选手实体表",
+    cols: [
+      "id",
+      "uid",
+      "uid_int",
+      "name",
+      "region",
+      "primary_school_id",
+      "cohort",
+      "min_year",
+      "max_year",
+      "record_count",
+    ],
+  },
+  {
+    name: "schools",
+    desc: "归一化的学校实体表",
+    cols: [
+      "id",
+      "uid",
+      "uid_int",
+      "canonical_name",
+      "norm_name",
+      "region",
+      "aliases_json",
+      "record_count",
+    ],
+  },
+  {
     name: "notice_issues",
-    desc: "待处理附件问题（31 行）",
+    desc: "待处理附件问题",
     cols: ["id", "notice_id", "url", "archive_member", "category", "reason"],
   },
 ];

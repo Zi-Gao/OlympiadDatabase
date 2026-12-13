@@ -464,7 +464,7 @@ export interface SubjectPartition {
   schoolEntityId: Uint16Array | Uint32Array;
   personEntityId: Uint32Array;
   score: Float32Array; // NaN = NULL
-  rank: Uint16Array; // 0 = NULL
+  rank: Uint32Array; // 0 = NULL
   participantCode: Map<number, string>;
   /** Contiguous [start, end) range for each noticeIdx in this partition */
   noticeRanges: Map<number, [number, number]>;
@@ -823,7 +823,7 @@ function parseRecordsPayload(
   }
 
   // Sparse rank
-  const rank = new Uint16Array(n);
+  const rank = new Uint32Array(n);
   const rkCount = readU32(buf, pos);
   const rkIdxLen = readU32(buf, pos + 4);
   const rkValLen = readU32(buf, pos + 8);
@@ -831,7 +831,7 @@ function parseRecordsPayload(
   if (rkCount > 0) {
     const rkIdxs = decodeDeltaUvarint(buf, pos, rkIdxLen, rkCount);
     pos += rkIdxLen;
-    const rkVals = new Uint16Array(rkCount);
+    const rkVals = new Uint32Array(rkCount);
     decodeDeltaZigzagUvarint(buf, pos, rkValLen, rkCount, rkVals);
     pos += rkValLen;
     for (let i = 0; i < rkCount; i++) {

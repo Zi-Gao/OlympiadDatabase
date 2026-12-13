@@ -735,13 +735,17 @@ export function SearchPage({
                           {sc !== "未注明学校" ? (
                             <button
                               type="button"
-                              onClick={() =>
+                              onClick={() => {
+                                const matchedRec = group.records.find(
+                                  (rec) => rec.school === sc && rec.school_uid
+                                );
                                 onOpenEntity({
                                   type: "school",
+                                  schoolUid: matchedRec?.school_uid ?? undefined,
                                   school: sc,
                                   region: group.region !== "未知地区" ? group.region : undefined,
-                                })
-                              }
+                                });
+                              }}
                               className="hover:text-[#09090b] dark:hover:text-[#e6edf3] hover:underline"
                             >
                               {sc}
@@ -904,6 +908,7 @@ export function SearchPage({
                               e.stopPropagation();
                               onOpenEntity({
                                 type: "person",
+                                personUid: r.person_uid ?? undefined,
                                 name: r.name!,
                                 focusSchool: r.school || undefined,
                                 focusRegion: r.region || undefined,
@@ -934,6 +939,7 @@ export function SearchPage({
                                 e.stopPropagation();
                                 onOpenEntity({
                                   type: "school",
+                                  schoolUid: r.school_uid ?? undefined,
                                   school: r.school!,
                                   region: r.region || undefined,
                                 });
@@ -1000,37 +1006,46 @@ export function SearchPage({
               </tbody>
             </table>
           </div>
-
-          {/* Pagination */}
-          {totalCount !== null && totalCount > filters.pageSize && (
-            <div className="flex items-center justify-between border-t border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-4 py-2.5 text-xs">
-              <span className="font-mono text-[#71717a] tabular-nums">
-                第 {filters.page} / {formatNumber(totalPages)} 页（每页 {filters.pageSize} 条）
-              </span>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  disabled={filters.page <= 1}
-                  onClick={() => update({ page: filters.page - 1 }, false)}
-                  className="inline-flex h-7 items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2 text-xs text-[#3f3f46] dark:text-[#b1bac4] disabled:opacity-40 hover:border-[#18181b] dark:hover:border-[#58a6ff]"
-                >
-                  <ChevronLeft className="h-3.5 w-3.5" />
-                  上一页
-                </button>
-                <button
-                  type="button"
-                  disabled={filters.page >= totalPages}
-                  onClick={() => update({ page: filters.page + 1 }, false)}
-                  className="inline-flex h-7 items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2 text-xs text-[#3f3f46] dark:text-[#b1bac4] disabled:opacity-40 hover:border-[#18181b] dark:hover:border-[#58a6ff]"
-                >
-                  下一页
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
-          )}
         </div>
       )}
+
+      {/* Shared Pagination (both timeline and table views) */}
+      {engineStatus.phase === "ready" &&
+        totalCount !== null &&
+        totalCount > filters.pageSize && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-4 py-2.5 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[#71717a] tabular-nums">
+                第 {filters.page} / {formatNumber(totalPages)} 页（每页 {filters.pageSize} 条，共 {formatNumber(totalCount)} 条）
+              </span>
+              {viewMode === "timeline" && (
+                <span className="text-[11px] text-[#71717a] dark:text-[#8b949e]">
+                  · 本页聚类展示，点击选手姓名可看完整全量履历
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={filters.page <= 1}
+                onClick={() => update({ page: filters.page - 1 }, false)}
+                className="inline-flex h-7 items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2 text-xs text-[#3f3f46] dark:text-[#b1bac4] disabled:opacity-40 hover:border-[#18181b] dark:hover:border-[#58a6ff]"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+                上一页
+              </button>
+              <button
+                type="button"
+                disabled={filters.page >= totalPages}
+                onClick={() => update({ page: filters.page + 1 }, false)}
+                className="inline-flex h-7 items-center gap-1 rounded border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] px-2 text-xs text-[#3f3f46] dark:text-[#b1bac4] disabled:opacity-40 hover:border-[#18181b] dark:hover:border-[#58a6ff]"
+              >
+                下一页
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
     </div>
   );
 }

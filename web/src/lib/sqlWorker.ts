@@ -23,7 +23,7 @@ export interface SerializedPartition {
   schoolEntityId: Uint16Array | Uint32Array;
   personEntityId: Uint32Array;
   score: Float32Array;
-  rank: Uint16Array;
+  rank: Uint32Array;
   participantCodeEntries: [number, string][];
 }
 
@@ -280,14 +280,19 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
     stmt.free();
   }
 
-  // Insert persons (derive min_year, max_year, record_count, region, primary_school_id from partitions)
+  // Insert persons (derive min_year, max_year, record_count, and modal region / primary_school_id from partitions)
   {
     const pCount = Math.max(0, payload.personEntityUids.length - 1);
     const pMinY = new Uint16Array(pCount + 1);
     const pMaxY = new Uint16Array(pCount + 1);
     const pCnt = new Uint16Array(pCount + 1);
     const pRegion = new Uint16Array(pCount + 1);
+    const pRegionCnt = new Uint16Array(pCount + 1);
     const pSchool = new Uint32Array(pCount + 1);
+    const pSchoolCnt = new Uint16Array(pCount + 1);
+    const multiRegion = new Map<number, Map<number, number>>();
+    const multiSchool = new Map<number, Map<number, number>>();
+
     for (const part of payload.partitions) {
       for (let i = 0; i < part.count; i++) {
         const pid = part.personEntityId[i];
@@ -298,21 +303,60 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
           if (pMinY[pid] === 0 || y < pMinY[pid]) pMinY[pid] = y;
           if (y > pMaxY[pid]) pMaxY[pid] = y;
         }
-        if (pRegion[pid] === 0 && part.regionId[i] > 0) {
-          pRegion[pid] = part.regionId[i];
+        const rId = part.regionId[i];
+        if (rId > 0) {
+          const rm = multiRegion.get(pid);
+          if (rm) {
+            rm.set(rId, (rm.get(rId) ?? 0) + 1);
+          } else if (pRegion[pid] === 0 || pRegion[pid] === rId) {
+            pRegion[pid] = rId;
+            pRegionCnt[pid]++;
+          } else {
+            const m = new Map<number, number>();
+            m.set(pRegion[pid], pRegionCnt[pid]);
+            m.set(rId, 1);
+            multiRegion.set(pid, m);
+          }
         }
-        if (pSchool[pid] === 0 && part.schoolEntityId[i] > 0) {
-          pSchool[pid] = part.schoolEntityId[i];
+        const sId = part.schoolEntityId[i];
+        if (sId > 0) {
+          const sm = multiSchool.get(pid);
+          if (sm) {
+            sm.set(sId, (sm.get(sId) ?? 0) + 1);
+          } else if (pSchool[pid] === 0 || pSchool[pid] === sId) {
+            pSchool[pid] = sId;
+            pSchoolCnt[pid]++;
+          } else {
+            const m = new Map<number, number>();
+            m.set(pSchool[pid], pSchoolCnt[pid]);
+            m.set(sId, 1);
+            multiSchool.set(pid, m);
+          }
         }
       }
     }
+
+    const pickMode = (m: Map<number, number>): number => {
+      let bestKey = 0;
+      let bestCnt = -1;
+      for (const [k, c] of m) {
+        if (c > bestCnt) {
+          bestCnt = c;
+          bestKey = k;
+        }
+      }
+      return bestKey;
+    };
+
     const stmt = db.prepare("INSERT INTO persons VALUES (?,?,?,?,?,?,?,?,?,?)");
     for (let pid = 1; pid <= pCount; pid++) {
       const uidInt = payload.personEntityUids[pid];
       const uid = `p_${(uidInt >>> 0).toString(16).padStart(8, "0")}`;
       const nId = payload.personNameIds[pid] ?? 0;
-      const rId = pRegion[pid];
-      const psId = pSchool[pid];
+      const rm = multiRegion.get(pid);
+      const rId = rm ? pickMode(rm) : pRegion[pid];
+      const sm = multiSchool.get(pid);
+      const psId = sm ? pickMode(sm) : pSchool[pid];
       const cohort = payload.personCohorts[pid] ?? 0;
       const minY = pMinY[pid];
       const maxY = pMaxY[pid];

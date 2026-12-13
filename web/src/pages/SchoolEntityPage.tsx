@@ -885,6 +885,7 @@ export function SchoolEntityPage({
                               e.stopPropagation();
                               onOpenEntity({
                                 type: "person",
+                                personUid: r.person_uid ?? undefined,
                                 name: r.name!,
                                 focusSchool: r.school || school,
                                 focusRegion: r.region || resolvedRegion || undefined,

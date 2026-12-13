@@ -164,6 +164,57 @@ class EntityResolutionTests(unittest.TestCase):
         s_cnt, _ = resolve_entities(db)
         self.assertEqual(s_cnt, 2)
 
+    def test_transitive_union_find_respects_year_span_cohort_and_notice(self):
+        # Case 1: transitive year span > 6 (2015 -> 2020 -> 2025 via same_sid with missing region)
+        db = self._make_db()
+        self._add_notice(db, 70, 2015, "math")
+        self._add_notice(db, 71, 2020, "math")
+        self._add_notice(db, 72, 2025, "math")
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (70, 1, 0, 1, '陈浩', '浙江', '镇海中学')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (71, 1, 0, 1, '陈浩', '', '镇海中学')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (72, 1, 0, 1, '陈浩', '浙江', '镇海中学')"
+        )
+        _, p_cnt = resolve_entities(db)
+        self.assertEqual(p_cnt, 2)
+
+        # Case 2: transitive cohort conflict through an ungraded bridge record
+        db2 = self._make_db()
+        self._add_notice(db2, 80, 2019, "math")
+        self._add_notice(db2, 81, 2020, "math")
+        self._add_notice(db2, 82, 2021, "math")
+        db2.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (80, 1, 0, 1, '林峰', '北京', '人大附中', '高三')"
+        )  # cohort 2019
+        db2.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (81, 1, 0, 1, '林峰', '北京', '清华附中', NULL)"
+        )  # no cohort, same_reg + same subject + gap <= 1
+        db2.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (82, 1, 0, 1, '林峰', '北京', '北大附中', '高一')"
+        )  # cohort 2024
+        _, p_cnt2 = resolve_entities(db2)
+        self.assertEqual(p_cnt2, 2)
+
+        # Case 3: transitive same-notice collision (A and C share notice 90, B bridges them)
+        db3 = self._make_db()
+        self._add_notice(db3, 90, 2023, "physics")
+        self._add_notice(db3, 91, 2024, "physics")
+        db3.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (90, 1, 0, 1, '周杰', '上海', '上海中学')"
+        )
+        db3.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (91, 1, 0, 1, '周杰', '上海', '华东师大二附中')"
+        )
+        db3.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (90, 2, 0, 1, '周杰', '上海', '复旦附中')"
+        )
+        _, p_cnt3 = resolve_entities(db3)
+        self.assertEqual(p_cnt3, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

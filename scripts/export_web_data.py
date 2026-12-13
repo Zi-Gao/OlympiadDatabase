@@ -7,7 +7,6 @@ import gzip
 import hashlib
 import json
 import math
-import re
 import sqlite3
 import statistics
 import struct
@@ -15,8 +14,6 @@ import subprocess
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-
-from entity_resolution import estimate_cohort, normalize_school
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "olympiads.sqlite3"
@@ -50,16 +47,6 @@ def sha256_files(paths: list[Path]) -> str:
             while chunk := f.read(1 << 20):
                 h.update(chunk)
     return h.hexdigest()[:12]
-
-
-def _uvarint_encode(nums: list[int]) -> bytes:
-    out = bytearray()
-    for x in nums:
-        while x >= 0x80:
-            out.append((x & 0x7F) | 0x80)
-            x >>= 7
-        out.append(x)
-    return bytes(out)
 
 
 def _delta_uvarint_encode(nums: list[int]) -> bytes:
@@ -424,7 +411,6 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
                 r.notice_id,
                 r.row_number,
                 r.source_index,
-                r.name,
                 r.region,
                 r.school,
                 r.grade,
@@ -434,7 +420,6 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
                 r.rank,
                 r.province_award,
                 r.participant_code,
-                r.school_id,
                 r.person_id
             FROM records AS r
             JOIN notices AS n ON n.id = r.notice_id
@@ -445,20 +430,26 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
         ).fetchall()
 
         n = len(rows)
+        if n > 2097152:
+            raise ValueError(f"Subject {subject} row count {n} exceeds 2^21 row-ref packing limit")
         total_exported += n
+
+        def _pack_u8_col(vals: list[int], col_name: str) -> bytes:
+            for v in vals:
+                if v < 0 or v > 255:
+                    raise ValueError(f"Subject {subject} column {col_name} value {v} out of uint8 range [0, 255]")
+            return bytes(vals)
 
         notice_idxs = [notice_id_to_idx[r[0]] for r in rows]
         row_numbers = [int(r[1]) for r in rows]
-        source_idxs = bytes(int(r[2]) for r in rows)
-        award_levels = bytes(0 if r[8] is None else int(r[8]) for r in rows)
-        region_ids = [0 if r[4] is None else region_map[r[4]] for r in rows]
-        grade_ids = [0 if r[6] is None else grade_map[r[6]] for r in rows]
-        result_ids = [0 if r[7] is None else result_map[r[7]] for r in rows]
-        pa_ids = bytes(0 if r[11] is None else pa_map[r[11]] for r in rows)
-        school_ids = [0 if r[5] is None else school_map[r[5]] for r in rows]
-        name_ids = [0 if r[3] is None else name_map[r[3]] for r in rows]
-        school_entity_ids = [0 if r[13] is None else int(r[13]) for r in rows]
-        person_entity_ids = [0 if r[14] is None else int(r[14]) for r in rows]
+        source_idxs = _pack_u8_col([int(r[2]) for r in rows], "source_index")
+        award_levels = _pack_u8_col([0 if r[7] is None else int(r[7]) for r in rows], "award_level")
+        region_ids = [0 if r[3] is None else region_map[r[3]] for r in rows]
+        grade_ids = [0 if r[5] is None else grade_map[r[5]] for r in rows]
+        result_ids = [0 if r[6] is None else result_map[r[6]] for r in rows]
+        pa_ids = _pack_u8_col([0 if r[10] is None else pa_map[r[10]] for r in rows], "province_award")
+        school_ids = [0 if r[4] is None else school_map[r[4]] for r in rows]
+        person_entity_ids = [0 if r[12] is None else int(r[12]) for r in rows]
 
         sc_idx: list[int] = []
         sc_val: list[float] = []
@@ -468,15 +459,15 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
         pc_val: list[str] = []
 
         for i, r in enumerate(rows):
-            if r[9] is not None:
+            if r[8] is not None:
                 sc_idx.append(i)
-                sc_val.append(float(r[9]))
-            if r[10] is not None:
+                sc_val.append(float(r[8]))
+            if r[9] is not None:
                 rk_idx.append(i)
-                rk_val.append(int(r[10]))
-            if r[12] is not None:
+                rk_val.append(int(r[9]))
+            if r[11] is not None:
                 pc_idx.append(i)
-                pc_val.append(str(r[12]).replace("\n", " "))
+                pc_val.append(str(r[11]).replace("\n", " "))
 
         part = bytearray()
         part.extend(ODB_MAGIC)
@@ -1340,11 +1331,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Export OlympiadDatabase static web assets.")
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUT)
-    parser.add_argument(
-        "--rankings-only",
-        action="store_true",
-        help="Only recompute meta/rankings.json without re-exporting Parquet.",
-    )
     args = parser.parse_args()
 
     if not args.db.exists():

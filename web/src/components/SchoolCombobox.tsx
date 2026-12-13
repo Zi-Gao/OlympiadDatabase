@@ -84,7 +84,7 @@ export function SchoolCombobox({ value, exact, schools, onChange, onSubmit }: Pr
               }
             }
           }}
-          placeholder="学校（38,880 所自动补全或模糊关键词）"
+          placeholder="学校（自动补全或模糊关键词）"
           className="h-10 w-full rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#0d1117] pl-9 pr-16 text-sm text-[#09090b] dark:text-[#e6edf3] placeholder:text-[#a1a1aa] dark:placeholder:text-[#6e7681] focus:border-[#18181b] dark:focus:border-[#58a6ff] focus:outline-none transition-colors"
         />
         <div className="absolute right-2 flex items-center gap-1">

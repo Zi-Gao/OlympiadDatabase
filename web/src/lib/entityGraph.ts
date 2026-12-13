@@ -531,6 +531,10 @@ export function clusterPersonRecords(rows: RecordRow[]): PersonCluster[] {
   const n = baseClusters.length;
   const parent = Array.from({ length: n }, (_, i) => i);
   const reasons = new Map<number, Set<string>>();
+  const compNotices = baseClusters.map((c) => new Set(c.records.map((r) => r.notice_id)));
+  const compMinY = baseClusters.map((c) => c.minYear);
+  const compMaxY = baseClusters.map((c) => c.maxYear);
+  const compCohorts = baseClusters.map((c) => (c.cohort !== null ? [c.cohort] : []));
   const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
 
   for (let i = 0; i < n; i++) {
@@ -538,9 +542,40 @@ export function clusterPersonRecords(rows: RecordRow[]): PersonCluster[] {
       const ri = find(i);
       const rj = find(j);
       if (ri === rj) continue;
+
+      // Component-level hard constraints to prevent transitive violations
+      let noticeOverlap = false;
+      for (const nid of compNotices[ri]) {
+        if (compNotices[rj].has(nid)) {
+          noticeOverlap = true;
+          break;
+        }
+      }
+      if (noticeOverlap) continue;
+
+      if (compMinY[ri] !== null && compMinY[rj] !== null && compMaxY[ri] !== null && compMaxY[rj] !== null) {
+        const combMin = Math.min(compMinY[ri]!, compMinY[rj]!);
+        const combMax = Math.max(compMaxY[ri]!, compMaxY[rj]!);
+        if (combMax - combMin > 6) continue;
+      }
+
+      if (compCohorts[ri].length > 0 && compCohorts[rj].length > 0) {
+        const avgI = Math.round(compCohorts[ri].reduce((a, b) => a + b, 0) / compCohorts[ri].length);
+        const avgJ = Math.round(compCohorts[rj].reduce((a, b) => a + b, 0) / compCohorts[rj].length);
+        if (Math.abs(avgI - avgJ) >= 2) continue;
+      }
+
       const reason = shouldHighConfidenceMerge(baseClusters[i], baseClusters[j]);
       if (reason) {
         parent[rj] = ri;
+        for (const nid of compNotices[rj]) compNotices[ri].add(nid);
+        if (compMinY[rj] !== null) {
+          compMinY[ri] = compMinY[ri] === null ? compMinY[rj] : Math.min(compMinY[ri]!, compMinY[rj]!);
+        }
+        if (compMaxY[rj] !== null) {
+          compMaxY[ri] = compMaxY[ri] === null ? compMaxY[rj] : Math.max(compMaxY[ri]!, compMaxY[rj]!);
+        }
+        compCohorts[ri].push(...compCohorts[rj]);
         const set = reasons.get(ri) || new Set<string>();
         set.add(reason);
         const setJ = reasons.get(rj);
