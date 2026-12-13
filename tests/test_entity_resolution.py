@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_database import SCHEMA
-from entity_resolution import estimate_cohort, normalize_school, resolve_entities
+from entity_resolution import estimate_academic_year, estimate_cohort, normalize_school, resolve_entities
 
 
 class EntityResolutionTests(unittest.TestCase):
@@ -190,24 +190,24 @@ class EntityResolutionTests(unittest.TestCase):
         _, p_cnt = resolve_entities(db)
         self.assertEqual(p_cnt, 2)
 
-        # Case 2: transitive cohort conflict through an ungraded bridge record
+        # Case 2: transitive cohort conflict through an ungraded missing-school bridge record
         db2 = self._make_db()
         self._add_notice(db2, 80, 2019, "math")
         self._add_notice(db2, 81, 2020, "math")
         self._add_notice(db2, 82, 2021, "math")
         db2.execute(
             "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (80, 1, 0, 1, '林峰', '北京', '人大附中', '高三')"
-        )  # cohort 2019
+        )  # cohort 2020
         db2.execute(
-            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (81, 1, 0, 1, '林峰', '北京', '清华附中', NULL)"
-        )  # no cohort, same_reg + same subject + gap <= 1
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (81, 1, 0, 1, '林峰', '北京', NULL, NULL)"
+        )  # missing-school bridge, same_reg + same subject + gap <= 1
         db2.execute(
-            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (82, 1, 0, 1, '林峰', '北京', '北大附中', '高一')"
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (82, 1, 0, 1, '林峰', '北京', '人大附中', '高一')"
         )  # cohort 2024
         _, p_cnt2 = resolve_entities(db2)
         self.assertEqual(p_cnt2, 2)
 
-        # Case 3: transitive same-notice collision (A and C share notice 90, B bridges them)
+        # Case 3: transitive same-notice collision (A and C share notice 90, missing-school B bridges them)
         db3 = self._make_db()
         self._add_notice(db3, 90, 2023, "physics")
         self._add_notice(db3, 91, 2024, "physics")
@@ -215,10 +215,10 @@ class EntityResolutionTests(unittest.TestCase):
             "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (90, 1, 0, 1, '周杰', '上海', '上海中学')"
         )
         db3.execute(
-            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (91, 1, 0, 1, '周杰', '上海', '华东师大二附中')"
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (91, 1, 0, 1, '周杰', '上海', NULL)"
         )
         db3.execute(
-            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (90, 2, 0, 1, '周杰', '上海', '复旦附中')"
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (90, 2, 0, 1, '周杰', '上海', '上海中学')"
         )
         _, p_cnt3 = resolve_entities(db3)
         self.assertEqual(p_cnt3, 2)
@@ -302,6 +302,184 @@ class EntityResolutionTests(unittest.TestCase):
         )
         _, p_cnt = resolve_entities(db)
         self.assertEqual(p_cnt, 1)
+
+    def test_academic_year_and_cohort_for_winter_spring_summer_contests(self):
+        # Autumn 2025 (2025-2026 AY) 高二 -> cohort 2027
+        self.assertEqual(estimate_academic_year(2025, "csp-s", "regional"), 2025)
+        self.assertEqual(estimate_cohort(2025, "高二", "csp-s", "regional"), 2027)
+        # Winter camp Feb 2026 (still 2025-2026 AY) 高二 -> cohort 2027
+        self.assertEqual(estimate_academic_year(2026, "noi-winter-camp", "special"), 2025)
+        self.assertEqual(estimate_cohort(2026, "高二", "noi-winter-camp", "special"), 2027)
+        # Biology league May 2026 (still 2025-2026 AY) 高二 -> cohort 2027
+        self.assertEqual(estimate_academic_year(2026, "chsbo", "regional"), 2025)
+        self.assertEqual(estimate_cohort(2026, "高二", "chsbo", "regional"), 2027)
+        # NOI July 2026 (still 2025-2026 AY) 高二 -> cohort 2027
+        self.assertEqual(estimate_academic_year(2026, "noi", "national"), 2025)
+        self.assertEqual(estimate_cohort(2026, "高二", "noi", "national"), 2027)
+        # IOI 2027 selection (from NOI 2026, 2025-2026 AY) 高二 -> cohort 2027
+        self.assertEqual(estimate_academic_year(2027, "ioi", "selection"), 2025)
+        self.assertEqual(estimate_cohort(2027, "高二", "ioi", "selection"), 2027)
+
+    def test_same_academic_year_different_schools_never_merge(self):
+        db = self._make_db()
+        # Same province, same name, same academic year (2025-2026), different schools -> MUST NOT merge
+        # Even across calendar years: autumn 2025 (AY 2025) vs summer NOI 2026 (AY 2025)
+        self._add_notice(db, 140, 2025, "chemistry", stage="regional", series="ccho")
+        self._add_notice(db, 141, 2025, "informatics", stage="regional", series="csp-s")
+        self._add_notice(db, 142, 2026, "informatics", stage="national", series="noi")
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (140, 1, 0, 1, '王钰博', '内蒙古', '鄂尔多斯市第一中学', NULL)"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (141, 1, 0, 1, '王钰博', '内蒙古', '呼和浩特市第二中学', '高二')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (142, 1, 0, 1, '王钰博', '内蒙古', '鄂尔多斯市第一中学', '高二')"
+        )
+        _, p_cnt = resolve_entities(db)
+        self.assertEqual(p_cnt, 2)
+        pids = dict(db.execute("SELECT notice_id, person_id FROM records").fetchall())
+        self.assertEqual(pids[140], pids[142])
+        self.assertNotEqual(pids[140], pids[141])
+
+    def test_cross_academic_year_school_transition_still_merges(self):
+        db = self._make_db()
+        # Middle school (AY 2023, 初三) -> High school (AY 2024, 高一) in same province -> allowed to merge
+        self._add_notice(db, 150, 2023, "informatics", stage="regional", series="csp-s")
+        self._add_notice(db, 151, 2024, "informatics", stage="national", series="noi")
+        self._add_notice(db, 152, 2024, "informatics", stage="regional", series="csp-s")
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (150, 1, 0, 1, '王钰博', '内蒙古', '内蒙古农业大学附属中学', '初三')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (151, 1, 0, 1, '王钰博', '内蒙古', '内蒙古农业大学附属中学', '初三')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (152, 1, 0, 1, '王钰博', '内蒙古', '呼和浩特市第二中学', '高一')"
+        )
+        _, p_cnt = resolve_entities(db)
+        self.assertEqual(p_cnt, 1)
+
+    def test_distinct_high_schools_never_merge_even_across_years(self):
+        db = self._make_db()
+        # Same province, same cohort (2019), different academic years, but two distinct high schools -> MUST NOT merge
+        self._add_notice(db, 160, 2017, "math", stage="national", series="cmo")
+        self._add_notice(db, 161, 2018, "physics", stage="regional", series="cpho")
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (160, 1, 0, 1, '李一笑', '江苏', '江苏省天一中学', '高二')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (161, 1, 0, 1, '李一笑', '江苏', '江苏省海安高级中学', '高三')"
+        )
+        _, p_cnt = resolve_entities(db)
+        self.assertEqual(p_cnt, 2)
+
+    def test_intracity_campus_variants_merge_for_same_person(self):
+        db = self._make_db()
+        self._add_notice(db, 170, 2025, "informatics", stage="regional", series="csp-s")
+        self._add_notice(db, 171, 2025, "math", stage="regional", series="math-league")
+        self._add_notice(db, 172, 2026, "math", stage="national", series="cmo")
+        self._add_notice(db, 173, 2025, "chemistry", stage="regional", series="ccho")
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (170, 1, 0, 1, '王钰博', '内蒙古', '呼和浩特市第二中学', '高二')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (171, 1, 0, 1, '王钰博', '内蒙古', '呼和浩特市第二中学(如意校区)', '高二')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (172, 1, 0, 1, '王钰博', '内蒙古', '呼和浩特市第二中学(呼伦校区)', '高三')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (173, 1, 0, 1, '王钰博', '内蒙古', '鄂尔多斯市第一中学', NULL)"
+        )
+        _, p_cnt = resolve_entities(db)
+        self.assertEqual(p_cnt, 2)
+        pids = dict(db.execute("SELECT notice_id, person_id FROM records").fetchall())
+        self.assertEqual(len({pids[170], pids[171], pids[172]}), 1)
+        self.assertNotEqual(pids[170], pids[173])
+
+    def test_unanchored_international_records_do_not_merge_across_subjects_or_long_gaps(self):
+        db = self._make_db()
+        # 1998 IBO vs 2002 IBO (4-year gap, unanchored) -> MUST split
+        self._add_notice(db, 180, 1998, "biology", stage="international", series="ibo")
+        self._add_notice(db, 181, 2002, "biology", stage="international", series="ibo")
+        # 1997 IChO vs 2003 IMO (different subjects, unanchored) -> MUST split
+        self._add_notice(db, 182, 1997, "chemistry", stage="international", series="icho")
+        self._add_notice(db, 183, 2003, "math", stage="international", series="imo")
+        # 1993 IOI vs 1994 IOI (consecutive years, same subject) -> MUST merge
+        self._add_notice(db, 184, 1993, "informatics", stage="international", series="ioi")
+        self._add_notice(db, 185, 1994, "informatics", stage="international", series="ioi")
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (180, 1, 0, 1, '凌晨', '中国', NULL)"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (181, 1, 0, 1, '凌晨', '中国', NULL)"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (182, 1, 0, 1, '周游', '中国', NULL)"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (183, 1, 0, 1, '周游', '中国', NULL)"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (184, 1, 0, 1, '黄天明', '中国', NULL)"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school) VALUES (185, 1, 0, 1, '黄天明', '中国', NULL)"
+        )
+        _, p_cnt = resolve_entities(db)
+        self.assertEqual(p_cnt, 5)
+        pids = dict(db.execute("SELECT notice_id, person_id FROM records").fetchall())
+        self.assertNotEqual(pids[180], pids[181])
+        self.assertNotEqual(pids[182], pids[183])
+        self.assertEqual(pids[184], pids[185])
+
+    def test_cjk_radicals_numeric_schools_and_extended_grades(self):
+        self.assertEqual(normalize_school("中国人\u2ea0大学附属中学"), "中国人民大学附属中学")
+        self.assertEqual(normalize_school("北京市第一〇一中学"), "第一零一中学")
+        self.assertEqual(normalize_school("北京市第一 0 一中学"), "第一零一中学")
+        self.assertEqual(normalize_school("北京市第101中学"), "第一零一中学")
+        self.assertEqual(normalize_school("芜湖市第27中学"), "芜湖第二十七中学")
+        self.assertEqual(normalize_school("芜湖市第27中学"), normalize_school("芜湖市第二十七中学"))
+        self.assertEqual(estimate_cohort(2021, "高中一年级", "math-league", "regional"), 2024)
+        self.assertEqual(estimate_cohort(2023, "高2021级", "chsbo", "regional"), 2024)
+        self.assertEqual(estimate_cohort(2020, "初四", "csp-s", "regional"), 2024)
+
+    def test_primary_to_high_school_span_preserved(self):
+        db = self._make_db()
+        # Primary (AY 2019) -> Middle (AY 2021-2023) -> High (AY 2024-2025, IOI 2027 selection)
+        self._add_notice(db, 190, 2019, "informatics", stage="regional", series="csp-j")
+        self._add_notice(db, 191, 2021, "informatics", stage="regional", series="csp-j")
+        self._add_notice(db, 192, 2024, "informatics", stage="regional", series="csp-s")
+        self._add_notice(db, 193, 2027, "informatics", stage="selection", series="ioi")
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (190, 1, 0, 1, '殷骏', '重庆', '西南大学附属小学', '小学/无')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (191, 1, 0, 1, '殷骏', '重庆', '重庆市鲁能巴蜀中学校', '初一')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (192, 1, 0, 1, '殷骏', '重庆', '重庆市巴蜀中学校', '高一')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (193, 1, 0, 1, '殷骏', '重庆', '重庆市巴蜀中学校', '高二')"
+        )
+        _, p_cnt = resolve_entities(db)
+        self.assertEqual(p_cnt, 1)
+
+    def test_homonymous_city_and_county_schools_stay_separate(self):
+        db = self._make_db()
+        self._add_notice(db, 200, 2024, "physics", stage="regional", series="cpho")
+        self._add_notice(db, 201, 2025, "physics", stage="regional", series="cpho")
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (200, 1, 0, 1, '刘宇轩', '湖南', '长沙市第一中学', '高二')"
+        )
+        db.execute(
+            "INSERT INTO records (notice_id, row_number, source_index, source_file_id, name, region, school, grade) VALUES (201, 1, 0, 1, '刘宇轩', '湖南', '长沙县第一中学', '高三')"
+        )
+        s_cnt, p_cnt = resolve_entities(db)
+        self.assertEqual(s_cnt, 2)
+        self.assertEqual(p_cnt, 2)
 
 
 if __name__ == "__main__":

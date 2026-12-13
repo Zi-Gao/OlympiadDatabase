@@ -74,7 +74,10 @@ SCHOOL_ALIAS_MAP = {
     "杭州二中": "杭州第二中学",
     "华师一附中": "华中师范大学第一附属中学",
     "华中师大一附中": "华中师范大学第一附属中学",
+    "华中师范大学附属第一中学": "华中师范大学第一附属中学",
     "华东师大二附中": "华东师范大学第二附属中学",
+    "华东师范大学二附中": "华东师范大学第二附属中学",
+    "华师大二附中": "华东师范大学第二附属中学",
     "南师附中": "南京师范大学附属中学",
     "东北师大附中": "东北师范大学附属中学",
     "西工大附中": "西北工业大学附属中学",
@@ -82,7 +85,9 @@ SCHOOL_ALIAS_MAP = {
     "巴蜀中学": "巴蜀中学校",
     "重庆巴蜀中学": "巴蜀中学校",
     "湖南师大附中": "湖南师范大学附属中学",
+    "湖南师大附属中学": "湖南师范大学附属中学",
     "华南师大附中": "华南师范大学附属中学",
+    "江西师大附中": "江西师范大学附属中学",
     "北师大实验中学": "北京师范大学附属实验中学",
     "清华附中": "清华大学附属中学",
     "北大附中": "北京大学附属中学",
@@ -91,6 +96,10 @@ SCHOOL_ALIAS_MAP = {
     "上中": "上海中学",
     "杭二中": "杭州第二中学",
     "学军中学": "杭州学军中学",
+    "柳州高中": "柳州高级中学",
+    "一零一中学": "第一零一中学",
+    "北京一零一中学": "第一零一中学",
+    "北京第一零一中学": "第一零一中学",
 }
 
 _CITY_PREFIX_RE = re.compile(r"^([\u4e00-\u9fa5]{2,3}[市区县])(.{3,})$")
@@ -111,6 +120,7 @@ _NOISE_PAREN_RE = re.compile(
 _PAIRED_PAREN_RE = re.compile(r"\(([^()]+)\)")
 _SCHOOL_LTD_RE = re.compile(r"(中学|中学校|学校|书院)(?:有限|有限责任)公司$")
 _CITY_DISTRICT_PREFIX_RE = re.compile(r"^([\u4e00-\u9fa5]{2,3})市([\u4e00-\u9fa5]{2,3}[区县])(.{3,})$")
+_SHORT_NUM_SCHOOL_RE = re.compile(r"^([\u4e00-\u9fa5]{2,4})([一二三四五六七八九十])中$")
 _CAMPUS_SUFFIX_RE = re.compile(r"^(.{4,}?)(?:校区|分校)$")
 _GENERIC_STEM_ENDINGS = (
     "实验", "附小", "小学", "初中", "职业", "师范", "附属", "国际", "双语",
@@ -129,11 +139,65 @@ _GENERIC_SCHOOL_RE = re.compile(
 
 
 _CJK_RADICAL_FIX = str.maketrans({
+    "\u2ea0": "民",
     "\u2ec4": "西",
     "\u2ec6": "西",
-    "\u2ef0": "龙",
+    "\u2ec9": "贝",
+    "\u2ecb": "车",
+    "\u2ed3": "长",
+    "\u2ed4": "门",
     "\u2ed8": "青",
+    "\u2edb": "风",
+    "\u2edc": "飞",
+    "\u2ee2": "马",
+    "\u2ee9": "黄",
+    "\u2eec": "齐",
+    "\u2ef0": "龙",
 })
+
+_CN_DIGITS = "零一二三四五六七八九"
+_ARABIC_ORDINAL_SCHOOL_RE = re.compile(
+    r"第(\d{1,3})(中学|中学校|高级中学|实验中学|外国语学校|初级中学|完全中学)"
+)
+_DIGIT_101_RE = re.compile(r"第?一[0O〇o零]一(中学)")
+_NON_SCHOOL_RE = re.compile(
+    r"(?:个人报名|社会报名|外省市|其他|培训学校|培训中心|教育科技|信息科技|科技有限公司|少儿编程|"
+    r"编程|学而思|童程童美|少年宫|青少年宫|科艺中心|科艺教中心|教体局|考点)"
+)
+_INTRACITY_CAMPUS_RE = re.compile(r"^(.{4,}?(?:中学|中学校|学校|书院|附中))([\u4e00-\u9fa5]{1,6}校区)$")
+
+
+def _int_to_cn_school_num(n: int) -> str:
+    if n <= 0 or n >= 1000:
+        return str(n)
+    if n < 10:
+        return _CN_DIGITS[n]
+    if n < 20:
+        return "十" if n == 10 else "十" + _CN_DIGITS[n % 10]
+    if n < 100:
+        t, u = divmod(n, 10)
+        return _CN_DIGITS[t] + "十" + (_CN_DIGITS[u] if u else "")
+    # 100..999: schools like 第101中学 -> 第一零一中学, 第171中学 -> 第一七一中学
+    return "".join(_CN_DIGITS[int(ch)] for ch in str(n))
+
+
+def _is_non_school(raw_or_norm: str | None) -> bool:
+    if not raw_or_norm:
+        return True
+    return bool(_NON_SCHOOL_RE.search(raw_or_norm))
+
+
+def _school_campus_parent(norm_school: str) -> str:
+    """Strip an intra-city campus suffix (e.g. 呼和浩特第二中学呼伦校区 -> 呼和浩特第二中学)."""
+    m = _INTRACITY_CAMPUS_RE.match(norm_school)
+    if not m:
+        return norm_school
+    base, campus = m.group(1), m.group(2)
+    campus_stem = campus[:-2]
+    # Never strip if campus name itself is another major city/province
+    if campus_stem in MAJOR_PLACES or _GENERIC_SCHOOL_RE.match(base):
+        return norm_school
+    return base
 
 
 def _normalize_province(region: str | None) -> str:
@@ -190,7 +254,7 @@ def _has_city_prefix(s: str) -> bool:
 def normalize_school(raw: str | None) -> str:
     if not raw:
         return ""
-    s = unicodedata.normalize("NFKC", raw).strip()
+    s = unicodedata.normalize("NFKC", raw).translate(_CJK_RADICAL_FIX).strip()
     # Strip trailing whitespace-separated grade annotations before removing spaces
     # e.g. "成都外国语学校 高二" -> "成都外国语学校", "人大附中 高二" -> "人大附中"
     s = _TRAILING_GRADE_RE.sub("", s)
@@ -201,6 +265,11 @@ def normalize_school(raw: str | None) -> str:
     s = _PAIRED_PAREN_RE.sub(r"\1", s)
     # Strip for-profit private high-school company suffix (e.g. "德阳成外高级中学有限公司" -> "德阳成外高级中学")
     s = _SCHOOL_LTD_RE.sub(r"\1", s)
+    # Normalize numeric ordinals in school names (e.g. 第27中学 -> 第二十七中学, 第一0一中学/第101中学 -> 第一零一中学)
+    s = _DIGIT_101_RE.sub(r"第一零一\1", s)
+    s = _ARABIC_ORDINAL_SCHOOL_RE.sub(
+        lambda m: f"第{_int_to_cn_school_num(int(m.group(1)))}{m.group(2)}", s
+    )
     if s in SCHOOL_ALIAS_MAP:
         return SCHOOL_ALIAS_MAP[s]
     # Strip province prefix (up to twice for repeated prefixes like 北京北京市...)
@@ -250,22 +319,120 @@ def normalize_school(raw: str | None) -> str:
     return SCHOOL_ALIAS_MAP.get(s, s)
 
 
-def estimate_cohort(year: int | None, grade: str | None) -> int | None:
-    if not year or not grade:
+# Series / (series, stage) whose competition & grade annotation belong to the
+# academic year starting in `year - 1` (winter/spring/summer before Sept 1).
+_PREV_AY_SERIES = frozenset({
+    "chsbo",           # 生物学联赛 (5月)
+    "noi",             # NOI 国赛 (7月暑假)
+    "noi-winter-camp", # NOI 冬令营 (1-2月寒假)
+    "apio",            # APIO (5月)
+    "cts",             # CTS (4-5月)
+    "noi-spring",      # NOI 春季测试 (3月)
+    "noi-online-j",    # NOI Online (3-5月)
+    "noi-online-s",    # NOI Online (3-5月)
+})
+_PREV_AY_SELECTION_SERIES = frozenset({"imo", "ipho", "icho", "ibo"})
+
+
+def estimate_academic_year(
+    year: int | None,
+    series: str | None = None,
+    stage: str | None = None,
+) -> int | None:
+    """Return the academic-year start year (e.g. 2024 for the 2024-2025 school year)."""
+    if not year:
         return None
-    g = grade.strip()
-    if any(k in g for k in ("高三", "12年级", "十二年级")):
-        return year + 1
-    if any(k in g for k in ("高二", "11年级", "十一年级")):
-        return year + 2
-    if any(k in g for k in ("高一", "10年级", "十年级")):
-        return year + 3
-    if any(k in g for k in ("初三", "9年级", "九年级")):
-        return year + 4
-    if any(k in g for k in ("初二", "8年级", "八年级")):
-        return year + 5
-    if any(k in g for k in ("初一", "7年级", "七年级")):
-        return year + 6
+    ser = (series or "").strip().lower()
+    stg = (stage or "").strip().lower()
+    # IOI <year> national team selection is determined at NOI <year-1> (July),
+    # which belongs to academic year <year-2>.. <year-1>.
+    if ser == "ioi" and stg == "selection":
+        return year - 2
+    if ser in _PREV_AY_SERIES:
+        return year - 1
+    if stg == "selection" and ser in _PREV_AY_SELECTION_SERIES:
+        return year - 1
+    return year
+
+
+_GRADE_ENROLL_YEAR_RE = re.compile(r"高\s*(20\d{2})\s*级")
+_GRADE_GRAD_YEAR_RE = re.compile(r"(?:高\s*)?(20\d{2})\s*届")
+_HS_ONLY_SERIES = frozenset({"ccho", "cpho", "math-league", "cmo", "chsbo", "cnbo"})
+
+
+def estimate_cohort(
+    year: int | None,
+    grade: str | None,
+    series: str | None = None,
+    stage: str | None = None,
+) -> int | None:
+    if not grade:
+        return None
+    g = re.sub(r"\s+", "", unicodedata.normalize("NFKC", grade))
+    m_grad = _GRADE_GRAD_YEAR_RE.search(g)
+    if m_grad:
+        return int(m_grad.group(1))
+    m_enr = _GRADE_ENROLL_YEAR_RE.search(g)
+    if m_enr:
+        return int(m_enr.group(1)) + 3
+    ay = estimate_academic_year(year, series, stage)
+    if not ay:
+        return None
+    if any(k in g for k in ("高三", "高中三", "高3", "12年级", "十二年级", "中六")):
+        return ay + 1
+    if any(k in g for k in ("高二", "高中二", "高2", "11年级", "十一年级", "中五")):
+        return ay + 2
+    if any(k in g for k in ("高一", "高中一", "高1", "10年级", "十年级", "中四")):
+        return ay + 3
+    if any(k in g for k in ("初四", "初三", "初中三", "初3", "9年级", "九年级")):
+        return ay + 4
+    if any(k in g for k in ("初二", "初中二", "初2", "8年级", "八年级")):
+        return ay + 5
+    if any(k in g for k in ("初一", "初中一", "初1", "7年级", "七年级")):
+        return ay + 6
+    if any(k in g for k in ("六年级", "6年级")):
+        return ay + 7
+    if any(k in g for k in ("五年级", "5年级")):
+        return ay + 8
+    if any(k in g for k in ("四年级", "4年级")):
+        return ay + 9
+    return None
+
+
+def estimate_edu_stage(
+    grade: str | None,
+    school_norm: str | None = None,
+    series: str | None = None,
+) -> str | None:
+    """Classify a record's education stage: 'primary', 'middle', 'high', or None."""
+    if grade:
+        g = re.sub(r"\s+", "", unicodedata.normalize("NFKC", grade))
+        if _GRADE_ENROLL_YEAR_RE.search(g) or _GRADE_GRAD_YEAR_RE.search(g):
+            return "high"
+        if any(k in g for k in (
+            "高三", "高二", "高一", "高中", "高3", "高2", "高1",
+            "12年级", "11年级", "10年级", "十二年级", "十一年级", "十年级",
+            "中六", "中五", "中四",
+        )):
+            return "high"
+        if any(k in g for k in (
+            "初四", "初三", "初二", "初一", "初中", "初3", "初2", "初1",
+            "9年级", "8年级", "7年级", "九年级", "八年级", "七年级",
+        )):
+            return "middle"
+        if any(k in g for k in ("小学", "六年级", "五年级", "四年级", "三年级", "6年级", "5年级", "4年级")):
+            return "primary"
+    sn = school_norm or ""
+    if sn and not _is_non_school(sn):
+        if any(k in sn for k in ("小学", "附小")) and "中学" not in sn:
+            return "primary"
+        if any(k in sn for k in ("初级中学", "初中部", "初级实验中学")) and "高级" not in sn:
+            return "middle"
+        if any(k in sn for k in ("高级中学", "高中部")) and "初级" not in sn:
+            return "high"
+    ser = (series or "").strip().lower()
+    if ser in _HS_ONLY_SERIES:
+        return "high"
     return None
 
 
@@ -305,7 +472,7 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
         """
         SELECT
             r.notice_id, r.row_number, r.name, r.region, r.school,
-            r.grade, r.participant_code, n.subject, n.year, n.stage
+            r.grade, r.participant_code, n.subject, n.year, n.stage, n.series
         FROM records AS r
         JOIN notices AS n ON n.id = r.notice_id
         ORDER BY r.notice_id, r.row_number
@@ -322,7 +489,7 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
     bare_counts: Counter[tuple[str, str]] = Counter()
     rem_stem_counts: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
 
-    for _, _, _, region, school, _, _, _, _, _ in rows:
+    for _, _, _, region, school, _, _, _, _, _, _ in rows:
         bn = normalize_school(school)
         prov = _normalize_province(region)
         base_norms.append(bn)
@@ -418,7 +585,12 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
             continue
         m_c = _CITY_PREFIX_RE.match(ns)
         if m_c and m_c.group(1).endswith(("区", "县")):
-            bare_dist_form = m_c.group(1)[:-1] + m_c.group(2)
+            dist_stem = m_c.group(1)[:-1]
+            # Never strip "区"/"县" when the stem is itself a prefecture-level city/province
+            # (e.g. 长沙县第一中学 must stay distinct from 长沙市第一中学 -> 长沙第一中学).
+            if dist_stem in MAJOR_PLACES:
+                continue
+            bare_dist_form = dist_stem + m_c.group(2)
             if (prov, _school_stem(bare_dist_form)) in prov_stem_set and not _is_generic_school(bare_dist_form):
                 collapsed_norms[i] = bare_dist_form
 
@@ -426,7 +598,20 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
         (prov, ns) for prov, ns in zip(norm_provs, collapsed_norms) if prov and ns
     }
     for i, (ns, prov) in enumerate(zip(collapsed_norms, norm_provs)):
-        if not ns or not prov or not ns.endswith("高级中学"):
+        if not ns or not prov:
+            continue
+        m_sn = _SHORT_NUM_SCHOOL_RE.match(ns)
+        if m_sn:
+            full_form = f"{m_sn.group(1)}第{m_sn.group(2)}中学"
+            if (prov, full_form) in prov_norm_set and not _is_generic_school(full_form):
+                collapsed_norms[i] = full_form
+                continue
+        if ns.endswith("附属学校") and len(ns) >= 6:
+            mid_form = ns[:-2] + "中学"
+            if (prov, mid_form) in prov_norm_set and not _is_generic_school(mid_form):
+                collapsed_norms[i] = mid_form
+                continue
+        if not ns.endswith("高级中学"):
             continue
         stem = ns[:-4]
         if len(stem) < 3 or stem.endswith(_GENERIC_STEM_ENDINGS):
@@ -468,7 +653,7 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
     school_record_counts: Counter[tuple[str, str]] = Counter()
     record_school_keys: list[tuple[str, str] | None] = []
 
-    for (_, _, _, _, school, _, _, _, _, _), ns, prov in zip(rows, collapsed_norms, norm_provs):
+    for (_, _, _, _, school, _, _, _, _, _, _), ns, prov in zip(rows, collapsed_norms, norm_provs):
         sk = school_key_for(ns, prov)
         record_school_keys.append(sk)
         if sk is not None:
@@ -492,6 +677,21 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
         school_rows_to_insert.append(
             (idx, uid, uid_int, canonical, ns, reg or None, json.dumps(aliases, ensure_ascii=False), school_record_counts[sk])
         )
+
+    # Build school_id -> base_school_key mapping for Phase 2 person resolution:
+    # - Non-schools (个人报名, 培训机构, 编程机构) map to None so they never cause
+    #   spurious "different school" conflicts or high-school cross-merge blocks.
+    # - Intra-city campus variants (e.g. 呼和浩特第二中学呼伦校区) map to their parent
+    #   school (呼和浩特第二中学), while cross-city branches (德阳成都外国语学校) stay distinct.
+    school_id_to_base_key: dict[int, tuple[str, str] | None] = {}
+    school_id_to_norm: dict[int, str] = {}
+    for idx, sk in enumerate(sorted_school_keys, 1):
+        reg, ns = sk
+        school_id_to_norm[idx] = ns
+        if _is_non_school(ns):
+            school_id_to_base_key[idx] = None
+        else:
+            school_id_to_base_key[idx] = (reg, _school_campus_parent(ns))
 
     # ------------------------------------------------------------------
     # Phase 2: Person entity resolution (same-school same-name safe!)
@@ -520,22 +720,34 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
             buckets[(reg, sid)].append(i)
 
         # Step 2: within each (region, school_id) bucket, split on:
-        #   a) year gap > 6 years
-        #   b) cohort conflict (|c1 - c2| >= 2)
+        #   a) academic-year span limit (<= 6 normally, <= 8 when primary school is included;
+        #      for unanchored sid=0 & reg="" buckets, same subject only & year span <= 2)
+        #   b) cohort conflict (max(cohorts) - min(cohorts) >= 2)
         #   c) same-notice collision (two rows in the EXACT same notice cannot be the same person)
         base_clusters: list[dict] = []
         for (reg, sid), b_idxs in buckets.items():
-            # Sort by (year_or_0, notice_id, row_number)
-            b_idxs.sort(key=lambda i: (rows[i][8] or 0, rows[i][0], rows[i][1]))
+            # Sort by (academic_year_or_year_or_0, notice_id, row_number)
+            b_idxs.sort(
+                key=lambda i: (
+                    estimate_academic_year(rows[i][8], rows[i][10], rows[i][9]) or rows[i][8] or 0,
+                    rows[i][0],
+                    rows[i][1],
+                )
+            )
             sub_clusters: list[dict] = []
+            base_key = school_id_to_base_key.get(sid) if sid > 0 else None
+            school_norm = school_id_to_norm.get(sid, "") if sid > 0 else ""
 
             for i in b_idxs:
                 notice_id = rows[i][0]
                 year = rows[i][8]
                 grade = rows[i][5]
-                cohort = estimate_cohort(year, grade)
                 subj = rows[i][7]
                 stage = (rows[i][9] or "").strip().lower()
+                series = (rows[i][10] or "").strip().lower()
+                ay = estimate_academic_year(year, series, stage)
+                cohort = estimate_cohort(year, grade, series, stage)
+                edu_stage = estimate_edu_stage(grade, school_norm, series)
 
                 # Find best compatible sub-cluster in this bucket
                 placed = False
@@ -543,14 +755,28 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
                     # Hard rule 1: same notice_id cannot contain the same person twice
                     if notice_id in sc["notices"]:
                         continue
-                    # Hard rule 2: year span <= 6
-                    if year is not None and sc["min_y"] is not None and sc["max_y"] is not None:
-                        if max(sc["max_y"], year) - min(sc["min_y"], year) > 6:
+                    # Unanchored bucket (no school & no province, e.g. international team notices):
+                    # never merge across different subjects or > 2 year span.
+                    if sid == 0 and not reg:
+                        if subj not in sc["subjects"]:
                             continue
-                    # Hard rule 3: cohort conflict >= 2 years -> distinct people at same school!
+                        if year is not None and sc["min_y"] is not None and sc["max_y"] is not None:
+                            if max(sc["max_y"], year) - min(sc["min_y"], year) > 2:
+                                continue
+                    elif sid == 0:
+                        # Province-only (missing school): don't blindly merge unrelated subjects
+                        # when neither side has cohort evidence.
+                        if cohort is None and not sc["cohorts"] and subj not in sc["subjects"]:
+                            continue
+                    # Hard rule 2: academic-year span limit
+                    if ay is not None and sc["min_ay"] is not None and sc["max_ay"] is not None:
+                        has_primary = (edu_stage == "primary") or ("primary" in sc["edu_stages"])
+                        max_span = 8 if has_primary else 6
+                        if max(sc["max_ay"], ay) - min(sc["min_ay"], ay) > max_span:
+                            continue
+                    # Hard rule 3: strict cohort range check (no average drift!)
                     if cohort is not None and sc["cohorts"]:
-                        avg_c = round(sum(sc["cohorts"]) / len(sc["cohorts"]))
-                        if abs(cohort - avg_c) >= 2:
+                        if max(sc["max_c"], cohort) - min(sc["min_c"], cohort) >= 2:
                             continue
                     # Compatible -> attach
                     sc["idxs"].append(i)
@@ -558,26 +784,51 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
                     sc["subjects"].add(subj)
                     if stage:
                         sc["stages"].add(stage)
+                    if edu_stage:
+                        sc["edu_stages"].add(edu_stage)
                     if year is not None:
                         sc["min_y"] = year if sc["min_y"] is None else min(sc["min_y"], year)
                         sc["max_y"] = year if sc["max_y"] is None else max(sc["max_y"], year)
+                    if ay is not None:
+                        sc["min_ay"] = ay if sc["min_ay"] is None else min(sc["min_ay"], ay)
+                        sc["max_ay"] = ay if sc["max_ay"] is None else max(sc["max_ay"], ay)
+                        if base_key is not None:
+                            sc["ay_schools"][ay].add(base_key)
+                    if base_key is not None and edu_stage == "high":
+                        sc["hs_schools"].add(base_key)
                     if cohort is not None:
                         sc["cohorts"].append(cohort)
+                        sc["min_c"] = cohort if sc["min_c"] is None else min(sc["min_c"], cohort)
+                        sc["max_c"] = cohort if sc["max_c"] is None else max(sc["max_c"], cohort)
                     placed = True
                     break
 
                 if not placed:
+                    ay_schools: dict[int, set[tuple[str, str]]] = defaultdict(set)
+                    if ay is not None and base_key is not None:
+                        ay_schools[ay].add(base_key)
+                    hs_schools: set[tuple[str, str]] = set()
+                    if base_key is not None and edu_stage == "high":
+                        hs_schools.add(base_key)
                     sub_clusters.append(
                         {
                             "reg": reg,
                             "sid": sid,
+                            "base_key": base_key,
                             "idxs": [i],
                             "notices": {notice_id},
                             "subjects": {subj},
                             "stages": {stage} if stage else set(),
+                            "edu_stages": {edu_stage} if edu_stage else set(),
                             "min_y": year,
                             "max_y": year,
+                            "min_ay": ay,
+                            "max_ay": ay,
+                            "ay_schools": ay_schools,
+                            "hs_schools": hs_schools,
                             "cohorts": [cohort] if cohort is not None else [],
+                            "min_c": cohort,
+                            "max_c": cohort,
                         }
                     )
 
@@ -590,14 +841,26 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
         if n_c > 1:
             parent = list(range(n_c))
             # Track aggregate constraints per connected component so transitive unions
-            # can never violate hard rules (same-notice, year span <= 6, cohort conflict < 2).
+            # can never violate hard rules.
             comp_notices: list[set[int]] = [set(bc["notices"]) for bc in base_clusters]
             comp_min_y: list[int | None] = [bc["min_y"] for bc in base_clusters]
             comp_max_y: list[int | None] = [bc["max_y"] for bc in base_clusters]
+            comp_min_ay: list[int | None] = [bc["min_ay"] for bc in base_clusters]
+            comp_max_ay: list[int | None] = [bc["max_ay"] for bc in base_clusters]
             comp_cohorts: list[list[int]] = [list(bc["cohorts"]) for bc in base_clusters]
+            comp_min_c: list[int | None] = [bc["min_c"] for bc in base_clusters]
+            comp_max_c: list[int | None] = [bc["max_c"] for bc in base_clusters]
             comp_subjects: list[set[str]] = [set(bc["subjects"]) for bc in base_clusters]
             comp_stages: list[set[str]] = [set(bc["stages"]) for bc in base_clusters]
+            comp_edu_stages: list[set[str]] = [set(bc["edu_stages"]) for bc in base_clusters]
             comp_anchored: list[bool] = [bool(bc["sid"] > 0 or bc["reg"]) for bc in base_clusters]
+            comp_ay_schools: list[dict[int, set[tuple[str, str]]]] = [
+                {ay: set(skeys) for ay, skeys in bc["ay_schools"].items()} for bc in base_clusters
+            ]
+            comp_hs_schools: list[set[tuple[str, str]]] = [set(bc["hs_schools"]) for bc in base_clusters]
+            comp_base_schools: list[set[tuple[str, str]]] = [
+                {bc["base_key"]} if bc["base_key"] is not None else set() for bc in base_clusters
+            ]
 
             def find(x: int) -> int:
                 while parent[x] != x:
@@ -608,20 +871,37 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
             def can_union(ri: int, rj: int) -> bool:
                 if ri == rj:
                     return False
-                # Component-level hard rule 1: never merge if components share any notice_id
+                # Hard rule 1: never merge if components share any notice_id
                 if comp_notices[ri] & comp_notices[rj]:
                     return False
-                # Component-level hard rule 2: combined year span <= 6
-                if comp_min_y[ri] is not None and comp_min_y[rj] is not None:
-                    comb_min = min(comp_min_y[ri], comp_min_y[rj])
-                    comb_max = max(comp_max_y[ri], comp_max_y[rj])
-                    if comb_max - comb_min > 6:
+                # Hard rule 2: academic-year span <= 6 (or <= 8 when primary school is included)
+                if comp_min_ay[ri] is not None and comp_min_ay[rj] is not None:
+                    comb_min_ay = min(comp_min_ay[ri], comp_min_ay[rj])
+                    comb_max_ay = max(comp_max_ay[ri], comp_max_ay[rj])
+                    has_primary = ("primary" in comp_edu_stages[ri]) or ("primary" in comp_edu_stages[rj])
+                    max_span = 8 if has_primary else 6
+                    if comb_max_ay - comb_min_ay > max_span:
                         return False
-                # Component-level hard rule 3: combined cohort conflict < 2
-                if comp_cohorts[ri] and comp_cohorts[rj]:
-                    avg_ci = round(sum(comp_cohorts[ri]) / len(comp_cohorts[ri]))
-                    avg_cj = round(sum(comp_cohorts[rj]) / len(comp_cohorts[rj]))
-                    if abs(avg_ci - avg_cj) >= 2:
+                # Hard rule 3: never merge records from different regular parent schools
+                # in the same academic year.
+                ay_i, ay_j = comp_ay_schools[ri], comp_ay_schools[rj]
+                if ay_i and ay_j:
+                    for ay, skeys_i in ay_i.items():
+                        skeys_j = ay_j.get(ay)
+                        if skeys_j and (skeys_i != skeys_j or len(skeys_i) > 1):
+                            return False
+                # Hard rule 4: never merge two distinct regular high schools
+                comb_hs = comp_hs_schools[ri] | comp_hs_schools[rj]
+                if len(comb_hs) > 1:
+                    return False
+                # Hard rule 5: strict cohort range check (no average drift!)
+                # Same parent school allows spread <= 1; cross-school requires exact cohort match (spread == 0).
+                if comp_min_c[ri] is not None and comp_min_c[rj] is not None:
+                    comb_min_c = min(comp_min_c[ri], comp_min_c[rj])
+                    comb_max_c = max(comp_max_c[ri], comp_max_c[rj])
+                    comb_base_schools = comp_base_schools[ri] | comp_base_schools[rj]
+                    max_spread = 0 if len(comb_base_schools) > 1 else 1
+                    if comb_max_c - comb_min_c > max_spread:
                         return False
                 return True
 
@@ -630,7 +910,15 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
                 comp_notices[rj] |= comp_notices[ri]
                 comp_subjects[rj] |= comp_subjects[ri]
                 comp_stages[rj] |= comp_stages[ri]
+                comp_edu_stages[rj] |= comp_edu_stages[ri]
+                comp_hs_schools[rj] |= comp_hs_schools[ri]
+                comp_base_schools[rj] |= comp_base_schools[ri]
                 comp_anchored[rj] = comp_anchored[rj] or comp_anchored[ri]
+                for ay, skeys in comp_ay_schools[ri].items():
+                    if ay in comp_ay_schools[rj]:
+                        comp_ay_schools[rj][ay] |= skeys
+                    else:
+                        comp_ay_schools[rj][ay] = set(skeys)
                 if comp_min_y[ri] is not None:
                     comp_min_y[rj] = (
                         comp_min_y[ri]
@@ -642,31 +930,94 @@ def resolve_entities(db: sqlite3.Connection, overrides_path: Path | None = None)
                         if comp_max_y[rj] is None
                         else max(comp_max_y[rj], comp_max_y[ri])
                     )
+                if comp_min_ay[ri] is not None:
+                    comp_min_ay[rj] = (
+                        comp_min_ay[ri]
+                        if comp_min_ay[rj] is None
+                        else min(comp_min_ay[rj], comp_min_ay[ri])
+                    )
+                    comp_max_ay[rj] = (
+                        comp_max_ay[ri]
+                        if comp_max_ay[rj] is None
+                        else max(comp_max_ay[rj], comp_max_ay[ri])
+                    )
+                if comp_min_c[ri] is not None:
+                    comp_min_c[rj] = (
+                        comp_min_c[ri]
+                        if comp_min_c[rj] is None
+                        else min(comp_min_c[rj], comp_min_c[ri])
+                    )
+                    comp_max_c[rj] = (
+                        comp_max_c[ri]
+                        if comp_max_c[rj] is None
+                        else max(comp_max_c[rj], comp_max_c[ri])
+                    )
                 comp_cohorts[rj].extend(comp_cohorts[ri])
+
+            _EDU_RANK = {"primary": 1, "middle": 2, "high": 3}
+
+            def _is_valid_promotion(a: dict, b: dict) -> bool:
+                """Check whether two different regular schools form a valid progression
+                (primary -> middle, primary -> high, or middle -> high)."""
+                ra = [_EDU_RANK[s] for s in a["edu_stages"] if s in _EDU_RANK]
+                rb = [_EDU_RANK[s] for s in b["edu_stages"] if s in _EDU_RANK]
+                if not ra or not rb:
+                    return False
+                a_max_r, a_min_r = max(ra), min(ra)
+                b_max_r, b_min_r = max(rb), min(rb)
+                # Must be strictly ordered across education tiers (never high->high or middle->middle)
+                if a_max_r < b_min_r:
+                    low, high = a, b
+                elif b_max_r < a_min_r:
+                    low, high = b, a
+                else:
+                    return False
+                # Academic years must progress forward (no time reversal)
+                if low["max_ay"] is not None and high["min_ay"] is not None:
+                    if low["max_ay"] >= high["min_ay"]:
+                        return False
+                # Require exact cohort match when both have cohorts;
+                # otherwise (e.g. "小学/无" -> middle/high) require same subject & adjacent years.
+                if low["min_c"] is not None and high["min_c"] is not None:
+                    return low["min_c"] == high["min_c"] and low["max_c"] == high["max_c"]
+                if (low["subjects"] & high["subjects"]) and low["max_ay"] is not None and high["min_ay"] is not None:
+                    return (high["min_ay"] - low["max_ay"]) <= 2
+                return False
+
+            # Merge in priority tiers so same-school/campus clusters assemble before cross-school checks:
+            #   Tier 1: same regular parent school (including intra-city campuses & missing-province records)
+            #   Tier 2: same-province cross-tier school promotion (primary->middle->high)
+            #   Tier 3: same-province merge involving missing-school / non-school (个人报名/培训机构)
+            tier1_pairs: list[tuple[int, int]] = []
+            tier2_pairs: list[tuple[int, int]] = []
+            tier3_pairs: list[tuple[int, int]] = []
 
             for i in range(n_c):
                 for j in range(i + 1, n_c):
-                    ri, rj = find(i), find(j)
-                    if not can_union(ri, rj):
-                        continue
                     a, b = base_clusters[i], base_clusters[j]
-
-                    same_sid = a["sid"] > 0 and a["sid"] == b["sid"]
+                    same_base = a["base_key"] is not None and a["base_key"] == b["base_key"]
                     same_reg = bool(a["reg"] and b["reg"] and a["reg"] == b["reg"])
                     one_missing_reg = not a["reg"] or not b["reg"]
-
-                    merge = False
-                    if same_sid and (same_reg or one_missing_reg):
-                        merge = True
+                    if same_base and (same_reg or one_missing_reg):
+                        tier1_pairs.append((i, j))
                     elif same_reg:
-                        if a["cohort"] is not None and b["cohort"] is not None and abs(a["cohort"] - b["cohort"]) <= 1:
-                            merge = True
-                        elif (a["subjects"] & b["subjects"]) and a["min_y"] is not None and b["min_y"] is not None:
-                            gap = max(0, max(a["min_y"], b["min_y"]) - min(a["max_y"], b["max_y"]))
-                            if gap <= 1:
-                                merge = True
+                        if a["base_key"] is not None and b["base_key"] is not None:
+                            if _is_valid_promotion(a, b):
+                                tier2_pairs.append((i, j))
+                        elif a["base_key"] is not None or b["base_key"] is not None:
+                            # One side is missing school or a training/personal-registration entry
+                            if a["min_c"] is not None and b["min_c"] is not None:
+                                if a["min_c"] == b["min_c"] and a["max_c"] == b["max_c"]:
+                                    tier3_pairs.append((i, j))
+                            elif (a["subjects"] & b["subjects"]) and a["min_ay"] is not None and b["min_ay"] is not None:
+                                gap = max(0, max(a["min_ay"], b["min_ay"]) - min(a["max_ay"], b["max_ay"]))
+                                if gap <= 1:
+                                    tier3_pairs.append((i, j))
 
-                    if merge:
+            for pairs in (tier1_pairs, tier2_pairs, tier3_pairs):
+                for i, j in pairs:
+                    ri, rj = find(i), find(j)
+                    if can_union(ri, rj):
                         do_union(ri, rj)
 
             # Step 3b: attach unanchored high-stage components (e.g. IMO/IPhO/IChO/IBO/IOI
