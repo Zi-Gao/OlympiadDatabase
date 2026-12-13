@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Building2, ChevronDown, ChevronUp, GitFork, Info, Scale, Search, Trophy, User } from "lucide-react";
+import { Building2, ChevronDown, ChevronUp, GitFork, Info, Search, Trophy, User } from "lucide-react";
 import type { EngineStatus, EntityTarget, RankingsData, SubjectId } from "../types/data";
 import type { GraphTarget } from "../components/EntityGraphModal";
 import { STAGE_LABEL, SUBJECT_LIST, formatNumber } from "../lib/labels";
@@ -8,10 +8,7 @@ import {
   SCORING_TIERS,
   computeAwardPrestigeRows,
   computePersonDecayed,
-  computePersonNormalized,
   computeSchoolDecayed,
-  computeSchoolNormalized,
-  computeSubjectCalibration,
 } from "../lib/scoring";
 import { columnarEngine } from "../lib/columnarEngine";
 import { matchesPersonKeyword } from "../lib/nameMatch";
@@ -39,7 +36,6 @@ export function RankingsPage({
 }: Props) {
   const [board, setBoard] = useState<"school" | "person">("school");
   const [metric, setMetric] = useState<"decayed" | "total">("decayed");
-  const [normalized, setNormalized] = useState<boolean>(true);
   const [decay, setDecay] = useState<number>(DEFAULT_DECAY);
   const [subject, setSubject] = useState<SubjectId | "">("");
   const [region, setRegion] = useState<string>("");
@@ -48,17 +44,12 @@ export function RankingsPage({
   const [showRules, setShowRules] = useState<boolean>(false);
   const [prestigeSubject, setPrestigeSubject] = useState<SubjectId | "">("");
 
-  const calibration = useMemo(
-    () => (rankings ? computeSubjectCalibration(rankings, decay) : null),
-    [rankings, decay]
-  );
-
   const prestigeRows = useMemo(() => {
     if (!showRules || engineStatus.phase !== "ready") return [];
     const raw = columnarEngine.getAwardPrestigeStats();
-    const all = computeAwardPrestigeRows(raw, calibration);
+    const all = computeAwardPrestigeRows(raw, null);
     return prestigeSubject ? all.filter((r) => r.subject === prestigeSubject) : all;
-  }, [showRules, engineStatus.phase, calibration, prestigeSubject]);
+  }, [showRules, engineStatus.phase, prestigeSubject]);
 
   const regions = useMemo(() => {
     if (!rankings) return [];
@@ -81,16 +72,8 @@ export function RankingsPage({
         return true;
       })
       .map((s) => {
-        const total =
-          normalized && calibration
-            ? computeSchoolNormalized(s, decay, rankings.refYear, subject, calibration, "total")
-            : subject
-              ? s.bySubject[subject] || 0
-              : s.totalScore;
-        const decayed =
-          normalized && calibration
-            ? computeSchoolNormalized(s, decay, rankings.refYear, subject, calibration, "decayed")
-            : computeSchoolDecayed(s, decay, rankings.refYear, subject);
+        const total = subject ? s.bySubject[subject] || 0 : s.totalScore;
+        const decayed = computeSchoolDecayed(s, decay, rankings.refYear, subject);
         return { ...s, viewTotal: total, viewDecayed: decayed };
       })
       .sort((a, b) =>
@@ -99,7 +82,7 @@ export function RankingsPage({
           : b.viewTotal - a.viewTotal
       )
       .slice(0, 150);
-  }, [rankings, region, subject, keyword, decay, metric, normalized, calibration]);
+  }, [rankings, region, subject, keyword, decay, metric]);
 
   const personRows = useMemo(() => {
     if (!rankings) return [];
@@ -116,16 +99,8 @@ export function RankingsPage({
         return true;
       })
       .map((p) => {
-        const total =
-          normalized && calibration
-            ? computePersonNormalized(p, decay, rankings.refYear, subject, calibration, "total")
-            : subject
-              ? p.bySubject[subject] || 0
-              : p.totalScore;
-        const decayed =
-          normalized && calibration
-            ? computePersonNormalized(p, decay, rankings.refYear, subject, calibration, "decayed")
-            : computePersonDecayed(p, decay, rankings.refYear, subject);
+        const total = subject ? p.bySubject[subject] || 0 : p.totalScore;
+        const decayed = computePersonDecayed(p, decay, rankings.refYear, subject);
         return { ...p, viewTotal: total, viewDecayed: decayed };
       })
       .sort((a, b) =>
@@ -134,7 +109,7 @@ export function RankingsPage({
           : b.viewTotal - a.viewTotal
       )
       .slice(0, 150);
-  }, [rankings, activeOnly, region, subject, keyword, decay, metric, normalized, calibration]);
+  }, [rankings, activeOnly, region, subject, keyword, decay, metric]);
 
   if (!rankings) {
     return (
@@ -212,34 +187,6 @@ export function RankingsPage({
               </button>
             </div>
 
-            <div className="inline-flex rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] p-0.5">
-              <button
-                type="button"
-                onClick={() => setNormalized(true)}
-                title="按五大学科等权 / 国家队基准对齐，消除信息学等赛事频次差异导致的霸榜偏差"
-                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                  normalized
-                    ? "bg-[#18181b] text-[#fafafa] dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
-                    : "text-[#52525b] dark:text-[#8b949e]"
-                }`}
-              >
-                <Scale className="h-3 w-3" />
-                五科对齐归一化
-              </button>
-              <button
-                type="button"
-                onClick={() => setNormalized(false)}
-                title="未做跨学科对齐的原始分值累加"
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                  !normalized
-                    ? "bg-[#18181b] text-[#fafafa] dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
-                    : "text-[#52525b] dark:text-[#8b949e]"
-                }`}
-              >
-                原始积分
-              </button>
-            </div>
-
             {metric === "decayed" && (
               <div className="inline-flex items-center gap-1 rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2 py-1 text-[11px]">
                 <span className="text-[#71717a] mr-0.5">衰减系数</span>
@@ -272,40 +219,6 @@ export function RankingsPage({
             {showRules ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
           </button>
         </div>
-
-        {/* Active Subject Normalization Factor Strip */}
-        {normalized && calibration && (
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-3 py-1.5 text-[11px]">
-            <span className="font-medium text-[#52525b] dark:text-[#8b949e]">
-              {board === "school" ? "学校榜五科等权系数" : "个人榜国家队基准系数"}：
-            </span>
-            {SUBJECT_LIST.map((s) => {
-              const factor =
-                board === "school"
-                  ? metric === "decayed"
-                    ? calibration.schoolDecayedFactors[s.id]
-                    : calibration.schoolTotalFactors[s.id]
-                  : metric === "decayed"
-                    ? calibration.personDecayedFactors[s.id]
-                    : calibration.personTotalFactors[s.id];
-              return (
-                <span key={s.id} className="inline-flex items-center gap-1 font-mono tabular-nums">
-                  <span className="text-[#52525b] dark:text-[#8b949e]">{s.label}</span>
-                  <span className="font-semibold text-[#09090b] dark:text-[#79c0ff]">
-                    ×{factor.toFixed(2)}
-                  </span>
-                </span>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => setShowRules(true)}
-              className="ml-auto text-[11px] text-[#52525b] dark:text-[#79c0ff] hover:underline"
-            >
-              查看奖项含金量测算表 →
-            </button>
-          </div>
-        )}
 
         {/* Filter strip */}
         <div className="flex flex-wrap items-center gap-2 pt-0.5">
