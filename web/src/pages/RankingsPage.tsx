@@ -542,7 +542,7 @@ export function RankingsPage({
                   <th className="py-2.5 px-2 min-w-[180px]">学校轨迹</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">学科</th>
                   <th className="py-2.5 px-2 w-28">最高荣誉</th>
-                  <th className="py-2.5 px-2 w-24">状态 / 届次</th>
+                  <th className="py-2.5 px-2 w-32 whitespace-nowrap">状态 / 届次</th>
                   <th className="py-2.5 px-2 w-28 text-right">
                     {metric === "decayed" ? `衰减积分 (${decay})` : "历史总积分"}
                   </th>
@@ -619,14 +619,14 @@ export function RankingsPage({
                           {p.topAward}
                         </span>
                       </td>
-                      <td className="py-2.5 px-2 font-mono text-[11px] tabular-nums">
+                      <td className="py-2.5 px-2 whitespace-nowrap">
                         {p.isActive ? (
-                          <span className="inline-flex items-center rounded bg-[#18181b] dark:bg-[#2f81f7]/20 px-1.5 py-0.5 text-[10px] font-medium text-white dark:text-[#79c0ff]">
+                          <span className="inline-flex items-center rounded bg-[#18181b] dark:bg-[#2f81f7]/20 px-1.5 py-0.5 font-mono text-[11px] font-medium text-white dark:text-[#79c0ff] tabular-nums">
                             现役 · {p.retireYear}届
                           </span>
                         ) : (
-                          <span className="text-[#71717a]">
-                            退役 {p.retiredYears}年 ({p.retireYear})
+                          <span className="inline-flex items-center rounded bg-[#f4f4f5] dark:bg-[#212833] px-1.5 py-0.5 font-mono text-[11px] text-[#71717a] dark:text-[#8b949e] tabular-nums">
+                            退役 {p.retiredYears}年 · {p.retireYear}届
                           </span>
                         )}
                       </td>
