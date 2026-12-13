@@ -411,6 +411,9 @@ export interface ScoringRulesConfig {
   worldOlympiads: string[];
   continentalOlympiads: string[];
   specialSeries: string[];
+  eventInfo?: Record<string, number>;
+  sameOverlap?: Record<string, number>;
+  crossOverlap?: Record<string, number>;
 }
 
 export interface DictsAndDims {

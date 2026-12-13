@@ -388,20 +388,20 @@ export function RankingsPage({
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               <div className="rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] p-3 space-y-1.5">
                 <div className="font-semibold text-[#09090b] dark:text-[#e6edf3]">
-                  五科对齐归一化与退役衰减模型（基准年 {rankings.refYear}）
+                  第一性原理客观积分模型（基准年 {rankings.refYear}）
                 </div>
                 <p className="font-mono text-[11px] text-[#3f3f46] dark:text-[#b1bac4]">
-                  标准分 = Σ (学科去重积分 × 学科对齐系数 k_s) × λ^max(0, {rankings.refYear} - 退役年份)
+                  I(e) = -log₂(K_cum / (r_attend · √(N₀·N_sub))) · 总分 = Σ (ΔI)² × λ^max(0, {rankings.refYear} - 退役年)
                 </p>
                 <p className="leading-relaxed text-[11px] text-[#71717a] dark:text-[#8b949e]">
-                  • <strong>学校榜等权对齐</strong>：信息学因含 CSP-J/S、NOIP、WC、APIO 等多频赛事，原始总分体量约为生物的 2.3 倍。通过 <code>k_s = 五科均值 / 学科总分池</code> 使五科总分体量严格各占 20%，消除赛事数量差异。<br />
-                  • <strong>个人榜国家队基准</strong>：每科国际奥赛国家队均为 4–6 人。以各学科 Top-5 均分对齐至 500 标准分，使 IMO / IPhO / IChO / IBO / IOI 顶尖选手公平同榜竞技。<br />
-                  • <strong>退役衰减与去重</strong>：现役选手不衰减，每退役 1 年乘以 λ（默认 0.80）；同年同系列同阶段仅取最高单次积分。
+                  • <strong>几何平均基数</strong>：以统一高中基数 N₀ 与各科真实参赛规模 N_sub 的几何平均 √(N₀·N_sub) 为分母，兼顾五科荣誉等价与学科竞争烈度。<br />
+                  • <strong>累计尾部概率与参与率还原</strong>：按“获得该等第或更高”的累计人数 K_cum 保证金 &gt; 银 &gt; 铜严格单调；对 APIO/WC/EGMO 等非全员选修赛按主线选手实测参与率 r_attend 还原等效排名。<br />
+                  • <strong>重叠系数自动去重</strong>：同赛季晋级赛、子集榜单及跨年连任按历史实测对称重叠系数 Overlap 自动计算边际增量 ΔI，跨科与独立赛全额累加；退役后每年乘以 λ（默认 0.80）。
                 </p>
               </div>
               <div className="rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] p-3">
                 <div className="mb-1.5 font-semibold text-[#09090b] dark:text-[#e6edf3]">
-                  单项赛事基础分值表（归一化前）
+                  客观积分规则与典型分值参考
                 </div>
                 <div className="space-y-1 text-[11px]">
                   {SCORING_TIERS.map((t) => (

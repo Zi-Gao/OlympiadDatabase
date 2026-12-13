@@ -1,9 +1,8 @@
 import { useMemo, useState } from "react";
-import { Download, ExternalLink, Grid3X3, Table2 } from "lucide-react";
+import { Download, Grid3X3, Table2 } from "lucide-react";
 import type { EngineStatus, EntityTarget, ManifestData, SubjectId } from "../types/data";
 import { columnarEngine } from "../lib/columnarEngine";
 import {
-  ISSUE_CATEGORY_LABEL,
   PROVENANCE_LABEL,
   SUBJECT_LABEL,
   SUBJECT_LIST,
@@ -677,60 +676,6 @@ export function StatsPage({
           </div>
         )}
       </section>
-
-      {/* Notice Issues Transparency */}
-      {manifest.stats.issues.length > 0 && (
-        <section className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22]">
-          <div className="flex items-center justify-between border-b border-[#e4e4e7] dark:border-[#2a323f] px-4 py-3">
-            <h2 className="text-sm font-semibold text-[#09090b] dark:text-[#e6edf3]">
-              待处理附件与采集缺口清单
-            </h2>
-            <span className="font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">
-              {manifest.stats.issues.length} 项
-            </span>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-xs">
-              <thead>
-                <tr className="border-b border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] text-[11px] text-[#71717a] dark:text-[#8b949e]">
-                  <th className="py-2 pl-4 pr-2 w-14">年份</th>
-                  <th className="py-2 px-2 w-16">学科</th>
-                  <th className="py-2 px-2 w-24">类别</th>
-                  <th className="py-2 px-2">所属公告</th>
-                  <th className="py-2 pl-2 pr-4">具体原因</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
-                {manifest.stats.issues.map((item) => (
-                  <tr key={item.id} className="hover:bg-[#fafafa] dark:hover:bg-[#1c2330]/50">
-                    <td className="py-2 pl-4 pr-2 font-mono tabular-nums">{item.year ?? "—"}</td>
-                    <td className="py-2 px-2">{SUBJECT_LABEL[item.subject] || item.subject}</td>
-                    <td className="py-2 px-2">
-                      <span className="rounded bg-[#f4f4f5] dark:bg-[#212833] px-1.5 py-0.5 text-[10px] text-[#3f3f46] dark:text-[#b1bac4]">
-                        {ISSUE_CATEGORY_LABEL[item.category] || item.category}
-                      </span>
-                    </td>
-                    <td className="py-2 px-2">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 dark:text-[#79c0ff] hover:underline"
-                      >
-                        <span>{item.noticeTitle}</span>
-                        <ExternalLink className="h-3 w-3 shrink-0 text-[#71717a] dark:text-[#8b949e]" />
-                      </a>
-                    </td>
-                    <td className="py-2 pl-2 pr-4 text-[#71717a] dark:text-[#8b949e]">
-                      {item.reason}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
     </div>
   );
 }

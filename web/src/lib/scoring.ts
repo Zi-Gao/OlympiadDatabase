@@ -22,6 +22,28 @@ let WORLD_OLYMPIADS = new Set(["imo", "ipho", "icho", "ibo", "ioi"]);
 let CONTINENTAL_OLYMPIADS = new Set(["apho", "egmo", "imcho", "idpho"]);
 let SPECIAL_SERIES = new Set(["apio", "noi-winter-camp", "cts", "noi-girls"]);
 
+/** Empirical first-principles scoring tables loaded from dicts.odb.gz */
+let EVENT_INFO: Map<string, number> = new Map();
+let SAME_OVERLAP: Map<string, number> = new Map();
+let CROSS_OVERLAP: Map<string, number> = new Map();
+
+function eventKey(
+  subject: string | null | undefined,
+  series: string | null | undefined,
+  stage: string | null | undefined,
+  awardLevel: number | null | undefined
+): string {
+  return `${(subject || "").toLowerCase()}|${(series || "").toLowerCase()}|${(stage || "").toLowerCase()}|${awardLevel ?? 0}`;
+}
+
+function lookupOverlap(evA: string, evB: string, isSameYear: boolean, pBaseA: number): number {
+  if (isSameYear && evA === evB) return 0.999;
+  const pairKey = evA <= evB ? `${evA}||${evB}` : `${evB}||${evA}`;
+  const table = isSameYear ? SAME_OVERLAP : CROSS_OVERLAP;
+  const ov = table.get(pairKey);
+  return ov !== undefined && ov > pBaseA ? ov : pBaseA;
+}
+
 /** Synchronize frontend scoring constants with backend-exported dicts.odb.gz rules. */
 export function applyScoringRules(rules: {
   refYear: number;
@@ -29,19 +51,30 @@ export function applyScoringRules(rules: {
   worldOlympiads: string[];
   continentalOlympiads: string[];
   specialSeries: string[];
+  eventInfo?: Record<string, number>;
+  sameOverlap?: Record<string, number>;
+  crossOverlap?: Record<string, number>;
 }): void {
   REF_YEAR = rules.refYear;
   DEFAULT_DECAY = rules.defaultDecay;
   WORLD_OLYMPIADS = new Set(rules.worldOlympiads);
   CONTINENTAL_OLYMPIADS = new Set(rules.continentalOlympiads);
   SPECIAL_SERIES = new Set(rules.specialSeries);
+  EVENT_INFO = new Map(Object.entries(rules.eventInfo ?? {}));
+  SAME_OVERLAP = new Map(Object.entries(rules.sameOverlap ?? {}));
+  CROSS_OVERLAP = new Map(Object.entries(rules.crossOverlap ?? {}));
 }
 
 export function computeBasePoints(
   series: string | null | undefined,
   stage: string | null | undefined,
-  awardLevel: number | null | undefined
+  awardLevel: number | null | undefined,
+  subject?: string | null
 ): number {
+  if (subject && EVENT_INFO.size > 0) {
+    const inf = EVENT_INFO.get(eventKey(subject, series, stage, awardLevel));
+    if (inf !== undefined) return Math.round(inf * inf * 10) / 10;
+  }
   const ser = (series || "").toLowerCase();
   const stg = (stage || "").toLowerCase();
   const lvl = awardLevel ?? 0;
@@ -93,15 +126,9 @@ export function scorePersonCluster(
   decay: number = DEFAULT_DECAY,
   refYear: number = REF_YEAR
 ): PersonScoreSummary {
-  const dedup = new Map<string, number>();
-  for (const r of cluster.records as RecordRow[]) {
-    const pts = computeBasePoints(r.series, r.stage, r.award_level);
-    const key = `${r.subject}::${r.year ?? ""}::${r.series ?? ""}::${r.stage ?? ""}`;
-    const prev = dedup.get(key) ?? -1;
-    if (pts > prev) dedup.set(key, pts);
-  }
+  const breakdown = getPersonScoringBreakdown(cluster);
   let total = 0;
-  for (const pts of dedup.values()) total += pts;
+  for (const item of breakdown) total += item.points;
 
   const retireYear =
     cluster.cohort !== null && cluster.maxYear !== null
@@ -133,28 +160,67 @@ export interface ScoringEventDetail {
 
 /** Return deduplicated scoring events for a person cluster, sorted by points desc then year desc. */
 export function getPersonScoringBreakdown(cluster: PersonCluster): ScoringEventDetail[] {
-  const map = new Map<string, ScoringEventDetail>();
+  const dedup = new Map<string, { baseInfo: number; evKey: string; record: RecordRow }>();
+  const useEmpirical = EVENT_INFO.size > 0;
+
   for (const r of cluster.records as RecordRow[]) {
-    const pts = computeBasePoints(r.series, r.stage, r.award_level);
-    const key = `${r.subject}::${r.year ?? ""}::${r.series ?? ""}::${r.stage ?? ""}`;
-    const prev = map.get(key);
-    if (!prev || pts > prev.points) {
-      map.set(key, {
-        key,
-        subject: r.subject,
-        year: r.year,
-        series: r.series,
-        stage: r.stage,
-        result: r.result,
-        awardLevel: r.award_level,
+    const evKey = eventKey(r.subject, r.series, r.stage, r.award_level);
+    const baseInfo = useEmpirical
+      ? (EVENT_INFO.get(evKey) ?? 1.0)
+      : Math.sqrt(Math.max(0, computeBasePoints(r.series, r.stage, r.award_level, r.subject)));
+    const key = `${r.subject}::${r.year ?? ""}::${(r.series || "").toLowerCase()}::${(r.stage || "").toLowerCase()}`;
+    const prev = dedup.get(key);
+    if (!prev || baseInfo > prev.baseInfo) {
+      dedup.set(key, { baseInfo, evKey, record: r });
+    }
+  }
+
+  // Group by subject and apply first-principles chain-rule (peak first, overlap deduplication)
+  const bySubject = new Map<string, { key: string; baseInfo: number; evKey: string; record: RecordRow }[]>();
+  for (const [key, val] of dedup.entries()) {
+    const sub = val.record.subject;
+    const arr = bySubject.get(sub) ?? [];
+    arr.push({ key, ...val });
+    bySubject.set(sub, arr);
+  }
+
+  const out: ScoringEventDetail[] = [];
+  for (const items of bySubject.values()) {
+    items.sort((a, b) => b.baseInfo - a.baseInfo || (b.record.year ?? 0) - (a.record.year ?? 0));
+    const seen: { year: number | null; evKey: string }[] = [];
+    for (const item of items) {
+      let pts: number;
+      if (!useEmpirical) {
+        pts = Math.round(item.baseInfo * item.baseInfo * 10) / 10;
+      } else if (seen.length === 0) {
+        pts = Math.round(item.baseInfo * item.baseInfo * 10) / 10;
+      } else {
+        const pBase = Math.min(0.99, Math.pow(2, -item.baseInfo));
+        let maxOv = pBase;
+        for (const prev of seen) {
+          const sameYr = prev.year !== null && item.record.year !== null && prev.year === item.record.year;
+          const ov = lookupOverlap(item.evKey, prev.evKey, sameYr, pBase);
+          if (ov > maxOv) maxOv = ov;
+        }
+        const dInf = Math.max(0, -Math.log2(maxOv));
+        pts = Math.round(dInf * dInf * 10) / 10;
+      }
+      seen.push({ year: item.record.year, evKey: item.evKey });
+      out.push({
+        key: item.key,
+        subject: item.record.subject,
+        year: item.record.year,
+        series: item.record.series,
+        stage: item.record.stage,
+        result: item.record.result,
+        awardLevel: item.record.award_level,
         points: pts,
-        record: r,
+        record: item.record,
       });
     }
   }
-  return Array.from(map.values()).sort(
-    (a, b) => b.points - a.points || (b.year ?? 0) - (a.year ?? 0)
-  );
+
+  return out.sort((a, b) => b.points - a.points || (b.year ?? 0) - (a.year ?? 0));
 }
 
 /** Dynamically compute a school's decayed score for any decay factor lambda. */
@@ -195,14 +261,13 @@ export function computePersonDecayed(
 }
 
 export const SCORING_TIERS: { tier: string; examples: string; points: string }[] = [
-  { tier: "五大国际奥赛", examples: "IMO / IPhO / IChO / IBO / IOI", points: "金 300 · 银 220 · 铜 160 · 参赛 100" },
-  { tier: "洲际 / 国际专项", examples: "APhO / EGMO / IMChO / IdPhO", points: "金 150 · 银 110 · 铜 80 · 参赛 50" },
-  { tier: "国家集训队", examples: "五科国家集训队名单", points: "入选 140" },
-  { tier: "全国决赛", examples: "CMO / CPhO / CChO / CNBO / NOI", points: "金 100 · 银 65 · 铜 40 · 其他 20" },
-  { tier: "全国专项赛", examples: "APIO / NOI 冬令营 / CTS / 女子赛", points: "一等 45 · 二等 28 · 三等 16" },
-  { tier: "省级联赛 / 复赛", examples: "高中数学联赛 / 物理复赛 / 化学初赛 / 生物联赛 / NOIP", points: "省一 25 · 省二 10 · 省三 4" },
-  { tier: "CSP-S 第二轮（提高组）", examples: "CCF CSP-S 提高组认证评级", points: "一级 12 · 二级 5 · 三级 2" },
-  { tier: "CSP-J / NOIP 普及组", examples: "CCF CSP-J 入门组 / 历史 NOIP 普及组", points: "一等/一级 6 · 二等/二级 2.5 · 三等/三级 1" },
+  { tier: "单奖客观信息量 I(e)", examples: "累计尾部概率 K_cum / (r_attend · √(N₀·N_subject))", points: "按实测稀缺度自动计算 I(e)²，金 > 银 > 铜严格单调" },
+  { tier: "五大国际奥赛", examples: "IMO / IPhO / IChO / IBO / IOI", points: "约 200 ~ 230（按累计人数与几何平均基数自动算出）" },
+  { tier: "国家集训队 / NOI 金牌", examples: "五科集训队 · NOI 金牌（50~60 人）", points: "约 115 ~ 135（五科天然等价）" },
+  { tier: "全国决赛金/银/铜", examples: "CMO / CPhO / CChO / CNBO / NOI 银铜", points: "约 50 ~ 100（由各科实际获奖人数决定）" },
+  { tier: "选修 / 专项 / 洲际赛", examples: "APIO / NOI WC / APhO / EGMO / IMChO / 女子赛", points: "按主线选手实测参与率 r_attend 还原等效排名" },
+  { tier: "省级联赛 / NOIP / CSP", examples: "五科省一 / NOIP 一等 / CSP-S / CSP-J", points: "省一约 28 ~ 40 · 省二三与普及组按累计人数递减" },
+  { tier: "多奖叠加去重", examples: "同赛季晋级赛 · 跨年连任 · 子集榜单", points: "按对称重叠系数 Overlap 自动扣重，跨科/独立赛全额累加" },
 ];
 
 // ============================================================================

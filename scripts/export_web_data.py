@@ -6,8 +6,10 @@ import argparse
 import gzip
 import hashlib
 import json
+import math
 import re
 import sqlite3
+import statistics
 import struct
 import subprocess
 from collections import Counter, defaultdict
@@ -343,7 +345,7 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
             off = int(pcohort) - 1900
             person_cohort_offsets.append(max(1, min(255, off)))
 
-    rankings_payload = compute_rankings(sq)
+    rankings_payload, scoring_rules_extra = compute_rankings(sq)
 
     school_width = 2 if len(schools) <= 0xFFFF else 3
     name_width = 2 if len(names) <= 0xFFFF else 3
@@ -368,6 +370,7 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
                 "worldOlympiads": sorted(WORLD_OLYMPIADS),
                 "continentalOlympiads": sorted(CONTINENTAL_OLYMPIADS),
                 "specialSeries": sorted(SPECIAL_SERIES),
+                **scoring_rules_extra,
             },
         },
         ensure_ascii=False,
@@ -797,6 +800,196 @@ WORLD_OLYMPIADS = {"imo", "ipho", "icho", "ibo", "ioi"}
 CONTINENTAL_OLYMPIADS = {"apho", "egmo", "imcho", "idpho"}
 SPECIAL_SERIES = {"apio", "noi-winter-camp", "cts", "noi-girls"}
 
+# First-principles geometric-mean cohort pool: N_blend = sqrt(N_0 * N_subject)
+N_0 = 150000.0
+N_SUBJECT: dict[str, float] = {
+    "math": 150000.0,
+    "physics": 200000.0,
+    "chemistry": 100000.0,
+    "biology": 60000.0,
+    "informatics": 120000.0,
+}
+MAINLINE_NATIONAL: dict[str, tuple[str, str]] = {
+    "math": ("cmo", "national"),
+    "physics": ("cpho", "national"),
+    "chemistry": ("ccho", "national"),
+    "biology": ("cnbo", "national"),
+    "informatics": ("noi", "national"),
+}
+MAINLINE_REGIONAL = {"math-league", "cpho", "ccho", "chsbo", "noip", "csp-s", "csp-j"}
+
+
+def _event_key_str(ev: tuple[str, str, str, int]) -> str:
+    return f"{ev[0]}|{ev[1]}|{ev[2]}|{ev[3]}"
+
+
+def _build_scoring_model(
+    by_person: dict[int, list[tuple]],
+) -> tuple[
+    dict[tuple[str, str, str, int], float],
+    dict[tuple[str, str, str, int], float],
+    dict[tuple[tuple[str, str, str, int], tuple[str, str, str, int]], float],
+    dict[tuple[tuple[str, str, str, int], tuple[str, str, str, int]], float],
+    dict,
+]:
+    """Build empirical first-principles scoring tables from resolved person records.
+
+    1. Effective pool: N_eff(S) = r_attend(S) * sqrt(N_0 * N_subject)
+    2. Cumulative tail self-information: I(e) = -log2(K_cum(e) / N_eff(S))
+    3. Symmetric same-year & cross-year overlap coefficient:
+       ov(A, B) = max(P(B|A), P(A|B)) = |A ∩ B| / min(|A|, |B|)
+    """
+    mainline_pids: dict[tuple[str, int], set[int]] = defaultdict(set)
+    contest_pids: dict[tuple[str, str, str, int], set[int]] = defaultdict(set)
+    by_ss_lvl_yr: dict[tuple[tuple[str, str, str], int], dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    ss_levels: dict[tuple[str, str, str], set[int]] = defaultdict(set)
+
+    for pid, prows in by_person.items():
+        for year, subject, series, stage, award_level, *_ in prows:
+            ser = (series or "").lower()
+            stg = (stage or "").lower()
+            lvl = int(award_level or 0)
+            ss = (subject, ser, stg)
+            by_ss_lvl_yr[(ss, lvl)][year] += 1
+            ss_levels[ss].add(lvl)
+            if 2018 <= year <= 2025:
+                if (ser, stg) == MAINLINE_NATIONAL.get(subject):
+                    mainline_pids[(subject, year)].add(pid)
+                contest_pids[(subject, ser, stg, year)].add(pid)
+
+    r_attend: dict[tuple[str, str, str], float] = {}
+    for ss in ss_levels:
+        sub, ser, stg = ss
+        if (
+            ser in WORLD_OLYMPIADS
+            or stg in ("selection", "national", "national_final")
+            or (ser, stg) == MAINLINE_NATIONAL.get(sub)
+            or (stg in ("regional", "league") and ser in MAINLINE_REGIONAL)
+        ):
+            r_attend[ss] = 1.0
+            continue
+        rates = []
+        for yr in range(2018, 2026):
+            mp = mainline_pids.get((sub, yr))
+            cp = contest_pids.get((sub, ser, stg, yr))
+            if mp and cp:
+                rates.append(len(mp & cp) / len(mp))
+        r_attend[ss] = min(1.0, max(0.05, statistics.median(rates))) if rates else 1.0
+
+    k_raw: dict[tuple[tuple[str, str, str], int], float] = {}
+    for (ss, lvl), yr_counts in by_ss_lvl_yr.items():
+        recent = [c for y, c in yr_counts.items() if 2020 <= y <= 2025]
+        vals = recent if len(recent) >= 2 else list(yr_counts.values())
+        k_raw[(ss, lvl)] = max(1.0, float(statistics.median(vals)))
+
+    info_event: dict[tuple[str, str, str, int], float] = {}
+    p_base: dict[tuple[str, str, str, int], float] = {}
+    for ss, lvls in ss_levels.items():
+        sub, ser, stg = ss
+        n_sub = N_SUBJECT.get(sub, N_0)
+        n_blend = math.sqrt(N_0 * n_sub)
+        n_eff = r_attend[ss] * n_blend
+        ordered_lvls = [l for l in (1, 2, 3) if l in lvls]
+        if 0 in lvls:
+            ordered_lvls.append(0)
+        for l in sorted(lvls):
+            if l not in ordered_lvls:
+                ordered_lvls.append(l)
+        running = 0.0
+        for l in ordered_lvls:
+            running += k_raw[(ss, l)]
+            ev = (sub, ser, stg, l)
+            p_eff = min(0.99, running / n_eff)
+            p_base[ev] = p_eff
+            info_event[ev] = max(0.1, -math.log2(p_eff))
+
+    # Empirical same-year & cross-year co-occurrences
+    same_cnt: dict[tuple[str, str, str, int], int] = defaultdict(int)
+    same_pair: dict[tuple[tuple[str, str, str, int], tuple[str, str, str, int]], int] = defaultdict(int)
+    cross_cnt: dict[tuple[str, str, str, int], int] = defaultdict(int)
+    cross_pair: dict[tuple[tuple[str, str, str, int], tuple[str, str, str, int]], int] = defaultdict(int)
+
+    for pid, prows in by_person.items():
+        by_sub_yr: dict[str, dict[int, dict[tuple[str, str], tuple[str, str, str, int]]]] = defaultdict(
+            lambda: defaultdict(dict)
+        )
+        for year, subject, series, stage, award_level, *_ in prows:
+            ser = (series or "").lower()
+            stg = (stage or "").lower()
+            lvl = int(award_level or 0)
+            ev = (subject, ser, stg, lvl)
+            ss = (ser, stg)
+            prev = by_sub_yr[subject][year].get(ss)
+            if prev is None or info_event[ev] > info_event[prev]:
+                by_sub_yr[subject][year][ss] = ev
+
+        for sub, yr_map in by_sub_yr.items():
+            for yr, ss_map in yr_map.items():
+                evs = list(ss_map.values())
+                for e1 in evs:
+                    same_cnt[e1] += 1
+                for i in range(len(evs)):
+                    for j in range(i + 1, len(evs)):
+                        a, b = evs[i], evs[j]
+                        if a > b:
+                            a, b = b, a
+                        same_pair[(a, b)] += 1
+
+            yrs = sorted(yr_map.keys())
+            if len(yrs) >= 2:
+                for idx, y1 in enumerate(yrs[:-1]):
+                    evs1 = list(yr_map[y1].values())
+                    later: set[tuple[str, str, str, int]] = set()
+                    for y2 in yrs[idx + 1 :]:
+                        later.update(yr_map[y2].values())
+                    for a in evs1:
+                        cross_cnt[a] += 1
+                        for b in later:
+                            cross_pair[(a, b)] += 1
+
+    # Precompute symmetric overlap tables (only storing pairs with meaningful overlap >= 0.08)
+    same_ov: dict[tuple[tuple[str, str, str, int], tuple[str, str, str, int]], float] = {}
+    for (a, b), cab in same_pair.items():
+        m = min(same_cnt[a], same_cnt[b])
+        if m < 5:
+            continue
+        p_prior = max(p_base[a], p_base[b])
+        ov_emp = cab / m
+        w = m / (m + 10.0)
+        val = min(0.999, max(p_prior, w * ov_emp + (1.0 - w) * p_prior))
+        if val >= 0.08:
+            same_ov[(a, b)] = val
+
+    cross_ov: dict[tuple[tuple[str, str, str, int], tuple[str, str, str, int]], float] = {}
+    cross_keys: set[tuple[tuple[str, str, str, int], tuple[str, str, str, int]]] = set()
+    for a, b in cross_pair:
+        cross_keys.add((a, b) if a <= b else (b, a))
+    for a, b in cross_keys:
+        p_prior = max(p_base[a], p_base[b])
+        best = p_prior
+        for x, y in ((a, b), (b, a)):
+            cx = cross_cnt[x]
+            if cx >= 5:
+                p_emp = cross_pair.get((x, y), 0) / cx
+                w = cx / (cx + 10.0)
+                val = w * p_emp + (1.0 - w) * p_prior
+                if val > best:
+                    best = val
+        best = min(0.999, best)
+        if best >= 0.08:
+            cross_ov[(a, b)] = best
+
+    export_extra = {
+        "eventInfo": {_event_key_str(ev): round(inf, 3) for ev, inf in info_event.items()},
+        "sameOverlap": {
+            f"{_event_key_str(a)}||{_event_key_str(b)}": round(v, 3) for (a, b), v in same_ov.items()
+        },
+        "crossOverlap": {
+            f"{_event_key_str(a)}||{_event_key_str(b)}": round(v, 3) for (a, b), v in cross_ov.items()
+        },
+    }
+    return info_event, p_base, same_ov, cross_ov, export_extra
+
 
 def compute_base_points(series: str | None, stage: str | None, award_level: int | None) -> float:
     ser = (series or "").lower()
@@ -888,6 +1081,15 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
             (year, subject, series, stage, award_level, grade, (school or "").strip(), sid, (region or "").strip())
         )
 
+    info_event, p_base, same_ov, cross_ov, scoring_rules_extra = _build_scoring_model(by_person)
+
+    def lookup_overlap(ev: tuple[str, str, str, int], prev_ev: tuple[str, str, str, int], is_same_year: bool) -> float:
+        if is_same_year and ev == prev_ev:
+            return 0.999
+        a, b = (ev, prev_ev) if ev <= prev_ev else (prev_ev, ev)
+        table = same_ov if is_same_year else cross_ov
+        return max(p_base[ev], table.get((a, b), p_base[ev]))
+
     school_stats: dict[int, dict] = {}
     person_entries: list[dict] = []
 
@@ -924,15 +1126,35 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
         retired_years = max(0, REF_YEAR - retire_year)
         decay_factor = DEFAULT_DECAY ** retired_years
 
-        # Deduplicate per (subject, year, series, stage) taking max base_points
-        dedup: dict[tuple, tuple[float, tuple]] = {}
+        # Deduplicate per (subject, year, series, stage) taking max base info
+        dedup: dict[tuple, tuple[float, tuple[str, str, str, int], tuple]] = {}
         for r in prows:
             year, subject, series, stage, award_level, grade, raw_school, sid, reg = r
-            pts = compute_base_points(series, stage, award_level)
-            dkey = (subject, year, series or "", stage or "")
+            ev = (subject, (series or "").lower(), (stage or "").lower(), int(award_level or 0))
+            inf = info_event.get(ev, 1.0)
+            dkey = (subject, year, ev[1], ev[2])
             prev = dedup.get(dkey)
-            if prev is None or pts > prev[0]:
-                dedup[dkey] = (pts, r)
+            if prev is None or inf > prev[0]:
+                dedup[dkey] = (inf, ev, r)
+
+        # Group by subject and apply first-principles chain-rule (peak first, overlap deduplication)
+        by_sub_items: dict[str, list[tuple[float, int, tuple[str, str, str, int], tuple]]] = defaultdict(list)
+        for inf, ev, r in dedup.values():
+            by_sub_items[ev[0]].append((inf, r[0], ev, r))
+
+        scored_events: list[tuple[float, tuple]] = []
+        for sub, items in by_sub_items.items():
+            items.sort(key=lambda x: (-x[0], -x[1]))
+            seen: list[tuple[int, tuple[str, str, str, int]]] = []
+            for inf, yr, ev, r in items:
+                if not seen:
+                    d_inf = inf
+                else:
+                    max_ov = max(lookup_overlap(ev, pev, pyr == yr) for pyr, pev in seen)
+                    d_inf = max(0.0, -math.log2(max_ov))
+                pts = d_inf * d_inf
+                seen.append((yr, ev))
+                scored_events.append((pts, r))
 
         total_pts = 0.0
         by_subj: dict[str, float] = defaultdict(float)
@@ -946,7 +1168,7 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
         reg_counter: Counter[str] = Counter()
         person_schools_credited: set[int] = set()
 
-        for pts, r in dedup.values():
+        for pts, r in scored_events:
             year, subject, series, stage, award_level, grade, raw_school, sid, reg = r
             total_pts += pts
             by_subj[subject] += pts
@@ -1091,9 +1313,12 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
     }
     print(
         f"Rankings computed: {len(schools_out)} schools, {len(persons_out)} persons "
-        f"(refYear={REF_YEAR}, defaultDecay={DEFAULT_DECAY})"
+        f"(refYear={REF_YEAR}, defaultDecay={DEFAULT_DECAY}, "
+        f"eventInfo={len(scoring_rules_extra['eventInfo'])}, "
+        f"sameOv={len(scoring_rules_extra['sameOverlap'])}, "
+        f"crossOv={len(scoring_rules_extra['crossOverlap'])})"
     )
-    return rankings_payload
+    return rankings_payload, scoring_rules_extra
 
 
 def verify_output(out_dir: Path) -> None:
