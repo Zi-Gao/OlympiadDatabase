@@ -2,7 +2,7 @@ import type { SearchFilters, SortKey, SubjectId } from "../types/data";
 
 export const DEFAULT_FILTERS: SearchFilters = {
   name: "",
-  nameMode: "exact",
+  nameMode: "smart",
   school: "",
   schoolExact: false,
   schools: [],
@@ -222,7 +222,7 @@ export function countAdvancedFilters(f: SearchFilters): number {
 export function filtersToSearchParams(f: SearchFilters): URLSearchParams {
   const p = new URLSearchParams();
   if (f.name) p.set("name", f.name);
-  if (f.nameMode !== "exact") p.set("nameMode", f.nameMode);
+  if (f.nameMode !== "smart") p.set("nameMode", f.nameMode);
   if (f.school) p.set("school", f.school);
   if (f.schoolExact) p.set("schoolExact", "1");
   if (f.schools.length) p.set("schools", f.schools.join("|"));
@@ -259,14 +259,7 @@ export function searchParamsToFilters(p: URLSearchParams): SearchFilters {
   return {
     ...DEFAULT_FILTERS,
     name: p.get("name") || "",
-    nameMode:
-      nm === "prefix" ||
-      nm === "contains" ||
-      nm === "initials" ||
-      nm === "pinyin" ||
-      nm === "fuzzy"
-        ? nm
-        : "exact",
+    nameMode: nm === "exact" || nm === "fuzzy" ? nm : "smart",
     school: p.get("school") || "",
     schoolExact: p.get("schoolExact") === "1",
     schools: (p.get("schools") || "")

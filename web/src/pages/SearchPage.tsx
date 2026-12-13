@@ -39,7 +39,7 @@ import {
   countAdvancedFilters,
   hasActiveFilters,
 } from "../lib/queryBuilder";
-import { clusterPersonRecords } from "../lib/entityGraph";
+import { clusterPersonRecords, getPersonLatestGrade } from "../lib/entityGraph";
 import { scorePersonCluster } from "../lib/scoring";
 import type { GraphTarget } from "../components/EntityGraphModal";
 import { columnarEngine } from "../lib/columnarEngine";
@@ -62,12 +62,9 @@ interface Props {
 }
 
 const NAME_MODES: { value: NameMatchMode; label: string; hint: string }[] = [
+  { value: "smart", label: "全能", hint: "姓名 / 拼音 / 首字母万能混搭…（如：张小明、zxm、张xm，按 / 或 ⌘K 聚焦）" },
   { value: "exact", label: "精确", hint: "姓名精确查找…（按 / 或 ⌘K 聚焦）" },
-  { value: "prefix", label: "前缀", hint: "姓名前缀查找…（如：张）" },
-  { value: "contains", label: "包含", hint: "姓名包含查找…（如：明）" },
-  { value: "initials", label: "首字母", hint: "姓名拼音首字母…（如：zxm 匹配 张小明）" },
-  { value: "pinyin", label: "拼音", hint: "姓名全拼查找…（如：zhangxiaoming 或 zhang xiao）" },
-  { value: "fuzzy", label: "模糊", hint: "智能模糊查找…（支持同音字、跳字、错别字、拼音/首字母）" },
+  { value: "fuzzy", label: "模糊", hint: "智能模糊查找…（支持同音字、跳字、错别字）" },
 ];
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
@@ -668,43 +665,31 @@ export function SearchPage({
           {personGroups.length === 0 && !loading ? (
             <div className="rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22] py-16 text-center text-xs text-[#71717a] dark:text-[#8b949e] space-y-2">
               <div>未找到匹配记录，请尝试放宽筛选条件或切换姓名匹配模式。</div>
-              {filters.name.trim() &&
-                (filters.nameMode === "exact" ||
-                  filters.nameMode === "prefix" ||
-                  filters.nameMode === "contains") && (
-                  <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                    {/^[a-zA-Z\s]+$/.test(filters.name.trim()) ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => update({ nameMode: "initials" })}
-                          className="rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2.5 py-1 text-[11px] font-medium text-[#09090b] dark:text-[#79c0ff] hover:border-[#18181b] dark:hover:border-[#58a6ff]"
-                        >
-                          用「首字母」查找 “{filters.name.trim()}”
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => update({ nameMode: "pinyin" })}
-                          className="rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2.5 py-1 text-[11px] font-medium text-[#09090b] dark:text-[#79c0ff] hover:border-[#18181b] dark:hover:border-[#58a6ff]"
-                        >
-                          用「拼音」查找 “{filters.name.trim()}”
-                        </button>
-                      </>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => update({ nameMode: "fuzzy" })}
-                        className="rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2.5 py-1 text-[11px] font-medium text-[#09090b] dark:text-[#79c0ff] hover:border-[#18181b] dark:hover:border-[#58a6ff]"
-                      >
-                        用「模糊 / 同音字」查找 “{filters.name.trim()}”
-                      </button>
-                    )}
-                  </div>
-                )}
+              {filters.name.trim() && filters.nameMode !== "fuzzy" && (
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  {filters.nameMode === "exact" && (
+                    <button
+                      type="button"
+                      onClick={() => update({ nameMode: "smart" })}
+                      className="rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2.5 py-1 text-[11px] font-medium text-[#09090b] dark:text-[#79c0ff] hover:border-[#18181b] dark:hover:border-[#58a6ff]"
+                    >
+                      用「全能」查找 “{filters.name.trim()}”
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => update({ nameMode: "fuzzy" })}
+                    className="rounded-md border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2.5 py-1 text-[11px] font-medium text-[#09090b] dark:text-[#79c0ff] hover:border-[#18181b] dark:hover:border-[#58a6ff]"
+                  >
+                    用「模糊 / 同音字」查找 “{filters.name.trim()}”
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             personGroups.map((group) => {
               const score = scorePersonCluster(group);
+              const gradeInfo = getPersonLatestGrade(group, score.retireYear);
               return (
               <div
                 key={group.key}
@@ -727,6 +712,14 @@ export function SearchPage({
                     >
                       {group.name}
                     </button>
+                    {gradeInfo && (
+                      <span
+                        title={gradeInfo.title}
+                        className="rounded bg-[#f4f4f5] dark:bg-[#212833] px-1.5 py-0.5 text-[11px] font-medium text-[#52525b] dark:text-[#b1bac4]"
+                      >
+                        {gradeInfo.label}
+                      </span>
+                    )}
                     <span className="text-xs text-[#52525b] dark:text-[#8b949e]">
                       {group.region} ·{" "}
                       {group.schools.map((sc, sIdx) => (
@@ -838,6 +831,11 @@ export function SearchPage({
                           {r.year ?? "—"}
                         </span>
                         <AwardBadge level={r.award_level} text={r.result} />
+                        {r.grade && (
+                          <span className="rounded bg-[#f4f4f5] dark:bg-[#212833] px-1.5 py-0.5 text-[10px] text-[#71717a] dark:text-[#8b949e]">
+                            {r.grade}
+                          </span>
+                        )}
                         {r.province_award && (
                           <span className="text-[11px] text-[#71717a]">{r.province_award}</span>
                         )}

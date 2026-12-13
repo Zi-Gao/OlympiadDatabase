@@ -22,6 +22,7 @@ import {
   clusterPersonRecords,
   comparePersonClusters,
   fetchPersonTeammates,
+  getPersonLatestGrade,
   type PersonCluster,
 } from "../lib/entityGraph";
 import {
@@ -149,6 +150,11 @@ export function PersonEntityPage({
       .sort((a, b) => b.overallScore - a.overallScore);
   }, [activePerson, clusters]);
 
+  const activeGradeInfo = useMemo(
+    () => (activePerson ? getPersonLatestGrade(activePerson, scoreSummary?.retireYear, refYear) : null),
+    [activePerson, scoreSummary?.retireYear, refYear]
+  );
+
   const topAwardText = scoreBreakdown[0]?.result || "—";
 
   return (
@@ -243,6 +249,14 @@ export function PersonEntityPage({
                     <span className="rounded bg-[#f4f4f5] dark:bg-[#212833] px-2 py-0.5 text-xs font-medium text-[#52525b] dark:text-[#b1bac4]">
                       {activePerson.region}
                     </span>
+                    {activeGradeInfo && (
+                      <span
+                        title={activeGradeInfo.title}
+                        className="rounded bg-[#f4f4f5] dark:bg-[#212833] px-2 py-0.5 text-xs font-medium text-[#3f3f46] dark:text-[#c9d1d9]"
+                      >
+                        {activeGradeInfo.label}
+                      </span>
+                    )}
                     {scoreSummary.isActive ? (
                       <span className="rounded bg-[#18181b] dark:bg-emerald-400/15 px-2 py-0.5 font-mono text-[11px] font-medium text-white dark:text-emerald-300 dark:ring-1 dark:ring-inset dark:ring-emerald-400/30">
                         现役 · 约 {scoreSummary.retireYear} 届

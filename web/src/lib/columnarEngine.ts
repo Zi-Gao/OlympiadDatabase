@@ -991,6 +991,7 @@ type StatusListener = (status: EngineStatus) => void;
 class ColumnarEngine {
   private dicts: DictsAndDims | null = null;
   private partitions = new Map<SubjectId, SubjectPartition>();
+  private personLatestGradeCache = new Map<string, { grade: string; year: number | null } | null>();
   private initPromise: Promise<void> | null = null;
   private listeners = new Set<StatusListener>();
   private status: EngineStatus = this.makeFreshStatus();
@@ -1644,6 +1645,7 @@ class ColumnarEngine {
         nameRangeStart = s;
         nameRangeEnd = e;
       } else if (
+        f.nameMode === "smart" ||
         f.nameMode === "initials" ||
         f.nameMode === "pinyin" ||
         f.nameMode === "fuzzy"
@@ -2301,6 +2303,62 @@ class ColumnarEngine {
       region,
       sharedNotices,
     }));
+  }
+
+  /** O(1) lookup of a resolved person's estimated graduation cohort year from dicts.odb.gz. */
+  getPersonCohort(personUid?: string | null): number | null {
+    const d = this.dicts;
+    if (!d || !personUid) return null;
+    const peId = d.personUidToEntityId.get(personUid);
+    if (!peId) return null;
+    const cohort = d.personCohorts[peId];
+    return cohort > 0 ? cohort : null;
+  }
+
+  /**
+   * Look up a person's latest recorded non-empty grade across all subjects (cached by personUid).
+   * Useful when a search result page only contains records without a grade column (e.g. IMO/IOI).
+   */
+  getPersonLatestRecordedGrade(personUid?: string | null): { grade: string; year: number | null } | null {
+    const d = this.dicts;
+    if (!d || !personUid) return null;
+    const cached = this.personLatestGradeCache.get(personUid);
+    if (cached !== undefined) return cached;
+
+    const peId = d.personUidToEntityId.get(personUid);
+    if (!peId) {
+      this.personLatestGradeCache.set(personUid, null);
+      return null;
+    }
+
+    let bestGrade = "";
+    let bestYear = -1;
+    for (const s of SUBJECTS) {
+      const p = this.partitions.get(s);
+      if (!p) continue;
+      const peArr = p.personEntityId;
+      const gradeArr = p.gradeId;
+      const noticeArr = p.noticeIdx;
+      for (let i = 0; i < p.count; i++) {
+        if (peArr[i] === peId) {
+          const gid = gradeArr[i];
+          if (gid > 0) {
+            const g = d.grades[gid]?.trim();
+            if (g) {
+              const yr = d.notices[noticeArr[i]]?.year ?? -1;
+              if (yr > bestYear) {
+                bestYear = yr;
+                bestGrade = g;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    const res = bestGrade ? { grade: bestGrade, year: bestYear > 0 ? bestYear : null } : null;
+    this.personLatestGradeCache.set(personUid, res);
+    return res;
   }
 
   /** Fast lookup of all records for a resolved person entity UID (p_xxxxxxxx). */

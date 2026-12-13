@@ -42,14 +42,18 @@ function getCharPinyin(ch: string, isFirst: boolean): string {
 export interface NamePinyinEntry {
   full: string;
   initials: string;
+  chars: string[];
+  syllables: string[];
 }
 
 export function getNamePinyin(name: string): NamePinyinEntry {
   const s = name.trim();
-  if (!s) return { full: "", initials: "" };
+  if (!s) return { full: "", initials: "", chars: [], syllables: [] };
 
   let full = "";
   let initials = "";
+  const chars: string[] = [];
+  const syllables: string[] = [];
   let startIdx = 0;
 
   if (s.length >= 2) {
@@ -58,6 +62,8 @@ export function getNamePinyin(name: string): NamePinyinEntry {
     if (compound) {
       full += compound[0] + compound[1];
       initials += compound[0][0] + compound[1][0];
+      chars.push(s[0].toLowerCase(), s[1].toLowerCase());
+      syllables.push(compound[0], compound[1]);
       startIdx = 2;
     }
   }
@@ -66,18 +72,22 @@ export function getNamePinyin(name: string): NamePinyinEntry {
     const ch = s[i];
     if (ch === " " || ch === "·" || ch === "・" || ch === "-" || ch === ".") continue;
     const py = getCharPinyin(ch, i === 0);
+    chars.push(ch.toLowerCase());
+    syllables.push(py);
     if (py) {
       full += py;
       initials += py[0];
     }
   }
 
-  return { full, initials };
+  return { full, initials, chars, syllables };
 }
 
 interface DictPinyinIndex {
   full: string[];
   initials: string[];
+  chars: string[][];
+  syllables: string[][];
 }
 
 const dictIndexCache = new WeakMap<string[], DictPinyinIndex>();
@@ -89,24 +99,94 @@ function getOrBuildDictPinyinIndex(names: string[]): DictPinyinIndex {
   const n = names.length;
   const full = new Array<string>(n);
   const initials = new Array<string>(n);
+  const chars = new Array<string[]>(n);
+  const syllables = new Array<string[]>(n);
   full[0] = "";
   initials[0] = "";
+  chars[0] = [];
+  syllables[0] = [];
 
   for (let i = 1; i < n; i++) {
     const name = names[i];
     if (!name) {
       full[i] = "";
       initials[i] = "";
+      chars[i] = [];
+      syllables[i] = [];
       continue;
     }
     const entry = getNamePinyin(name);
     full[i] = entry.full;
     initials[i] = entry.initials;
+    chars[i] = entry.chars;
+    syllables[i] = entry.syllables;
   }
 
-  idx = { full, initials };
+  idx = { full, initials, chars, syllables };
   dictIndexCache.set(names, idx);
   return idx;
+}
+
+/**
+ * Hybrid matcher: matches a query mixing Chinese characters, full pinyin,
+ * pinyin prefixes, and pinyin initials (with optional spaces) against a name's
+ * character/syllable units. E.g. "张xm", "zhang小明", "z小m", "zhang xiao", "zxm".
+ */
+function matchHybridUnits(
+  chars: string[],
+  syllables: string[],
+  q: string
+): boolean {
+  const L = chars.length;
+  const qLen = q.length;
+  if (L === 0 || qLen === 0) return false;
+
+  function dfs(ui: number, qi: number): boolean {
+    while (qi < qLen && (q[qi] === " " || q[qi] === "\t")) qi++;
+    if (qi === qLen) return true;
+    if (ui >= L) return false;
+
+    const ch = chars[ui];
+    const py = syllables[ui];
+    const qch = q[qi];
+
+    // 1. Direct character match (Chinese or ASCII)
+    if (qch === ch) {
+      if (dfs(ui + 1, qi + 1)) return true;
+    }
+
+    if (py) {
+      // 2. Full syllable match
+      if (py.length > 1 && qi + py.length <= qLen && q.startsWith(py, qi)) {
+        if (dfs(ui + 1, qi + py.length)) return true;
+      }
+
+      // 3. Initial letter match (single letter)
+      if (qch === py[0]) {
+        if (dfs(ui + 1, qi + 1)) return true;
+      }
+
+      // 4. Partial syllable prefix match at end of query or before space
+      // e.g. "zhangxi" -> "zhang" + "xi"(prefix of "xiao")
+      let tokenEnd = qi;
+      while (tokenEnd < qLen && q[tokenEnd] >= "a" && q[tokenEnd] <= "z") {
+        tokenEnd++;
+      }
+      const remLen = tokenEnd - qi;
+      if (remLen >= 2 && remLen < py.length && py.startsWith(q.slice(qi, tokenEnd))) {
+        if (tokenEnd === qLen || q[tokenEnd] === " " || q[tokenEnd] === "\t") {
+          if (dfs(ui + 1, tokenEnd)) return true;
+        }
+      }
+    }
+
+    return false;
+  }
+
+  for (let start = 0; start < L; start++) {
+    if (dfs(start, 0)) return true;
+  }
+  return false;
 }
 
 /** True if all characters of needle appear in haystack in order (e.g. "张明" in "张小明"). */
@@ -159,24 +239,75 @@ function isEditDistanceAtMost1(a: string, b: string): boolean {
 
 /**
  * Build a Uint8Array match mask over the 1-based name dictionary for
- * initials, pinyin, or fuzzy name search modes.
+ * smart (hybrid pinyin + text + initials), initials, pinyin, or fuzzy name search modes.
  */
 export function buildNameMatchMask(
   names: string[],
   rawQuery: string,
-  mode: "initials" | "pinyin" | "fuzzy"
+  mode: "smart" | "initials" | "pinyin" | "fuzzy"
 ): { mask: Uint8Array; hits: number } {
   const mask = new Uint8Array(names.length);
   const q = rawQuery.trim();
   if (!q) return { mask, hits: 0 };
 
   const idx = getOrBuildDictPinyinIndex(names);
-  const { full, initials } = idx;
+  const { full, initials, chars, syllables } = idx;
   const qLower = q.toLowerCase();
+  const qNorm = qLower.replace(/ü/g, "v").replace(/[·・.\-]+/g, "");
   const qAscii = normalizeAscii(q);
   const hasAsciiLetters = /[a-zA-Z]/.test(q);
   const hasCjk = /[\u4e00-\u9fff]/.test(q);
   let hits = 0;
+
+  if (mode === "smart") {
+    // Fast-path: extract any CJK characters in query to pre-filter candidates
+    const cjkChars = hasCjk ? Array.from(qNorm).filter((c) => /[\u4e00-\u9fff]/.test(c)) : [];
+    const firstChar = qNorm.trim()[0] || "";
+
+    for (let i = 1; i < names.length; i++) {
+      const name = names[i];
+      if (!name) continue;
+
+      // 1. Direct text substring match (handles pure Chinese, English, or exact)
+      if (name.toLowerCase().includes(qLower)) {
+        mask[i] = 1;
+        hits++;
+        continue;
+      }
+
+      // 2. Pure ASCII fast-paths: full pinyin or initials substring
+      if (!hasCjk && qAscii) {
+        const f = full[i];
+        const ini = initials[i];
+        if ((f && f.includes(qAscii)) || (ini && ini.includes(qAscii))) {
+          mask[i] = 1;
+          hits++;
+          continue;
+        }
+        // Quick rejection before DFS: first letter must appear in initials or full pinyin
+        if (firstChar && !ini.includes(firstChar) && !f.includes(firstChar)) {
+          continue;
+        }
+      } else if (cjkChars.length > 0) {
+        // Quick rejection for mixed queries: all CJK characters in query must appear in name
+        let allPresent = true;
+        for (let k = 0; k < cjkChars.length; k++) {
+          if (!name.includes(cjkChars[k])) {
+            allPresent = false;
+            break;
+          }
+        }
+        if (!allPresent) continue;
+      }
+
+      // 3. Hybrid unit-by-unit match (e.g. "张xm", "zhang小明", "z小m", "zhangxm", "zhang xiao")
+      if (matchHybridUnits(chars[i], syllables[i], qNorm)) {
+        mask[i] = 1;
+        hits++;
+      }
+    }
+    return { mask, hits };
+  }
 
   if (mode === "initials") {
     // Support pure initials ("zxm") or Chinese input converted to its initials ("张小明" -> "zxm")
@@ -297,12 +428,16 @@ export function matchesPersonKeyword(
   if (name.toLowerCase().includes(qLower) || extraHaystack.toLowerCase().includes(qLower)) {
     return true;
   }
+  const py = getNamePinyin(name);
   const qAscii = normalizeAscii(q);
   if (qAscii && /[a-zA-Z]/.test(q)) {
-    const py = getNamePinyin(name);
     if (py.full.includes(qAscii) || py.initials.includes(qAscii)) {
       return true;
     }
+  }
+  const qNorm = qLower.replace(/ü/g, "v").replace(/[·・.\-]+/g, "");
+  if (matchHybridUnits(py.chars, py.syllables, qNorm)) {
+    return true;
   }
   if (q.length >= 2 && /[\u4e00-\u9fff]/.test(q)) {
     if (isOrderedSubsequence(q, name)) return true;

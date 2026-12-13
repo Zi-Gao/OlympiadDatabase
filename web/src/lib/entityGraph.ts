@@ -315,6 +315,73 @@ export async function fetchPersonTeammates(
   return columnarEngine.getPersonTeammates(noticeIds, realSchools, person.name, limit);
 }
 
+export interface PersonGradeInfo {
+  grade: string;
+  year: number | null;
+  label: string;
+  title: string;
+}
+
+const COHORT_GRADE_NAMES: Record<number, string> = {
+  1: "高三",
+  2: "高二",
+  3: "高一",
+  4: "初三",
+  5: "初二",
+  6: "初一",
+};
+
+export function getPersonLatestGrade(
+  person: PersonCluster,
+  fallbackCohort?: number | null,
+  refYear = 2026
+): PersonGradeInfo | null {
+  let best: { grade: string; year: number | null } | null = null;
+  for (const r of person.records) {
+    const g = r.grade?.trim();
+    if (!g) continue;
+    if (!best || (r.year ?? -1) > (best.year ?? -1)) {
+      best = { grade: g, year: r.year };
+    }
+  }
+  // If the current page's records (e.g. IMO/IOI) lack a grade column, look up the person's full history
+  if (!best && person.personUid) {
+    best = columnarEngine.getPersonLatestRecordedGrade(person.personUid);
+  }
+  const dbCohort = columnarEngine.getPersonCohort(person.personUid);
+  const cohort = person.cohort ?? dbCohort ?? fallbackCohort ?? null;
+
+  if (best) {
+    const label = best.year ? `${best.year} ${best.grade}` : best.grade;
+    const cohortSuffix = cohort ? `（预计 ${cohort} 届）` : "";
+    const title = best.year
+      ? `最近记录年级：${best.year} 年 ${best.grade}${cohortSuffix}`
+      : `最近记录年级：${best.grade}${cohortSuffix}`;
+    return { ...best, label, title };
+  }
+
+  if (cohort && cohort > 1900) {
+    const diff = cohort - refYear;
+    const inferredGrade = COHORT_GRADE_NAMES[diff];
+    if (inferredGrade) {
+      return {
+        grade: inferredGrade,
+        year: refYear,
+        label: `约${inferredGrade} (${cohort}届)`,
+        title: `按数据库届别推算：预计 ${cohort} 届（${refYear} 年约${inferredGrade}）`,
+      };
+    }
+    return {
+      grade: `${cohort}届`,
+      year: cohort,
+      label: `${cohort}届`,
+      title: `按参赛履历推算：预计 ${cohort} 届`,
+    };
+  }
+
+  return null;
+}
+
 function estimateCohort(year: number | null, grade: string | null): number | null {
   if (!year || !grade) return null;
   const g = grade.trim();
