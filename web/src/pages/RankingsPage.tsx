@@ -428,12 +428,12 @@ export function RankingsPage({
       {board === "school" ? (
         <div className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22]">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[780px] table-fixed border-collapse text-left text-xs">
+            <table className="w-full min-w-[860px] table-fixed border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] text-[11px] font-medium text-[#71717a]">
                   <th className="py-2.5 pl-4 pr-2 w-12">#</th>
                   <th className="py-2.5 px-2">学校（已自动归并异名）</th>
-                  <th className="py-2.5 px-2 w-16 whitespace-nowrap">地区</th>
+                  <th className="py-2.5 px-2 w-20 whitespace-nowrap">地区</th>
                   <th className="py-2.5 px-2 w-28 text-right whitespace-nowrap">
                     {metric === "decayed" ? `衰减积分 (${decay})` : "历史总积分"}
                   </th>
@@ -444,7 +444,7 @@ export function RankingsPage({
                   <th className="py-2.5 px-2 text-right w-16 whitespace-nowrap">国际金</th>
                   <th className="py-2.5 px-2 text-right w-16 whitespace-nowrap">集训队</th>
                   <th className="py-2.5 px-2 text-right w-16 whitespace-nowrap">全国金</th>
-                  <th className="py-2.5 pl-2 pr-4 text-right w-24 whitespace-nowrap">现役/总人数</th>
+                  <th className="py-2.5 pl-2 pr-4 text-right w-28 whitespace-nowrap">现役/总人数</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
@@ -468,8 +468,8 @@ export function RankingsPage({
                         {idx + 1}
                       </td>
                       <td className="py-2.5 px-2">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-medium text-[#09090b] dark:text-[#e6edf3]">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className="truncate font-medium text-[#09090b] dark:text-[#e6edf3]" title={s.school}>
                             {s.school}
                           </span>
                           <button
@@ -483,18 +483,18 @@ export function RankingsPage({
                                 region: s.region,
                               });
                             }}
-                            className="rounded p-0.5 text-[#a1a1aa] hover:bg-[#e4e4e7] dark:hover:bg-[#27272a] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
+                            className="shrink-0 rounded p-0.5 text-[#a1a1aa] hover:bg-[#e4e4e7] dark:hover:bg-[#27272a] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
                           >
                             <GitFork className="h-3 w-3" />
                           </button>
                         </div>
                         {s.aliases.length > 1 && (
-                          <div className="mt-0.5 text-[10px] text-[#71717a] truncate max-w-[260px]">
+                          <div className="mt-0.5 text-[10px] text-[#71717a] truncate">
                             含 {s.aliases.length} 种写法：{s.aliases.slice(0, 3).join(" / ")}
                           </div>
                         )}
                       </td>
-                      <td className="py-2.5 px-2 text-[#52525b] dark:text-[#8b949e]">
+                      <td className="py-2.5 px-2 whitespace-nowrap text-[#52525b] dark:text-[#8b949e]">
                         {s.region || "—"}
                       </td>
                       <td className="py-2.5 px-2 text-right font-mono font-semibold text-[#09090b] dark:text-[#e6edf3] tabular-nums">
@@ -520,7 +520,7 @@ export function RankingsPage({
                       <td className="py-2.5 px-2 text-right font-mono tabular-nums">
                         {s.nationalGold || "—"}
                       </td>
-                      <td className="py-2.5 pl-2 pr-4 text-right font-mono text-[11px] text-[#71717a] tabular-nums">
+                      <td className="py-2.5 pl-2 pr-4 text-right font-mono text-[11px] text-[#71717a] tabular-nums whitespace-nowrap">
                         {formatNumber(s.activeStudents)} / {formatNumber(s.studentCount)}
                       </td>
                     </tr>
@@ -534,14 +534,14 @@ export function RankingsPage({
         /* Personal Leaderboard */
         <div className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22]">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] table-fixed border-collapse text-left text-xs">
+            <table className="w-full min-w-[980px] table-fixed border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] text-[11px] font-medium text-[#71717a]">
-                  <th className="py-2.5 pl-4 pr-2 w-12">#</th>
-                  <th className="py-2.5 px-2 w-28 whitespace-nowrap">选手</th>
+                  <th className="py-2.5 pl-4 pr-2 w-11">#</th>
+                  <th className="py-2.5 px-2 w-24 whitespace-nowrap">选手</th>
                   <th className="py-2.5 px-2">学校轨迹</th>
-                  <th className="py-2.5 px-2 w-28 whitespace-nowrap">学科</th>
-                  <th className="py-2.5 px-2 w-32 whitespace-nowrap">最高荣誉</th>
+                  <th className="py-2.5 px-2 w-32 whitespace-nowrap">学科</th>
+                  <th className="py-2.5 px-2 w-36 whitespace-nowrap">最高荣誉</th>
                   <th className="py-2.5 px-2 w-32 whitespace-nowrap">状态 / 届次</th>
                   <th className="py-2.5 px-2 w-28 text-right whitespace-nowrap">
                     {metric === "decayed" ? `衰减积分 (${decay})` : "历史总积分"}
@@ -574,8 +574,8 @@ export function RankingsPage({
                         {idx + 1}
                       </td>
                       <td className="py-2.5 px-2">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-semibold text-[#09090b] dark:text-[#e6edf3]">
+                        <div className="flex items-center gap-1 min-w-0">
+                          <span className="truncate font-semibold text-[#09090b] dark:text-[#e6edf3]" title={p.name}>
                             {p.name}
                           </span>
                           <button
@@ -590,33 +590,36 @@ export function RankingsPage({
                                 focusRegion: p.region,
                               });
                             }}
-                            className="rounded p-0.5 text-[#a1a1aa] hover:bg-[#e4e4e7] dark:hover:bg-[#27272a] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
+                            className="shrink-0 rounded p-0.5 text-[#a1a1aa] hover:bg-[#e4e4e7] dark:hover:bg-[#27272a] hover:text-[#09090b] dark:hover:text-[#e6edf3]"
                           >
                             <GitFork className="h-3 w-3" />
                           </button>
                         </div>
-                        <div className="text-[10px] text-[#71717a]">{p.region || "—"}</div>
+                        <div className="truncate text-[10px] text-[#71717a]">{p.region || "—"}</div>
                       </td>
                       <td className="py-2.5 px-2 text-[#3f3f46] dark:text-[#b1bac4]">
-                        <div className="max-w-[260px] truncate" title={p.schools.join(" → ")}>
+                        <div className="truncate" title={p.schools.join(" → ")}>
                           {p.schools.join(" → ")}
                         </div>
-                        <div className="font-mono text-[10px] text-[#71717a]">
+                        <div className="truncate font-mono text-[10px] text-[#71717a]">
                           {p.minYear === p.maxYear ? p.minYear : `${p.minYear}–${p.maxYear}`} ·{" "}
                           {p.eventCount} 项去重获奖
                         </div>
                       </td>
-                      <td className="py-2.5 px-2 whitespace-nowrap">
-                        <div className="flex flex-nowrap items-center gap-1">
+                      <td className="py-2.5 px-2">
+                        <div className="flex flex-wrap items-center gap-1">
                           {p.subjects.map((s) => (
                             <SubjectTag key={s} subject={s} />
                           ))}
                         </div>
                       </td>
                       <td className="py-2.5 px-2">
-                        <span className="inline-flex items-center gap-1 rounded bg-[#f4f4f5] dark:bg-[#212833] px-1.5 py-0.5 text-[11px] font-medium text-[#18181b] dark:text-[#e6edf3] whitespace-nowrap">
-                          <Trophy className="h-2.5 w-2.5" />
-                          {p.topAward}
+                        <span
+                          className="inline-flex max-w-full items-center gap-1 rounded bg-[#f4f4f5] dark:bg-[#212833] px-1.5 py-0.5 text-[11px] font-medium text-[#18181b] dark:text-[#e6edf3]"
+                          title={p.topAward}
+                        >
+                          <Trophy className="h-2.5 w-2.5 shrink-0" />
+                          <span className="truncate">{p.topAward}</span>
                         </span>
                       </td>
                       <td className="py-2.5 px-2 whitespace-nowrap">
