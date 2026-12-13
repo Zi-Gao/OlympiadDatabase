@@ -426,19 +426,19 @@ export function RankingsPage({
       {board === "school" ? (
         <div className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22]">
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-xs">
+            <table className="w-full min-w-[780px] table-fixed border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] text-[11px] font-medium text-[#71717a]">
                   <th className="py-2.5 pl-4 pr-2 w-12">#</th>
-                  <th className="py-2.5 px-2 min-w-[200px]">学校（已自动归并异名）</th>
-                  <th className="py-2.5 px-2 w-16">地区</th>
-                  <th className="py-2.5 px-2 w-28 text-right">
+                  <th className="py-2.5 px-2">学校（已自动归并异名）</th>
+                  <th className="py-2.5 px-2 w-16 whitespace-nowrap">地区</th>
+                  <th className="py-2.5 px-2 w-28 text-right whitespace-nowrap">
                     {metric === "decayed" ? `衰减积分 (${decay})` : "历史总积分"}
                   </th>
-                  <th className="py-2.5 px-2 w-24 text-right">
+                  <th className="py-2.5 px-2 w-28 text-right whitespace-nowrap">
                     {metric === "decayed" ? "历史总积分" : `衰减积分 (${decay})`}
                   </th>
-                  <th className="py-2.5 px-2 w-24 hidden md:table-cell">战力条</th>
+                  <th className="py-2.5 px-2 w-24 hidden md:table-cell whitespace-nowrap">战力条</th>
                   <th className="py-2.5 px-2 text-right w-16 whitespace-nowrap">国际金</th>
                   <th className="py-2.5 px-2 text-right w-16 whitespace-nowrap">集训队</th>
                   <th className="py-2.5 px-2 text-right w-16 whitespace-nowrap">全国金</th>
@@ -532,19 +532,19 @@ export function RankingsPage({
         /* Personal Leaderboard */
         <div className="overflow-hidden rounded-xl border border-[#e4e4e7] dark:border-[#2a323f] bg-white dark:bg-[#161b22]">
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-xs">
+            <table className="w-full min-w-[820px] table-fixed border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] text-[11px] font-medium text-[#71717a]">
                   <th className="py-2.5 pl-4 pr-2 w-12">#</th>
-                  <th className="py-2.5 px-2 min-w-[100px]">选手</th>
-                  <th className="py-2.5 px-2 min-w-[180px]">学校轨迹</th>
-                  <th className="py-2.5 px-2 whitespace-nowrap">学科</th>
-                  <th className="py-2.5 px-2 w-28 whitespace-nowrap">最高荣誉</th>
+                  <th className="py-2.5 px-2 w-28 whitespace-nowrap">选手</th>
+                  <th className="py-2.5 px-2">学校轨迹</th>
+                  <th className="py-2.5 px-2 w-28 whitespace-nowrap">学科</th>
+                  <th className="py-2.5 px-2 w-32 whitespace-nowrap">最高荣誉</th>
                   <th className="py-2.5 px-2 w-32 whitespace-nowrap">状态 / 届次</th>
                   <th className="py-2.5 px-2 w-28 text-right whitespace-nowrap">
                     {metric === "decayed" ? `衰减积分 (${decay})` : "历史总积分"}
                   </th>
-                  <th className="py-2.5 px-2 w-24 text-right whitespace-nowrap">
+                  <th className="py-2.5 px-2 w-28 text-right whitespace-nowrap">
                     {metric === "decayed" ? "历史总积分" : `衰减积分 (${decay})`}
                   </th>
                   <th className="py-2.5 pl-2 pr-4 w-24 hidden lg:table-cell whitespace-nowrap">积分条</th>
