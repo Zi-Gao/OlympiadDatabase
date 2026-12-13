@@ -439,10 +439,10 @@ export function RankingsPage({
                     {metric === "decayed" ? "历史总积分" : `衰减积分 (${decay})`}
                   </th>
                   <th className="py-2.5 px-2 w-24 hidden md:table-cell">战力条</th>
-                  <th className="py-2.5 px-2 text-right w-16">国际金</th>
-                  <th className="py-2.5 px-2 text-right w-16">集训队</th>
-                  <th className="py-2.5 px-2 text-right w-16">全国金</th>
-                  <th className="py-2.5 pl-2 pr-4 text-right w-20">现役/总人数</th>
+                  <th className="py-2.5 px-2 text-right w-16 whitespace-nowrap">国际金</th>
+                  <th className="py-2.5 px-2 text-right w-16 whitespace-nowrap">集训队</th>
+                  <th className="py-2.5 px-2 text-right w-16 whitespace-nowrap">全国金</th>
+                  <th className="py-2.5 pl-2 pr-4 text-right w-24 whitespace-nowrap">现役/总人数</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
@@ -539,15 +539,15 @@ export function RankingsPage({
                   <th className="py-2.5 px-2 min-w-[100px]">选手</th>
                   <th className="py-2.5 px-2 min-w-[180px]">学校轨迹</th>
                   <th className="py-2.5 px-2 whitespace-nowrap">学科</th>
-                  <th className="py-2.5 px-2 w-28">最高荣誉</th>
+                  <th className="py-2.5 px-2 w-28 whitespace-nowrap">最高荣誉</th>
                   <th className="py-2.5 px-2 w-32 whitespace-nowrap">状态 / 届次</th>
-                  <th className="py-2.5 px-2 w-28 text-right">
+                  <th className="py-2.5 px-2 w-28 text-right whitespace-nowrap">
                     {metric === "decayed" ? `衰减积分 (${decay})` : "历史总积分"}
                   </th>
-                  <th className="py-2.5 px-2 w-24 text-right">
+                  <th className="py-2.5 px-2 w-24 text-right whitespace-nowrap">
                     {metric === "decayed" ? "历史总积分" : `衰减积分 (${decay})`}
                   </th>
-                  <th className="py-2.5 pl-2 pr-4 w-24 hidden lg:table-cell">积分条</th>
+                  <th className="py-2.5 pl-2 pr-4 w-24 hidden lg:table-cell whitespace-nowrap">积分条</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
@@ -619,12 +619,12 @@ export function RankingsPage({
                       </td>
                       <td className="py-2.5 px-2 whitespace-nowrap">
                         {p.isActive ? (
-                          <span className="inline-flex items-center rounded bg-[#18181b] dark:bg-[#2f81f7]/20 px-1.5 py-0.5 font-mono text-[11px] font-medium text-white dark:text-[#79c0ff] tabular-nums">
+                          <span className="inline-flex w-[108px] items-center justify-center rounded bg-[#18181b] dark:bg-[#2f81f7]/20 px-1.5 py-0.5 font-mono text-[11px] font-medium text-white dark:text-[#79c0ff] tabular-nums">
                             现役 · {p.retireYear}届
                           </span>
                         ) : (
-                          <span className="inline-flex items-center rounded bg-[#f4f4f5] dark:bg-[#212833] px-1.5 py-0.5 font-mono text-[11px] text-[#71717a] dark:text-[#8b949e] tabular-nums">
-                            退役 {p.retiredYears}年 · {p.retireYear}届
+                          <span className="inline-flex w-[108px] items-center justify-center rounded bg-[#f4f4f5] dark:bg-[#212833] px-1.5 py-0.5 font-mono text-[11px] text-[#71717a] dark:text-[#8b949e] tabular-nums">
+                            退役{p.retiredYears}年 · {p.retireYear}
                           </span>
                         )}
                       </td>
