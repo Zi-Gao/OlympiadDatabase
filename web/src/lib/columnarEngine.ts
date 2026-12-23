@@ -15,7 +15,7 @@ import type {
 } from "../types/data";
 import { formatBytes, formatDuration } from "./labels";
 import { buildNameMatchMask } from "./nameMatch";
-import { applyScoringRules, computeBasePoints } from "./scoring";
+import { applyScoringRules, computeRecordPoints, type ScoringRulesPayload } from "./scoring";
 
 const SUBJECTS: readonly SubjectId[] = [
   "math",
@@ -405,16 +405,7 @@ export interface RawSchoolMetaRow {
   record_count: number;
 }
 
-export interface ScoringRulesConfig {
-  refYear: number;
-  defaultDecay: number;
-  worldOlympiads: string[];
-  continentalOlympiads: string[];
-  specialSeries: string[];
-  eventInfo?: Record<string, number>;
-  sameOverlap?: Record<string, number>;
-  crossOverlap?: Record<string, number>;
-}
+export type ScoringRulesConfig = ScoringRulesPayload;
 
 export interface DictsAndDims {
   notices: RawNoticeRow[];
@@ -1565,6 +1556,7 @@ class ColumnarEngine {
       series: notice.series,
       year: notice.year,
       stage: notice.stage,
+      record_type: notice.record_type,
       notice_title: notice.title,
       notice_url: notice.url,
       publication_status: notice.publication_status,
@@ -1913,8 +1905,24 @@ class ColumnarEngine {
 
       switch (sort) {
         case "points_desc": {
-          const aPts = computeBasePoints(aNotice.series, aNotice.stage, aP.awardLevel[aI] || null);
-          const bPts = computeBasePoints(bNotice.series, bNotice.stage, bP.awardLevel[bI] || null);
+          const aRes = aP.resultId[aI] > 0 ? d.results[aP.resultId[aI]] : null;
+          const bRes = bP.resultId[bI] > 0 ? d.results[bP.resultId[bI]] : null;
+          const aPts = computeRecordPoints(
+            aNotice.subject,
+            aNotice.series,
+            aNotice.stage,
+            aNotice.record_type,
+            aP.awardLevel[aI] || null,
+            aRes
+          );
+          const bPts = computeRecordPoints(
+            bNotice.subject,
+            bNotice.series,
+            bNotice.stage,
+            bNotice.record_type,
+            bP.awardLevel[bI] || null,
+            bRes
+          );
           if (aPts !== bPts) return bPts - aPts;
           const ay = aY ?? -999999;
           const by = bY ?? -999999;
@@ -2018,7 +2026,14 @@ class ColumnarEngine {
       const n = notices[ni];
       const base = ni * 5;
       for (let aw = 0; aw <= 4; aw++) {
-        ptsTable[base + aw] = computeBasePoints(n.series, n.stage, aw || null, n.subject);
+        ptsTable[base + aw] = computeRecordPoints(
+          n.subject,
+          n.series,
+          n.stage,
+          n.record_type,
+          aw || null,
+          null
+        );
       }
     }
 
@@ -2043,7 +2058,18 @@ class ColumnarEngine {
 
       const nIdx = p.noticeIdx[i];
       const aw = p.awardLevel[i] <= 4 ? p.awardLevel[i] : 0;
-      const pts = ptsTable[nIdx * 5 + aw];
+      let pts = ptsTable[nIdx * 5 + aw];
+      if (aw === 0 && p.resultId[i] > 0) {
+        const n = notices[nIdx];
+        pts = computeRecordPoints(
+          n.subject,
+          n.series,
+          n.stage,
+          n.record_type,
+          null,
+          d.results[p.resultId[i]]
+        );
+      }
       const yr = notices[nIdx].year ?? 0;
       const rk = p.rank[i];
       const sc = p.score[i];
@@ -2586,92 +2612,6 @@ class ColumnarEngine {
       if (out.length >= limit) break;
     }
     out.sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || (a.award_level ?? 99) - (b.award_level ?? 99));
-    return out;
-  }
-
-  /**
-   * Aggregate empirical annual awardee counts by (subject, series, stage, awardLevel)
-   * for scientific award prestige & rarity calibration.
-   */
-  getAwardPrestigeStats(): {
-    subject: SubjectId;
-    series: string;
-    stage: string;
-    awardLevel: number;
-    yearsCount: number;
-    totalRecords: number;
-    avgPerYear: number;
-  }[] {
-    const d = this.dicts;
-    if (!d) return [];
-
-    const buckets = new Map<
-      string,
-      {
-        subject: SubjectId;
-        series: string;
-        stage: string;
-        awardLevel: number;
-        years: Set<number>;
-        totalRecords: number;
-      }
-    >();
-
-    for (const sub of SUBJECTS) {
-      const p = this.partitions.get(sub);
-      if (!p) continue;
-      const notices = d.notices;
-      const nIdxArr = p.noticeIdx;
-      const awArr = p.awardLevel;
-
-      for (let i = 0; i < p.count; i++) {
-        const notice = notices[nIdxArr[i]];
-        if (!notice || !notice.year) continue;
-        const series = notice.series || "";
-        const stage = notice.stage || "";
-        const aw = awArr[i];
-        if (!series && !stage) continue;
-        const key = `${sub}::${series}::${stage}::${aw}`;
-        let b = buckets.get(key);
-        if (!b) {
-          b = {
-            subject: sub,
-            series,
-            stage,
-            awardLevel: aw,
-            years: new Set(),
-            totalRecords: 0,
-          };
-          buckets.set(key, b);
-        }
-        b.years.add(notice.year);
-        b.totalRecords += 1;
-      }
-    }
-
-    const out: {
-      subject: SubjectId;
-      series: string;
-      stage: string;
-      awardLevel: number;
-      yearsCount: number;
-      totalRecords: number;
-      avgPerYear: number;
-    }[] = [];
-
-    for (const b of buckets.values()) {
-      const yearsCount = b.years.size;
-      if (yearsCount === 0) continue;
-      out.push({
-        subject: b.subject,
-        series: b.series,
-        stage: b.stage,
-        awardLevel: b.awardLevel,
-        yearsCount,
-        totalRecords: b.totalRecords,
-        avgPerYear: Math.round((b.totalRecords / yearsCount) * 10) / 10,
-      });
-    }
     return out;
   }
 }

@@ -4,13 +4,17 @@ import type { EngineStatus, EntityTarget, RankingsData, SubjectId } from "../typ
 import type { GraphTarget } from "../components/EntityGraphModal";
 import { STAGE_LABEL, SUBJECT_LIST, formatNumber } from "../lib/labels";
 import {
+  CALIBRATION_METHOD_LABEL,
   DEFAULT_DECAY,
   SCORING_TIERS,
-  computeAwardPrestigeRows,
+  computePersonAligned,
   computePersonDecayed,
+  computeSchoolAligned,
   computeSchoolDecayed,
+  getEffectiveSubjectCalibration,
+  getEventPrestigeDetails,
+  getScoringModelMeta,
 } from "../lib/scoring";
-import { columnarEngine } from "../lib/columnarEngine";
 import { matchesPersonKeyword } from "../lib/nameMatch";
 import { AwardBadge, SubjectTag } from "../components/AwardBadge";
 
@@ -36,6 +40,7 @@ export function RankingsPage({
 }: Props) {
   const [board, setBoard] = useState<"school" | "person">("school");
   const [metric, setMetric] = useState<"decayed" | "total">("decayed");
+  const [aligned, setAligned] = useState<boolean>(true);
   const [decay, setDecay] = useState<number>(DEFAULT_DECAY);
   const [subject, setSubject] = useState<SubjectId | "">("");
   const [region, setRegion] = useState<string>("");
@@ -44,12 +49,20 @@ export function RankingsPage({
   const [showRules, setShowRules] = useState<boolean>(false);
   const [prestigeSubject, setPrestigeSubject] = useState<SubjectId | "">("");
 
+  const modelMeta = getScoringModelMeta();
+
+  const calibration = useMemo(
+    () => (rankings ? getEffectiveSubjectCalibration(rankings, decay) : null),
+    [rankings, decay]
+  );
+
+  const useAligned = aligned && subject === "" && calibration !== null;
+
   const prestigeRows = useMemo(() => {
-    if (!showRules || engineStatus.phase !== "ready") return [];
-    const raw = columnarEngine.getAwardPrestigeStats();
-    const all = computeAwardPrestigeRows(raw, null);
+    if (!showRules || !rankings) return [];
+    const all = getEventPrestigeDetails();
     return prestigeSubject ? all.filter((r) => r.subject === prestigeSubject) : all;
-  }, [showRules, engineStatus.phase, prestigeSubject]);
+  }, [showRules, rankings, prestigeSubject]);
 
   const regions = useMemo(() => {
     if (!rankings) return [];
@@ -72,8 +85,16 @@ export function RankingsPage({
         return true;
       })
       .map((s) => {
-        const total = subject ? s.bySubject[subject] || 0 : s.totalScore;
-        const decayed = computeSchoolDecayed(s, decay, rankings.refYear, subject);
+        const total =
+          useAligned && calibration
+            ? computeSchoolAligned(s, decay, rankings.refYear, "", calibration, "total")
+            : subject
+              ? s.bySubject[subject] || 0
+              : s.totalScore;
+        const decayed =
+          useAligned && calibration
+            ? computeSchoolAligned(s, decay, rankings.refYear, "", calibration, "decayed")
+            : computeSchoolDecayed(s, decay, rankings.refYear, subject);
         return { ...s, viewTotal: total, viewDecayed: decayed };
       })
       .sort((a, b) =>
@@ -82,7 +103,7 @@ export function RankingsPage({
           : b.viewTotal - a.viewTotal
       )
       .slice(0, 150);
-  }, [rankings, region, subject, keyword, decay, metric]);
+  }, [rankings, region, subject, keyword, decay, metric, useAligned, calibration]);
 
   const personRows = useMemo(() => {
     if (!rankings) return [];
@@ -99,8 +120,16 @@ export function RankingsPage({
         return true;
       })
       .map((p) => {
-        const total = subject ? p.bySubject[subject] || 0 : p.totalScore;
-        const decayed = computePersonDecayed(p, decay, rankings.refYear, subject);
+        const total =
+          useAligned && calibration
+            ? computePersonAligned(p, decay, rankings.refYear, "", calibration, "total")
+            : subject
+              ? p.bySubject[subject] || 0
+              : p.totalScore;
+        const decayed =
+          useAligned && calibration
+            ? computePersonAligned(p, decay, rankings.refYear, "", calibration, "decayed")
+            : computePersonDecayed(p, decay, rankings.refYear, subject);
         return { ...p, viewTotal: total, viewDecayed: decayed };
       })
       .sort((a, b) =>
@@ -109,7 +138,7 @@ export function RankingsPage({
           : b.viewTotal - a.viewTotal
       )
       .slice(0, 150);
-  }, [rankings, activeOnly, region, subject, keyword, decay, metric]);
+  }, [rankings, activeOnly, region, subject, keyword, decay, metric, useAligned, calibration]);
 
   if (!rankings) {
     return (
@@ -186,6 +215,40 @@ export function RankingsPage({
                 历史总积分
               </button>
             </div>
+
+            {subject === "" && (
+              <div
+                title={
+                  board === "person"
+                    ? "五科对齐：按各科 Top-10 顶尖均值自动平衡学会赛制差异（如数学可连任 IMO、信息学多场次）"
+                    : "五科对齐：按五科总积分等质量（各占 20%）自动平衡学科场次与省赛覆盖差异"
+                }
+                className="inline-flex rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] p-0.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => setAligned(true)}
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                    aligned
+                      ? "bg-[#18181b] text-[#fafafa] dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
+                      : "text-[#52525b] dark:text-[#8b949e]"
+                  }`}
+                >
+                  五科对齐
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAligned(false)}
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                    !aligned
+                      ? "bg-[#18181b] text-[#fafafa] dark:bg-[#2f81f7]/20 dark:text-[#79c0ff]"
+                      : "text-[#52525b] dark:text-[#8b949e]"
+                  }`}
+                >
+                  原始累计
+                </button>
+              </div>
+            )}
 
             {metric === "decayed" && (
               <div className="inline-flex items-center gap-1 rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] px-2 py-1 text-[11px]">
@@ -299,16 +362,38 @@ export function RankingsPage({
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               <div className="rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] p-3 space-y-1.5">
                 <div className="font-semibold text-[#09090b] dark:text-[#e6edf3]">
-                  第一性原理客观积分模型（基准年 {rankings.refYear}）
+                  主线锚定幂律调和累加模型（基准年 {rankings.refYear}）
                 </div>
                 <p className="font-mono text-[11px] text-[#3f3f46] dark:text-[#b1bac4]">
-                  I(e) = -log₂(K_cum / (r_attend · √(N₀·N_sub))) · 总分 = Σ (ΔI)² × λ^max(0, {rankings.refYear} - 退役年)
+                  W(e) = {modelMeta.worldGoldBase} × ({modelMeta.canonicalWorldTeam} / K_eff(e))^{modelMeta.beta.toFixed(2)} · 单科分 = Σ W(e)/k · 综合标准分 = Σ α_s · 分_s × λ^t
                 </p>
                 <p className="leading-relaxed text-[11px] text-[#71717a] dark:text-[#8b949e]">
-                  • <strong>几何平均基数</strong>：以统一高中基数 N₀ 与各科真实参赛规模 N_sub 的几何平均 √(N₀·N_sub) 为分母，兼顾五科荣誉等价与学科竞争烈度。<br />
-                  • <strong>累计尾部概率与参与率还原</strong>：按“获得该等第或更高”的累计人数 K_cum 保证金 &gt; 银 &gt; 铜严格单调；对 APIO/WC/EGMO 等非全员选修赛按主线选手实测参与率 r_attend 还原等效排名。<br />
-                  • <strong>重叠系数自动去重</strong>：同赛季晋级赛、子集榜单及跨年连任按历史实测对称重叠系数 Overlap 自动计算边际增量 ΔI，跨科与独立赛全额累加；退役后每年乘以 λ（默认 0.80）。
+                  • <strong>回归“积”的调和累加口径</strong>：彻底取消选手重合度扣重，仅去重同一场赛事的重复公告；不同赛事全额累加，同一赛事跨年重复获奖按五科对称调和级数累加（第 1/2/3 次分别计 100% / 50% / 33.3%），非获奖/纯入围名单计 0 分。<br />
+                  • <strong>主线幂律 + 非主线等值校准</strong>：主线按全国年均累计规模 K_eff 经标度不变幂律（β={modelMeta.beta.toFixed(2)}，每扩大 10 倍分值降至 1/4）自动计算，五大国际奥赛（含 IdPhO）与国家集训队五科严格等价，省级联赛用 Horvitz-Thompson 比率估计修正缺省样本；选修/专项/认证赛按获奖者同赛季主线对数几何均值等值反插并经 PAVA 保序。<br />
+                  • <strong>全五科综合榜自动对齐</strong>：因五大学会赛制差异（数学可连任 IMO、信息学一年 6~7 场赛、物化生禁止连任且仅 2 场国内赛），全五科总榜默认启用学科标度系数 α_s（个人榜按各科 Top-10 均值对齐，学校榜按五科等质量对齐；单科筛选自动显示原始分）。
                 </p>
+                {calibration && (
+                  <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-[#52525b] dark:text-[#8b949e]">
+                    <span className="font-sans font-medium text-[#3f3f46] dark:text-[#b1bac4]">
+                      当前{board === "person" ? "个人榜" : "学校榜"} α_s ({metric === "decayed" ? `λ=${decay}` : "历史总分"}):
+                    </span>
+                    {SUBJECT_LIST.map((s) => {
+                      const factor =
+                        board === "person"
+                          ? metric === "decayed"
+                            ? calibration.personDecayedFactors[s.id]
+                            : calibration.personTotalFactors[s.id]
+                          : metric === "decayed"
+                            ? calibration.schoolDecayedFactors[s.id]
+                            : calibration.schoolTotalFactors[s.id];
+                      return (
+                        <span key={s.id}>
+                          {s.label} ×{factor.toFixed(2)}
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
               <div className="rounded-lg border border-[#e4e4e7] dark:border-[#2a323f] bg-[#fafafa] dark:bg-[#0d1117] p-3">
                 <div className="mb-1.5 font-semibold text-[#09090b] dark:text-[#e6edf3]">
@@ -335,10 +420,10 @@ export function RankingsPage({
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4e4e7] dark:border-[#2a323f] px-3 py-2">
                 <div>
                   <div className="font-semibold text-[#09090b] dark:text-[#e6edf3]">
-                    五科奖项含金量实证测算表（基于年均获奖人数与信息熵稀缺度）
+                    五科奖项含金量实证测算表（与排行榜计分引擎 100% 同源）
                   </div>
                   <div className="text-[10px] text-[#71717a] dark:text-[#8b949e]">
-                    稀缺度 = log₂(50,000 / 年均获奖人数)，越高代表越稀缺；综合含金量结合学科对齐系数与稀缺度修正
+                    所有单场分值均由数据库实证数据自动算出；K_eff 为等效全国年均累计位次（越小越稀缺），非获奖/纯入围名单统一计 0 分
                   </div>
                 </div>
                 <select
@@ -354,9 +439,11 @@ export function RankingsPage({
                   ))}
                 </select>
               </div>
-              {engineStatus.phase !== "ready" ? (
+              {prestigeRows.length === 0 ? (
                 <div className="py-6 text-center text-[11px] text-[#71717a] dark:text-[#8b949e]">
-                  列存引擎加载完成后自动计算各奖项实时含金量…
+                  {engineStatus.phase !== "ready"
+                    ? "正在加载实证积分参数表…"
+                    : "当前筛选条件下暂无计分奖项"}
                 </div>
               ) : (
                 <div className="max-h-72 overflow-auto">
@@ -369,16 +456,15 @@ export function RankingsPage({
                         <th className="py-1.5 px-2">奖级</th>
                         <th className="py-1.5 px-2 text-right">收录年数</th>
                         <th className="py-1.5 px-2 text-right">年均人数</th>
-                        <th className="py-1.5 px-2 text-right">稀缺度 (bits)</th>
-                        <th className="py-1.5 px-2 text-right">原始分</th>
-                        <th className="py-1.5 px-2 text-right">学科对齐分</th>
-                        <th className="py-1.5 pl-2 pr-3 text-right">含金量指数</th>
+                        <th className="py-1.5 px-2 text-right">等效位次 K_eff</th>
+                        <th className="py-1.5 px-2">测算口径</th>
+                        <th className="py-1.5 pl-2 pr-3 text-right">单场积分</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630]">
-                      {prestigeRows.slice(0, 80).map((r) => (
+                      {prestigeRows.map((r) => (
                         <tr
-                          key={`${r.subject}-${r.series}-${r.stage}-${r.awardLevel}`}
+                          key={r.key}
                           className="hover:bg-white dark:hover:bg-[#1c2330]/70"
                         >
                           <td className="py-1.5 pl-3 pr-2">
@@ -397,19 +483,16 @@ export function RankingsPage({
                             {r.yearsCount}
                           </td>
                           <td className="py-1.5 px-2 text-right font-mono tabular-nums text-[#09090b] dark:text-[#e6edf3]">
-                            {r.avgPerYear.toLocaleString("zh-CN")}
+                            {r.annualCount.toLocaleString("zh-CN")}
                           </td>
                           <td className="py-1.5 px-2 text-right font-mono tabular-nums text-[#3f3f46] dark:text-[#b1bac4]">
-                            {r.rarityBits.toFixed(2)}
+                            {r.kEff.toLocaleString("zh-CN")}
                           </td>
-                          <td className="py-1.5 px-2 text-right font-mono tabular-nums text-[#71717a] dark:text-[#8b949e]">
-                            {r.rawPoints}
-                          </td>
-                          <td className="py-1.5 px-2 text-right font-mono tabular-nums text-[#09090b] dark:text-[#79c0ff]">
-                            {r.alignedPoints}
+                          <td className="py-1.5 px-2 text-[#52525b] dark:text-[#8b949e] whitespace-nowrap">
+                            {CALIBRATION_METHOD_LABEL[r.method] || r.method}
                           </td>
                           <td className="py-1.5 pl-2 pr-3 text-right font-mono font-semibold tabular-nums text-[#09090b] dark:text-amber-300">
-                            {r.empiricalPrestige}
+                            {r.points.toFixed(1)}
                           </td>
                         </tr>
                       ))}
@@ -432,13 +515,17 @@ export function RankingsPage({
                   <th className="py-2.5 pl-4 pr-2 w-12">#</th>
                   <th className="py-2.5 px-2">学校（已自动归并异名）</th>
                   <th className="py-2.5 px-2 w-20 whitespace-nowrap">地区</th>
-                  <th className="py-2.5 px-2 w-28 text-right whitespace-nowrap">
-                    {metric === "decayed" ? `衰减积分 (${decay})` : "历史总积分"}
+                  <th className="py-2.5 px-2 w-32 text-right whitespace-nowrap">
+                    {metric === "decayed"
+                      ? `${useAligned ? "标准" : ""}衰减分 (${decay})`
+                      : `${useAligned ? "标准" : "历史"}总积分`}
                   </th>
                   <th className="py-2.5 px-2 w-28 text-right whitespace-nowrap">
-                    {metric === "decayed" ? "历史总积分" : `衰减积分 (${decay})`}
+                    {metric === "decayed"
+                      ? `${useAligned ? "标准" : "历史"}总积分`
+                      : `${useAligned ? "标准" : ""}衰减分 (${decay})`}
                   </th>
-                  <th className="py-2.5 px-2 w-24 hidden md:table-cell whitespace-nowrap">战力条</th>
+                  <th className="py-2.5 px-2 w-24 hidden md:table-cell whitespace-nowrap">积分条</th>
                   <th className="py-2.5 px-2 text-right w-16 whitespace-nowrap">国际金</th>
                   <th className="py-2.5 px-2 text-right w-16 whitespace-nowrap">集训队</th>
                   <th className="py-2.5 px-2 text-right w-16 whitespace-nowrap">全国金</th>
@@ -541,11 +628,15 @@ export function RankingsPage({
                   <th className="py-2.5 px-2 w-32 whitespace-nowrap">学科</th>
                   <th className="py-2.5 px-2 w-36 whitespace-nowrap">最高荣誉</th>
                   <th className="py-2.5 px-2 w-32 whitespace-nowrap">状态 / 届次</th>
-                  <th className="py-2.5 px-2 w-28 text-right whitespace-nowrap">
-                    {metric === "decayed" ? `衰减积分 (${decay})` : "历史总积分"}
+                  <th className="py-2.5 px-2 w-32 text-right whitespace-nowrap">
+                    {metric === "decayed"
+                      ? `${useAligned ? "标准" : ""}衰减分 (${decay})`
+                      : `${useAligned ? "标准" : "历史"}总积分`}
                   </th>
                   <th className="py-2.5 px-2 w-28 text-right whitespace-nowrap">
-                    {metric === "decayed" ? "历史总积分" : `衰减积分 (${decay})`}
+                    {metric === "decayed"
+                      ? `${useAligned ? "标准" : "历史"}总积分`
+                      : `${useAligned ? "标准" : ""}衰减分 (${decay})`}
                   </th>
                   <th className="py-2.5 pl-2 pr-4 w-24 hidden lg:table-cell whitespace-nowrap">积分条</th>
                 </tr>

@@ -29,7 +29,8 @@ import {
 import {
   DEFAULT_DECAY,
   REF_YEAR,
-  computeBasePoints,
+  getPersonScoringBreakdown,
+  getWorldOlympiads,
   scorePersonCluster,
 } from "../lib/scoring";
 import {
@@ -57,7 +58,6 @@ interface Props {
 }
 
 const DECAY_PRESETS = [0.7, 0.8, 0.85, 0.9];
-const WORLD_SERIES = new Set(["imo", "ipho", "icho", "ibo", "ioi"]);
 
 export function SchoolEntityPage({
   schoolUid,
@@ -231,37 +231,18 @@ export function SchoolEntityPage({
     let nationalGold = 0;
     let regionalFirst = 0;
 
-    // Score each student cluster to avoid double-counting provisional + published
+    const worldSeries = getWorldOlympiads();
+
+    // Score each student cluster using unified pure-accumulation breakdown (100% consistent with RankingsPage)
     const scoredStudents = clusters.map((c) => {
       const sc = scorePersonCluster(c, decay, refYear);
+      const breakdown = getPersonScoringBreakdown(c);
       totalScore += sc.totalScore;
       decayedScore += sc.decayedScore;
       if (sc.isActive) activeStudents += 1;
 
-      const dedup = new Map<
-        string,
-        { pts: number; subject: SubjectId; year: number | null; series: string; stage: string; level: number | null }
-      >();
-      for (const r of c.records) {
-        const pts = computeBasePoints(r.series, r.stage, r.award_level);
-        const key = `${r.subject}::${r.year ?? ""}::${r.series ?? ""}::${r.stage ?? ""}`;
-        const prev = dedup.get(key);
-        if (!prev || pts > prev.pts) {
-          dedup.set(key, {
-            pts,
-            subject: r.subject,
-            year: r.year,
-            series: (r.series || "").toLowerCase(),
-            stage: (r.stage || "").toLowerCase(),
-            level: r.award_level,
-          });
-        }
-      }
-
-      let bestPts = 0;
-      let topAward = "";
-      for (const ev of dedup.values()) {
-        bySubjectTotal[ev.subject] += ev.pts;
+      for (const ev of breakdown) {
+        bySubjectTotal[ev.subject] += ev.points;
         if (ev.year !== null) {
           const yb = byYearMap.get(ev.year) || {
             year: ev.year,
@@ -269,24 +250,27 @@ export function SchoolEntityPage({
             award1: 0,
             points: 0,
           };
-          yb.points += ev.pts;
+          yb.points += ev.points;
           byYearMap.set(ev.year, yb);
         }
-        if (WORLD_SERIES.has(ev.series) && ev.level === 1) intlGold += 1;
-        else if (ev.stage === "selection") selectionCount += 1;
-        else if ((ev.stage === "national" || ev.stage === "national_final") && ev.level === 1)
+        const ser = (ev.series || "").toLowerCase();
+        const stg = (ev.stage || "").toLowerCase();
+        if (worldSeries.has(ser) && ev.awardLevel === 1) intlGold += 1;
+        if (stg === "selection") selectionCount += 1;
+        if ((stg === "national" || stg === "national_final") && ser !== "noi-d" && ev.awardLevel === 1)
           nationalGold += 1;
-        else if ((ev.stage === "regional" || ev.stage === "league") && ev.level === 1)
+        if (
+          (stg === "regional" || stg === "league") &&
+          !["csp-j-s", "csp-j", "csp-s", "noip-junior"].includes(ser) &&
+          ev.awardLevel === 1
+        )
           regionalFirst += 1;
       }
 
-      for (const r of c.records) {
-        const pts = computeBasePoints(r.series, r.stage, r.award_level);
-        if (pts > bestPts) {
-          bestPts = pts;
-          topAward = r.result || (r.award_level === 1 ? "一等奖" : "");
-        }
-      }
+      const topEv = breakdown[0];
+      const topAward = topEv
+        ? topEv.result || (topEv.awardLevel === 1 ? "一等奖" : topEv.series?.toUpperCase() || "")
+        : "";
 
       return { cluster: c, score: sc, topAward };
     });

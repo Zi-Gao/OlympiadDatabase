@@ -9,6 +9,7 @@ on:
       - "sources/**"
       - "scripts/build_database.py"
       - "scripts/source_files.py"
+      - "scripts/scoring.py"
       - "scripts/export_web_data.py"
       - "requirements-web.txt"
       - "web/**"

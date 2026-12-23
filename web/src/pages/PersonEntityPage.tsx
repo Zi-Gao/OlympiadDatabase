@@ -26,6 +26,7 @@ import {
   type PersonCluster,
 } from "../lib/entityGraph";
 import {
+  CALIBRATION_METHOD_LABEL,
   DEFAULT_DECAY,
   REF_YEAR,
   getPersonScoringBreakdown,
@@ -401,10 +402,10 @@ export function PersonEntityPage({
               <div className="flex items-center justify-between border-b border-[#e4e4e7] dark:border-[#2a323f] px-4 py-3">
                 <h2 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#09090b] dark:text-[#e6edf3]">
                   <Trophy className="h-4 w-4 text-[#71717a] dark:text-amber-300" />
-                  去重积分明细构成
+                  累计积分明细构成
                 </h2>
                 <span className="font-mono text-[11px] text-[#71717a] dark:text-[#8b949e]">
-                  总计 {formatNumber(Math.round(scoreSummary.totalScore))} 分
+                  同赛事跨年 1/k 调和累加 · 合计 {formatNumber(Math.round(scoreSummary.totalScore))} 分
                 </span>
               </div>
               <div className="divide-y divide-[#f4f4f5] dark:divide-[#1f2630] max-h-[340px] overflow-y-auto">
@@ -413,6 +414,18 @@ export function PersonEntityPage({
                     key={ev.key}
                     type="button"
                     onClick={() => onSelectRecord(ev.record)}
+                    title={
+                      [
+                        ev.repeatRank > 1
+                          ? `同赛事第 ${ev.repeatRank} 次：基准 ${ev.basePoints} ÷ ${ev.repeatRank} = ${ev.points} 分`
+                          : `单场基准 ${ev.basePoints} 分`,
+                        ev.kEff !== null
+                          ? `等效全国位次 K_eff ≈ ${ev.kEff}（${(ev.method && CALIBRATION_METHOD_LABEL[ev.method]) || ev.method || "实证测算"}）`
+                          : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")
+                    }
                     className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-xs hover:bg-[#fafafa] dark:hover:bg-[#1c2330] transition-colors"
                   >
                     <div className="flex flex-wrap items-center gap-2 min-w-0">
@@ -426,8 +439,15 @@ export function PersonEntityPage({
                         {ev.stage ? `· ${STAGE_LABEL[ev.stage] || ev.stage}` : ""}
                       </span>
                     </div>
-                    <span className="shrink-0 font-mono font-semibold text-[#09090b] dark:text-[#79c0ff] tabular-nums">
-                      +{ev.points} 分
+                    <span className="inline-flex shrink-0 items-center gap-1.5 font-mono tabular-nums">
+                      {ev.repeatRank > 1 && (
+                        <span className="rounded bg-[#f4f4f5] dark:bg-[#212833] px-1.5 py-0.5 text-[10px] text-[#71717a] dark:text-[#8b949e]">
+                          第{ev.repeatRank}次 ×1/{ev.repeatRank}
+                        </span>
+                      )}
+                      <span className="font-semibold text-[#09090b] dark:text-[#79c0ff]">
+                        +{ev.points} 分
+                      </span>
                     </span>
                   </button>
                 ))}

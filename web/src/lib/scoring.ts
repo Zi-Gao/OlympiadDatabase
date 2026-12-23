@@ -4,6 +4,7 @@ import type {
   RankingsData,
   RecordRow,
   SchoolRankingItem,
+  SubjectCalibrationData,
   SubjectId,
 } from "../types/data";
 
@@ -17,99 +18,279 @@ export const ALL_SUBJECTS: readonly SubjectId[] = [
 
 export let REF_YEAR = 2026;
 export let DEFAULT_DECAY = 0.8;
+export let POWER_LAW_BETA = 0.6;
+export let WORLD_GOLD_BASE = 1000;
+export let CANONICAL_WORLD_TEAM = 4.6;
+export let CANONICAL_SELECTION_SIZE = 52;
 
-let WORLD_OLYMPIADS = new Set(["imo", "ipho", "icho", "ibo", "ioi"]);
-let CONTINENTAL_OLYMPIADS = new Set(["apho", "egmo", "imcho", "idpho"]);
+let WORLD_OLYMPIADS = new Set(["imo", "ipho", "icho", "ibo", "ioi", "idpho"]);
+let CONTINENTAL_OLYMPIADS = new Set(["apho", "egmo", "imcho"]);
 let SPECIAL_SERIES = new Set(["apio", "noi-winter-camp", "cts", "noi-girls"]);
 
-/** Empirical first-principles scoring tables loaded from dicts.odb.gz */
-let EVENT_INFO: Map<string, number> = new Map();
-let SAME_OVERLAP: Map<string, number> = new Map();
-let CROSS_OVERLAP: Map<string, number> = new Map();
+const WORLD_CANON: Record<string, string> = {
+  math: "imo",
+  physics: "ipho",
+  chemistry: "icho",
+  biology: "ibo",
+  informatics: "ioi",
+};
 
-function eventKey(
-  subject: string | null | undefined,
-  series: string | null | undefined,
-  stage: string | null | undefined,
-  awardLevel: number | null | undefined
-): string {
-  return `${(subject || "").toLowerCase()}|${(series || "").toLowerCase()}|${(stage || "").toLowerCase()}|${awardLevel ?? 0}`;
+export type CalibrationMethod =
+  | "world_charter"
+  | "selection_canonical"
+  | "mainline_national"
+  | "mainline_regional_ht"
+  | "continental_anchored"
+  | "equated_mainline"
+  | "structural_prior";
+
+export const CALIBRATION_METHOD_LABEL: Record<string, string> = {
+  world_charter: "国际奥赛 1:2:3 规程",
+  selection_canonical: "国家集训队五科均值",
+  mainline_national: "主线国决累计稀缺度",
+  mainline_regional_ht: "主线联赛分省覆盖修正",
+  continental_anchored: "洲际队水平 + 国际规程",
+  equated_mainline: "主线对数几何等值校准",
+  structural_prior: "历史阶段结构先验",
+};
+
+export interface EventPrestigeDetail {
+  key: string;
+  subject: SubjectId;
+  stage: string;
+  series: string;
+  awardLevel: number;
+  points: number;
+  kEff: number;
+  method: CalibrationMethod | string;
+  annualCount: number;
+  yearsCount: number;
+  totalRecords: number;
 }
 
-function lookupOverlap(evA: string, evB: string, isSameYear: boolean, pBaseA: number): number {
-  if (isSameYear && evA === evB) return 0.999;
-  const pairKey = evA <= evB ? `${evA}||${evB}` : `${evB}||${evA}`;
-  const table = isSameYear ? SAME_OVERLAP : CROSS_OVERLAP;
-  const ov = table.get(pairKey);
-  return ov !== undefined && ov > pBaseA ? ov : pBaseA;
-}
-
-/** Synchronize frontend scoring constants with backend-exported dicts.odb.gz rules. */
-export function applyScoringRules(rules: {
+export interface ScoringRulesPayload {
+  version?: number;
   refYear: number;
   defaultDecay: number;
+  beta?: number;
+  worldGoldBase?: number;
+  canonicalWorldTeam?: number;
+  canonicalSelectionSize?: number;
   worldOlympiads: string[];
   continentalOlympiads: string[];
   specialSeries: string[];
-  eventInfo?: Record<string, number>;
-  sameOverlap?: Record<string, number>;
-  crossOverlap?: Record<string, number>;
-}): void {
+  eventPoints?: Record<string, number>;
+  eventDetails?: EventPrestigeDetail[];
+}
+
+/** Empirical data-driven event point lookup table loaded from dicts.odb.gz */
+let EVENT_POINTS: Map<string, number> = new Map();
+let EVENT_DETAILS: EventPrestigeDetail[] = [];
+let EVENT_DETAIL_MAP: Map<string, EventPrestigeDetail> = new Map();
+
+export interface NormalizedEvent {
+  subject: SubjectId;
+  stage: string;
+  series: string;
+  awardLevel: number;
+  key: string;
+}
+
+export function eventKey(
+  subject: string | null | undefined,
+  stage: string | null | undefined,
+  series: string | null | undefined,
+  awardLevel: number | null | undefined
+): string {
+  return `${(subject || "").trim().toLowerCase()}|${(stage || "").trim().toLowerCase()}|${(series || "").trim().toLowerCase()}|${awardLevel ?? 0}`;
+}
+
+/**
+ * Exact TypeScript mirror of backend `normalize_effective_event` in `scripts/scoring.py`.
+ * Returns null for non-award records (entries, ungraded scores, '未获奖', NOI Online, etc.).
+ */
+export function normalizeEffectiveEvent(
+  subject: string | null | undefined,
+  series: string | null | undefined,
+  stage: string | null | undefined,
+  recordType: string | null | undefined,
+  awardLevel: number | null | undefined,
+  result: string | null | undefined
+): NormalizedEvent | null {
+  const sub = (subject || "").trim().toLowerCase();
+  if (!(sub in WORLD_CANON)) return null;
+  const ser = (series || "").trim().toLowerCase();
+  const stg = (stage || "").trim().toLowerCase();
+  const rt = (recordType || "").trim().toLowerCase();
+  const lvl = awardLevel ? Number(awardLevel) : 0;
+  const res = (result || "").trim();
+
+  if (rt === "entries" || res === "未获奖") return null;
+  if (rt === "scores" && stg !== "international" && lvl === 0) return null;
+  if (stg === "regional" && rt === "selection") return null;
+  if (ser === "noi-online-j" || ser === "noi-online-s") return null;
+  if (stg === "regional" && ser === "cpho" && lvl === 0) return null;
+
+  const make = (sStage: string, sSeries: string, sLvl: number): NormalizedEvent => ({
+    subject: sub as SubjectId,
+    stage: sStage,
+    series: sSeries,
+    awardLevel: sLvl,
+    key: `${sub}|${sStage}|${sSeries}|${sLvl}`,
+  });
+
+  if (ser === "idpho" && stg === "international") {
+    return make("international", "idpho", lvl);
+  }
+
+  if (sub === "informatics" && ser === "noi" && stg === "national" && lvl === 0) {
+    if (res.includes("金牌分数线")) return make("national", "noi-d", 1);
+    if (res.includes("银牌分数线")) return make("national", "noi-d", 2);
+    if (res.includes("铜牌分数线")) return make("national", "noi-d", 3);
+    return null;
+  }
+
+  if (sub === "math" && ser === "math-league" && stg === "regional" && lvl === 0) {
+    if (res.includes("一等")) return make("regional", "math-league", 1);
+    if (res.includes("二等")) return make("regional", "math-league", 2);
+    if (res.includes("三等")) return make("regional", "math-league", 3);
+    return null;
+  }
+
+  if (sub === "math" && ser === "cmo" && stg === "national" && lvl === 0) {
+    if (res.includes("第一名")) return make("national", "cmo", 1);
+    if (res.includes("鼓励")) return make("national", "cmo", 0);
+    return null;
+  }
+
+  if (sub === "biology" && ser === "chsbo" && stg === "regional" && lvl === 0) {
+    return null;
+  }
+
+  if (stg === "selection") {
+    return make("selection", WORLD_CANON[sub], 0);
+  }
+
+  return make(stg, ser, lvl);
+}
+
+/** Deduplication key for duplicate notices of the exact same contest instance. */
+export function contestDedupKey(year: number | null, ev: NormalizedEvent): string {
+  const canonSer = ev.series === "noi-d" ? "noi" : ev.series;
+  return `${ev.subject}::${year ?? ""}::${canonSer}::${ev.stage}`;
+}
+
+/** Contest-series key for symmetric cross-year harmonic repeat accumulation (W / k). */
+export function contestRepeatKey(ev: NormalizedEvent): string {
+  const canonSer = ev.series === "noi-d" ? "noi" : ev.series;
+  return `${ev.subject}::${ev.stage}::${canonSer}`;
+}
+
+/** Synchronize frontend scoring constants & lookup tables with backend-exported dicts.odb.gz rules. */
+export function applyScoringRules(rules: ScoringRulesPayload): void {
   REF_YEAR = rules.refYear;
   DEFAULT_DECAY = rules.defaultDecay;
+  if (typeof rules.beta === "number") POWER_LAW_BETA = rules.beta;
+  if (typeof rules.worldGoldBase === "number") WORLD_GOLD_BASE = rules.worldGoldBase;
+  if (typeof rules.canonicalWorldTeam === "number") CANONICAL_WORLD_TEAM = rules.canonicalWorldTeam;
+  if (typeof rules.canonicalSelectionSize === "number") {
+    CANONICAL_SELECTION_SIZE = rules.canonicalSelectionSize;
+  }
   WORLD_OLYMPIADS = new Set(rules.worldOlympiads);
   CONTINENTAL_OLYMPIADS = new Set(rules.continentalOlympiads);
   SPECIAL_SERIES = new Set(rules.specialSeries);
-  EVENT_INFO = new Map(Object.entries(rules.eventInfo ?? {}));
-  SAME_OVERLAP = new Map(Object.entries(rules.sameOverlap ?? {}));
-  CROSS_OVERLAP = new Map(Object.entries(rules.crossOverlap ?? {}));
+  EVENT_POINTS = new Map(Object.entries(rules.eventPoints ?? {}));
+  EVENT_DETAILS = rules.eventDetails ?? [];
+  EVENT_DETAIL_MAP = new Map(EVENT_DETAILS.map((d) => [d.key, d]));
 }
 
+export function getScoringModelMeta() {
+  return {
+    refYear: REF_YEAR,
+    defaultDecay: DEFAULT_DECAY,
+    beta: POWER_LAW_BETA,
+    worldGoldBase: WORLD_GOLD_BASE,
+    canonicalWorldTeam: CANONICAL_WORLD_TEAM,
+    canonicalSelectionSize: CANONICAL_SELECTION_SIZE,
+  };
+}
+
+export function getEventPrestigeDetails(): EventPrestigeDetail[] {
+  return EVENT_DETAILS;
+}
+
+export function getWorldOlympiads(): ReadonlySet<string> {
+  return WORLD_OLYMPIADS;
+}
+
+/** Structural power-law fallback used only before dicts.odb.gz loads. */
+function fallbackPowerLawPoints(series: string, stage: string, awardLevel: number): number {
+  const k0 = CANONICAL_WORLD_TEAM;
+  const fromK = (k: number) =>
+    Math.round(WORLD_GOLD_BASE * Math.pow(k0 / Math.max(1, k), POWER_LAW_BETA) * 10) / 10;
+
+  if (WORLD_OLYMPIADS.has(series)) {
+    const rel = awardLevel === 1 ? 1 : awardLevel === 2 ? 3 : awardLevel === 3 ? 6 : 12;
+    return fromK(k0 * Math.sqrt(rel));
+  }
+  if (stage === "selection") {
+    return fromK(CANONICAL_SELECTION_SIZE);
+  }
+  if (CONTINENTAL_OLYMPIADS.has(series)) {
+    const rel = awardLevel === 1 ? 1 : awardLevel === 2 ? 3 : awardLevel === 3 ? 6 : 12;
+    return fromK(100 * Math.sqrt(rel));
+  }
+  if (stage === "national" || stage === "national_final") {
+    return fromK(awardLevel === 1 ? 175 : awardLevel === 2 ? 420 : awardLevel === 3 ? 560 : 2000);
+  }
+  if (SPECIAL_SERIES.has(series) || stage === "special") {
+    return fromK(awardLevel === 1 ? 200 : awardLevel === 2 ? 600 : awardLevel === 3 ? 1500 : 5000);
+  }
+  if (series === "csp-s") {
+    return fromK(awardLevel === 1 ? 9000 : awardLevel === 2 ? 60000 : 200000);
+  }
+  if (series === "csp-j" || series === "noip-junior") {
+    return awardLevel === 1 ? 0.5 : 0.1;
+  }
+  if (stage === "regional" || stage === "league") {
+    return fromK(awardLevel === 1 ? 2100 : awardLevel === 2 ? 10000 : awardLevel === 3 ? 18000 : 50000);
+  }
+  return 0;
+}
+
+/** Exact single-record point lookup aligned 1:1 with backend scoring model. */
+export function computeRecordPoints(
+  subject: string | null | undefined,
+  series: string | null | undefined,
+  stage: string | null | undefined,
+  recordType: string | null | undefined,
+  awardLevel: number | null | undefined,
+  result: string | null | undefined
+): number {
+  const ev = normalizeEffectiveEvent(subject, series, stage, recordType, awardLevel, result);
+  if (!ev) return 0;
+  if (EVENT_POINTS.size > 0) {
+    return EVENT_POINTS.get(ev.key) ?? 0;
+  }
+  return fallbackPowerLawPoints(ev.series, ev.stage, ev.awardLevel);
+}
+
+/** Convenience helper for callers with (series, stage, awardLevel, subject?, recordType?, result?). */
 export function computeBasePoints(
   series: string | null | undefined,
   stage: string | null | undefined,
   awardLevel: number | null | undefined,
-  subject?: string | null
+  subject?: string | null,
+  recordType?: string | null,
+  result?: string | null
 ): number {
-  if (subject && EVENT_INFO.size > 0) {
-    const inf = EVENT_INFO.get(eventKey(subject, series, stage, awardLevel));
-    if (inf !== undefined) return Math.round(inf * inf * 10) / 10;
+  if (subject) {
+    return computeRecordPoints(subject, series, stage, recordType ?? null, awardLevel, result ?? null);
   }
-  const ser = (series || "").toLowerCase();
-  const stg = (stage || "").toLowerCase();
-  const lvl = awardLevel ?? 0;
-
-  if (WORLD_OLYMPIADS.has(ser)) {
-    return lvl === 1 ? 300 : lvl === 2 ? 220 : lvl === 3 ? 160 : 100;
-  }
-  if (CONTINENTAL_OLYMPIADS.has(ser)) {
-    return lvl === 1 ? 150 : lvl === 2 ? 110 : lvl === 3 ? 80 : 50;
-  }
-  if (stg === "selection") {
-    return 140;
-  }
-  if (stg === "national" || stg === "national_final") {
-    return lvl === 1 ? 100 : lvl === 2 ? 65 : lvl === 3 ? 40 : 20;
-  }
-  if (SPECIAL_SERIES.has(ser) || stg === "special") {
-    return lvl === 1 ? 45 : lvl === 2 ? 28 : lvl === 3 ? 16 : 8;
-  }
-  if (ser === "csp-s") {
-    return lvl === 1 ? 12 : lvl === 2 ? 5 : lvl === 3 ? 2 : 0.8;
-  }
-  if (ser === "csp-j" || ser === "noip-junior") {
-    return lvl === 1 ? 6 : lvl === 2 ? 2.5 : lvl === 3 ? 1 : 0.3;
-  }
-  if (ser === "csp-j-s") {
-    return lvl === 1 ? 10 : lvl === 2 ? 4 : lvl === 3 ? 1.5 : 0.5;
-  }
-  if (ser === "noi-online-s" || ser === "noi-online-j" || ser === "noi-spring" || ser === "ccf-rating") {
-    return lvl === 1 ? 4 : lvl === 2 ? 2 : lvl === 3 ? 1 : 0.5;
-  }
-  if (stg === "regional" || stg === "league") {
-    return lvl === 1 ? 25 : lvl === 2 ? 10 : lvl === 3 ? 4 : 2;
-  }
-  return lvl === 1 ? 15 : lvl === 2 ? 8 : lvl === 3 ? 3 : 1;
+  const ser = (series || "").trim().toLowerCase();
+  const stg = (stage || "").trim().toLowerCase();
+  const lvl = awardLevel ? Number(awardLevel) : 0;
+  return fallbackPowerLawPoints(ser, stg, lvl);
 }
 
 export interface PersonScoreSummary {
@@ -120,7 +301,7 @@ export interface PersonScoreSummary {
   isActive: boolean;
 }
 
-/** Compute deduplicated historical total & post-retirement decayed score for a PersonCluster. */
+/** Compute pure-accumulation historical total & post-retirement decayed score for a PersonCluster. */
 export function scorePersonCluster(
   cluster: PersonCluster,
   decay: number = DEFAULT_DECAY,
@@ -148,76 +329,86 @@ export function scorePersonCluster(
 
 export interface ScoringEventDetail {
   key: string;
+  eventKey: string;
   subject: SubjectId;
   year: number | null;
   series: string | null;
   stage: string | null;
   result: string | null;
   awardLevel: number | null;
+  basePoints: number;
+  repeatRank: number;
   points: number;
+  kEff: number | null;
+  method: string | null;
   record: RecordRow;
 }
 
-/** Return deduplicated scoring events for a person cluster, sorted by points desc then year desc. */
+/**
+ * Return deduplicated scoring events for a person cluster with symmetric
+ * Harmonic Repeat Accumulation (`W / k` for the k-th win of the same contest series across years).
+ * Deduplicates ONLY duplicate notices of the exact same contest `(subject, year, series, stage)`.
+ */
 export function getPersonScoringBreakdown(cluster: PersonCluster): ScoringEventDetail[] {
-  const dedup = new Map<string, { baseInfo: number; evKey: string; record: RecordRow }>();
-  const useEmpirical = EVENT_INFO.size > 0;
+  const dedup = new Map<
+    string,
+    { basePts: number; pubRank: number; ev: NormalizedEvent; record: RecordRow }
+  >();
 
   for (const r of cluster.records as RecordRow[]) {
-    const evKey = eventKey(r.subject, r.series, r.stage, r.award_level);
-    const baseInfo = useEmpirical
-      ? (EVENT_INFO.get(evKey) ?? 1.0)
-      : Math.sqrt(Math.max(0, computeBasePoints(r.series, r.stage, r.award_level, r.subject)));
-    const key = `${r.subject}::${r.year ?? ""}::${(r.series || "").toLowerCase()}::${(r.stage || "").toLowerCase()}`;
-    const prev = dedup.get(key);
-    if (!prev || baseInfo > prev.baseInfo) {
-      dedup.set(key, { baseInfo, evKey, record: r });
+    const ev = normalizeEffectiveEvent(
+      r.subject,
+      r.series,
+      r.stage,
+      r.record_type ?? null,
+      r.award_level,
+      r.result
+    );
+    if (!ev) continue;
+    const basePts =
+      EVENT_POINTS.size > 0
+        ? (EVENT_POINTS.get(ev.key) ?? 0)
+        : fallbackPowerLawPoints(ev.series, ev.stage, ev.awardLevel);
+    if (basePts <= 0) continue;
+
+    const pubRank =
+      r.publication_status === "published" || r.publication_status === "corrected" ? 2 : 1;
+    const dkey = contestDedupKey(r.year, ev);
+    const prev = dedup.get(dkey);
+    if (!prev || basePts > prev.basePts || (basePts === prev.basePts && pubRank > prev.pubRank)) {
+      dedup.set(dkey, { basePts, pubRank, ev, record: r });
     }
   }
 
-  // Group by subject and apply first-principles chain-rule (peak first, overlap deduplication)
-  const bySubject = new Map<string, { key: string; baseInfo: number; evKey: string; record: RecordRow }[]>();
-  for (const [key, val] of dedup.entries()) {
-    const sub = val.record.subject;
-    const arr = bySubject.get(sub) ?? [];
-    arr.push({ key, ...val });
-    bySubject.set(sub, arr);
-  }
+  // Sort by basePoints desc then year desc so k=1 is always the highest achievement in each contest series
+  const ordered = Array.from(dedup.entries()).sort(
+    (a, b) => b[1].basePts - a[1].basePts || (b[1].record.year ?? 0) - (a[1].record.year ?? 0)
+  );
+  const repeatCounts = new Map<string, number>();
 
   const out: ScoringEventDetail[] = [];
-  for (const items of bySubject.values()) {
-    items.sort((a, b) => b.baseInfo - a.baseInfo || (b.record.year ?? 0) - (a.record.year ?? 0));
-    const seen: { year: number | null; evKey: string }[] = [];
-    for (const item of items) {
-      let pts: number;
-      if (!useEmpirical) {
-        pts = Math.round(item.baseInfo * item.baseInfo * 10) / 10;
-      } else if (seen.length === 0) {
-        pts = Math.round(item.baseInfo * item.baseInfo * 10) / 10;
-      } else {
-        const pBase = Math.min(0.99, Math.pow(2, -item.baseInfo));
-        let maxOv = pBase;
-        for (const prev of seen) {
-          const sameYr = prev.year !== null && item.record.year !== null && prev.year === item.record.year;
-          const ov = lookupOverlap(item.evKey, prev.evKey, sameYr, pBase);
-          if (ov > maxOv) maxOv = ov;
-        }
-        const dInf = Math.max(0, -Math.log2(maxOv));
-        pts = Math.round(dInf * dInf * 10) / 10;
-      }
-      seen.push({ year: item.record.year, evKey: item.evKey });
-      out.push({
-        key: item.key,
-        subject: item.record.subject,
-        year: item.record.year,
-        series: item.record.series,
-        stage: item.record.stage,
-        result: item.record.result,
-        awardLevel: item.record.award_level,
-        points: pts,
-        record: item.record,
-      });
-    }
+  for (const [dkey, item] of ordered) {
+    const rkey = contestRepeatKey(item.ev);
+    const k = (repeatCounts.get(rkey) ?? 0) + 1;
+    repeatCounts.set(rkey, k);
+    const effPts = item.basePts / k;
+    const meta = EVENT_DETAIL_MAP.get(item.ev.key);
+    out.push({
+      key: dkey,
+      eventKey: item.ev.key,
+      subject: item.ev.subject,
+      year: item.record.year,
+      series: item.ev.series,
+      stage: item.ev.stage,
+      result: item.record.result,
+      awardLevel: item.ev.awardLevel || null,
+      basePoints: Math.round(item.basePts * 10) / 10,
+      repeatRank: k,
+      points: Math.round(effPts * 10) / 10,
+      kEff: meta ? meta.kEff : null,
+      method: meta ? meta.method : null,
+      record: item.record,
+    });
   }
 
   return out.sort((a, b) => b.points - a.points || (b.year ?? 0) - (a.year ?? 0));
@@ -231,7 +422,6 @@ export function computeSchoolDecayed(
   subject: SubjectId | ""
 ): number {
   if (subject) {
-    // For single subject, scale proportionally when decay differs from default 0.80
     const baseDecayed = item.bySubjectDecayed[subject] || 0;
     if (Math.abs(decay - DEFAULT_DECAY) < 1e-6) return baseDecayed;
     const ratio =
@@ -260,92 +450,24 @@ export function computePersonDecayed(
   return Math.round(base * Math.pow(decay, t) * 10) / 10;
 }
 
-export const SCORING_TIERS: { tier: string; examples: string; points: string }[] = [
-  { tier: "单奖客观信息量 I(e)", examples: "累计尾部概率 K_cum / (r_attend · √(N₀·N_subject))", points: "按实测稀缺度自动计算 I(e)²，金 > 银 > 铜严格单调" },
-  { tier: "五大国际奥赛", examples: "IMO / IPhO / IChO / IBO / IOI", points: "约 200 ~ 230（按累计人数与几何平均基数自动算出）" },
-  { tier: "国家集训队 / NOI 金牌", examples: "五科集训队 · NOI 金牌（50~60 人）", points: "约 115 ~ 135（五科天然等价）" },
-  { tier: "全国决赛金/银/铜", examples: "CMO / CPhO / CChO / CNBO / NOI 银铜", points: "约 50 ~ 100（由各科实际获奖人数决定）" },
-  { tier: "选修 / 专项 / 洲际赛", examples: "APIO / NOI WC / APhO / EGMO / IMChO / 女子赛", points: "按主线选手实测参与率 r_attend 还原等效排名" },
-  { tier: "省级联赛 / NOIP / CSP", examples: "五科省一 / NOIP 一等 / CSP-S / CSP-J", points: "省一约 28 ~ 40 · 省二三与普及组按累计人数递减" },
-  { tier: "多奖叠加去重", examples: "同赛季晋级赛 · 跨年连任 · 子集榜单", points: "按对称重叠系数 Overlap 自动扣重，跨科/独立赛全额累加" },
-];
-
-// ============================================================================
-// Cross-Subject Alignment & Award Prestige Calibration
-// ============================================================================
-
-export interface SubjectCalibration {
-  /** Equal-mass alignment factor per subject for school decayed scores (all 5 subjects share 20% mass). */
-  schoolDecayedFactors: Record<SubjectId, number>;
-  /** Equal-mass alignment factor per subject for school historical total scores. */
-  schoolTotalFactors: Record<SubjectId, number>;
-  /** Top-5 National Team anchor (= 500 std pts) alignment factor per subject for person decayed scores. */
-  personDecayedFactors: Record<SubjectId, number>;
-  /** Top-5 National Team anchor (= 500 std pts) alignment factor per subject for person historical scores. */
-  personTotalFactors: Record<SubjectId, number>;
-  /** Raw total decayed school score mass per subject (for transparency display). */
-  schoolDecayedMass: Record<SubjectId, number>;
-  /** Raw Top-5 mean decayed person score per subject (for transparency display). */
-  personTop5Decayed: Record<SubjectId, number>;
-}
-
-const PERSON_BENCHMARK_TARGET = 500;
-
 /**
- * Compute empirical cross-subject normalization factors from the rankings dataset:
- * - Schools: equal-mass alignment so each of the 5 subjects contributes 20% of total leaderboard mass,
- *   preventing subjects with more competition tiers (e.g. Informatics CSP/WC/APIO/NOIP/NOI) from dominating.
- * - Persons: Top-5 National Team anchor (IMO/IPhO/IChO/IBO/IOI each have 4-6 national team members),
- *   aligning each discipline's elite ceiling to 500 standard points.
+ * Return exact full-database five-subject calibration factors for default decay,
+ * or dynamically recompute decayed factors when the user selects another lambda.
  */
-export function computeSubjectCalibration(
+export function getEffectiveSubjectCalibration(
   rankings: RankingsData,
-  decay: number = DEFAULT_DECAY
-): SubjectCalibration {
-  const schoolDecayedMass: Record<SubjectId, number> = {
-    math: 0,
-    physics: 0,
-    chemistry: 0,
-    biology: 0,
-    informatics: 0,
-  };
-  const schoolTotalMass: Record<SubjectId, number> = {
-    math: 0,
-    physics: 0,
-    chemistry: 0,
-    biology: 0,
-    informatics: 0,
-  };
-
-  for (const s of rankings.schools) {
-    const ratio =
-      Math.abs(decay - DEFAULT_DECAY) < 1e-6 || s.decayedScore <= 0
-        ? 1
-        : computeSchoolDecayed(s, decay, rankings.refYear, "") / s.decayedScore;
-    for (const sub of ALL_SUBJECTS) {
-      schoolTotalMass[sub] += s.bySubject[sub] || 0;
-      schoolDecayedMass[sub] += (s.bySubjectDecayed[sub] || 0) * ratio;
-    }
+  decay: number
+): SubjectCalibrationData {
+  const baseCal = rankings.subjectCalibration;
+  if (baseCal && Math.abs(decay - rankings.defaultDecay) < 1e-6) {
+    return baseCal;
   }
 
-  const meanSchoolDecayed =
-    ALL_SUBJECTS.reduce((acc, sub) => acc + schoolDecayedMass[sub], 0) / ALL_SUBJECTS.length;
-  const meanSchoolTotal =
-    ALL_SUBJECTS.reduce((acc, sub) => acc + schoolTotalMass[sub], 0) / ALL_SUBJECTS.length;
-
-  const schoolDecayedFactors = {} as Record<SubjectId, number>;
-  const schoolTotalFactors = {} as Record<SubjectId, number>;
-  for (const sub of ALL_SUBJECTS) {
-    schoolDecayedFactors[sub] =
-      schoolDecayedMass[sub] > 0 ? meanSchoolDecayed / schoolDecayedMass[sub] : 1;
-    schoolTotalFactors[sub] =
-      schoolTotalMass[sub] > 0 ? meanSchoolTotal / schoolTotalMass[sub] : 1;
-  }
-
-  // Persons: Top-5 National Team anchor per subject
+  // Recompute Top-10 decayed person benchmarks & equal-mass school factors for custom lambda
+  const personTop10Decayed = {} as Record<SubjectId, number>;
+  const personTop10Total = {} as Record<SubjectId, number>;
   const personDecayedFactors = {} as Record<SubjectId, number>;
   const personTotalFactors = {} as Record<SubjectId, number>;
-  const personTop5Decayed = {} as Record<SubjectId, number>;
 
   for (const sub of ALL_SUBJECTS) {
     const decVals: number[] = [];
@@ -359,46 +481,111 @@ export function computeSubjectCalibration(
     }
     decVals.sort((a, b) => b - a);
     totVals.sort((a, b) => b - a);
-    const kDec = Math.min(5, decVals.length);
-    const kTot = Math.min(5, totVals.length);
-    const avgDec = kDec > 0 ? decVals.slice(0, kDec).reduce((a, b) => a + b, 0) / kDec : 0;
-    const avgTot = kTot > 0 ? totVals.slice(0, kTot).reduce((a, b) => a + b, 0) / kTot : 0;
-    personTop5Decayed[sub] = Math.round(avgDec * 10) / 10;
-    personDecayedFactors[sub] = avgDec > 0 ? PERSON_BENCHMARK_TARGET / avgDec : 1;
-    personTotalFactors[sub] = avgTot > 0 ? PERSON_BENCHMARK_TARGET / avgTot : 1;
+    const kDec = Math.min(10, decVals.length);
+    const kTot = Math.min(10, totVals.length);
+    const mDec = kDec > 0 ? decVals.slice(0, kDec).reduce((a, b) => a + b, 0) / kDec : 1;
+    const mTot = kTot > 0 ? totVals.slice(0, kTot).reduce((a, b) => a + b, 0) / kTot : 1;
+    personTop10Decayed[sub] = Math.round(mDec * 10) / 10;
+    personTop10Total[sub] = baseCal ? baseCal.personTop10Total[sub] : Math.round(mTot * 10) / 10;
+  }
+
+  const meanPDec =
+    ALL_SUBJECTS.reduce((acc, s) => acc + personTop10Decayed[s], 0) / ALL_SUBJECTS.length;
+  const meanPTot =
+    ALL_SUBJECTS.reduce((acc, s) => acc + personTop10Total[s], 0) / ALL_SUBJECTS.length;
+  for (const sub of ALL_SUBJECTS) {
+    personDecayedFactors[sub] = personTop10Decayed[sub] > 0 ? meanPDec / personTop10Decayed[sub] : 1;
+    personTotalFactors[sub] = baseCal
+      ? baseCal.personTotalFactors[sub]
+      : personTop10Total[sub] > 0
+        ? meanPTot / personTop10Total[sub]
+        : 1;
+  }
+
+  const schoolDecMass = { math: 0, physics: 0, chemistry: 0, biology: 0, informatics: 0 } as Record<
+    SubjectId,
+    number
+  >;
+  const schoolTotMass = { math: 0, physics: 0, chemistry: 0, biology: 0, informatics: 0 } as Record<
+    SubjectId,
+    number
+  >;
+  for (const sc of rankings.schools) {
+    const ratio =
+      sc.decayedScore > 0 ? computeSchoolDecayed(sc, decay, rankings.refYear, "") / sc.decayedScore : 1;
+    for (const sub of ALL_SUBJECTS) {
+      schoolDecMass[sub] += (sc.bySubjectDecayed[sub] || 0) * ratio;
+      schoolTotMass[sub] += sc.bySubject[sub] || 0;
+    }
+  }
+  const totalSDec = ALL_SUBJECTS.reduce((a, s) => a + schoolDecMass[s], 0) || 1;
+  const meanSDec = totalSDec / ALL_SUBJECTS.length;
+  const meanSTot = (ALL_SUBJECTS.reduce((a, s) => a + schoolTotMass[s], 0) || 1) / ALL_SUBJECTS.length;
+  const schoolDecayedFactors = {} as Record<SubjectId, number>;
+  const schoolTotalFactors = {} as Record<SubjectId, number>;
+  const schoolDecayedMassShare = {} as Record<SubjectId, number>;
+  for (const sub of ALL_SUBJECTS) {
+    schoolDecayedFactors[sub] = schoolDecMass[sub] > 0 ? meanSDec / schoolDecMass[sub] : 1;
+    schoolTotalFactors[sub] = baseCal
+      ? baseCal.schoolTotalFactors[sub]
+      : schoolTotMass[sub] > 0
+        ? meanSTot / schoolTotMass[sub]
+        : 1;
+    schoolDecayedMassShare[sub] = Math.round((1000 * schoolDecMass[sub]) / totalSDec) / 10;
   }
 
   return {
-    schoolDecayedFactors,
-    schoolTotalFactors,
     personDecayedFactors,
     personTotalFactors,
-    schoolDecayedMass,
-    personTop5Decayed,
+    schoolDecayedFactors,
+    schoolTotalFactors,
+    personTop10Decayed,
+    personTop10Total,
+    schoolDecayedMassShare,
   };
 }
 
-/** Compute cross-subject normalized school score (decayed or historical total). */
-export function computeSchoolNormalized(
+/** Compute five-subject aligned score for a person (returns raw points when filtering single subject). */
+export function computePersonAligned(
+  item: PersonRankingItem,
+  decay: number,
+  refYear: number,
+  subject: SubjectId | "",
+  cal: SubjectCalibrationData,
+  metric: "decayed" | "total"
+): number {
+  const t = Math.max(0, refYear - item.retireYear);
+  const decayMult = metric === "decayed" ? Math.pow(decay, t) : 1;
+  if (subject) {
+    return Math.round((item.bySubject[subject] || 0) * decayMult * 10) / 10;
+  }
+  const factors = metric === "decayed" ? cal.personDecayedFactors : cal.personTotalFactors;
+  let sum = 0;
+  for (const sub of ALL_SUBJECTS) {
+    sum += (item.bySubject[sub] || 0) * (factors[sub] ?? 1);
+  }
+  return Math.round(sum * decayMult * 10) / 10;
+}
+
+/** Compute five-subject equal-mass aligned score for a school (returns raw points when filtering single subject). */
+export function computeSchoolAligned(
   item: SchoolRankingItem,
   decay: number,
   refYear: number,
   subject: SubjectId | "",
-  cal: SubjectCalibration,
+  cal: SubjectCalibrationData,
   metric: "decayed" | "total"
 ): number {
-  const factors = metric === "decayed" ? cal.schoolDecayedFactors : cal.schoolTotalFactors;
   if (subject) {
-    const raw =
-      metric === "decayed"
-        ? computeSchoolDecayed(item, decay, refYear, subject)
-        : item.bySubject[subject] || 0;
-    return Math.round(raw * factors[subject] * 10) / 10;
+    return metric === "decayed"
+      ? computeSchoolDecayed(item, decay, refYear, subject)
+      : Math.round((item.bySubject[subject] || 0) * 10) / 10;
   }
+  const factors = metric === "decayed" ? cal.schoolDecayedFactors : cal.schoolTotalFactors;
   if (metric === "total") {
     let sum = 0;
     for (const sub of ALL_SUBJECTS) {
-      sum += (item.bySubject[sub] || 0) * factors[sub];
+      sum += (item.bySubject[sub] || 0) * (factors[sub] ?? 1);
     }
     return Math.round(sum * 10) / 10;
   }
@@ -408,83 +595,45 @@ export function computeSchoolNormalized(
       : computeSchoolDecayed(item, decay, refYear, "") / item.decayedScore;
   let sum = 0;
   for (const sub of ALL_SUBJECTS) {
-    sum += (item.bySubjectDecayed[sub] || 0) * ratio * factors[sub];
+    sum += (item.bySubjectDecayed[sub] || 0) * ratio * (factors[sub] ?? 1);
   }
   return Math.round(sum * 10) / 10;
 }
 
-/** Compute cross-subject normalized person score (decayed or historical total). */
-export function computePersonNormalized(
-  item: PersonRankingItem,
-  decay: number,
-  refYear: number,
-  subject: SubjectId | "",
-  cal: SubjectCalibration,
-  metric: "decayed" | "total"
-): number {
-  const factors = metric === "decayed" ? cal.personDecayedFactors : cal.personTotalFactors;
-  const t = Math.max(0, refYear - item.retireYear);
-  const decayMult = metric === "decayed" ? Math.pow(decay, t) : 1;
-  if (subject) {
-    return Math.round((item.bySubject[subject] || 0) * factors[subject] * decayMult * 10) / 10;
-  }
-  let sum = 0;
-  for (const sub of ALL_SUBJECTS) {
-    sum += (item.bySubject[sub] || 0) * factors[sub];
-  }
-  return Math.round(sum * decayMult * 10) / 10;
-}
-
-export interface AwardPrestigeStatRaw {
-  subject: SubjectId;
-  series: string;
-  stage: string;
-  awardLevel: number;
-  yearsCount: number;
-  totalRecords: number;
-  avgPerYear: number;
-}
-
-export interface AwardPrestigeRow extends AwardPrestigeStatRaw {
-  /** Shannon self-information rarity: log2(50000 / max(avgPerYear, 1)) */
-  rarityBits: number;
-  /** Raw tier points before subject alignment */
-  rawPoints: number;
-  /** Subject-aligned prestige score (school equal-mass calibration) */
-  alignedPoints: number;
-  /** Empirical rarity-calibrated prestige score */
-  empiricalPrestige: number;
-}
-
-const REFERENCE_ANNUAL_COHORT = 50000;
-
-/**
- * Enrich empirical award statistics with Shannon rarity (bits) and
- * cross-subject calibrated prestige scores.
- */
-export function computeAwardPrestigeRows(
-  rawStats: AwardPrestigeStatRaw[],
-  cal: SubjectCalibration | null
-): AwardPrestigeRow[] {
-  return rawStats
-    .map((r) => {
-      const rawPoints = computeBasePoints(r.series, r.stage, r.awardLevel || null);
-      const rarityBits = Math.max(
-        0.5,
-        Math.log2(REFERENCE_ANNUAL_COHORT / Math.max(1, r.avgPerYear))
-      );
-      const subFactor = cal ? cal.personDecayedFactors[r.subject] : 1;
-      const alignedPoints = Math.round(rawPoints * subFactor * 10) / 10;
-      // Empirical rarity modifier relative to a typical 10-bit (~50/yr) national gold benchmark
-      const rarityWeight = Math.min(1.6, Math.max(0.35, rarityBits / 9.0));
-      const empiricalPrestige = Math.round(rawPoints * subFactor * rarityWeight * 10) / 10;
-      return {
-        ...r,
-        rarityBits: Math.round(rarityBits * 100) / 100,
-        rawPoints,
-        alignedPoints,
-        empiricalPrestige,
-      };
-    })
-    .sort((a, b) => b.empiricalPrestige - a.empiricalPrestige || a.avgPerYear - b.avgPerYear);
-}
+export const SCORING_TIERS: { tier: string; examples: string; points: string }[] = [
+  {
+    tier: "五大国际奥赛",
+    examples: "IMO / IPhO(含IdPhO) / IChO / IBO / IOI",
+    points: "金 1000 · 银 719.2 · 铜 584.2 · 表扬 474.5（五科对称）",
+  },
+  {
+    tier: "国家集训队",
+    examples: "五科国家集训队（50~60 人统一均值 52）",
+    points: "233.4（五科严格等价）",
+  },
+  {
+    tier: "洲际国际奥赛",
+    examples: "APhO / IMChO / EGMO",
+    points: "按中国队实测国内主线水平 + 国际 1:2:3 规程自动测算",
+  },
+  {
+    tier: "全国决赛金/银/铜",
+    examples: "NOI / CNBO / CPhO / CChO / CMO",
+    points: "按近年实测累计获奖人数幂律计算（约 53 ~ 239 分）",
+  },
+  {
+    tier: "专项 / 选修 / 认证赛",
+    examples: "CTS / APIO / NOI WC / 女生赛 / CSP-S/J",
+    points: "按获奖者同赛季主线对数几何均值等值校准 + 保序回归 PAVA",
+  },
+  {
+    tier: "五大省级联赛",
+    examples: "高联 / CPhO复赛 / CChO初赛 / 生物联赛 / NOIP",
+    points: "Horvitz-Thompson 分省修正后计算（省一约 24 ~ 31 分）",
+  },
+  {
+    tier: "跨年调和累加 + 五科对齐",
+    examples: "取消选手重合度扣重；同赛事第 k 次按 1/k 累加",
+    points: "全五科综合榜按各科 Top-10 / 等质量自动对齐赛制差异",
+  },
+];

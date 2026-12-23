@@ -162,6 +162,7 @@ export interface RecordRow {
   series: string | null;
   year: number | null;
   stage: string | null;
+  record_type?: string | null;
   notice_title: string;
   notice_url: string;
   publication_status: string | null;
@@ -219,9 +220,20 @@ export interface PersonRankingItem {
   eventCount: number;
 }
 
+export interface SubjectCalibrationData {
+  personDecayedFactors: Record<SubjectId, number>;
+  personTotalFactors: Record<SubjectId, number>;
+  schoolDecayedFactors: Record<SubjectId, number>;
+  schoolTotalFactors: Record<SubjectId, number>;
+  personTop10Decayed: Record<SubjectId, number>;
+  personTop10Total: Record<SubjectId, number>;
+  schoolDecayedMassShare: Record<SubjectId, number>;
+}
+
 export interface RankingsData {
   refYear: number;
   defaultDecay: number;
+  subjectCalibration?: SubjectCalibrationData;
   schools: SchoolRankingItem[];
   persons: PersonRankingItem[];
 }

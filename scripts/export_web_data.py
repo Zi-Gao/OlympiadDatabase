@@ -6,7 +6,6 @@ import argparse
 import gzip
 import hashlib
 import json
-import math
 import sqlite3
 import statistics
 import struct
@@ -14,6 +13,17 @@ import subprocess
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+
+from scoring import (
+    DEFAULT_DECAY,
+    REF_YEAR,
+    WORLD_OLYMPIADS,
+    award_priority_label,
+    build_scoring_model,
+    contest_dedup_key,
+    contest_repeat_key,
+    normalize_effective_event,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "olympiads.sqlite3"
@@ -332,7 +342,7 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
             off = int(pcohort) - 1900
             person_cohort_offsets.append(max(1, min(255, off)))
 
-    rankings_payload, scoring_rules_extra = compute_rankings(sq)
+    rankings_payload, scoring_rules = compute_rankings(sq)
 
     school_width = 2 if len(schools) <= 0xFFFF else 3
     name_width = 2 if len(names) <= 0xFFFF else 3
@@ -351,14 +361,7 @@ def export_columnar_bin(db_path: Path, bin_dir: Path) -> tuple[dict[str, dict[st
             "schoolsMeta": schools_meta,
             "schoolRegionOverrides": school_region_overrides,
             "rankings": rankings_payload,
-            "scoringRules": {
-                "refYear": REF_YEAR,
-                "defaultDecay": DEFAULT_DECAY,
-                "worldOlympiads": sorted(WORLD_OLYMPIADS),
-                "continentalOlympiads": sorted(CONTINENTAL_OLYMPIADS),
-                "specialSeries": sorted(SPECIAL_SERIES),
-                **scoring_rules_extra,
-            },
+            "scoringRules": scoring_rules,
         },
         ensure_ascii=False,
         separators=(",", ":"),
@@ -785,254 +788,8 @@ def export_meta(
     )
 
 
-REF_YEAR = 2026
-DEFAULT_DECAY = 0.80
-WORLD_OLYMPIADS = {"imo", "ipho", "icho", "ibo", "ioi"}
-CONTINENTAL_OLYMPIADS = {"apho", "egmo", "imcho", "idpho"}
-SPECIAL_SERIES = {"apio", "noi-winter-camp", "cts", "noi-girls"}
-
-# First-principles geometric-mean cohort pool: N_blend = sqrt(N_0 * N_subject)
-N_0 = 150000.0
-N_SUBJECT: dict[str, float] = {
-    "math": 150000.0,
-    "physics": 200000.0,
-    "chemistry": 100000.0,
-    "biology": 60000.0,
-    "informatics": 120000.0,
-}
-MAINLINE_NATIONAL: dict[str, tuple[str, str]] = {
-    "math": ("cmo", "national"),
-    "physics": ("cpho", "national"),
-    "chemistry": ("ccho", "national"),
-    "biology": ("cnbo", "national"),
-    "informatics": ("noi", "national"),
-}
-MAINLINE_REGIONAL = {"math-league", "cpho", "ccho", "chsbo", "noip", "csp-s", "csp-j"}
-
-
-def _event_key_str(ev: tuple[str, str, str, int]) -> str:
-    return f"{ev[0]}|{ev[1]}|{ev[2]}|{ev[3]}"
-
-
-def _build_scoring_model(
-    by_person: dict[int, list[tuple]],
-) -> tuple[
-    dict[tuple[str, str, str, int], float],
-    dict[tuple[str, str, str, int], float],
-    dict[tuple[tuple[str, str, str, int], tuple[str, str, str, int]], float],
-    dict[tuple[tuple[str, str, str, int], tuple[str, str, str, int]], float],
-    dict,
-]:
-    """Build empirical first-principles scoring tables from resolved person records.
-
-    1. Effective pool: N_eff(S) = r_attend(S) * sqrt(N_0 * N_subject)
-    2. Cumulative tail self-information: I(e) = -log2(K_cum(e) / N_eff(S))
-    3. Symmetric same-year & cross-year overlap coefficient:
-       ov(A, B) = max(P(B|A), P(A|B)) = |A ∩ B| / min(|A|, |B|)
-    """
-    mainline_pids: dict[tuple[str, int], set[int]] = defaultdict(set)
-    contest_pids: dict[tuple[str, str, str, int], set[int]] = defaultdict(set)
-    by_ss_lvl_yr: dict[tuple[tuple[str, str, str], int], dict[int, int]] = defaultdict(lambda: defaultdict(int))
-    ss_levels: dict[tuple[str, str, str], set[int]] = defaultdict(set)
-
-    for pid, prows in by_person.items():
-        for year, subject, series, stage, award_level, *_ in prows:
-            ser = (series or "").lower()
-            stg = (stage or "").lower()
-            lvl = int(award_level or 0)
-            ss = (subject, ser, stg)
-            by_ss_lvl_yr[(ss, lvl)][year] += 1
-            ss_levels[ss].add(lvl)
-            if 2018 <= year <= 2025:
-                if (ser, stg) == MAINLINE_NATIONAL.get(subject):
-                    mainline_pids[(subject, year)].add(pid)
-                contest_pids[(subject, ser, stg, year)].add(pid)
-
-    r_attend: dict[tuple[str, str, str], float] = {}
-    for ss in ss_levels:
-        sub, ser, stg = ss
-        if (
-            ser in WORLD_OLYMPIADS
-            or stg in ("selection", "national", "national_final")
-            or (ser, stg) == MAINLINE_NATIONAL.get(sub)
-            or (stg in ("regional", "league") and ser in MAINLINE_REGIONAL)
-        ):
-            r_attend[ss] = 1.0
-            continue
-        rates = []
-        for yr in range(2018, 2026):
-            mp = mainline_pids.get((sub, yr))
-            cp = contest_pids.get((sub, ser, stg, yr))
-            if mp and cp:
-                rates.append(len(mp & cp) / len(mp))
-        r_attend[ss] = min(1.0, max(0.05, statistics.median(rates))) if rates else 1.0
-
-    k_raw: dict[tuple[tuple[str, str, str], int], float] = {}
-    for (ss, lvl), yr_counts in by_ss_lvl_yr.items():
-        recent = [c for y, c in yr_counts.items() if 2020 <= y <= 2025]
-        vals = recent if len(recent) >= 2 else list(yr_counts.values())
-        k_raw[(ss, lvl)] = max(1.0, float(statistics.median(vals)))
-
-    info_event: dict[tuple[str, str, str, int], float] = {}
-    p_base: dict[tuple[str, str, str, int], float] = {}
-    for ss, lvls in ss_levels.items():
-        sub, ser, stg = ss
-        n_sub = N_SUBJECT.get(sub, N_0)
-        n_blend = math.sqrt(N_0 * n_sub)
-        n_eff = r_attend[ss] * n_blend
-        ordered_lvls = [l for l in (1, 2, 3) if l in lvls]
-        if 0 in lvls:
-            ordered_lvls.append(0)
-        for l in sorted(lvls):
-            if l not in ordered_lvls:
-                ordered_lvls.append(l)
-        running = 0.0
-        for l in ordered_lvls:
-            running += k_raw[(ss, l)]
-            ev = (sub, ser, stg, l)
-            p_eff = min(0.99, running / n_eff)
-            p_base[ev] = p_eff
-            info_event[ev] = max(0.1, -math.log2(p_eff))
-
-    # Empirical same-year & cross-year co-occurrences
-    same_cnt: dict[tuple[str, str, str, int], int] = defaultdict(int)
-    same_pair: dict[tuple[tuple[str, str, str, int], tuple[str, str, str, int]], int] = defaultdict(int)
-    cross_cnt: dict[tuple[str, str, str, int], int] = defaultdict(int)
-    cross_pair: dict[tuple[tuple[str, str, str, int], tuple[str, str, str, int]], int] = defaultdict(int)
-
-    for pid, prows in by_person.items():
-        by_sub_yr: dict[str, dict[int, dict[tuple[str, str], tuple[str, str, str, int]]]] = defaultdict(
-            lambda: defaultdict(dict)
-        )
-        for year, subject, series, stage, award_level, *_ in prows:
-            ser = (series or "").lower()
-            stg = (stage or "").lower()
-            lvl = int(award_level or 0)
-            ev = (subject, ser, stg, lvl)
-            ss = (ser, stg)
-            prev = by_sub_yr[subject][year].get(ss)
-            if prev is None or info_event[ev] > info_event[prev]:
-                by_sub_yr[subject][year][ss] = ev
-
-        for sub, yr_map in by_sub_yr.items():
-            for yr, ss_map in yr_map.items():
-                evs = list(ss_map.values())
-                for e1 in evs:
-                    same_cnt[e1] += 1
-                for i in range(len(evs)):
-                    for j in range(i + 1, len(evs)):
-                        a, b = evs[i], evs[j]
-                        if a > b:
-                            a, b = b, a
-                        same_pair[(a, b)] += 1
-
-            yrs = sorted(yr_map.keys())
-            if len(yrs) >= 2:
-                for idx, y1 in enumerate(yrs[:-1]):
-                    evs1 = list(yr_map[y1].values())
-                    later: set[tuple[str, str, str, int]] = set()
-                    for y2 in yrs[idx + 1 :]:
-                        later.update(yr_map[y2].values())
-                    for a in evs1:
-                        cross_cnt[a] += 1
-                        for b in later:
-                            cross_pair[(a, b)] += 1
-
-    # Precompute symmetric overlap tables (only storing pairs with meaningful overlap >= 0.08)
-    same_ov: dict[tuple[tuple[str, str, str, int], tuple[str, str, str, int]], float] = {}
-    for (a, b), cab in same_pair.items():
-        m = min(same_cnt[a], same_cnt[b])
-        if m < 5:
-            continue
-        p_prior = max(p_base[a], p_base[b])
-        ov_emp = cab / m
-        w = m / (m + 10.0)
-        val = min(0.999, max(p_prior, w * ov_emp + (1.0 - w) * p_prior))
-        if val >= 0.08:
-            same_ov[(a, b)] = val
-
-    cross_ov: dict[tuple[tuple[str, str, str, int], tuple[str, str, str, int]], float] = {}
-    cross_keys: set[tuple[tuple[str, str, str, int], tuple[str, str, str, int]]] = set()
-    for a, b in cross_pair:
-        cross_keys.add((a, b) if a <= b else (b, a))
-    for a, b in cross_keys:
-        p_prior = max(p_base[a], p_base[b])
-        best = p_prior
-        for x, y in ((a, b), (b, a)):
-            cx = cross_cnt[x]
-            if cx >= 5:
-                p_emp = cross_pair.get((x, y), 0) / cx
-                w = cx / (cx + 10.0)
-                val = w * p_emp + (1.0 - w) * p_prior
-                if val > best:
-                    best = val
-        best = min(0.999, best)
-        if best >= 0.08:
-            cross_ov[(a, b)] = best
-
-    export_extra = {
-        "eventInfo": {_event_key_str(ev): round(inf, 3) for ev, inf in info_event.items()},
-        "sameOverlap": {
-            f"{_event_key_str(a)}||{_event_key_str(b)}": round(v, 3) for (a, b), v in same_ov.items()
-        },
-        "crossOverlap": {
-            f"{_event_key_str(a)}||{_event_key_str(b)}": round(v, 3) for (a, b), v in cross_ov.items()
-        },
-    }
-    return info_event, p_base, same_ov, cross_ov, export_extra
-
-
-def compute_base_points(series: str | None, stage: str | None, award_level: int | None) -> float:
-    ser = (series or "").lower()
-    stg = (stage or "").lower()
-    if ser in WORLD_OLYMPIADS:
-        return {1: 300.0, 2: 220.0, 3: 160.0}.get(award_level, 100.0)
-    if ser in CONTINENTAL_OLYMPIADS:
-        return {1: 150.0, 2: 110.0, 3: 80.0}.get(award_level, 50.0)
-    if stg == "selection":
-        return 140.0
-    if stg in ("national", "national_final"):
-        return {1: 100.0, 2: 65.0, 3: 40.0}.get(award_level, 20.0)
-    if ser in SPECIAL_SERIES or stg == "special":
-        return {1: 45.0, 2: 28.0, 3: 16.0}.get(award_level, 8.0)
-    if ser == "csp-s":
-        return {1: 12.0, 2: 5.0, 3: 2.0}.get(award_level, 0.8)
-    if ser in ("csp-j", "noip-junior"):
-        return {1: 6.0, 2: 2.5, 3: 1.0}.get(award_level, 0.3)
-    if ser == "csp-j-s":
-        return {1: 10.0, 2: 4.0, 3: 1.5}.get(award_level, 0.5)
-    if ser in ("noi-online-s", "noi-online-j", "noi-spring", "ccf-rating"):
-        return {1: 4.0, 2: 2.0, 3: 1.0}.get(award_level, 0.5)
-    if stg in ("regional", "league"):
-        return {1: 25.0, 2: 10.0, 3: 4.0}.get(award_level, 2.0)
-    return {1: 15.0, 2: 8.0, 3: 3.0}.get(award_level, 1.0)
-
-
-def award_priority_label(series: str | None, stage: str | None, award_level: int | None) -> tuple[int, str]:
-    ser = (series or "").upper()
-    stg = (stage or "").lower()
-    if (series or "").lower() in WORLD_OLYMPIADS:
-        lvl = {1: "金牌", 2: "银牌", 3: "铜牌"}.get(award_level, "国家队")
-        return (1000 + (4 - (award_level or 4)) * 10, f"{ser} {lvl}")
-    if (series or "").lower() in CONTINENTAL_OLYMPIADS:
-        lvl = {1: "金牌", 2: "银牌", 3: "铜牌"}.get(award_level, "代表队")
-        return (800 + (4 - (award_level or 4)) * 10, f"{ser} {lvl}")
-    if stg == "selection":
-        return (750, "国家集训队")
-    if stg in ("national", "national_final"):
-        lvl = {1: "金牌/一等", 2: "银牌/二等", 3: "铜牌/三等"}.get(award_level, "决赛")
-        return (600 + (4 - (award_level or 4)) * 10, f"{ser or '全国决赛'} {lvl}")
-    if (series or "").lower() in SPECIAL_SERIES or stg == "special":
-        lvl = {1: "一等/金", 2: "二等/银", 3: "三等/铜"}.get(award_level, "专项赛")
-        return (400 + (4 - (award_level or 4)) * 10, f"{ser or '专项赛'} {lvl}")
-    if stg in ("regional", "league") and (series or "").lower() not in ("csp-j-s", "csp-j", "csp-s", "noip-junior"):
-        lvl = {1: "省一", 2: "省二", 3: "省三"}.get(award_level, "省级")
-        return (200 + (4 - (award_level or 4)) * 10, f"{ser or '联赛'} {lvl}")
-    return (100, ser or "认证")
-
-
-def compute_rankings(con: sqlite3.Connection) -> dict:
-    """Compute historical total & post-retirement decayed scores using resolved SQLite entities."""
+def compute_rankings(con: sqlite3.Connection) -> tuple[dict, dict]:
+    """Compute cumulative & post-retirement decayed scores using Mainline-Anchored Power-Law Accumulation."""
     # Load resolved schools dimension table
     schools_dim: dict[int, dict] = {}
     for sid, uid, canonical, norm_name, reg, aliases_json in con.execute(
@@ -1058,8 +815,8 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
     cur = con.execute(
         """
         SELECT
-            r.person_id, r.school_id, r.name, r.region, r.school, r.grade, r.award_level,
-            n.subject, n.year, n.series, n.stage
+            r.person_id, r.school_id, r.name, r.region, r.school, r.grade, r.award_level, r.result,
+            n.subject, n.year, n.series, n.stage, n.record_type, n.publication_status
         FROM records AS r
         JOIN notices AS n ON n.id = r.notice_id
         WHERE n.year IS NOT NULL AND r.person_id IS NOT NULL
@@ -1067,19 +824,48 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
     )
 
     by_person: dict[int, list[tuple]] = defaultdict(list)
-    for pid, sid, name, region, school, grade, award_level, subject, year, series, stage in cur:
+    model_rows: list[tuple] = []
+    for (
+        pid,
+        sid,
+        name,
+        region,
+        school,
+        grade,
+        award_level,
+        result,
+        subject,
+        year,
+        series,
+        stage,
+        record_type,
+        pub_status,
+    ) in cur:
+        reg_clean = (region or "").strip()
+        sch_clean = (school or "").strip()
         by_person[pid].append(
-            (year, subject, series, stage, award_level, grade, (school or "").strip(), sid, (region or "").strip())
+            (
+                year,
+                subject,
+                series,
+                stage,
+                record_type,
+                award_level,
+                result,
+                grade,
+                sch_clean,
+                sid,
+                reg_clean,
+                pub_status,
+            )
+        )
+        model_rows.append(
+            (pid, year, subject, series, stage, record_type, award_level, result, reg_clean, sch_clean)
         )
 
-    info_event, p_base, same_ov, cross_ov, scoring_rules_extra = _build_scoring_model(by_person)
-
-    def lookup_overlap(ev: tuple[str, str, str, int], prev_ev: tuple[str, str, str, int], is_same_year: bool) -> float:
-        if is_same_year and ev == prev_ev:
-            return 0.999
-        a, b = (ev, prev_ev) if ev <= prev_ev else (prev_ev, ev)
-        table = same_ov if is_same_year else cross_ov
-        return max(p_base[ev], table.get((a, b), p_base[ev]))
+    model = build_scoring_model(model_rows)
+    ev_points_map = model.event_points
+    scoring_rules = model.export_rules_dict()
 
     school_stats: dict[int, dict] = {}
     person_entries: list[dict] = []
@@ -1117,35 +903,35 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
         retired_years = max(0, REF_YEAR - retire_year)
         decay_factor = DEFAULT_DECAY ** retired_years
 
-        # Deduplicate per (subject, year, series, stage) taking max base info
-        dedup: dict[tuple, tuple[float, tuple[str, str, str, int], tuple]] = {}
+        # Deduplicate ONLY duplicate notices of the exact same contest instance
+        # (subject, year, canonical_series, stage), keeping max points.
+        dedup: dict[tuple, tuple[float, int, tuple[str, str, str, int], tuple]] = {}
         for r in prows:
-            year, subject, series, stage, award_level, grade, raw_school, sid, reg = r
-            ev = (subject, (series or "").lower(), (stage or "").lower(), int(award_level or 0))
-            inf = info_event.get(ev, 1.0)
-            dkey = (subject, year, ev[1], ev[2])
+            year, subject, series, stage, record_type, award_level, result, grade, raw_school, sid, reg, pub_status = r
+            ev = normalize_effective_event(subject, series, stage, record_type, award_level, result)
+            if ev is None:
+                continue
+            pts = ev_points_map.get(ev, 0.0)
+            if pts <= 0.0:
+                continue
+            pub_rank = 2 if pub_status in ("published", "corrected") else 1
+            dkey = contest_dedup_key(year, ev)
             prev = dedup.get(dkey)
-            if prev is None or inf > prev[0]:
-                dedup[dkey] = (inf, ev, r)
+            if prev is None or pts > prev[0] or (pts == prev[0] and pub_rank > prev[1]):
+                dedup[dkey] = (pts, pub_rank, ev, r)
 
-        # Group by subject and apply first-principles chain-rule (peak first, overlap deduplication)
-        by_sub_items: dict[str, list[tuple[float, int, tuple[str, str, str, int], tuple]]] = defaultdict(list)
-        for inf, ev, r in dedup.values():
-            by_sub_items[ev[0]].append((inf, r[0], ev, r))
+        if not dedup:
+            continue
 
-        scored_events: list[tuple[float, tuple]] = []
-        for sub, items in by_sub_items.items():
-            items.sort(key=lambda x: (-x[0], -x[1]))
-            seen: list[tuple[int, tuple[str, str, str, int]]] = []
-            for inf, yr, ev, r in items:
-                if not seen:
-                    d_inf = inf
-                else:
-                    max_ov = max(lookup_overlap(ev, pev, pyr == yr) for pyr, pev in seen)
-                    d_inf = max(0.0, -math.log2(max_ov))
-                pts = d_inf * d_inf
-                seen.append((yr, ev))
-                scored_events.append((pts, r))
+        # Symmetric harmonic repeat accumulation (W / k for k-th win of the same contest series)
+        ordered_events = sorted(dedup.values(), key=lambda x: (-x[0], -x[3][0]))
+        repeat_counts: dict[tuple[str, str, str], int] = defaultdict(int)
+        scored_events: list[tuple[float, tuple[str, str, str, int], tuple]] = []
+        for base_pts, _pub_rank, ev, r in ordered_events:
+            rkey = contest_repeat_key(ev)
+            repeat_counts[rkey] += 1
+            eff_pts = base_pts / repeat_counts[rkey]
+            scored_events.append((eff_pts, ev, r))
 
         total_pts = 0.0
         by_subj: dict[str, float] = defaultdict(float)
@@ -1159,24 +945,27 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
         reg_counter: Counter[str] = Counter()
         person_schools_credited: set[int] = set()
 
-        for pts, r in scored_events:
-            year, subject, series, stage, award_level, grade, raw_school, sid, reg = r
+        for pts, ev, r in scored_events:
+            year, subject, _series, _stage, _rt, _aw, result, _grade, raw_school, sid, reg, _ps = r
+            ev_sub, ev_stg, ev_ser, ev_lvl = ev
             total_pts += pts
-            by_subj[subject] += pts
+            by_subj[ev_sub] += pts
             if reg:
                 reg_counter[reg] += 1
-            ser = (series or "").lower()
-            stg = (stage or "").lower()
-            if ser in WORLD_OLYMPIADS and award_level == 1:
+            if ev_ser in WORLD_OLYMPIADS and ev_lvl == 1:
                 intl_gold += 1
-            if stg == "selection":
+            if ev_stg == "selection":
                 selection_cnt += 1
-            if stg in ("national", "national_final") and award_level == 1:
+            if ev_stg in ("national", "national_final") and ev_ser != "noi-d" and ev_lvl == 1:
                 nat_gold += 1
-            if stg in ("regional", "league") and ser not in ("csp-j-s", "csp-j", "csp-s", "noip-junior") and award_level == 1:
+            if (
+                ev_stg in ("regional", "league")
+                and ev_ser not in ("csp-j-s", "csp-j", "csp-s", "noip-junior")
+                and ev_lvl == 1
+            ):
                 reg_first += 1
 
-            prio = award_priority_label(series, stage, award_level)
+            prio = award_priority_label(ev_ser, ev_stg, ev_lvl or None, result)
             if prio[0] > best_prio[0]:
                 best_prio = prio
 
@@ -1190,15 +979,19 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
                 se["totalScore"] += pts
                 se["decayedScore"] += pts * decay_factor
                 se["byRetireYear"][str(retire_year)] += pts
-                se["bySubject"][subject] += pts
-                se["bySubjectDecayed"][subject] += pts * decay_factor
-                if ser in WORLD_OLYMPIADS and award_level == 1:
+                se["bySubject"][ev_sub] += pts
+                se["bySubjectDecayed"][ev_sub] += pts * decay_factor
+                if ev_ser in WORLD_OLYMPIADS and ev_lvl == 1:
                     se["intlGold"] += 1
-                if stg == "selection":
+                if ev_stg == "selection":
                     se["selectionCount"] += 1
-                if stg in ("national", "national_final") and award_level == 1:
+                if ev_stg in ("national", "national_final") and ev_ser != "noi-d" and ev_lvl == 1:
                     se["nationalGold"] += 1
-                if stg in ("regional", "league") and ser not in ("csp-j-s", "csp-j", "csp-s", "noip-junior") and award_level == 1:
+                if (
+                    ev_stg in ("regional", "league")
+                    and ev_ser not in ("csp-j-s", "csp-j", "csp-s", "noip-junior")
+                    and ev_lvl == 1
+                ):
                     se["regionalFirst"] += 1
                 person_schools_credited.add(sid)
 
@@ -1208,7 +1001,7 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
             if retired_years == 0:
                 se["activeStudents"] += 1
 
-        if total_pts >= 40.0:
+        if total_pts >= 30.0:
             ordered_schools = [
                 school_raw_for_person.get(sid, schools_dim[sid]["school"])
                 for sid, _ in sorted(schools_seen_by_year.items(), key=lambda kv: kv[1])
@@ -1238,13 +1031,90 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
                 }
             )
 
-    # Select top schools (union of Top 200 by total, Top 200 by decayed, and Top 60 per subject)
+    # Compute full-database Five-Subject Alignment Factors before Top-K truncation:
+    # - Persons: Top-10 single-subject benchmark alignment (eliminates society-policy asymmetry
+    #   such as 2x IMO vs 1x IPhO/IChO/IBO/IOI and OI's multi-contest calendar)
+    # - Schools: Equal-mass 20%-per-subject alignment
     all_schools = list(school_stats.values())
+
+    person_top10_dec: dict[str, float] = {}
+    person_top10_tot: dict[str, float] = {}
+    for subj in SUBJECTS:
+        dec_vals = sorted(
+            (
+                p["bySubject"].get(subj, 0.0) * (DEFAULT_DECAY ** p["retiredYears"])
+                for p in person_entries
+                if p["bySubject"].get(subj, 0.0) > 0.0
+            ),
+            reverse=True,
+        )[:10]
+        tot_vals = sorted(
+            (
+                p["bySubject"].get(subj, 0.0)
+                for p in person_entries
+                if p["bySubject"].get(subj, 0.0) > 0.0
+            ),
+            reverse=True,
+        )[:10]
+        person_top10_dec[subj] = statistics.mean(dec_vals) if dec_vals else 1.0
+        person_top10_tot[subj] = statistics.mean(tot_vals) if tot_vals else 1.0
+
+    p_dec_target = statistics.mean(person_top10_dec.values())
+    p_tot_target = statistics.mean(person_top10_tot.values())
+    person_dec_factors = {s: p_dec_target / person_top10_dec[s] for s in SUBJECTS}
+    person_tot_factors = {s: p_tot_target / person_top10_tot[s] for s in SUBJECTS}
+
+    school_dec_mass = {
+        s: sum(sc["bySubjectDecayed"].get(s, 0.0) for sc in all_schools) for s in SUBJECTS
+    }
+    school_tot_mass = {
+        s: sum(sc["bySubject"].get(s, 0.0) for sc in all_schools) for s in SUBJECTS
+    }
+    mean_s_dec_mass = statistics.mean(school_dec_mass.values()) or 1.0
+    mean_s_tot_mass = statistics.mean(school_tot_mass.values()) or 1.0
+    school_dec_factors = {
+        s: (mean_s_dec_mass / school_dec_mass[s] if school_dec_mass[s] > 0 else 1.0) for s in SUBJECTS
+    }
+    school_tot_factors = {
+        s: (mean_s_tot_mass / school_tot_mass[s] if school_tot_mass[s] > 0 else 1.0) for s in SUBJECTS
+    }
+    total_s_dec_mass = sum(school_dec_mass.values()) or 1.0
+
+    subject_calibration = {
+        "personDecayedFactors": {s: round(person_dec_factors[s], 4) for s in SUBJECTS},
+        "personTotalFactors": {s: round(person_tot_factors[s], 4) for s in SUBJECTS},
+        "schoolDecayedFactors": {s: round(school_dec_factors[s], 4) for s in SUBJECTS},
+        "schoolTotalFactors": {s: round(school_tot_factors[s], 4) for s in SUBJECTS},
+        "personTop10Decayed": {s: round(person_top10_dec[s], 1) for s in SUBJECTS},
+        "personTop10Total": {s: round(person_top10_tot[s], 1) for s in SUBJECTS},
+        "schoolDecayedMassShare": {
+            s: round(100.0 * school_dec_mass[s] / total_s_dec_mass, 1) for s in SUBJECTS
+        },
+    }
+
+    def school_aligned_dec(sc: dict) -> float:
+        return sum(sc["bySubjectDecayed"].get(s, 0.0) * school_dec_factors[s] for s in SUBJECTS)
+
+    def school_aligned_tot(sc: dict) -> float:
+        return sum(sc["bySubject"].get(s, 0.0) * school_tot_factors[s] for s in SUBJECTS)
+
+    def person_aligned_dec(p: dict) -> float:
+        df = DEFAULT_DECAY ** p["retiredYears"]
+        return sum(p["bySubject"].get(s, 0.0) * person_dec_factors[s] for s in SUBJECTS) * df
+
+    def person_aligned_tot(p: dict) -> float:
+        return sum(p["bySubject"].get(s, 0.0) * person_tot_factors[s] for s in SUBJECTS)
+
+    # Select top schools (union of Top 200 raw/aligned total/decayed + Top 60 per subject)
     selected_school_ids: set[int] = set()
-    for s in sorted(all_schools, key=lambda x: x["totalScore"], reverse=True)[:200]:
-        selected_school_ids.add(s["id"])
-    for s in sorted(all_schools, key=lambda x: x["decayedScore"], reverse=True)[:200]:
-        selected_school_ids.add(s["id"])
+    for key_fn in (
+        lambda x: x["totalScore"],
+        lambda x: x["decayedScore"],
+        school_aligned_tot,
+        school_aligned_dec,
+    ):
+        for s in sorted(all_schools, key=key_fn, reverse=True)[:200]:
+            selected_school_ids.add(s["id"])
     for subj in SUBJECTS:
         for s in sorted(all_schools, key=lambda x: x["bySubject"].get(subj, 0.0), reverse=True)[:60]:
             if s["bySubject"].get(subj, 0.0) > 0:
@@ -1278,12 +1148,16 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
         )
     schools_out.sort(key=lambda x: x["decayedScore"], reverse=True)
 
-    # Select top persons (union of Top 200 by total, Top 200 by decayed, and Top 60 per subject)
+    # Select top persons (union of Top 200 raw/aligned total/decayed + Top 60 per subject)
     selected_person_idxs: set[int] = set()
-    for idx in sorted(range(len(person_entries)), key=lambda i: person_entries[i]["totalScore"], reverse=True)[:200]:
-        selected_person_idxs.add(idx)
-    for idx in sorted(range(len(person_entries)), key=lambda i: person_entries[i]["decayedScore"], reverse=True)[:200]:
-        selected_person_idxs.add(idx)
+    for key_fn in (
+        lambda i: person_entries[i]["totalScore"],
+        lambda i: person_entries[i]["decayedScore"],
+        lambda i: person_aligned_tot(person_entries[i]),
+        lambda i: person_aligned_dec(person_entries[i]),
+    ):
+        for idx in sorted(range(len(person_entries)), key=key_fn, reverse=True)[:200]:
+            selected_person_idxs.add(idx)
     for subj in SUBJECTS:
         for idx in sorted(
             range(len(person_entries)),
@@ -1294,22 +1168,23 @@ def compute_rankings(con: sqlite3.Connection) -> dict:
                 selected_person_idxs.add(idx)
 
     persons_out = [person_entries[i] for i in selected_person_idxs]
-    persons_out.sort(key=lambda x: x["decayedScore"], reverse=True)
+    persons_out.sort(key=lambda x: person_aligned_dec(x), reverse=True)
 
     rankings_payload = {
         "refYear": REF_YEAR,
         "defaultDecay": DEFAULT_DECAY,
+        "subjectCalibration": subject_calibration,
         "schools": schools_out,
         "persons": persons_out,
     }
     print(
         f"Rankings computed: {len(schools_out)} schools, {len(persons_out)} persons "
-        f"(refYear={REF_YEAR}, defaultDecay={DEFAULT_DECAY}, "
-        f"eventInfo={len(scoring_rules_extra['eventInfo'])}, "
-        f"sameOv={len(scoring_rules_extra['sameOverlap'])}, "
-        f"crossOv={len(scoring_rules_extra['crossOverlap'])})"
+        f"(refYear={REF_YEAR}, defaultDecay={DEFAULT_DECAY}, beta={scoring_rules['beta']}, "
+        f"eventPoints={len(scoring_rules['eventPoints'])}, "
+        f"worldTeam={scoring_rules['canonicalWorldTeam']}, "
+        f"selectionSize={scoring_rules['canonicalSelectionSize']})"
     )
-    return rankings_payload, scoring_rules_extra
+    return rankings_payload, scoring_rules
 
 
 def verify_output(out_dir: Path) -> None:
