@@ -127,7 +127,7 @@ export default function App() {
       setManifest(m);
       columnarEngine.markManifestLoaded(m);
 
-      // Load ultra-compact columnar binary partitions (dicts.odb.gz includes schools, notices & rankings)
+      // Load ultra-compact ODB v5 columnar binary partitions (dicts.odb includes schools, notices & rankings)
       try {
         await columnarEngine.init(m);
         if (!cancelled) {

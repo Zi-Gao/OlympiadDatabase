@@ -78,7 +78,7 @@ export function PersonEntityPage({
     let resolvedName = name;
     let uidRows: RecordRow[] = [];
     if (personUid) {
-      uidRows = columnarEngine.getPersonRecordsByUid(personUid, 800);
+      uidRows = columnarEngine.getPersonRecordsByUid(personUid, 800, name);
       if (!resolvedName && uidRows.length > 0 && uidRows[0].name) {
         resolvedName = uidRows[0].name;
       }

@@ -83,7 +83,7 @@ export interface ScoringRulesPayload {
   eventDetails?: EventPrestigeDetail[];
 }
 
-/** Empirical data-driven event point lookup table loaded from dicts.odb.gz */
+/** Empirical data-driven event point lookup table loaded from dicts.odb */
 let EVENT_POINTS: Map<string, number> = new Map();
 let EVENT_DETAILS: EventPrestigeDetail[] = [];
 let EVENT_DETAIL_MAP: Map<string, EventPrestigeDetail> = new Map();
@@ -186,7 +186,7 @@ export function contestRepeatKey(ev: NormalizedEvent): string {
   return `${ev.subject}::${ev.stage}::${canonSer}`;
 }
 
-/** Synchronize frontend scoring constants & lookup tables with backend-exported dicts.odb.gz rules. */
+/** Synchronize frontend scoring constants & lookup tables with backend-exported dicts.odb rules. */
 export function applyScoringRules(rules: ScoringRulesPayload): void {
   REF_YEAR = rules.refYear;
   DEFAULT_DECAY = rules.defaultDecay;
@@ -223,7 +223,7 @@ export function getWorldOlympiads(): ReadonlySet<string> {
   return WORLD_OLYMPIADS;
 }
 
-/** Structural power-law fallback used only before dicts.odb.gz loads. */
+/** Structural power-law fallback used only before dicts.odb loads. */
 function fallbackPowerLawPoints(series: string, stage: string, awardLevel: number): number {
   const k0 = CANONICAL_WORLD_TEAM;
   const fromK = (k: number) =>

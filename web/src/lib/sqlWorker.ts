@@ -38,6 +38,7 @@ export interface SqlWorkerInitPayload {
   schoolEntityUids: Uint32Array;
   personEntityUids: Uint32Array;
   personNameIds: Uint32Array;
+  unnamedPersonCodeEntries?: [number, string][];
   personCohorts: Uint16Array;
   regions: string[];
   grades: string[];
@@ -348,6 +349,7 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
       return bestKey;
     };
 
+    const unnamedMap = new Map<number, string>(payload.unnamedPersonCodeEntries ?? []);
     const stmt = db.prepare("INSERT INTO persons VALUES (?,?,?,?,?,?,?,?,?,?)");
     for (let pid = 1; pid <= pCount; pid++) {
       const uidInt = payload.personEntityUids[pid];
@@ -361,11 +363,12 @@ async function handleInit(payload: SqlWorkerInitPayload): Promise<void> {
       const minY = pMinY[pid];
       const maxY = pMaxY[pid];
       const cnt = pCnt[pid];
+      const pDisplay = nId > 0 ? payload.names[nId].trim() : (unnamedMap.get(pid) ?? "");
       stmt.run([
         pid,
         uid,
         uidInt,
-        nId > 0 ? payload.names[nId] : "",
+        pDisplay,
         rId > 0 ? payload.regions[rId] : null,
         psId > 0 ? psId : null,
         cohort > 0 ? cohort : null,

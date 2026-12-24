@@ -15,6 +15,14 @@ import type {
 } from "../types/data";
 import { formatBytes, formatDuration } from "./labels";
 import { buildNameMatchMask } from "./nameMatch";
+import {
+  isOdb2Magic,
+  parseDictsOdb5,
+  parseRecordsOdb5,
+  stitchAndFinalizeOdb5,
+  type ParsedDictsOdb5,
+  type ParsedRawPartitionOdb5,
+} from "./odbCodec";
 import { applyScoringRules, computeRecordPoints, type ScoringRulesPayload } from "./scoring";
 
 const SUBJECTS: readonly SubjectId[] = [
@@ -30,15 +38,15 @@ const DATA_SPECS: readonly {
   label: string;
   subject: SubjectId | null;
 }[] = [
-  { fileName: "dicts.odb.gz", label: "词典与公告元数据", subject: null },
-  { fileName: "records_math.odb.gz", label: "数学记录", subject: "math" },
-  { fileName: "records_physics.odb.gz", label: "物理记录", subject: "physics" },
-  { fileName: "records_chemistry.odb.gz", label: "化学记录", subject: "chemistry" },
-  { fileName: "records_biology.odb.gz", label: "生物记录", subject: "biology" },
-  { fileName: "records_informatics.odb.gz", label: "信息记录", subject: "informatics" },
+  { fileName: "dicts.odb", label: "词典与公告元数据", subject: null },
+  { fileName: "records_math.odb", label: "数学记录", subject: "math" },
+  { fileName: "records_physics.odb", label: "物理记录", subject: "physics" },
+  { fileName: "records_chemistry.odb", label: "化学记录", subject: "chemistry" },
+  { fileName: "records_biology.odb", label: "生物记录", subject: "biology" },
+  { fileName: "records_informatics.odb", label: "信息记录", subject: "informatics" },
 ];
 
-const CACHE_PREFIX = "olympiad-db-odb-";
+const CACHE_PREFIX = "olympiad-db-odb5-";
 
 const STEP_WEIGHTS: Record<BootStepId, number> = {
   manifest: 8,
@@ -55,8 +63,8 @@ function createInitialSteps(): BootStep[] {
   return [
     { id: "manifest", label: "获取元数据清单 (manifest.json)", status: "pending" },
     { id: "cache", label: "检查本地 Cache Storage", status: "pending" },
-    { id: "parquet", label: "并行载入并解压高压缩列存分区 (.odb.gz)", status: "pending" },
-    { id: "views", label: "构建内存列存索引", status: "pending" },
+    { id: "parquet", label: "并行载入并解压高压缩列存分区 (.odb)", status: "pending" },
+    { id: "views", label: "前端解算实体索引与列存视图", status: "pending" },
   ];
 }
 
@@ -120,219 +128,6 @@ async function readResponseWithProgress(
   }
   onProgress(loaded, Math.max(total, loaded));
   return result;
-}
-
-function isOdb1Magic(buf: Uint8Array): boolean {
-  return (
-    buf.byteLength >= 6 &&
-    buf[0] === 0x4f &&
-    buf[1] === 0x44 &&
-    buf[2] === 0x42 &&
-    buf[3] === 0x31
-  );
-}
-
-function isGzipMagic(buf: Uint8Array): boolean {
-  return buf.byteLength >= 2 && buf[0] === 0x1f && buf[1] === 0x8b;
-}
-
-/** Decompress gzip bytes using native browser DecompressionStream (C++/SIMD). */
-async function gunzip(compressed: Uint8Array): Promise<Uint8Array> {
-  if (isOdb1Magic(compressed)) {
-    return compressed;
-  }
-  if (!isGzipMagic(compressed)) {
-    throw new Error("分区文件头无效（非 gzip / ODB1 数据），请重试加载");
-  }
-  if (typeof DecompressionStream === "undefined") {
-    throw new Error("当前浏览器不支持 DecompressionStream，请升级浏览器后重试。");
-  }
-  const ds = new DecompressionStream("gzip");
-  const writer = ds.writable.getWriter();
-  writer.write(compressed as unknown as BufferSource);
-  writer.close();
-
-  const reader = ds.readable.getReader();
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (value) {
-      chunks.push(value);
-      total += value.byteLength;
-    }
-  }
-  const out = new Uint8Array(total);
-  let offset = 0;
-  for (const c of chunks) {
-    out.set(c, offset);
-    offset += c.byteLength;
-  }
-  return out;
-}
-
-// ============================================================================
-// ODB1 Binary Decoders
-// ============================================================================
-
-const utf8Decoder = new TextDecoder("utf-8");
-
-function readU32(buf: Uint8Array, pos: number): number {
-  return (
-    (buf[pos] |
-      (buf[pos + 1] << 8) |
-      (buf[pos + 2] << 16) |
-      (buf[pos + 3] << 24)) >>>
-    0
-  );
-}
-
-function decodeDeltaZigzagUvarint(
-  buf: Uint8Array,
-  start: number,
-  byteLen: number,
-  count: number,
-  target: Uint16Array | Uint32Array
-): void {
-  let pos = start;
-  const end = start + byteLen;
-  let prev = 0;
-  for (let i = 0; i < count && pos < end; i++) {
-    let u = 0;
-    let shift = 0;
-    while (true) {
-      const b = buf[pos++];
-      u |= (b & 0x7f) << shift;
-      if ((b & 0x80) === 0) break;
-      shift += 7;
-    }
-    const d = (u >>> 1) ^ -(u & 1);
-    prev += d;
-    target[i] = prev;
-  }
-}
-
-function decodeDeltaUvarint(
-  buf: Uint8Array,
-  start: number,
-  byteLen: number,
-  count: number
-): Uint32Array {
-  const out = new Uint32Array(count);
-  let pos = start;
-  const end = start + byteLen;
-  let prev = 0;
-  for (let i = 0; i < count && pos < end; i++) {
-    let d = 0;
-    let shift = 0;
-    while (true) {
-      const b = buf[pos++];
-      d |= (b & 0x7f) << shift;
-      if ((b & 0x80) === 0) break;
-      shift += 7;
-    }
-    prev += d;
-    out[i] = prev;
-  }
-  return out;
-}
-
-function decodeFrontCodedStrings(
-  buf: Uint8Array,
-  start: number
-): { values: string[]; nextPos: number } {
-  const count = readU32(buf, start);
-  let pos = start + 4;
-  // 1-based dictionary: index 0 is "" (unused / NULL sentinel)
-  const values = new Array<string>(count + 1);
-  values[0] = "";
-
-  let prevBuf = new Uint8Array(256);
-  let prevLen = 0;
-
-  for (let i = 1; i <= count; i++) {
-    const prefixLen = buf[pos++];
-    let sufLen = 0;
-    let shift = 0;
-    while (true) {
-      const b = buf[pos++];
-      sufLen |= (b & 0x7f) << shift;
-      if ((b & 0x80) === 0) break;
-      shift += 7;
-    }
-    const fullLen = prefixLen + sufLen;
-    if (fullLen > prevBuf.length) {
-      const next = new Uint8Array(Math.max(fullLen, prevBuf.length * 2));
-      next.set(prevBuf.subarray(0, prevLen), 0);
-      prevBuf = next;
-    }
-    prevBuf.set(buf.subarray(pos, pos + sufLen), prefixLen);
-    pos += sufLen;
-    prevLen = fullLen;
-    values[i] = utf8Decoder.decode(prevBuf.subarray(0, fullLen));
-  }
-
-  return { values, nextPos: pos };
-}
-
-function decodeNewlineDict(buf: Uint8Array, start: number, byteLen: number): string[] {
-  if (byteLen === 0) return [""];
-  const text = utf8Decoder.decode(buf.subarray(start, start + byteLen));
-  const parts = text.split("\n");
-  const out = new Array<string>(parts.length + 1);
-  out[0] = "";
-  for (let i = 0; i < parts.length; i++) {
-    out[i + 1] = parts[i];
-  }
-  return out;
-}
-
-function decodeBytePlanesU16(
-  buf: Uint8Array,
-  start: number,
-  n: number
-): { arr: Uint16Array | Uint32Array; nextPos: number } {
-  const width = buf[start];
-  const p0 = start + 1;
-  if (width === 2) {
-    const arr = new Uint16Array(n);
-    const p1 = p0 + n;
-    for (let i = 0; i < n; i++) {
-      arr[i] = buf[p0 + i] | (buf[p1 + i] << 8);
-    }
-    return { arr, nextPos: p0 + 2 * n };
-  }
-  const arr = new Uint32Array(n);
-  const p1 = p0 + n;
-  const p2 = p1 + n;
-  for (let i = 0; i < n; i++) {
-    arr[i] = buf[p0 + i] | (buf[p1 + i] << 8) | (buf[p2 + i] << 16);
-  }
-  return { arr, nextPos: p0 + 3 * n };
-}
-
-function decodeBytePlanesU32(
-  buf: Uint8Array,
-  start: number,
-  n: number
-): { arr: Uint32Array; nextPos: number } {
-  const width = buf[start];
-  const p0 = start + 1;
-  const arr = new Uint32Array(n);
-  if (width === 2) {
-    const p1 = p0 + n;
-    for (let i = 0; i < n; i++) {
-      arr[i] = buf[p0 + i] | (buf[p1 + i] << 8);
-    }
-    return { arr, nextPos: p0 + 2 * n };
-  }
-  const p1 = p0 + n;
-  const p2 = p1 + n;
-  for (let i = 0; i < n; i++) {
-    arr[i] = buf[p0 + i] | (buf[p1 + i] << 8) | (buf[p2 + i] << 16);
-  }
-  return { arr, nextPos: p0 + 3 * n };
 }
 
 // ============================================================================
@@ -423,13 +218,19 @@ export interface DictsAndDims {
   results: string[];
   provinceAwards: string[];
   schools: string[];
+  schoolNameToId: Map<string, number>;
+  /** Lazily deduplicated 1-based unique names (populated on smart/pinyin/fuzzy search or SQL Workbench) */
   names: string[];
-  /** ODB v2+: 1-based entity UID tables (0 = NULL) */
+  /** ODB v5: 1-based per-person record name ("" for unnamed participant_code-only records) */
+  personRecordNames: string[];
+  /** ODB v5: sparse Map of pid -> participant_code for unnamed persons (~1.7%) */
+  unnamedPersonCode: Map<number, string>;
+  /** 1-based entity UID tables (0 = not yet hashed / NULL) */
   schoolEntityUids: Uint32Array;
   personEntityUids: Uint32Array;
   schoolUidToEntityId: Map<string, number>;
   personUidToEntityId: Map<string, number>;
-  /** ODB v3/v4: 1-based person columns, school lookup, resolved schools, rankings & scoring rules */
+  /** 1-based person columns, school lookup, resolved schools, rankings & scoring rules */
   personNameIds: Uint32Array;
   personCohorts: Uint16Array;
   schoolDictToEntityId: Uint16Array | Uint32Array;
@@ -437,6 +238,15 @@ export interface DictsAndDims {
   schoolEntities: SchoolTuple[];
   rankings: RankingsData | null;
   scoringRules: ScoringRulesConfig | null;
+  /** ODB v5 lazy derivation helpers (0 ms SHA-256 at boot) */
+  getPersonUid: (peId: number) => string | null;
+  getSchoolUid: (seId: number) => string | null;
+  getPersonDisplayName: (peId: number) => string;
+  resolvePersonUid: (uid: string, nameHint?: string) => number;
+  resolveSchoolUid: (uid: string) => number;
+  ensureAllPersonUids: (populateMap?: boolean) => void;
+  ensureAllSchoolUids: () => void;
+  ensureDeduplicatedNames: (partitions: Map<SubjectId, SubjectPartition>) => void;
 }
 
 export interface SubjectPartition {
@@ -459,485 +269,6 @@ export interface SubjectPartition {
   participantCode: Map<number, string>;
   /** Contiguous [start, end) range for each noticeIdx in this partition */
   noticeRanges: Map<number, [number, number]>;
-}
-
-function formatEntityUid(prefix: "s" | "p", u32: number): string {
-  return `${prefix}_${(u32 >>> 0).toString(16).padStart(8, "0")}`;
-}
-
-function parseDictsPayload(buf: Uint8Array): DictsAndDims {
-  if (
-    buf[0] !== 0x4f ||
-    buf[1] !== 0x44 ||
-    buf[2] !== 0x42 ||
-    buf[3] !== 0x31 ||
-    buf[5] !== 0
-  ) {
-    throw new Error("无效的 dicts.odb.gz 文件头");
-  }
-  let pos = 6;
-  const dimsLen = readU32(buf, pos);
-  pos += 4;
-  const dimsObj = JSON.parse(
-    utf8Decoder.decode(buf.subarray(pos, pos + dimsLen))
-  ) as {
-    notices: unknown[][];
-    sourceFiles: unknown[][];
-    noticeSources: unknown[][];
-    noticeIssues: unknown[][];
-    sourceFileMirrors?: [number, number][];
-    catalogErrors?: [number, string, string, string][];
-    schoolsMeta?: unknown[][];
-    schoolRegionOverrides?: [number, number, number][];
-    schoolEntities?: SchoolTuple[];
-    rankings?: RankingsData | null;
-    scoringRules?: ScoringRulesConfig | null;
-  };
-  pos += dimsLen;
-
-  const notices: RawNoticeRow[] = dimsObj.notices.map((r) => ({
-    id: r[0] as number,
-    url: r[1] as string,
-    title: r[2] as string,
-    subject: r[3] as SubjectId,
-    series: (r[4] as string | null) ?? null,
-    year: (r[5] as number | null) ?? null,
-    edition: (r[6] as number | null) ?? null,
-    stage: (r[7] as string | null) ?? null,
-    record_type: (r[8] as string | null) ?? null,
-    publisher: (r[9] as string | null) ?? null,
-    region: (r[10] as string | null) ?? null,
-    published_at: (r[11] as string | null) ?? null,
-    publication_status: (r[12] as string | null) ?? null,
-    catalog_url: (r[13] as string | null) ?? null,
-    status: r[14] as string,
-    data_file: (r[15] as string | null) ?? null,
-    row_count: r[16] as number,
-    retained_previous: r[17] as number,
-  }));
-
-  const noticeIdToIdx = new Map<number, number>();
-  for (let i = 0; i < notices.length; i++) {
-    noticeIdToIdx.set(notices[i].id, i);
-  }
-
-  const sourceFiles: RawSourceFileRow[] = dimsObj.sourceFiles.map((r) => ({
-    id: r[0] as number,
-    url: r[1] as string,
-    archive_member: (r[2] as string) ?? "",
-    file_name: (r[3] as string | null) ?? null,
-    file_type: (r[4] as string | null) ?? null,
-    processing_method: (r[5] as string) ?? "",
-    processing_note: (r[6] as string) ?? "",
-    method_basis: (r[7] as string | null) ?? null,
-    reprint_page: (r[8] as string | null) ?? null,
-    related_notice: (r[9] as string | null) ?? null,
-    sha256: (r[10] as string | null) ?? null,
-  }));
-
-  const noticeSources: RawNoticeSourceRow[] = dimsObj.noticeSources.map((r) => ({
-    noticeIdx: r[0] as number,
-    sourceIndex: r[1] as number,
-    sourceFileIdx: r[2] as number,
-    label: (r[3] as string | null) ?? null,
-    row_count: r[4] as number,
-    source_note: (r[5] as string | null) ?? null,
-    provenance: (r[6] as string) ?? "",
-    reprint_url: (r[7] as string | null) ?? null,
-    related_notice_url: (r[8] as string | null) ?? null,
-  }));
-
-  const noticeSourceMap = new Map<number, RawNoticeSourceRow>();
-  for (const ns of noticeSources) {
-    noticeSourceMap.set((ns.noticeIdx << 8) | ns.sourceIndex, ns);
-  }
-
-  const noticeIssues: RawNoticeIssueRow[] = dimsObj.noticeIssues.map((r) => ({
-    id: r[0] as number,
-    notice_id: r[1] as number,
-    url: r[2] as string,
-    archive_member: (r[3] as string | null) ?? null,
-    category: r[4] as string,
-    reason: r[5] as string,
-  }));
-
-  const readSmall = (): string[] => {
-    const len = readU32(buf, pos);
-    pos += 4;
-    const arr = decodeNewlineDict(buf, pos, len);
-    pos += len;
-    return arr;
-  };
-
-  const regions = readSmall();
-  const grades = readSmall();
-  const results = readSmall();
-  const provinceAwards = readSmall();
-
-  const schoolsRes = decodeFrontCodedStrings(buf, pos);
-  pos = schoolsRes.nextPos;
-  const namesRes = decodeFrontCodedStrings(buf, pos);
-  pos = namesRes.nextPos;
-
-  const version = buf[4];
-  let schoolEntityUids = new Uint32Array(1);
-  let personEntityUids = new Uint32Array(1);
-  let personNameIds = new Uint32Array(1);
-  let personCohorts = new Uint16Array(1);
-  let schoolDictToEntityId: Uint16Array | Uint32Array = new Uint16Array(1);
-  const schoolUidToEntityId = new Map<string, number>();
-  const personUidToEntityId = new Map<string, number>();
-  const schoolRegionOverrideMap = new Map<number, number>();
-  for (const [sDictId, rDictId, sid] of dimsObj.schoolRegionOverrides ?? []) {
-    schoolRegionOverrideMap.set(sDictId * 65536 + rDictId, sid);
-  }
-
-  if (version >= 2 && pos + 8 <= buf.byteLength) {
-    const sCount = readU32(buf, pos);
-    pos += 4;
-    schoolEntityUids = new Uint32Array(sCount + 1);
-    if (sCount > 0) {
-      const sView = new Uint32Array(buf.slice(pos, pos + sCount * 4).buffer);
-      schoolEntityUids.set(sView, 1);
-      pos += sCount * 4;
-      for (let i = 1; i <= sCount; i++) {
-        schoolUidToEntityId.set(formatEntityUid("s", schoolEntityUids[i]), i);
-      }
-    }
-    const pCount = readU32(buf, pos);
-    pos += 4;
-    personEntityUids = new Uint32Array(pCount + 1);
-    if (pCount > 0) {
-      const pView = new Uint32Array(buf.slice(pos, pos + pCount * 4).buffer);
-      personEntityUids.set(pView, 1);
-      pos += pCount * 4;
-      for (let i = 1; i <= pCount; i++) {
-        personUidToEntityId.set(formatEntityUid("p", personEntityUids[i]), i);
-      }
-    }
-    if (version >= 4 && pCount > 0 && pos < buf.byteLength) {
-      const pnDec = decodeBytePlanesU32(buf, pos, pCount);
-      personNameIds = new Uint32Array(pCount + 1);
-      personNameIds.set(pnDec.arr, 1);
-      pos = pnDec.nextPos;
-
-      personCohorts = new Uint16Array(pCount + 1);
-      for (let i = 0; i < pCount; i++) {
-        const off = buf[pos + i];
-        personCohorts[i + 1] = off > 0 ? 1900 + off : 0;
-      }
-      pos += pCount;
-
-      const sDictCount = schoolsRes.values.length - 1;
-      if (sDictCount > 0 && pos < buf.byteLength) {
-        const sdDec = decodeBytePlanesU16(buf, pos, sDictCount);
-        const out =
-          sdDec.arr instanceof Uint32Array
-            ? new Uint32Array(sDictCount + 1)
-            : new Uint16Array(sDictCount + 1);
-        out.set(sdDec.arr, 1);
-        schoolDictToEntityId = out;
-        pos = sdDec.nextPos;
-      }
-    } else if (version === 3 && pCount > 0 && pos < buf.byteLength) {
-      const pnDec = decodeBytePlanesU32(buf, pos, pCount);
-      personNameIds = new Uint32Array(pCount + 1);
-      personNameIds.set(pnDec.arr, 1);
-      pos = pnDec.nextPos;
-    }
-  }
-
-  const schoolsMeta: RawSchoolMetaRow[] = (dimsObj.schoolsMeta ?? []).map((r, idx) => {
-    if (version >= 4) {
-      const id = idx + 1;
-      const canonRef = r[0] as number | string;
-      const canonical_name =
-        typeof canonRef === "number" ? schoolsRes.values[canonRef] ?? "" : canonRef;
-      const norm_name = r[1] as string;
-      const regRef = r[2] as number | string;
-      const region =
-        typeof regRef === "number"
-          ? regRef > 0
-            ? regions[regRef] ?? null
-            : null
-          : regRef;
-      const record_count = r[3] as number;
-      const aliasRefs = (r[4] as (number | string)[]) ?? [];
-      const aliases = aliasRefs.map((a) =>
-        typeof a === "number" ? schoolsRes.values[a] ?? "" : a
-      );
-      return {
-        id,
-        uid: formatEntityUid("s", schoolEntityUids[id] ?? 0),
-        canonical_name,
-        norm_name,
-        region,
-        aliases_json: JSON.stringify(aliases),
-        record_count,
-      };
-    }
-    return {
-      id: r[0] as number,
-      uid: r[1] as string,
-      canonical_name: r[2] as string,
-      norm_name: r[3] as string,
-      region: (r[4] as string | null) ?? null,
-      aliases_json: r[5] as string,
-      record_count: r[6] as number,
-    };
-  });
-
-  const schoolEntities: SchoolTuple[] =
-    dimsObj.schoolEntities ??
-    schoolsMeta
-      .map((s): SchoolTuple => [s.canonical_name, s.record_count, s.region ?? ""])
-      .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-
-  return {
-    notices,
-    noticeIdToIdx,
-    sourceFiles,
-    noticeSources,
-    noticeSourceMap,
-    noticeIssues,
-    sourceFileMirrors: dimsObj.sourceFileMirrors ?? [],
-    catalogErrors: dimsObj.catalogErrors ?? [],
-    schoolsMeta,
-    regions,
-    grades,
-    results,
-    provinceAwards,
-    schools: schoolsRes.values,
-    names: namesRes.values,
-    schoolEntityUids,
-    personEntityUids,
-    schoolUidToEntityId,
-    personUidToEntityId,
-    personNameIds,
-    personCohorts,
-    schoolDictToEntityId,
-    schoolRegionOverrideMap,
-    schoolEntities,
-    rankings: dimsObj.rankings ?? null,
-    scoringRules: dimsObj.scoringRules ?? null,
-  };
-}
-
-function parseRecordsPayload(
-  subject: SubjectId,
-  buf: Uint8Array
-): SubjectPartition {
-  if (
-    buf[0] !== 0x4f ||
-    buf[1] !== 0x44 ||
-    buf[2] !== 0x42 ||
-    buf[3] !== 0x31 ||
-    buf[5] !== 1
-  ) {
-    throw new Error(`无效的 records_${subject}.odb.gz 文件头`);
-  }
-  const version = buf[4];
-  const n = readU32(buf, 6);
-  let pos = 10;
-
-  const noticeIdx = new Uint16Array(n);
-  const noticeLen = readU32(buf, pos);
-  pos += 4;
-  decodeDeltaZigzagUvarint(buf, pos, noticeLen, n, noticeIdx);
-  pos += noticeLen;
-
-  const rowNumber = new Uint32Array(n);
-  const rowNumLen = readU32(buf, pos);
-  pos += 4;
-  decodeDeltaZigzagUvarint(buf, pos, rowNumLen, n, rowNumber);
-  pos += rowNumLen;
-
-  const sourceIndex = buf.slice(pos, pos + n);
-  pos += n;
-
-  const awardLevel = buf.slice(pos, pos + n);
-  pos += n;
-
-  const regionId = new Uint16Array(n);
-  const regLen = readU32(buf, pos);
-  pos += 4;
-  decodeDeltaZigzagUvarint(buf, pos, regLen, n, regionId);
-  pos += regLen;
-
-  const gradeId = new Uint16Array(n);
-  const grdLen = readU32(buf, pos);
-  pos += 4;
-  decodeDeltaZigzagUvarint(buf, pos, grdLen, n, gradeId);
-  pos += grdLen;
-
-  const resultId = new Uint16Array(n);
-  const resLen = readU32(buf, pos);
-  pos += 4;
-  decodeDeltaZigzagUvarint(buf, pos, resLen, n, resultId);
-  pos += resLen;
-
-  const provinceAwardId = buf.slice(pos, pos + n);
-  pos += n;
-
-  const schDec = decodeBytePlanesU16(buf, pos, n);
-  const schoolId = schDec.arr;
-  pos = schDec.nextPos;
-
-  let nameId: Uint32Array;
-  if (version < 3) {
-    const nameDec = decodeBytePlanesU32(buf, pos, n);
-    nameId = nameDec.arr;
-    pos = nameDec.nextPos;
-  } else {
-    // ODB v3: derived from dicts.personNameIds[personEntityId[i]] after dicts load
-    nameId = new Uint32Array(n);
-  }
-
-  // Sparse score
-  const score = new Float32Array(n);
-  score.fill(NaN);
-  const scCount = readU32(buf, pos);
-  const scIdxLen = readU32(buf, pos + 4);
-  pos += 8;
-  if (scCount > 0) {
-    const scIdxs = decodeDeltaUvarint(buf, pos, scIdxLen, scCount);
-    pos += scIdxLen;
-    // Copy to aligned buffer for Float32Array view
-    const f32Bytes = buf.slice(pos, pos + scCount * 4);
-    const f32Vals = new Float32Array(f32Bytes.buffer);
-    pos += scCount * 4;
-    for (let i = 0; i < scCount; i++) {
-      score[scIdxs[i]] = f32Vals[i];
-    }
-  } else {
-    pos += scIdxLen;
-  }
-
-  // Sparse rank
-  const rank = new Uint32Array(n);
-  const rkCount = readU32(buf, pos);
-  const rkIdxLen = readU32(buf, pos + 4);
-  const rkValLen = readU32(buf, pos + 8);
-  pos += 12;
-  if (rkCount > 0) {
-    const rkIdxs = decodeDeltaUvarint(buf, pos, rkIdxLen, rkCount);
-    pos += rkIdxLen;
-    const rkVals = new Uint32Array(rkCount);
-    decodeDeltaZigzagUvarint(buf, pos, rkValLen, rkCount, rkVals);
-    pos += rkValLen;
-    for (let i = 0; i < rkCount; i++) {
-      rank[rkIdxs[i]] = rkVals[i];
-    }
-  } else {
-    pos += rkIdxLen + rkValLen;
-  }
-
-  // Sparse participant_code
-  const participantCode = new Map<number, string>();
-  const pcCount = readU32(buf, pos);
-  const pcIdxLen = readU32(buf, pos + 4);
-  const pcStrLen = readU32(buf, pos + 8);
-  pos += 12;
-  if (pcCount > 0) {
-    const pcIdxs = decodeDeltaUvarint(buf, pos, pcIdxLen, pcCount);
-    pos += pcIdxLen;
-    const pcStrs = utf8Decoder
-      .decode(buf.subarray(pos, pos + pcStrLen))
-      .split("\n");
-    pos += pcStrLen;
-    for (let i = 0; i < pcCount; i++) {
-      participantCode.set(pcIdxs[i], pcStrs[i]);
-    }
-  } else {
-    pos += pcIdxLen + pcStrLen;
-  }
-
-  // ODB v2/v3/v4: entity foreign keys (v4 derives schoolEntityId from (schoolId, regionId))
-  let schoolEntityId: Uint16Array | Uint32Array = new Uint16Array(n);
-  let personEntityId = new Uint32Array(n);
-  if (version >= 4 && pos < buf.byteLength) {
-    const peDec = decodeBytePlanesU32(buf, pos, n);
-    personEntityId = peDec.arr;
-    pos = peDec.nextPos;
-  } else if (version >= 2 && pos < buf.byteLength) {
-    const seDec = decodeBytePlanesU16(buf, pos, n);
-    schoolEntityId = seDec.arr;
-    pos = seDec.nextPos;
-    const peDec = decodeBytePlanesU32(buf, pos, n);
-    personEntityId = peDec.arr;
-    pos = peDec.nextPos;
-  }
-
-  // Build contiguous notice ranges (rows are sorted by year DESC, notice_id, row_number)
-  const noticeRanges = new Map<number, [number, number]>();
-  let i = 0;
-  while (i < n) {
-    const nIdx = noticeIdx[i];
-    const start = i;
-    while (i < n && noticeIdx[i] === nIdx) i++;
-    noticeRanges.set(nIdx, [start, i]);
-  }
-
-  return {
-    subject,
-    count: n,
-    noticeIdx,
-    rowNumber,
-    sourceIndex,
-    awardLevel,
-    regionId,
-    gradeId,
-    resultId,
-    provinceAwardId,
-    schoolId,
-    nameId,
-    schoolEntityId,
-    personEntityId,
-    score,
-    rank,
-    participantCode,
-    noticeRanges,
-  };
-}
-
-// ============================================================================
-// Binary Search on 1-based UTF-16 Sorted Dictionary
-// ============================================================================
-
-function binarySearchExact(dict: string[], target: string): number {
-  let lo = 1;
-  let hi = dict.length - 1;
-  while (lo <= hi) {
-    const mid = (lo + hi) >>> 1;
-    const v = dict[mid];
-    if (v === target) return mid;
-    if (v < target) lo = mid + 1;
-    else hi = mid - 1;
-  }
-  return -1;
-}
-
-function binarySearchPrefixRange(dict: string[], prefix: string): [number, number] {
-  let lo = 1;
-  let hi = dict.length;
-  while (lo < hi) {
-    const mid = (lo + hi) >>> 1;
-    if (dict[mid] < prefix) lo = mid + 1;
-    else hi = mid;
-  }
-  const start = lo;
-  // Upper bound: find first string not starting with prefix
-  let end = start;
-  // Since prefix matches are contiguous in UTF-16 sorted order, binary search the end
-  let rLo = start;
-  let rHi = dict.length;
-  while (rLo < rHi) {
-    const mid = (rLo + rHi) >>> 1;
-    if (dict[mid].startsWith(prefix)) rLo = mid + 1;
-    else rHi = mid;
-  }
-  end = rLo;
-  return [start, end];
 }
 
 // ============================================================================
@@ -998,7 +329,7 @@ class ColumnarEngine {
       bootStartedAt: null,
       bootElapsedMs: null,
       activeStepId: null,
-      bundleName: "零 WASM 列存引擎",
+      bundleName: "零 WASM 列存引擎 (ODB v5)",
       steps: createInitialSteps(),
       files: createInitialFiles(),
       logs: [],
@@ -1085,6 +416,9 @@ class ColumnarEngine {
     if (!this.dicts) {
       throw new Error("列存数据引擎尚未初始化完成。");
     }
+    this.dicts.ensureAllSchoolUids();
+    this.dicts.ensureAllPersonUids(false);
+    this.dicts.ensureDeduplicatedNames(this.partitions);
     return { dicts: this.dicts, partitions: this.partitions };
   }
 
@@ -1201,7 +535,7 @@ class ColumnarEngine {
   markManifestLoaded(manifest: ManifestData): void {
     const bytesByFile = new Map<string, number>();
     if (manifest.totals.dictsBytes) {
-      bytesByFile.set("dicts.odb.gz", manifest.totals.dictsBytes);
+      bytesByFile.set("dicts.odb", manifest.totals.dictsBytes);
     }
     for (const subj of manifest.subjects) {
       const name = subj.parquetFile.split("/").pop() || subj.parquetFile;
@@ -1270,6 +604,7 @@ class ColumnarEngine {
           for (const k of keys) {
             if (
               (k.startsWith(CACHE_PREFIX) && k !== cacheName) ||
+              k.startsWith("olympiad-db-odb-") ||
               k.startsWith("olympiad-db-parquet-") ||
               k.startsWith("olympiad-db-wasm-")
             ) {
@@ -1287,11 +622,11 @@ class ColumnarEngine {
       this.finishStep("cache", "当前环境不支持 Cache API", "skipped");
     }
 
-    // 2. Parallel download + native gunzip + unpack all 6 .odb.gz files
+    // 2. Parallel download + native deflate-raw + 4-way rANS decode of all 6 .odb files
     let loaded = 0;
     let cacheHits = 0;
     const base = import.meta.env.BASE_URL;
-    const dataHost = getHostFromUrl(`${base}data/bin/dicts.odb.gz`);
+    const dataHost = getHostFromUrl(`${base}data/bin/dicts.odb`);
 
     this.startStep("parquet", `0/${DATA_SPECS.length} 分区 · ${dataHost}`, dataHost);
 
@@ -1329,10 +664,22 @@ class ColumnarEngine {
         steps,
         message:
           cacheHits === loaded && loaded > 0
-            ? `从本地缓存解压数据 (${loaded}/${DATA_SPECS.length})…`
+            ? `从本地缓存解算数据 (${loaded}/${DATA_SPECS.length})…`
             : `正在载入高压缩列存分区 (${loaded}/${DATA_SPECS.length} · ${formatBytes(totalBytesLoaded)})…`,
       });
     };
+
+    let resolveDicts!: (d: ParsedDictsOdb5) => void;
+    let rejectDicts!: (err: unknown) => void;
+    const dictsReadyPromise = new Promise<ParsedDictsOdb5>((res, rej) => {
+      resolveDicts = res;
+      rejectDicts = rej;
+    });
+    // Prevent unhandled rejection if dicts fails before a subject awaits it
+    dictsReadyPromise.catch(() => {});
+
+    let parsedDicts: ParsedDictsOdb5 | null = null;
+    const rawParts = new Map<SubjectId, ParsedRawPartitionOdb5>();
 
     await Promise.all(
       DATA_SPECS.map(async (spec) => {
@@ -1350,7 +697,7 @@ class ColumnarEngine {
           const cached = cache ? await cache.match(url) : undefined;
           if (cached) {
             const cachedBuf = new Uint8Array(await cached.arrayBuffer());
-            if (isGzipMagic(cachedBuf) || isOdb1Magic(cachedBuf)) {
+            if (isOdb2Magic(cachedBuf)) {
               hit = true;
               cacheHits += 1;
               compressed = cachedBuf;
@@ -1360,7 +707,6 @@ class ColumnarEngine {
                 bytesTotal: Math.max(fallbackTotal, compressed.byteLength),
               });
             } else if (cache) {
-              // Evict poisoned cache entry (e.g., dev SPA HTML fallback) and re-fetch
               await cache.delete(url).catch(() => {});
             }
           }
@@ -1382,11 +728,10 @@ class ColumnarEngine {
                 updateFile(fileName, { bytesLoaded: bLoaded, bytesTotal: bTotal });
               }
             );
-            if (
-              cloneForCache &&
-              cache &&
-              (isGzipMagic(compressed) || isOdb1Magic(compressed))
-            ) {
+            if (!isOdb2Magic(compressed)) {
+              throw new Error(`分区文件 ${fileName} 文件头无效（非 ODB v5 格式），请刷新重试`);
+            }
+            if (cloneForCache && cache) {
               cache.put(url, cloneForCache).catch(() => {});
             }
           }
@@ -1394,20 +739,23 @@ class ColumnarEngine {
           const byteLength = compressed.byteLength;
           updateFile(fileName, { status: "registering" });
 
-          const raw = await gunzip(compressed);
           if (subject === null) {
-            this.dicts = parseDictsPayload(raw);
-            if (this.dicts.scoringRules) {
-              applyScoringRules(this.dicts.scoringRules);
+            const dParsed = await parseDictsOdb5(compressed);
+            if (dParsed.scoringRules) {
+              applyScoringRules(dParsed.scoringRules);
             }
+            parsedDicts = dParsed;
+            resolveDicts(dParsed);
           } else {
-            this.partitions.set(subject, parseRecordsPayload(subject, raw));
+            const dParsed = await dictsReadyPromise;
+            const partParsed = await parseRecordsOdb5(subject, compressed, dParsed);
+            rawParts.set(subject, partParsed);
           }
 
           loaded += 1;
           const elapsedMs = Math.max(1, Math.round(performance.now() - fileStart));
           this.log(
-            `${fileName} ${hit ? "(缓存)" : "(网络)"} ${formatBytes(byteLength)} → ${formatBytes(raw.byteLength)} · ${formatDuration(elapsedMs)}`
+            `${fileName} ${hit ? "(缓存)" : "(网络)"} ${formatBytes(byteLength)} · ${formatDuration(elapsedMs)}`
           );
           updateFile(fileName, {
             status: "done",
@@ -1417,6 +765,7 @@ class ColumnarEngine {
             elapsedMs,
           });
         } catch (err) {
+          if (subject === null) rejectDicts(err);
           const msg = err instanceof Error ? err.message : String(err);
           updateFile(fileName, {
             status: "error",
@@ -1427,48 +776,6 @@ class ColumnarEngine {
         }
       })
     );
-
-    // ODB v3/v4: hydrate partition.nameId and partition.schoolEntityId from dicts
-    if (this.dicts) {
-      const pNameIds = this.dicts.personNameIds;
-      const sDictToEnt = this.dicts.schoolDictToEntityId;
-      const sOverrides = this.dicts.schoolRegionOverrideMap;
-      const hydrateNames = pNameIds.length > 1;
-      const hydrateSchools = sDictToEnt.length > 1;
-      const needU32Schools = this.dicts.schoolEntityUids.length > 0x10000;
-      for (const p of this.partitions.values()) {
-        if (hydrateNames) {
-          const peIds = p.personEntityId;
-          const nIds = p.nameId;
-          for (let i = 0; i < p.count; i++) {
-            nIds[i] = pNameIds[peIds[i]];
-          }
-        }
-        if (hydrateSchools) {
-          if (needU32Schools && p.schoolEntityId instanceof Uint16Array) {
-            p.schoolEntityId = new Uint32Array(p.count);
-          }
-          const sIds = p.schoolId;
-          const rIds = p.regionId;
-          const seIds = p.schoolEntityId;
-          if (sOverrides.size > 0) {
-            for (let i = 0; i < p.count; i++) {
-              const sd = sIds[i];
-              if (sd === 0) {
-                seIds[i] = 0;
-              } else {
-                const ov = sOverrides.get(sd * 65536 + rIds[i]);
-                seIds[i] = ov !== undefined ? ov : sDictToEnt[sd];
-              }
-            }
-          } else {
-            for (let i = 0; i < p.count; i++) {
-              seIds[i] = sDictToEnt[sIds[i]];
-            }
-          }
-        }
-      }
-    }
 
     const totalCompressedBytes = this.status.files.reduce(
       (acc, f) => acc + f.bytesLoaded,
@@ -1481,12 +788,16 @@ class ColumnarEngine {
       }`
     );
 
-    // 3. Finalize index check
-    this.startStep("views", "校验列存索引与映射表");
-    if (!this.dicts) {
+    // 3. Cross-subject entity stitch + frontend school/person metadata derivation
+    this.startStep("views", "解算跨学科人物关联、学校元数据与榜单");
+    if (!parsedDicts) {
       throw new Error("词典数据未加载");
     }
-    const viewsMs = this.finishStep("views", "内存列存就绪（零 WASM 开销）");
+    const finalized = stitchAndFinalizeOdb5(parsedDicts, rawParts);
+    this.dicts = finalized.dicts;
+    this.partitions = finalized.partitions;
+    this.personLatestGradeCache.clear();
+    const viewsMs = this.finishStep("views", "内存列存就绪（零 WASM · 按需 UID 推导）");
     const totalMs = this.status.bootStartedAt
       ? Math.round(performance.now() - this.status.bootStartedAt)
       : 0;
@@ -1517,7 +828,6 @@ class ColumnarEngine {
     const ns = d.noticeSourceMap.get((nIdx << 8) | sIdx);
     const sf = ns ? d.sourceFiles[ns.sourceFileIdx] : undefined;
 
-    const nameId = p.nameId[i];
     const regionId = p.regionId[i];
     const schoolId = p.schoolId[i];
     const gradeId = p.gradeId[i];
@@ -1528,21 +838,16 @@ class ColumnarEngine {
     const rk = p.rank[i];
     const seId = p.schoolEntityId[i];
     const peId = p.personEntityId[i];
-    const schoolUid =
-      seId > 0 && seId < d.schoolEntityUids.length
-        ? formatEntityUid("s", d.schoolEntityUids[seId])
-        : null;
-    const personUid =
-      peId > 0 && peId < d.personEntityUids.length
-        ? formatEntityUid("p", d.personEntityUids[peId])
-        : null;
+    const nameStr = peId > 0 ? d.personRecordNames[peId] : "";
+    const schoolUid = d.getSchoolUid(seId);
+    const personUid = d.getPersonUid(peId);
 
     return {
       notice_id: notice.id,
       row_number: p.rowNumber[i],
       source_index: sIdx,
       source_file_id: sf ? sf.id : 0,
-      name: nameId > 0 ? d.names[nameId] : null,
+      name: nameStr ? nameStr : null,
       region: regionId > 0 ? d.regions[regionId] : null,
       school: schoolId > 0 ? d.schools[schoolId] : null,
       grade: gradeId > 0 ? d.grades[gradeId] : null,
@@ -1620,37 +925,49 @@ class ColumnarEngine {
     // 2. Provenance filter
     const provSet = f.provenances.length > 0 ? new Set(f.provenances) : null;
 
-    // 3. Name filter
+    // 3. Name filter (direct personMask for exact/prefix/contains -> 0 boot dedup; lazy dedup for smart/pinyin/fuzzy)
     const nameQ = f.name.trim();
-    let nameExactId = -1;
-    let nameRangeStart = -1;
-    let nameRangeEnd = -1;
+    let personMask: Uint8Array | null = null;
     let nameMask: Uint8Array | null = null;
     if (nameQ) {
+      const pNames = d.personRecordNames;
       if (f.nameMode === "exact") {
-        nameExactId = binarySearchExact(d.names, nameQ);
-        if (nameExactId === -1) return { partList: [], matches: [] };
+        personMask = new Uint8Array(pNames.length);
+        let hits = 0;
+        for (let pid = 1; pid < pNames.length; pid++) {
+          if (pNames[pid] === nameQ) {
+            personMask[pid] = 1;
+            hits++;
+          }
+        }
+        if (hits === 0) return { partList: [], matches: [] };
       } else if (f.nameMode === "prefix") {
-        const [s, e] = binarySearchPrefixRange(d.names, nameQ);
-        if (s >= e) return { partList: [], matches: [] };
-        nameRangeStart = s;
-        nameRangeEnd = e;
+        personMask = new Uint8Array(pNames.length);
+        let hits = 0;
+        for (let pid = 1; pid < pNames.length; pid++) {
+          if (pNames[pid].startsWith(nameQ)) {
+            personMask[pid] = 1;
+            hits++;
+          }
+        }
+        if (hits === 0) return { partList: [], matches: [] };
       } else if (
         f.nameMode === "smart" ||
         f.nameMode === "initials" ||
         f.nameMode === "pinyin" ||
         f.nameMode === "fuzzy"
       ) {
+        d.ensureDeduplicatedNames(this.partitions);
         const res = buildNameMatchMask(d.names, nameQ, f.nameMode);
         if (res.hits === 0) return { partList: [], matches: [] };
         nameMask = res.mask;
       } else {
         const needle = nameQ.toLowerCase();
-        nameMask = new Uint8Array(d.names.length);
+        personMask = new Uint8Array(pNames.length);
         let hits = 0;
-        for (let i = 1; i < d.names.length; i++) {
-          if (d.names[i].toLowerCase().includes(needle)) {
-            nameMask[i] = 1;
+        for (let pid = 1; pid < pNames.length; pid++) {
+          if (pNames[pid].toLowerCase().includes(needle)) {
+            personMask[pid] = 1;
             hits++;
           }
         }
@@ -1658,14 +975,14 @@ class ColumnarEngine {
       }
     }
 
-    // 4. School filter
+    // 4. School filter (O(1) schoolNameToId map lookup)
     let schoolExactId = -1;
     let schoolMask: Uint8Array | null = null;
     if (f.schools.length > 0) {
       schoolMask = new Uint8Array(d.schools.length);
       let hits = 0;
       for (const s of f.schools) {
-        const id = binarySearchExact(d.schools, s);
+        const id = d.schoolNameToId.get(s) ?? -1;
         if (id > 0) {
           schoolMask[id] = 1;
           hits++;
@@ -1676,7 +993,7 @@ class ColumnarEngine {
       const schoolQ = f.school.trim();
       if (schoolQ) {
         if (f.schoolExact) {
-          schoolExactId = binarySearchExact(d.schools, schoolQ);
+          schoolExactId = d.schoolNameToId.get(schoolQ) ?? -1;
           if (schoolExactId === -1) return { partList: [], matches: [] };
         } else {
           const needle = schoolQ.toLowerCase();
@@ -1785,6 +1102,7 @@ class ColumnarEngine {
 
       const noticeIdxArr = p.noticeIdx;
       const sourceIndexArr = p.sourceIndex;
+      const personIdArr = p.personEntityId;
       const nameIdArr = p.nameId;
       const schoolIdArr = p.schoolId;
       const regionIdArr = p.regionId;
@@ -1797,11 +1115,7 @@ class ColumnarEngine {
       const pcMap = p.participantCode;
 
       for (let i = 0; i < n; i++) {
-        if (nameExactId !== -1 && nameIdArr[i] !== nameExactId) continue;
-        if (nameRangeStart !== -1) {
-          const nid = nameIdArr[i];
-          if (nid < nameRangeStart || nid >= nameRangeEnd) continue;
-        }
+        if (personMask && !personMask[personIdArr[i]]) continue;
         if (nameMask && !nameMask[nameIdArr[i]]) continue;
 
         if (schoolExactId !== -1 && schoolIdArr[i] !== schoolExactId) continue;
@@ -1957,9 +1271,13 @@ class ColumnarEngine {
           return aAw - bAw;
         }
         case "name_asc": {
-          const aN = aP.nameId[aI] || 0x7fffffff;
-          const bN = bP.nameId[bI] || 0x7fffffff;
-          if (aN !== bN) return aN - bN;
+          const aN = d.personRecordNames[aP.personEntityId[aI]] || "";
+          const bN = d.personRecordNames[bP.personEntityId[bI]] || "";
+          if (aN !== bN) {
+            if (!aN) return 1;
+            if (!bN) return -1;
+            return aN < bN ? -1 : 1;
+          }
           const ay = aY ?? -999999;
           const by = bY ?? -999999;
           return by - ay;
@@ -2045,7 +1363,6 @@ class ColumnarEngine {
     const pMinYear = new Int16Array(maxPeId);
     const pMinRank = new Uint32Array(maxPeId);
     const pMaxScore = new Float32Array(maxPeId);
-    const pNameId = new Uint32Array(maxPeId);
 
     const matchedPeIds: number[] = [];
 
@@ -2080,7 +1397,6 @@ class ColumnarEngine {
         pMinYear[peId] = yr > 0 ? yr : 32767;
         pMinRank[peId] = rk > 0 ? rk : 0xffffffff;
         pMaxScore[peId] = Number.isNaN(sc) ? -1e9 : sc;
-        pNameId[peId] = p.nameId[i];
       } else {
         if (yr > pMaxYear[peId]) pMaxYear[peId] = yr;
         if (yr > 0 && yr < pMinYear[peId]) pMinYear[peId] = yr;
@@ -2122,9 +1438,13 @@ class ColumnarEngine {
           return pSumPts[b] - pSumPts[a];
         }
         case "name_asc": {
-          const an = pNameId[a] || 0x7fffffff;
-          const bn = pNameId[b] || 0x7fffffff;
-          if (an !== bn) return an - bn;
+          const an = d.personRecordNames[a] || "";
+          const bn = d.personRecordNames[b] || "";
+          if (an !== bn) {
+            if (!an) return 1;
+            if (!bn) return -1;
+            return an < bn ? -1 : 1;
+          }
           return pMaxYear[b] - pMaxYear[a];
         }
         case "year_desc":
@@ -2202,17 +1522,21 @@ class ColumnarEngine {
 
   getPersonRecords(name: string, limit = 500): RecordRow[] {
     const d = this.dicts;
-    if (!d) return [];
-    const nameId = binarySearchExact(d.names, name);
-    if (nameId <= 0) return [];
+    if (!d || !name) return [];
+    const matchingPeIds = new Set<number>();
+    const pNames = d.personRecordNames;
+    for (let pid = 1; pid < pNames.length; pid++) {
+      if (pNames[pid] === name) matchingPeIds.add(pid);
+    }
+    if (matchingPeIds.size === 0) return [];
 
     const rows: RecordRow[] = [];
     for (const s of SUBJECTS) {
       const p = this.partitions.get(s);
       if (!p) continue;
-      const arr = p.nameId;
+      const arr = p.personEntityId;
       for (let i = 0; i < p.count; i++) {
-        if (arr[i] === nameId) {
+        if (matchingPeIds.has(arr[i])) {
           rows.push(this.materializeRow(p, i));
         }
       }
@@ -2227,7 +1551,7 @@ class ColumnarEngine {
 
     const schoolIds = new Set<number>();
     for (const name of schoolNames) {
-      const sid = binarySearchExact(d.schools, name);
+      const sid = d.schoolNameToId.get(name) ?? -1;
       if (sid > 0) schoolIds.add(sid);
     }
     if (schoolIds.size === 0) return [];
@@ -2350,7 +1674,7 @@ class ColumnarEngine {
   ): { school: string; region: string; shared: number; total: number }[] {
     const d = this.dicts;
     if (!d) return [];
-    const targetSchoolId = binarySearchExact(d.schools, targetSchool);
+    const targetSchoolId = d.schoolNameToId.get(targetSchool) ?? -1;
     if (targetSchoolId <= 0) return [];
 
     let targetRegionId = -1;
@@ -2358,24 +1682,25 @@ class ColumnarEngine {
       targetRegionId = d.regions.indexOf(targetRegion);
     }
 
-    // 1. Collect (nameId, regionId) pairs for targetSchool
-    const targetNames = new Set<number>();
-    const targetNameRegion = new Map<number, Set<number>>();
+    const pNames = d.personRecordNames;
+    // 1. Collect (name, regionId) pairs for targetSchool
+    const targetNames = new Set<string>();
+    const targetNameRegion = new Map<string, Set<number>>();
     for (const s of SUBJECTS) {
       const p = this.partitions.get(s);
       if (!p) continue;
       const sch = p.schoolId;
-      const nm = p.nameId;
+      const pe = p.personEntityId;
       const reg = p.regionId;
       for (let i = 0; i < p.count; i++) {
         if (sch[i] === targetSchoolId) {
-          const nid = nm[i];
-          if (nid === 0) continue;
-          targetNames.add(nid);
-          let rSet = targetNameRegion.get(nid);
+          const nm = pNames[pe[i]];
+          if (!nm) continue;
+          targetNames.add(nm);
+          let rSet = targetNameRegion.get(nm);
           if (!rSet) {
             rSet = new Set<number>();
-            targetNameRegion.set(nid, rSet);
+            targetNameRegion.set(nm, rSet);
           }
           rSet.add(reg[i]);
         }
@@ -2386,22 +1711,22 @@ class ColumnarEngine {
     // 2. Scan all rows for matching names in other schools
     const stats = new Map<
       number,
-      { names: Set<number>; total: number; maxRegion: string }
+      { names: Set<string>; total: number; maxRegion: string }
     >();
     for (const s of SUBJECTS) {
       const p = this.partitions.get(s);
       if (!p) continue;
       const sch = p.schoolId;
-      const nm = p.nameId;
+      const pe = p.personEntityId;
       const reg = p.regionId;
       for (let i = 0; i < p.count; i++) {
-        const nid = nm[i];
-        if (!targetNames.has(nid)) continue;
+        const nm = pNames[pe[i]];
+        if (!nm || !targetNames.has(nm)) continue;
         const sid = sch[i];
         if (sid === 0 || sid === targetSchoolId) continue;
         const rid = reg[i];
         if (targetRegionId > 0 && rid !== targetRegionId) continue;
-        const allowedRegions = targetNameRegion.get(nid)!;
+        const allowedRegions = targetNameRegion.get(nm)!;
         if (!allowedRegions.has(0) && !allowedRegions.has(rid)) continue;
 
         let st = stats.get(sid);
@@ -2409,7 +1734,7 @@ class ColumnarEngine {
           st = { names: new Set(), total: 0, maxRegion: "" };
           stats.set(sid, st);
         }
-        st.names.add(nid);
+        st.names.add(nm);
         st.total += 1;
         const rName = rid > 0 ? d.regions[rid] : "";
         if (rName > st.maxRegion) st.maxRegion = rName;
@@ -2442,15 +1767,15 @@ class ColumnarEngine {
 
     const schoolIds = new Set<number>();
     for (const s of schools) {
-      const id = binarySearchExact(d.schools, s);
+      const id = d.schoolNameToId.get(s) ?? -1;
       if (id > 0) schoolIds.add(id);
     }
     if (schoolIds.size === 0) return [];
 
-    const excludeNameId = binarySearchExact(d.names, excludeName);
+    const pNames = d.personRecordNames;
     const minShared = noticeIds.length >= 3 ? 2 : 1;
     const stats = new Map<
-      number,
+      string,
       { notices: Set<number>; total: number; school: string; region: string }
     >();
 
@@ -2464,18 +1789,18 @@ class ColumnarEngine {
 
       const [start, end] = range;
       const sch = p.schoolId;
-      const nm = p.nameId;
+      const pe = p.personEntityId;
       const reg = p.regionId;
       for (let i = start; i < end; i++) {
         const sid = sch[i];
         if (!schoolIds.has(sid)) continue;
-        const nameId = nm[i];
-        if (nameId === 0 || nameId === excludeNameId) continue;
+        const nm = pNames[pe[i]];
+        if (!nm || nm === excludeName) continue;
 
-        let st = stats.get(nameId);
+        let st = stats.get(nm);
         if (!st) {
           st = { notices: new Set(), total: 0, school: "", region: "" };
-          stats.set(nameId, st);
+          stats.set(nm, st);
         }
         st.notices.add(nIdx);
         st.total += 1;
@@ -2493,10 +1818,10 @@ class ColumnarEngine {
       sharedNotices: number;
       total: number;
     }[] = [];
-    for (const [nameId, st] of stats) {
+    for (const [nm, st] of stats) {
       if (st.notices.size >= minShared) {
         out.push({
-          name: d.names[nameId],
+          name: nm,
           school: st.school,
           region: st.region,
           sharedNotices: st.notices.size,
@@ -2513,11 +1838,11 @@ class ColumnarEngine {
     }));
   }
 
-  /** O(1) lookup of a resolved person's estimated graduation cohort year from dicts.odb.gz. */
+  /** O(1) lookup of a resolved person's estimated graduation cohort year. */
   getPersonCohort(personUid?: string | null): number | null {
     const d = this.dicts;
     if (!d || !personUid) return null;
-    const peId = d.personUidToEntityId.get(personUid);
+    const peId = d.resolvePersonUid(personUid);
     if (!peId) return null;
     const cohort = d.personCohorts[peId];
     return cohort > 0 ? cohort : null;
@@ -2533,7 +1858,7 @@ class ColumnarEngine {
     const cached = this.personLatestGradeCache.get(personUid);
     if (cached !== undefined) return cached;
 
-    const peId = d.personUidToEntityId.get(personUid);
+    const peId = d.resolvePersonUid(personUid);
     if (!peId) {
       this.personLatestGradeCache.set(personUid, null);
       return null;
@@ -2570,10 +1895,10 @@ class ColumnarEngine {
   }
 
   /** Fast lookup of all records for a resolved person entity UID (p_xxxxxxxx). */
-  getPersonRecordsByUid(personUid: string, limit = 1000): RecordRow[] {
+  getPersonRecordsByUid(personUid: string, limit = 1000, nameHint?: string): RecordRow[] {
     const d = this.dicts;
     if (!d) return [];
-    const peId = d.personUidToEntityId.get(personUid);
+    const peId = d.resolvePersonUid(personUid, nameHint);
     if (!peId) return [];
     const out: RecordRow[] = [];
     for (const s of SUBJECTS) {
@@ -2596,7 +1921,7 @@ class ColumnarEngine {
   getSchoolRecordsByUid(schoolUid: string, limit = 15000): RecordRow[] {
     const d = this.dicts;
     if (!d) return [];
-    const seId = d.schoolUidToEntityId.get(schoolUid);
+    const seId = d.resolveSchoolUid(schoolUid);
     if (!seId) return [];
     const out: RecordRow[] = [];
     for (const s of SUBJECTS) {

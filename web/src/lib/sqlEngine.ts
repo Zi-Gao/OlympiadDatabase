@@ -151,6 +151,7 @@ class LazySqliteEngine {
       schoolEntityUids: dicts.schoolEntityUids,
       personEntityUids: dicts.personEntityUids,
       personNameIds: dicts.personNameIds,
+      unnamedPersonCodeEntries: Array.from(dicts.unnamedPersonCode.entries()),
       personCohorts: dicts.personCohorts,
       regions: dicts.regions,
       grades: dicts.grades,
